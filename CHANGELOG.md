@@ -6,7 +6,7 @@
 - Die Walze drückt den Rand neben der Straße zu einer Böschung
 - Auf und neben Teer wächst kein Gras und liegen keine Brocken
 - Der Kipper streut beim Kippen und Vorwärtsfahren eine gleichmäßige Schicht statt eines Haufens
-- Vier Beläge mit eigenem Tempo (Acker, Feldweg +10 %, Schotterpiste +25 %, Teer +50 %), Schotter trägt im Sumpf, Teer spart Sprit. Voller Kipper nutzt Feldweg und Schotter ab. Der Belag wird kurz eingeblendet
+- Vier Beläge mit eigenem Tempo (Acker, Feldweg +10 %, Schotterpiste +25 %, Teer +50 %), Schotter trägt im Sumpf, Teer spart Sprit. Voller Kipper nutzt Feldweg und Schotter ab.
 
 - Kein Kopieren/Übersetzen-Pop-up mehr auf dem iPhone beim langen Drücken
 - Fundstücke in Schneepass und Tiefem Wald gefunden: die Ziele „Finde 8“ und „Finde 10“ sind jetzt schaffbar

@@ -5,7 +5,7 @@ const belag=k=>k<0?0:road[k]?3:comp[k]>.7?(gr[k]>.4?2:1):0;
 const BT=b=>{const i=Math.min(2,b|0);return 1+BPLUS[i]+(BPLUS[i+1]-BPLUS[i])*(b-i)};
 /* Kurz anzeigen, wenn der Belag unter der eigenen Maschine wechselt. Schotter knirscht, Teer summt leise (ueber crunch) */
 function belagMeldung(v){if(v!==V[cur]||!playing||paused)return;const b=Math.round(v.bel);if(v.belZ===undefined){v.belZ=b;return}
-  if(b!==v.belZ&&performance.now()-(v.belT||0)>1500){v.belZ=b;v.belT=performance.now();toast(BNAME[b],1.2)}
+  v.belZ=b;
   if(Math.abs(v.v)>.5&&v.bel>1.5)crunch=Math.max(crunch,(v.bel<2.5?.14:.05)*Math.min(1,Math.abs(v.v)/3))}
 function settleBody(v,hl,hw,dt,k=9){const [fx,fz]=fwd(v.yaw),rx=-fz,rz=fx;const s=(a,b)=>hAt(v.x+fx*a+rx*b,v.z+fz*a+rz*b);
   let so=0,ro=0,bs=0;for(const a of [-hl,0,hl])for(const b of [-hw,hw]){const q=cell(v.x+fx*a+rx*b,v.z+fz*a+rz*b);so+=softK(q)/6;bs+=belag(q)/6;if(q>=0&&road[q])ro+=1/6}so*=1-.6*smooth(1.5,2.5,bs);v.bel=damp(v.bel===undefined?bs:v.bel,bs,4,dt);belagMeldung(v);if(cheat.fest||v.hoch>.3)so=0;v.soft=damp(v.soft||0,so,3,dt);v.road=ro;
