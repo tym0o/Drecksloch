@@ -1,6 +1,6 @@
 # Dreckspatz
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen und mit dem Crossbike drüberballern. Beim Händler gibt es 19 weitere Fahrzeuge von garantiert erfundenen Marken. Bring alle fünf Maschinen ans Tor und arbeite dich durch vier Welten.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, Schnee räumen, Bäume fällen und mit dem Crossbike drüberballern. Beim Händler gibt es 21 weitere Fahrzeuge von garantiert erfundenen Marken. Arbeite dich durch sechs Welten, tob dich in der Sandbox aus oder bagger mit bis zu vier Freunden zusammen.
 
 ![Straße durch den Sumpf](screenshots/05-strasse-durch-den-sumpf.jpg)
 
@@ -8,11 +8,23 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 **[Jetzt im Browser spielen](https://tym0o.github.io/Dreckspatz/)**
 
-Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Die Ordner `css` und `js` müssen daneben liegen. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden.
+Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Die Ordner `css` und `js` müssen daneben liegen. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden. Für den Mehrspieler kommt PeerJS dazu, das die Spieler über einen öffentlichen Server zusammenbringt.
 
 Der Spielstand liegt im Browser, getrennt nach Ort: Die Version hier und die auf claude.ai haben jeweils ihren eigenen.
 
 Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Changelog](CHANGELOG.md).
+
+## Was drin ist
+
+- **Sechs Welten**, je 208 mal 208 m: Wiese, Sumpftal, Treibsandwüste, Vulkan, Schneepass und Tiefer Wald
+- **Sechs Maschinen:** Bagger, Raupe, Crossbike, Kipper, Walze und Holzfäller. Schwer, durstig und mit eigenem Cockpit
+- **Drei Modi:** Karriere, Sandbox mit Cheats und Geländepinsel, Knallhart
+- **Mehrspieler** mit Code oder Link, samt Chat
+- **Sprit und Tanke**, Motor, Handbremse, Licht, Aussteigen, Tag und Nacht
+- **Boden, der sich merkt, was du tust:** Er rutscht, verdichtet sich, und Gras wächst nur langsam nach
+- **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy
+
+Landwirtschaft mit eigener großer Karte ist geplant.
 
 ## Screenshots
 

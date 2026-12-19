@@ -27,9 +27,12 @@ const MODELLE=[
 [{name:'Walze',text:'Macht platt und teert'},
  {id:'dynapuck',marke:'Dynapuck',name:'Flitzer 90',preis:1800,text:'Klein und schnell wie ein Puck auf Eis',lack:0xff8a00,g:.88,fahr:1.6,cap:1.1,bog:.8,ton:1.3,laut:.8},
  {id:'bommel',marke:'Bommel',name:'BW 213 Brummer',preis:4200,text:'Trommel vorn, dicke Reifen hinten. Kommt auch durch Matsch',lack:0xffd21a,g:1.08,cap:1.9,fahr:1.25,bog:.5,steig:.12,ton:.85},
- {id:'hammel',marke:'Hammel',name:'HD 140 Plattmacher',preis:7500,text:'Schwer, breit, stur. Einmal drüber reicht',lack:0x3f6b3a,g:1.22,cap:3,fahr:1.2,ton:.72,laut:1.1}]
+ {id:'hammel',marke:'Hammel',name:'HD 140 Plattmacher',preis:7500,text:'Schwer, breit, stur. Einmal drüber reicht',lack:0x3f6b3a,g:1.22,cap:3,fahr:1.2,ton:.72,laut:1.1}],
+[{name:'Holzfäller',text:'Sägt Tannen um und stapelt die Stämme'},
+ {id:'ponsel',marke:'Ponsel',name:'Skorpion 8',preis:3600,text:'Kommt aus dem tiefsten Finnland und redet nicht viel. Sägt dafür schnell',lack:0xd8b400,hyd:1.5,fahr:1.15,bog:.75,ton:.95},
+ {id:'reh',marke:'John Reh',name:'1270 Bambi',preis:7800,text:'Scheu? Von wegen. Großer Kran, flotte Säge, läuft überall durch',lack:0x2f7d32,g:1.12,hyd:2,fahr:1.35,bog:.5,steig:.1,ton:.85}]
 ].map(l=>l.map(m=>Object.assign({},SERIE,m)));
-const hat=m=>!m.id||S.kauf.includes(m.id);
+const hat=m=>!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c*(hart()?1.5:1));
 
 /* Schriftzuege. Werden neu gemalt, sobald die Schrift geladen ist */
 const schilder=[];
@@ -52,7 +55,7 @@ const auspuff=(p,x,y,z,l,m=M.dk,r=.08)=>{cyl(r,l,m,p,x,y+l/2,z,'y',12);cyl(r*1.0
 const lamellen=(p,x,y,z,n,w,ab=.14)=>{for(let i=0;i<n;i++)box(w,.06,.05,M.dk,p,x,y+i*ab,z)};
 const ohren=(p,c,x,y,z,s=.28)=>{for(const q of [-1,1]){ext([[-s*.7,0],[s*.7,0],[0,s*1.3]],.1,c,p,x,y,z+q*s*1.35,.01).rotation.y=Math.PI/2;ext([[-s*.35,.02],[s*.35,.02],[0,s*.8]],.04,M.or,p,x+.06,y+.02,z+q*s*1.35,.005).rotation.y=Math.PI/2}};
 const strahler=(p,x,y,z)=>{box(.12,.17,.24,M.dk,p,x,y,z);box(.04,.12,.18,AN.licht,p,x+.07,y,z)};
-function rad(p,x,y,z,r,b,c,liste){const g=new THREE.Group();g.position.set(x,y,z);p.add(g);cyl(r,b,M.dk,g,0,0,0,'z',24);cyl(r*.52,b+.05,c,g,0,0,0,'z',6);cyl(r*.16,b+.1,M.st,g,0,0,0);for(let i=0;i<14;i++){const a=i/14*6.283;box(.16,.09,b+.02,M.dk,g,Math.cos(a)*r*.97,Math.sin(a)*r*.97,0).rotation.z=a+1.57}liste.push(g);return g}
+function rad(p,x,y,z,r,b,c,liste){const g=new THREE.Group();BEWEGT.add(g);g.position.set(x,y,z);p.add(g);cyl(r,b,M.dk,g,0,0,0,'z',24);cyl(r*.52,b+.05,c,g,0,0,0,'z',6);cyl(r*.16,b+.1,M.st,g,0,0,0);for(let i=0;i<14;i++){const a=i/14*6.283;box(.16,.09,b+.02,M.dk,g,Math.cos(a)*r*.97,Math.sin(a)*r*.97,0).rotation.z=a+1.57}liste.push(g);return g}
 function scheibe(p,x0,x1,y0,y1,w){ext([[x0-.12,y0],[x0+.03,y0],[x1+.03,y1],[x1-.12,y1]],w,M.gl,p,0,0,0,.02)}
 function seiten(p,x0,x1,y0,y1){ext([[x0,y0],[x1,y0],[x1-.12,y1],[x0,y1]],2.56,M.gl,p,0,0,0,.02);for(const z of [-1.28,1.28]){box(.16,.05,.04,M.ch,p,x0+.1,y0-.25,z);box(.1,.5,.22,AN.schwarz,p,x1+.15,y0+.6,z*1.12)}}
 function stoss(p,x){box(.24,.42,2.5,AN.schwarz,p,x-.05,1.05,0);for(const z of [-.95,.95])box(.08,.2,.42,AN.licht,p,x+.08,1.08,z)}
@@ -118,12 +121,15 @@ bommel(n,c){const G=n(wz.root);for(const z of [-.85,.85])rad(G,-1.75,.8,z,.8,.6,
   const p=new THREE.Mesh(new THREE.IcosahedronGeometry(.3,2),AN.rot);p.position.set(-.1,3.78,0);G.add(p);beide(G,'BOMMEL',.9,.32,-1.2,1.85,.99,'#1f1a15');strahler(G,.8,3.3,-.6);strahler(G,.8,3.3,.6)},
 hammel(n,c){const G=n(wz.root);ext([[-2.75,0],[2.75,0],[2.75,.5],[2.1,.8],[-2.1,.8],[-2.75,.5]],2.15,c,G,0,1.6,0,.1);kabine(G,M.wh,0,2.4,0,2.1,1.65,2,{sockel:.2,holm:M.dk,dach:c});for(const x of [-2.85,2.85])box(.16,.4,2.4,AN.grau,G,x,1.5,0);auspuff(G,-1.7,2.4,.6,.6);
   for(const s of [-1,1]){const t=new THREE.Mesh(new THREE.TorusGeometry(.28,.1,8,18,5),M.bone);t.position.set(2.5,2.45,s*.75);t.rotation.y=s*.5;G.add(t)} // Widderhoerner
-  beide(G,'HAMMEL',1.9,.42,0,2,1.19,'#ffffff');strahler(G,1.15,3.85,-.7);strahler(G,1.15,3.85,.7)}};
+  beide(G,'HAMMEL',1.9,.42,0,2,1.19,'#ffffff');strahler(G,1.15,3.85,-.7);strahler(G,1.15,3.85,.7)},
+
+ponsel(n,c){const G=n(hf.root),s=AN.schwarz;box(1.1,.5,1.5,s,G,-2.1,2.95,0);lamellen(G,-2.9,2.3,1.06,3,.5);auspuff(G,-2.6,2.9,-.6,.6);for(const z of [-1.03,1.03])gelaender(G,-3.1,-1.2,2.85,z);beide(G,'PONSEL',1.4,.36,-1.95,2.3,1.07,'#1f1a15');for(let i=0;i<4;i++)ext([[-.12,0],[.12,0],[.05,.35],[.2,.6]],.12,s,G,-3.3+i*.12,2.7+i*.3,0,.01)},
+reh(n,c){const G=n(hf.root);box(1.9,.1,2.06,M.gold,G,-2,2.1,0);auspuff(G,-1.4,2.9,-.6,.8,M.ch);for(const q of [-1,1])for(const [x0,y0,z0,x1,y1,z1] of [[.5,3.5,.3,.35,4.1,.6],[.35,4.1,.6,.6,4.5,.7],[.35,4.1,.6,.05,4.5,.85],[.42,3.85,.48,.75,4.1,.5]])stab(G,[x0,y0,z0*q],[x1,y1,z1*q],.05,AN.horn);beide(G,'JOHN REH',1.6,.34,-1.95,2.35,1.07,'#ffd21a');schrift(G,'BAMBI',1.1,.34,-3.56,1.9,0,-Math.PI/2,'#ffd21a','#1f4d22')}};
 
 /* Welche Teile gehoeren zur Serie (werden ausgeblendet) und welche werden nur umlackiert */
 const BASIS=V.map(v=>({bog:v.bog||0,wuehl:v.wuehl,steig:v.steig||0,rad:v.rad}));
 const SERIENTEILE=[[bm.children[1],...up.children.filter(o=>o!==boom&&o!==beacon)],dz.root.children.filter(o=>o!==arm&&!dz.lauf.includes(o)),bb.children.filter(o=>o!==rider&&!wheels.includes(o)),
-  [...kp.root.children.filter((o,i)=>i&&o!==bed&&!kp.wh.includes(o)),...bed.children.filter(o=>o!==kp.fill)],wz.root.children.slice(6)];
+  [...kp.root.children.filter((o,i)=>i&&o!==bed&&!kp.wh.includes(o)),...bed.children.filter(o=>o!==kp.fill)],wz.root.children.slice(6),[]];
 const KOLBEN=V.map(v=>scene.children.filter(o=>{let w=o.von;if(!w)return false;while(w.parent&&w.parent!==scene)w=w.parent;return w===v.root}));
 const LACK=V.map((v,i)=>{const l=[];v.root.traverse(o=>{if(o.isMesh&&o.material===(i===2?M.bl:M.y))l.push(o)});return l.concat(KOLBEN[i].filter(o=>o.material===M.y))});
 const kpRad=kp.wh.slice(),gebaut={};
@@ -134,6 +140,8 @@ function zeig(i,m){ // nur das Aussehen
   V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;
   if(i===3){const q=m.id==='elch'?1.09:1;for(const w of kpRad){w.scale.set(q,q,q>1?1.25:1);w.position.y=.7*q}kp.wh=m.achse?kpRad.concat(m.achse):kpRad}
   if(i===4)drums[1].visible=m.id!=='bommel'}
-function nimm(i,id){const m=MODELLE[i].find(q=>q.id===id&&hat(q))||MODELLE[i][0],v=V[i],b=BASIS[i];S.wahl[i]=m.id;v.m=m;v.g=m.g;v.rad=b.rad*m.g;v.bog=b.bog*m.bog;v.wuehl=b.wuehl*m.bog;v.steig=b.steig+m.steig;
-  if(i===3){v.cap=m.cap;v.load=Math.min(v.load,v.cap)}zeig(i,m);return m}
+/* Ein Fahrzeug liegt gebuendelt in der Szene. Zum Umbauen kommt es kurz in Einzelteile */
+const BUND=[],roh=i=>{if(BUND[i])entbuendeln(BUND[i]);BUND[i]=null},bak=i=>{roh(i);BUND[i]=buendeln(V[i].root);if(cab&&i===cur)innenZeigen(true)};
+function nimm(i,id,netz){const m=MODELLE[i].find(q=>q.id===id&&(netz||hat(q)))||MODELLE[i][0],v=V[i],b=BASIS[i];S.wahl[i]=m.id;v.m=m;v.g=m.g;v.rad=b.rad*m.g;v.bog=b.bog*m.bog;v.wuehl=b.wuehl*m.bog;v.steig=b.steig+m.steig;
+  if(i===3){v.cap=m.cap;v.load=Math.min(v.load,v.cap)}roh(i);zeig(i,m);bak(i);return m}
 V.forEach((v,i)=>nimm(i,S.wahl[i]));
