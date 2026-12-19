@@ -1,4 +1,4 @@
-/* ---------- Klumpen: fliegen, prallen ab, rollen, stapeln sich und zerfallen erst dann zu Gelaende ---------- */
+/* ---------- Klumpen: fliegen, plumpsen hin, bleiben liegen, stapeln sich und zerfallen dann zu Gelaende ---------- */
 const CL=isTouch?700:1500;
 const clumps=new THREE.InstancedMesh(brocken(isTouch?0:1),mat(0xffffff,{roughness:1,flatShading:true,map:null}),CL),cp=[];clumps.castShadow=clumps.receiveShadow=true;clumps.frustumCulled=false;scene.add(clumps);
 O.scale.setScalar(0);O.updateMatrix();for(let i=0;i<CL;i++){clumps.setMatrixAt(i,O.matrix);clumps.setColorAt(i,tmp.setHex(0x8a5730));cp.push({on:false,v:0,st:0})}
@@ -8,7 +8,7 @@ const FLUG=0,LIEGT=1,WEG=2;
 const sizeOf=v=>clamp(Math.cbrt(v*.239)*1.12,.08,.42);
 function clump(x,y,z,a,b,c,vol,s,g=0,m=0,q=0){for(let n=0;n<CL;n++){cn=(cn+1)%CL;const p=cp[cn];if(p.on&&(p.v||!vol))continue;
   if(p.on)lift(p);if(vol)s=sizeOf(vol);const r=Math.random;
-  Object.assign(p,{on:true,st:FLUG,x,y,z,a,b,c,v:vol,s,r:r()*6,r2:r()*6,g,m,q,age:0,hit:false,ph:0,k:-1,t:0,sx:.85+r()*.4,sy:.7+r()*.3,sz:.85+r()*.4});
+  Object.assign(p,{on:true,st:FLUG,x,y,z,a,b,c,v:vol,s,r:r()*6,r2:r()*6,g,m,q,age:0,gr:0,hit:false,ph:0,k:-1,t:0,sx:.85+r()*.4,sy:.7+r()*.3,sz:.85+r()*.4});
   clumps.setColorAt(cn,mixCol(tmp,g,m,q).multiplyScalar(.75+r()*.45));clumps.instanceColor.needsUpdate=true;return}if(vol)pour(x,z,vol,g,m,q)}
 const lift=p=>{if(p.ph){pile[p.k]=Math.max(0,pile[p.k]-p.ph);p.ph=0}};
 const bedCh=(x,z)=>{const k=cell(x,z);return hAt(x,z)+(k<0?0:Math.min(.9,pile[k]))};
@@ -35,12 +35,13 @@ function particles(dt){const eng=1+Math.max(0,cAct/CL-.35)*14;cAct=0; // viel lo
         if(p.v&&map&&Math.abs(p.x-ZONE.x)<3.9&&Math.abs(p.z-ZONE.z)<3.9){zoneV+=p.v;zoneT=.8;p.v=0}
         if(p.y<wlAt(p.x,p.z)){if(map===3){puff(p.x,-.3,p.z,1.1,Math.random()<.5?0xff7a1f:0x57504c,1.8)}else puff(p.x,p.y+.5,p.z,.7,0xbcd6cf,1.4);melt(p)}
         else{const e=.25,gx=(bedCh(p.x+e,p.z)-bedCh(p.x-e,p.z))/(2*e),gz=(bedCh(p.x,p.z+e)-bedCh(p.x,p.z-e))/(2*e),l=1/Math.sqrt(1+gx*gx+gz*gz),nx=-gx*l,nz=-gz*l,vn=p.a*nx+p.b*l+p.c*nz;
-          if(vn<0){const re=(1+(vn<-1.5?.12+.2*p.g-.1*p.m-.08*p.q:0))*vn;p.a-=re*nx;p.b-=re*l;p.c-=re*nz;
+          if(vn<0){const re=(1+(vn<-1.5?.06*p.g:0))*vn;p.a-=re*nx;p.b-=re*l;p.c-=re*nz;
             if(vn<-2.5){if(Math.random()<.16)puff(p.x,gy+.2,p.z,.9,p.g>.5?0xc9c4ba:map===3?0x6f6763:0xc99a68);if(p.v>.02&&Math.abs(p.x-look.x)+Math.abs(p.z-look.z)<25)crunch=Math.max(crunch,.22);
-              if(vn<-5&&p.v>.025&&cAct<CL*.6&&Math.random()<.55-p.m*.4){const r=p.v*(.3+Math.random()*.2);p.v-=r;p.s=sizeOf(p.v);clump(p.x,p.y+.05,p.z,p.a+(Math.random()-.5)*2.4,1.2+Math.random(),p.c+(Math.random()-.5)*2.4,r,.1,p.g,p.m,p.q)}}}
-          p.hit=true;p.y=Math.max(p.y,gy+p.s*.45);const f=Math.exp(-dt*(2.6+3.5*p.m+2*p.q));p.a*=f;p.c*=f;
-          if(p.age>6||Math.hypot(p.a,p.c)<.45&&Math.abs(p.b)<1.2&&(gx*gx+gz*gz<.75||p.age>3)){const k=cell(p.x,p.z);
-            if(k<0)melt(p);else{p.st=LIEGT;p.k=k;p.off=Math.min(.9,pile[k]);p.ph=p.v?p.s*.75:0;pile[k]+=p.ph;p.t=p.v?2.5+Math.random()*5:.6+Math.random()*1.5}}}}
+              if(vn<-5&&p.v>.025&&cAct<CL*.6&&Math.random()<.55-p.m*.4){const r=p.v*(.3+Math.random()*.2);p.v-=r;p.s=sizeOf(p.v);clump(p.x,p.y+.05,p.z,p.a+(Math.random()-.5),.5,p.c+(Math.random()-.5),r,.1,p.g,p.m,p.q)}}}
+          p.hit=true;p.y=Math.max(p.y,gy+p.s*.45);const f=Math.exp(-dt*(14+6*p.m));p.a*=f;p.c*=f;
+          p.gr=(p.gr||0)+dt; // kurz setzen, dann liegen bleiben, auch am Hang
+          if(p.gr>.35||Math.hypot(p.a,p.c)<.5&&gx*gx+gz*gz<1.2){p.gr=0;const k=cell(p.x,p.z);
+            if(k<0)melt(p);else{p.st=LIEGT;p.k=k;p.off=Math.min(.9,pile[k]);p.ph=p.v?p.s*.75:0;pile[k]+=p.ph;p.t=p.v?1.5+Math.random()*3:.6+Math.random()*1.5}}}}
       if(p.y<-12)melt(p)}
     else if(p.st===LIEGT){p.t-=dt*eng;p.off*=1-Math.min(1,dt*.25);const y=hAt(p.x,p.z)+p.off+p.s*.35;
       if(!press(p)){if(p.y-y>.3){lift(p);p.st=FLUG;p.a=p.b=p.c=0;p.age=0}else{p.y=damp(p.y,y,12,dt);if(p.t<=0)melt(p)}}}

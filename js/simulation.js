@@ -65,10 +65,9 @@ function digger(on,dt){
     ex.pen=deep();dig=ex.pen>.02&&ex.phi<-.8&&ex.phi>-3.05;ex.vr=(ex.j2||0)*4;ex.vy2=(ex.j1||0)*6;ex.vp=(ex.j3||0)*2}
   hydV=damp(hydV,clamp(Math.abs(ex.vr)/6+Math.abs(ex.vy2)/6+Math.abs(ex.vp)/5+Math.abs(ex.sv)/3,0,1),10,dt);
   // Schneiden
-  let got=0,spill=0;ex.tip=null;if(dig){lv.set(1.2,.3,0).applyMatrix4(bk.matrixWorld);ex.tip=[lv.x,lv.y,lv.z]}if(dig&&ex.load<cap()){const n=8+S.lv[0]*2,w=.8;for(const bp of [[1.6,0],[1.35,.32],[1.1,.7],[.8,.88],[.5,.9]])for(let i=0;i<=n;i++){lv.set(bp[0],bp[1],-w+2*w*i/n).applyMatrix4(bk.matrixWorld);const k=cell(lv.x,lv.z);if(k<0)continue;const hard=bio[k]===3&&loose[k]<.02?3.2:1+Math.max(0,h0[k]-h[k])*.12;
-      const room=(cap()-ex.load)/(C*C);const q=cut(k,lv.y,Math.min(.02*sp/hard,room));if(q>0){got+=q;spill+=q*.12;if(bio[k]===3)W.rock=(W.rock||0)+q;fillUp(ex,q*.88,CM[0],CM[1],CM[2])}depth=Math.max(depth,h0[k]-h[k]);if(bio[k]!==1&&h[k]<wl[k]-.2)hitW=true}
-    ex.sp=(ex.sp||0)+spill;while(ex.sp>.014){const v=Math.min(ex.sp,.014+Math.random()*.03),s=Math.random()<.5?-1:1;ex.sp-=v;lv.set(1.25,.5,s*.95).applyMatrix4(bk.matrixWorld);clump(lv.x,lv.y+.25,lv.z,(Math.random()-.5)-cz*s*1.2,1.6+Math.random(),(Math.random()-.5)+cx*s*1.2,v,0,...ex.mx)}
-    if(got>0){S.dug+=got;lv.set(1.5,0,0).applyMatrix4(bk.matrixWorld);for(let i=0;i<3;i++)if(Math.random()<.5)clump(lv.x+(Math.random()-.5),lv.y+.5,lv.z+(Math.random()-.5),(Math.random()-.5)*2.5,1.5+Math.random()*2,(Math.random()-.5)*2.5,0,.05+Math.random()*.09,...ex.mx);if(Math.random()<.2)puff(lv.x,lv.y+.6,lv.z,1);shake=Math.max(shake,.35)}
+  let got=0;ex.tip=null;if(dig){lv.set(1.2,.3,0).applyMatrix4(bk.matrixWorld);ex.tip=[lv.x,lv.y,lv.z]}if(dig&&ex.load<cap()){const n=8+S.lv[0]*2,w=.8;for(const bp of [[1.6,0],[1.35,.32],[1.1,.7],[.8,.88],[.5,.9]])for(let i=0;i<=n;i++){lv.set(bp[0],bp[1],-w+2*w*i/n).applyMatrix4(bk.matrixWorld);const k=cell(lv.x,lv.z);if(k<0)continue;const hard=bio[k]===3&&loose[k]<.02?3.2:1+Math.max(0,h0[k]-h[k])*.12;
+      const room=(cap()-ex.load)/(C*C);const q=cut(k,lv.y,Math.min(.02*sp/hard,room));if(q>0){got+=q;if(bio[k]===3)W.rock=(W.rock||0)+q;fillUp(ex,q,CM[0],CM[1],CM[2])}depth=Math.max(depth,h0[k]-h[k]);if(bio[k]!==1&&h[k]<wl[k]-.2)hitW=true}
+    if(got>0){S.dug+=got;lv.set(1.5,0,0).applyMatrix4(bk.matrixWorld);for(let i=0;i<2;i++)if(Math.random()<.2)clump(lv.x+(Math.random()-.5),lv.y+.5,lv.z+(Math.random()-.5),(Math.random()-.5)*2.5,1.5+Math.random()*2,(Math.random()-.5)*2.5,0,.05+Math.random()*.09,...ex.mx);if(Math.random()<.2)puff(lv.x,lv.y+.6,lv.z,1);shake=Math.max(shake,.35)}
     if(ex.load>=cap()*.98&&ex.p>0&&ex.p<.75)ex.p=.75;if(ex.load>=cap()*.98&&!ex.full){ex.full=true;beep([520,780],.07)}}
   if(ex.load<cap()*.7)ex.full=false;
   crunch=damp(crunch,got>0?.55:0,got>0?20:7,dt);

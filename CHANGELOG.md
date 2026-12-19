@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 (19.12.2026)
+
+- Klumpen rollen nicht mehr durch die Gegend, sie plumpsen hin und bleiben liegen
+- Beim Graben fällt kaum noch was zurück ins Loch, was der Löffel abträgt, landet im Löffel
+
 ## 0.3 (19.12.2026)
 
 - Echte Klumpen: Erde fliegt, prallt ab, rollt, stapelt sich und zerfällt erst danach. Raupe schiebt sie, Ketten und Walze drücken sie platt, der Bagger schaufelt sie wieder auf

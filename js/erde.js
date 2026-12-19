@@ -33,8 +33,8 @@ function settle(){ // Ruhe haelt steiler als Bewegung, dadurch entstehen richtig
           for(const [u,v] of KER){const w=t+u+v*N;if(fix[w])continue;comp[w]=0;road[w]=0;base(w);if(loose[w]<.02){gr[w]=CM[0];mu[w]=CM[1];sa[w]=CM[2]}loose[w]=Math.max(loose[w],th);wild[w]*=.4;mob[w]=30;wake(w)}
           comp[t]=0;if(crumbs>0&&bio[t]!==2&&bio[t]!==5){crumbs--;let vol=0; // echte Scholle: das Material fehlt danach in der Wand
             for(let n=0;n<5;n++){const w=t+KER[n][0]+KER[n][1]*N,m=Math.min(.16,loose[w]-.02,h[w]-h[o]);if(m>0&&!fix[w]){h[w]-=m;loose[w]-=m;vol+=m*C*C}}
-            if(vol>.004){const s=t===k?1:-1;clump(-H+(t%N)*C,h[t]+.35,Z0+(t/N|0)*C,a*s*1.5+Math.random()-.5,.7,b*s*1.5+Math.random()-.5,vol,0,gr[t],mu[t],sa[t])}}continue}
+            if(vol>.004){const s=t===k?1:-1;clump(-H+(t%N)*C,h[t]+.35,Z0+(t/N|0)*C,a*s*.6,.2,b*s*.6,vol,0,gr[t],mu[t],sa[t])}}continue}
         act=true;const m=Math.min(ex*.22,loose[t]);h[t]-=m;loose[t]-=m;wild[t]=Math.max(0,wild[t]-m*25);road[t]=0;put(o,m,gr[t],mu[t],sa[t]);mob[t]=mob[o]=14;wake(t);rumble+=m;
-        if(m>.01&&crumbs>0&&Math.random()<.05){crumbs--;const s=t===k?1:-1,v=Math.min(loose[t],.06+Math.random()*.12);h[t]-=v;loose[t]-=v;clump(-H+(t%N)*C,h[t]+.3,Z0+(t/N|0)*C,a*s*1.8,.8,b*s*1.8,v*C*C,0,gr[t],mu[t],sa[t])}}
+        if(m>.01&&crumbs>0&&Math.random()<.008){crumbs--;const s=t===k?1:-1,v=Math.min(loose[t],.06+Math.random()*.12);h[t]-=v;loose[t]-=v;clump(-H+(t%N)*C,h[t]+.3,Z0+(t/N|0)*C,a*s*.6,.2,b*s*.6,v*C*C,0,gr[t],mu[t],sa[t])}}
       }
     if(!act)live[c]=0}}
