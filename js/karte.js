@@ -9,6 +9,7 @@ const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
   comp=F32(),                 // wie fest gewalzt
   mb=F32(),wl=F32(),          // Unterkante Sumpfschlamm, Grundwasserspiegel (Vulkan: Lava)
   bio=U8(),                   // 0 Wiese, 1 Sumpf, 2 Sand, 3 Fels, 4 Beton, 5 Treibsand, 6 Asche, 7 Lavabett
+  uneb=F32(),                 // Buckel und Dellen obendrauf, gehoert nicht zu h und wird nicht gespeichert
   road=U8(),fix=U8(),mob=U8();
 const live=new Uint8Array(CN*CN),dirty=new Uint8Array(CN*CN);
 const ZONE={x:-1,z:35},PORTAL={x:0,z:84};
@@ -51,9 +52,10 @@ function genesis(){
       y=lerp(Math.max(y,ld<12?.25*yard*edge:0),-1.8,la)+wh;bio[k]=fl*yard>.3||wh>.2?3:6;if(y<-.6&&ld<8)bio[k]=7}
     if(map&&pd<3.8||pp<8.3){bio[k]=4;fix[k]=1;g=0}
     if(z<YARD){fix[k]=1;g=0}
+    uneb[k]=fix[k]?0:((noise(x*.3+5,z*.3)-.5)*.6+(noise(x*.85,z*.85+9)-.5)*.34)*smooth(0,6,rand)*smooth(YARD,YARD+5,z)*smooth(8.3,11,pp)*(map?smooth(3.8,6,pd):1);
     h0[k]=h[k]=y;wl[k]=wlAt(x,z);wild[k]=g;grain[k]=noise(x*.9,z*.9)*.6+hash(i,j)*.4;
   }
-  const add=(x,z,f,r)=>{for(let j=2;j<N-2;j++)for(let i=2;i<N-2;i++){const px=-H+i*C,pz=Z0+j*C,a=f(px-x,pz-z);if(a>.02){const k=j*N+i;h[k]+=a;loose[k]+=r?a:a*.1;wild[k]=0;if(map===2)sa[k]=1}}};
+  const add=(x,z,f,r)=>{for(let j=2;j<N-2;j++)for(let i=2;i<N-2;i++){const px=-H+i*C,pz=Z0+j*C,a=f(px-x,pz-z);if(a>.02){const k=j*N+i;h[k]+=a;loose[k]+=r?a:a*.1;wild[k]=0;uneb[k]=0;if(map===2)sa[k]=1}}};
   add(10,map?-18:-17,(x,z)=>2.4-Math.hypot(x,z*.9)*.62,true);
   if(!map){ // Startrampe und Landehuegel fuers Bike
     add(-6,8,(x,z)=>Math.abs(z)<2.4&&x>0&&x<7?2.1*(x/7)**1.5:0,false);

@@ -24,6 +24,8 @@
 | `js/winde.js` | Versinken, Festfahren, Seilwinde |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
 | `js/haendler.js` | Händler-Fenster mit 3D-Vorschau, kaufen und verkaufen |
+| `js/wald.js` | Tannen auf der Baustelle, umfahren und fällen |
+| `js/kabine.js` | Kabinensicht (`C`) mit Cockpit |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -35,6 +37,7 @@
 - **Alte Spielstände müssen laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste` und `-vulkan` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:2`). Wer die Formeln dort ändert, verschiebt gespeichertes Gelände. Das alte 241er-Format lädt `restoreOld()`.
 - `x` geht von `-H` bis `H`, `z` von `Z0` bis `Z1`. Nicht verwechseln.
+- `h` ist das Höhenfeld zum Graben, `rh()`/`rhAt()` die sichtbare Oberfläche mit Buckeln (`uneb`, nicht gespeichert). Fahrwerke und Deko stehen auf `rhAt()`. `v.y`, `v.pitch`, `v.roll` federn, ruhige Werte sind `v.gy` und `v.hang`.
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
 - Fahrzeuge vom Händler: `id` nie ändern, sie steht im Spielstand (`S.kauf`, `S.wahl`). Nur Parodie-Marken, keine echten Namen oder Logos.
 - Maschinen können größer oder kleiner sein (`v.g`). Feste Maße in der Simulation immer mit `v.g` malnehmen.
