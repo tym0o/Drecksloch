@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.6 (19.12.2026)
+
+- Maschinen sind schwerer: langsamer, zähes Anfahren, langes Ausrollen. Ein voller Kipper braucht am längsten
+- Sprit: jede Maschine hat einen Tank und einen Verbrauch in l/h. Getankt wird an der neuen Tanke auf dem Bauhof
+- Alle Welten sind doppelt so groß (208 mal 208 m), mit neuen Hügeln und Hindernissen. Das Gelände fängt dafür neu an, Kohle, Upgrades und Fahrzeuge bleiben
+- Aufgeräumte Anzeige: Maschinen als Bilder, Händler und Werkstatt im Pausenmenü, seltene Knöpfe hinter den drei Punkten
+- Aussteigen und rumlaufen, dazu Motor, Handbremse und Licht
+- Tageszeit in den Grafikeinstellungen: Tag, Abend, Nacht oder im Wechsel
+- Gras wächst nach. Wo schwere Maschinen den Boden festgefahren haben, bleibt es lange kahl
+- Landwirtschaft als „Coming soon“ im Menü
+- Läuft viel flüssiger: Gelände in Kacheln, Gras und Bäume nur noch da, wo man hinschaut, Maschinenteile zusammengefasst, Speichern ohne Hänger
+- Kabine neu: kein Zittern mehr, eigenes Cockpit für jede Maschine mit Bildschirm, Lenkrad und Flauschwürfeln
+- Neues Hauptmenü mit Spielmodus, Weltenwahl, Mehrspieler, Grafik und Steuerung
+- Grafikeinstellungen: Niedrig, Mittel, Hoch oder alles einzeln. Die Auflösung sinkt auf Wunsch von allein, wenn es ruckelt
+- Drei Modi mit eigenen Spielständen: Karriere, Sandbox (alles offen, alles umsonst) und Knallhart
+- Cheats in der Sandbox: nie einsinken, Tempo, Riesenlöffel, schneller Arm, Mondschwerkraft, fliegen, hinbeamen und ein Pinsel fürs Gelände
+- Mehrspieler: bis zu fünf Leute auf einer Baustelle, mit Code oder Link, samt Chat
+- Neue Welt Schneepass: Schneewehen, zugefrorene Seen und zwei Lawinen. Der Kipper bekommt dort einen Schneepflug
+- Neue Welt Tiefer Wald: dicke Bäume, die nur der Holzfäller schafft, und zwei Bäche
+- Neue Maschine Holzfäller: Baum anklicken, sägen, Stämme auf den Kipper laden und verkaufen. Dazu zwei Modelle beim Händler
+- Bäume zwischen Kamera und Maschine werden durchsichtig
+
 ## 0.5 (19.12.2026)
 
 - Federung: Maschinen wippen, neigen sich in Kurven, nicken beim Bremsen und schaukeln beim Graben. Beim Kipper federt jedes Rad einzeln, vorne lenken sie

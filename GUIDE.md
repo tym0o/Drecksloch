@@ -4,14 +4,18 @@
 
 | Taste | Was passiert |
 |---|---|
-| 1 bis 5 | Bagger, Raupe, Bike, Kipper, Walze |
+| 1 bis 6 | Bagger, Raupe, Bike, Kipper, Walze, Holzfäller |
 | W A S D | Fahren |
 | Rechte Maustaste ziehen, Q / E | Kamera drehen |
 | Mausrad | Zoomen |
-| C | Kabinensicht an oder aus, am Handy „Kabine“ |
+| C | Kabinensicht an oder aus, am Handy hinter den drei Punkten |
 | F | Seilwinde an oder ab |
-| R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €) |
+| R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €, in Knallhart 500 €) |
+| U | Aussteigen. Neben einer Maschine wieder einsteigen. Shift rennt |
+| N / H / V | Motor, Handbremse, Licht |
 | M | Ton an oder aus |
+| Enter | Chat im Mehrspieler |
+| B, T, Shift, X | Nur Sandbox, siehe unten |
 | Esc | Menü |
 
 Am Handy: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
@@ -41,25 +45,76 @@ iPhone ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“, dann üb
 | Raupe | Schild runter | Höhe halten und eben ziehen |
 | Kipper | Abkippen | Abkippen |
 | Walze | Teeren | Teeren |
+| Holzfäller | Baum oder Stämme anklicken | Stämme ablegen |
 
 Bike: W Gas, S Bremse, in der Luft S für den Backflip. G setzt ein Tor, ab zwei Toren läuft die Rundenzeit.
 
+In der Kabine lenkt die Maus den Arm wie ein Hebel: Maus nach rechts schwenkt nach rechts, Maus in der Mitte hält an.
+
+## Modi
+
+| Modus | Was anders ist |
+|---|---|
+| Karriere | Aufgaben schaffen, Kohle verdienen, Welten freischalten |
+| Sandbox | Alle Welten und Fahrzeuge offen, alles umsonst, Cheats und Pinsel |
+| Knallhart | Wie Karriere, aber du versinkst doppelt so schnell und alles ist teurer |
+
+Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „Spielmodus und Welten“.
+
+### Cheats in der Sandbox
+
+Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mondschwerkraft und Fliegen ein.
+
+| Taste | Was passiert |
+|---|---|
+| B | Pinsel: Gelände anheben, absenken, glätten, Material malen, wegräumen |
+| T | Maschine dahin stellen, wo die Maus hinzeigt |
+| Shift / X | Hoch und runter, wenn Fliegen an ist |
+
+## Mehrspieler
+
+1. Einer geht im Hauptmenü auf „Mehrspieler“ und dann „Aufmachen“. Es erscheint ein Code mit fünf Zeichen.
+2. Die anderen geben den Code ein oder öffnen den Link aus „Einladung kopieren“.
+3. Jeder nimmt sich eine Maschine. Besetzte sind ausgegraut.
+
+- Gespielt wird die Welt vom Gastgeber, gespeichert wird nur bei ihm. Deinen eigenen Spielstand bekommst du danach zurück.
+- Nur der Gastgeber wechselt die Welt. Schließt er, ist für alle Schluss.
+- Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
+- In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
+
+## Grafik
+
+Ruckelt es, nimm im Hauptmenü oder im Menü unter „Grafik“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung.
+
 ## Ziel
 
-Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle fünf Maschinen gleichzeitig auf der Platte davor, ist die nächste Welt frei. Oben siehst du, wie viele schon da sind.
+Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle Maschinen gleichzeitig auf der Platte davor, ist die nächste Welt frei. Den Holzfäller brauchst du nur im Tiefen Wald. Oben siehst du, wie viele schon da sind.
 
 | Welt | Was im Weg ist |
 |---|---|
-| Wiese | Ein Erdwall. Durchgraben oder eine Rampe bauen |
-| Sumpftal | Zwei Sümpfe, da braucht es Dämme |
-| Treibsandwüste | Zweimal Treibsand, dazwischen eine Schlucht |
-| Vulkan | Zwei Lavaflüsse und eine Felswand |
+| Wiese | Zwei Erdwälle. Durchgraben oder eine Rampe bauen |
+| Sumpftal | Drei Sümpfe, da braucht es Dämme |
+| Treibsandwüste | Dreimal Treibsand und zwei Schluchten |
+| Vulkan | Drei Lavaflüsse und zwei Felswände |
+| Schneepass | Schneewehen, zugefrorene Seen und zwei Lawinen |
+| Tiefer Wald | Dichte Stämme und zwei Bäche |
 
 Ab dem Sumpftal gibt es einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
 
+## Schnee
+
+Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und schiebt den Schnee beim Vorwärtsfahren nach rechts weg. Für die Lawine nimm Raupe und Bagger. Auf Eis rutscht alles.
+
+## Holz
+
+1. Mit dem Holzfäller nah an einen Baum fahren und draufklicken. Er sägt ihn ab und macht zwei bis drei Stämme draus.
+2. Stämme anklicken, er greift bis zu drei.
+3. Auf den Kipper klicken, dann liegen sie auf der Ladefläche.
+4. Am Abladeplatz abkippen: 60 € pro Stamm.
+
 ## Boden und Bäume
 
-Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, der Walze oder Teer. Tannen fahren alle Maschinen außer dem Bike um, das gibt 15 €.
+Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, der Walze oder Teer. Tannen auf der Wiese und im Sumpftal fahren alle Maschinen außer dem Bike um, das gibt 15 €. Im Tiefen Wald sind sie zu dick dafür.
 
 ## Festgefahren
 
@@ -81,19 +136,30 @@ Alternative: Schotter drunterkippen oder mit R den Abschleppdienst rufen.
 
 Auf der Wiese reicht Walzen, da braucht es keinen Schotter.
 
+## Tanken
+
+Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: große Raupen und Laster liegen bei über 60 l/h, dicke Modelle bei rund 100. Die Tankuhr läuft 30-mal schneller als die echte Zeit.
+
+- Stell dich neben die Tanke links auf dem Bauhof und halt an, dann läuft der Sprit von allein (1,80 € pro Liter).
+- Tank leer: R oder „Tankwagen“ bringt ein Viertel vorbei, kostet 150 €, in Knallhart 500 €.
+- Elektromodelle laden an derselben Säule, das ist billiger.
+- In der Sandbox ist der Sprit unendlich. Im Menü kannst du das ausschalten.
+
 ## Geld
 
 - Laster voll machen: 300 €
 - Abladeplatz beliefern: 30 € pro m³
+- Bäume fällen: 25 €, Stämme verkaufen: 60 €
+- Schnee räumen auf dem Schneepass
 - Aufgaben oben links, Sprünge, Flips und Runden
 - Welt geschafft: 1.000 € in der ersten, jede weitere 1.000 € mehr
 - 36 vergrabene Fundstücke pro Karte: 150 bis 500 €
 
 ## Händler
 
-Oben rechts auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
+Im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
 
-- Für jede der fünf Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
+- Für jede der sechs Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
 - „Hinstellen“ tauscht sofort, genau da, wo die alte Maschine steht.
 - Verkaufen bringt die Hälfte zurück. Die Dreckspatz-Serie gehört dir immer.
 - Werkstatt-Upgrades gelten für alle Modelle.
@@ -106,6 +172,7 @@ Oben rechts auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
 | Bike | Hundi, Jammerha, Surrli (Strom), Kathi M |
 | Laster | Frau, Merzedich, Wolwo, Skandalia |
 | Walze | Dynapuck, Bommel, Hammel |
+| Holzfäller | Ponsel, John Reh |
 
 Alle Marken sind ausgedacht.
 

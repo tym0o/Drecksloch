@@ -9,23 +9,34 @@
 | Datei | Inhalt |
 |---|---|
 | `js/basis.js` | Hilfsfunktionen, Tastenhilfe, Zufall und Rauschen |
-| `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt alle vier Welten |
-| `js/spielstand.js` | `S` (alles) und `W` (aktuelle Karte), `restore()`, `save()` |
+| `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt alle sechs Welten |
+| `js/spielstand.js` | `S` (alles), `W` (aktuelle Karte), `modus`, `cheat`, `restore()`, `save()`, `saveSanft()` (in Häppchen) |
 | `js/erde.js` | Erdphysik: graben, schütten, rutschen. Lädt beim Start die Karte |
+| `js/grafik.js` | Grafikeinstellungen `G`, Stufen, `drossel` (automatische Auflösung) |
+| `js/kacheln.js` | Klasse `Kacheln`: viele gleiche Teile (Gras, Bäume), zeichnet nur sichtbare Kacheln |
 | `js/szene.js` | Renderer, Licht, Materialien, Geländefarben, Umgebung |
 | `js/partikel.js` | Erdklumpen (tragen Volumen, rollen, stapeln sich) und Staub |
 | `js/maschinen.js` | 3D-Modelle: Bagger, Raupe, Bike, Laster, Kipper, Walze |
+| `js/holzer.js` | 3D-Modell vom Holzfäller (`hf`) |
+| `js/buendel.js` | `buendeln()` fasst feste Maschinenteile zu wenigen Meshes zusammen |
 | `js/objekte.js` | Fundstücke und Tore |
 | `js/ton.js` | Motor, Geräusche, Pieptöne |
 | `js/steuerung.js` | Maus, Tastatur, Touch, Maschinenwechsel |
 | `js/modelle.js` | Kaufbare Fahrzeuge: Werte (`MODELLE`), Aufbauten (`BAU`), `nimm()` stellt eins auf einen Platz |
 | `js/hud.js` | Anzeige, Ziele, Upgrades, Menüs, Kartenwechsel |
+| `js/schnee.js` | Schneepflug am Kipper, Eis, Schneeflocken |
+| `js/cheats.js` | Sandbox: Cheats, Pinsel, Hinbeamen, Fliegen |
+| `js/sprit.js` | Verbrauch, Tank (`S.tank`), Tanksäule, Tankwagen |
+| `js/fahrer.js` | Aussteigen (`fuss`), Motor, Handbremse, Licht, Tageszeit, Gras wächst nach |
 | `js/simulation.js` | Fahren, Graben und Verhalten jeder Maschine |
 | `js/winde.js` | Versinken, Festfahren, Seilwinde |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
 | `js/haendler.js` | Händler-Fenster mit 3D-Vorschau, kaufen und verkaufen |
-| `js/wald.js` | Tannen auf der Baustelle, umfahren und fällen |
-| `js/kabine.js` | Kabinensicht (`C`) mit Cockpit |
+| `js/wald.js` | Tannen: auf Wiese und Sumpf zum Umfahren, im Tiefen Wald nur für den Holzfäller |
+| `js/holz.js` | Holzfäller-Simulation, Stämme (`LG`), Verladen und Verkaufen |
+| `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
+| `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
+| `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -34,19 +45,29 @@
 
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
-- **Alte Spielstände müssen laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste` und `-vulkan` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
-- Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:2`). Wer die Formeln dort ändert, verschiebt gespeichertes Gelände. Das alte 241er-Format lädt `restoreOld()`.
+- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-vulkan`, `-schnee` und `-wald` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
+- Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:3`). Wer die Formeln dort ändert, verschiebt gespeichertes Gelände. Ältere Formate werden ignoriert. Ändert sich `N` (`S.raster`), bleiben nur Kohle, Upgrades, Fahrzeuge und freie Welten.
 - `x` geht von `-H` bis `H`, `z` von `Z0` bis `Z1`. Nicht verwechseln.
 - `h` ist das Höhenfeld zum Graben, `rh()`/`rhAt()` die sichtbare Oberfläche mit Buckeln (`uneb`, nicht gespeichert). Fahrwerke und Deko stehen auf `rhAt()`. `v.y`, `v.pitch`, `v.roll` federn, ruhige Werte sind `v.gy` und `v.hang`.
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
 - Fahrzeuge vom Händler: `id` nie ändern, sie steht im Spielstand (`S.kauf`, `S.wahl`). Nur Parodie-Marken, keine echten Namen oder Logos.
 - Maschinen können größer oder kleiner sein (`v.g`). Feste Maße in der Simulation immer mit `v.g` malnehmen.
+- Auf dem Schneepass (Karte 4) ist Sand (`sa`) Schnee.
+- Reihenfolge und Anzahl der Bäume im Tiefen Wald nicht ändern: `W.weg` speichert Nummern.
+- Neue bewegliche Teile an Maschinen in `BEWEGT` eintragen, sonst werden sie mit dem Rest verschmolzen. Teile erst nach `entbuendeln()` umbauen.
+- Mehrspieler: Der Gastgeber hat recht. Wer eine Maschine fährt, rechnet sie (`netzMein(v)`). Wirkt etwas auf eine fremde Maschine, muss es als Nachricht raus. Gäste speichern nie. Ändert sich ein Nachrichtenformat, `NV` hochzählen.
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
 
+## Ideen für später
+
+- Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
+- Landwirtschaft (im Menü schon als „Coming soon“): eigener Spielmodus mit eigener, deutlich größerer Karte wie im Landwirtschafts-Simulator, Felder kaufen, grubbern, säen, ernten.
+- Bauhof (Startpunkt) cooler gestalten.
+
 ## Testen
 
-`index.html` doppelklicken, alle Welten starten (`S.frei=3` in der Konsole schaltet sie frei), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
+`index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
 
 GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Dreckspatz/.
