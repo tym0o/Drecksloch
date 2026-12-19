@@ -122,10 +122,10 @@ body.mehr #ctx button:not(#bMehr):not([hidden]),#ctx #bSeil.jetzt:not([hidden]),
 .touch #joy,.touch #act{display:block}
 #act button{background:var(--mach);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){#hint,#toast{transition:none}}
-@media(max-width:900px){#cars button{width:54px;height:44px}#gauge{width:150px}}
+@media(max-width:900px){#cars button{width:48px;height:44px}#gauge{width:150px}}
 @media(max-width:640px){#bottom{grid-template-columns:1fr auto;gap:8px}#cars{grid-column:1/-1;order:3}#cars button{flex:1;width:auto}#cash{font-size:34px}#goal{font-size:14px}#hint{bottom:150px;font-size:15px}.touch #joy{bottom:150px}.touch #act{bottom:158px}.touch #hint{bottom:290px}#lap{top:120px}}
 @media(max-height:500px) and (orientation:landscape){#cash{font-size:26px}#goal{font-size:13px}
  .touch #joy{left:max(12px,env(safe-area-inset-left));bottom:12px;width:104px;height:104px}.touch #joy i{left:29px;top:29px;width:42px;height:42px}
  .touch #bottom{left:calc(max(12px,env(safe-area-inset-left)) + 118px);bottom:8px;gap:8px}.touch #gauge{width:112px;padding:6px 8px}.touch #gauge b{font-size:11px}.touch #tank{margin-top:5px}
- .touch #cars button{width:46px;height:38px}.touch #ctx{position:absolute;right:0;bottom:0;width:290px;flex-flow:row wrap;justify-content:flex-end;align-items:flex-end}.touch #act{right:calc(max(14px,env(safe-area-inset-right)) + 2px);bottom:66px}.touch #act button{width:72px;height:72px;padding:0;font-size:13px}.touch.mehr #act{display:none}.touch #hint{bottom:66px;font-size:14px;left:140px;right:110px}}
+ .touch #cars button{width:40px;height:38px}.touch #ctx{position:absolute;right:0;bottom:0;width:290px;flex-flow:row wrap;justify-content:flex-end;align-items:flex-end}.touch #act{right:calc(max(14px,env(safe-area-inset-right)) + 2px);bottom:66px}.touch #act button{width:72px;height:72px;padding:0;font-size:13px}.touch.mehr #act{display:none}.touch #hint{bottom:66px;font-size:14px;left:140px;right:110px}}
 #hint{width:fit-content}

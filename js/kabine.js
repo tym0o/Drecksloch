@@ -4,7 +4,7 @@
 let ddt=.016;const cabO={y:0,p:0,last:0,neu:true};
 const innen=()=>cab&&playing&&cur!==2;
 /* Augenpunkt je Platz in Maschinenkoordinaten, Blickneigung, Sichtfeld */
-const AUGE=[[.62,1.55,-.8],[-.35,2.95,0],[-.12,1.78,0],[3.05,2.95,-.45],[-.15,3.2,0],[.1,3.02,-.32]],NEIG=[.17,.2,.07,.1,.2,.1],FELDW=[66,66,76,66,66,66];
+const AUGE=[[.62,1.55,-.8],[-.35,2.95,0],[-.12,1.78,0],[3.05,2.95,-.45],[-.15,3.2,0],[.1,3.02,-.32],[-.05,3.05,0]],NEIG=[.17,.2,.07,.1,.2,.1,.14],FELDW=[66,66,76,66,66,66,66];
 const RUHE=[[0,2.6],[.3,6],[.85,13]]; // Anteil der Federung und wie schnell die Lage nachkommt
 function ruhigStellen(v){const [a,k]=RUHE[calm?0:G.wackeln],s=v.ruhe||(v.ruhe={}),dt=ddt;
   const y=v===bi?v.y:lerp((v.gy??v.y),v.y,a),p=v===bi?lerp(v.gp,v.pitch,v.air?1:.6):lerp(v.hang||0,v.pitch,a),r=v===bi?v.roll*.6:v.roll*lerp(.5,1,a);
@@ -51,18 +51,20 @@ function bordspiegel(p,x,y,z,s){balken(p,[x-.1,y+.1,z-s*.18],[x,y,z],.02,CI.dunk
  // 2 Bike: Lenker mit Haenden und Tacho
  {const p=cockTeil(2);const g=new THREE.Group();g.position.set(.56,-.36,0);p.add(g);BEWEGT.add(g);lenk.push(g);g.userData.bike=true;cyl(.019,.84,CI.hell,g,0,0,0,'z',12);cyl(.014,.36,CI.hell,g,.02,.07,0,'z',8);for(const s of [-1,1]){cyl(.027,.15,CI.dunkel,g,0,0,s*.36,'z',12);const h1=new THREE.Mesh(new THREE.CapsuleGeometry(.048,.07,5,10),CI.haut);h1.rotation.x=Math.PI/2;h1.position.set(.005,.015,s*.35);g.add(h1);balken(g,[.03,.03,s*.35],[-.42,-.02,s*.52],.085,CI.lack);balken(g,[.04,-.01,s*.29],[.1,.02,s*.42],.012,CI.chrom);balken(g,[.02,.02,s*.3],[0,.22,s*.42],.012,CI.dunkel);box(.02,.09,.14,CI.glas,g,0,.26,s*.44)}
   box(.1,.05,.12,CI.dunkel,g,.05,.1,0);box(.3,.16,.2,CI.lack,g,.18,-.04,0).rotation.z=-.5;box(.02,.2,.26,CI.weiss,g,.26,.06,0).rotation.z=.35;schirm(g,.03,.17,0,0,-.5,.42)}}
+{ // 6 Radlader: Sitz mit zwei Hebeln, Lenkrad und Anzeige
+ const p=cockTeil(6);rahmenInnen(p,.85,.9,.6,-.62,.15);knueppel(p,.34,-.5,-.38);knueppel(p,.34,-.5,.38);steuer(p,.45,-.48,.23,.6);tacho(p,.585,-.55,-.28,.06);schirm(p,.68,-.3,.5,-.5,-.1,.7);for(const z of [-.8,.8])bordspiegel(p,1.05,.1,z*1.9,Math.sign(z))}
 for(const g of cock.children)g.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false}});
 {const s=new THREE.MeshStandardMaterial({color:0xf2efe6,roughness:.95});for(const q of [-1,1]){const w=box(.044,.044,.044,s,wuerfel,0,-.24+q*.016,q*.03);w.rotation.set(q*.5,.4,.3);cyl(.002,.24,CI.dunkel,wuerfel,0,-.12+q*.01,q*.022,'y',4);for(const [a,b] of [[-.012,-.012],[.012,.012],[0,0]])box(.003,.007,.007,CI.dunkel,w,-.026,a,b)}cock.add(wuerfel)}
 for(const g of CB)buendeln(g);buendeln(wuerfel);
 const cq=new THREE.Quaternion(),cq2=new THREE.Quaternion(),ce=new THREE.Euler(0,0,0,'YXZ'),cs=new THREE.Vector3();
 
 /* In der Kabine wird der eigene Aufbau nur noch fuer den Schatten gezeichnet, sonst steckt der Kopf im Blech */
-const NURSCHATTEN=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}),HUELLE=[[up],[dz.root],[rider,bb],[kp.root],[wz.root],[hf.root]];let huelle=[];
+const NURSCHATTEN=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false}),HUELLE=[[up],[dz.root],[rider,bb],[kp.root],[wz.root],[hf.root],[rl.root]];let huelle=[];
 function innenZeigen(an){for(const [o,m] of huelle){o.material=m;if(o.isLineSegments)o.visible=true}huelle=[];const im=an&&playing;cock.visible=im;if(!im)return;
   if(BUND[cur])for(const o of BUND[cur].neu)if(HUELLE[cur].includes(o.von)){if(cur===2&&o.von===bb&&o.material!==M.gl)continue;huelle.push([o,o.material]);if(o.isLineSegments)o.visible=false;else o.material=NURSCHATTEN}
-  CB.forEach((g,i)=>{g.visible=i===cur});wuerfel.visible=cur!==2;wuerfel.position.set(...[[.62,.36,-.3],[.6,.36,-.34],[0,0,0],[.72,.38,.42],[.85,.46,-.5],[.62,.36,-.3]][cur]);CI.lack.color.copy((cur===2?V[2].m.stoff||M.bl:V[cur].m.mat||M.y).color);tafelZeit=0}
+  CB.forEach((g,i)=>{g.visible=i===cur});wuerfel.visible=cur!==2;wuerfel.position.set(...[[.62,.36,-.3],[.6,.36,-.34],[0,0,0],[.72,.38,.42],[.85,.46,-.5],[.62,.36,-.3],[.62,.36,-.3]][cur]);CI.lack.color.copy((cur===2?V[2].m.stoff||M.bl:V[cur].m.mat||M.y).color);tafelZeit=0}
 let tafelZeit=0;
-function tafelMalen(){const v=V[cur],g=tafel.getContext('2d'),w=[ex.load/cap(),dz.push*3,Math.abs(bi.v)/(19*bi.m.fahr),kp.holz.length?kp.holz.length/holzMax():kp.load/kp.cap,wz.cp,hf.hat.length/3][cur],t=[de(ex.load)+' m³',dz.blade<.4?'unten':'oben',Math.round(Math.abs(bi.v)*3.6)+'',kp.holz.length?kp.holz.length+' Stämme':de(kp.load)+' m³',Math.round(wz.cp*100)+' %',hf.st===1?'sägt':hf.hat.length?hf.hat.length+' Stämme':'bereit'][cur];
+function tafelMalen(){const v=V[cur],g=tafel.getContext('2d'),w=[ex.load/cap(),dz.push*3,Math.abs(bi.v)/(19*bi.m.fahr),kp.holz.length?kp.holz.length/holzMax():kp.load/kp.cap,wz.cp,hf.hat.length/3,rl.load/rl.cap][cur],t=[de(ex.load)+' m³',dz.blade<.4?'unten':'oben',Math.round(Math.abs(bi.v)*3.6)+'',kp.holz.length?kp.holz.length+' Stämme':de(kp.load)+' m³',Math.round(wz.cp*100)+' %',hf.st===1?'sägt':hf.hat.length?hf.hat.length+' Stämme':'bereit',de(rl.load)+' m³'][cur];
   g.fillStyle='#0e1a1c';g.fillRect(0,0,320,200);g.fillStyle='#ffb700';g.fillRect(0,0,320,34);g.fillStyle='#17130e';g.font='900 27px "Saira Extra Condensed",Impact,sans-serif';g.textBaseline='middle';g.textAlign='left';g.fillText(cur===2?'KM/H':NAME[cur].toUpperCase(),12,19);g.textAlign='right';g.fillText(Math.round(Math.abs(v.v)*3.6)+' km/h',308,19);
   g.fillStyle='#f4f0e4';g.textAlign='left';g.font='900 '+(cur===2?108:66)+'px "Saira Extra Condensed",Impact,sans-serif';g.fillText(t,12,cur===2?96:84);g.fillStyle='#26393c';g.fillRect(12,132,296,22);g.fillStyle=w>.95&&(cur===0||cur===3)?'#ff5a1f':'#49d13a';g.fillRect(12,132,296*clamp(w,0,1),22);
   g.font='700 21px Saira,sans-serif';g.fillStyle=v.fest?'#ff7a48':'#9fc0c2';g.fillText(v.fest?'FESTGEFAHREN':'Neigung '+Math.round((v.hang||0)*57)+'°   Matsch '+Math.round((v.soft||0)*100)+' %',12,180);tafelT.needsUpdate=true}

@@ -1,6 +1,6 @@
 const $ = id => document.getElementById(id);
-const KEYS = [['Maus','Arm zielen'],['Linke Taste halten','Graben. Löffel voll? Nochmal drücken: auskippen'],['Leertaste','Jederzeit auskippen'],['W A S D','Fahren'],['Rechte Taste ziehen','Kamera drehen, Mausrad zoomt'],['1 bis 6','Maschine wechseln'],['C','Kabinensicht'],['F','Seilwinde'],['R','Maschine befreien']];
-const KEYSP = [['Pfeiltasten','Ketten fahren'],['A / D','Oberwagen schwenken'],['W / S','Stiel raus, Stiel ran'],['I / K','Ausleger runter, hoch'],['J / L','Löffel eindrehen, auskippen (auch linke und rechte Maustaste)'],['Q / E','Kamera drehen'],['1 bis 6','Maschine wechseln'],['C','Kabinensicht'],['F','Seilwinde'],['R','Maschine befreien']];
+const KEYS = [['Maus','Arm zielen'],['Linke Taste halten','Graben. Löffel voll? Nochmal drücken: auskippen'],['Leertaste','Jederzeit auskippen'],['W A S D','Fahren'],['Rechte Taste ziehen','Kamera drehen, Mausrad zoomt'],['1 bis 7','Maschine wechseln'],['C','Kabinensicht'],['F','Seilwinde'],['R','Maschine befreien']];
+const KEYSP = [['Pfeiltasten','Ketten fahren'],['A / D','Oberwagen schwenken'],['W / S','Stiel raus, Stiel ran'],['I / K','Ausleger runter, hoch'],['J / L','Löffel eindrehen, auskippen (auch linke und rechte Maustaste)'],['Q / E','Kamera drehen'],['1 bis 7','Maschine wechseln'],['C','Kabinensicht'],['F','Seilwinde'],['R','Maschine befreien']];
 const KEYST = [['Finger halten','Graben. Löffel voll? Nochmal drücken: auskippen'],['Joystick','Fahren'],['Zwei Finger','Kamera drehen und zoomen']];
 const isTouch = matchMedia('(pointer:coarse)').matches;
 if (isTouch) document.body.classList.add('touch');

@@ -12,7 +12,7 @@ function camera(dt){const v=fuss.an?fuss:V[cur];orb.hold-=dt;
   if(cab&&playing&&Math.abs(cam.fov-FELDW[cur])>.05){cam.fov=FELDW[cur];cam.updateProjectionMatrix()}
   sonneNach(look)}
 /* Jede Maschine rechnet der, der sie faehrt. Fremde werden nur gezeigt */
-const FAHRT=[digger,dozer,bike,tipper,roller,holzer];
+const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;
   if(!paused||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.sitze[cur]===NET.nr);
     for(let i=0;i<V.length;i++)if(netzMein(V[i]))FAHRT[i](on&&i===cur,dt);else netzZeig(i,dt);
@@ -41,4 +41,4 @@ function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(G.bild&&roh0
 requestAnimationFrame(frame);setTimeout(bildchen,400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');
 {let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}}
-window.game={V,wald,uneb,rhAt,cam,kabineUm,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,NET,G,LG,cheat:()=>cheat,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},get modus(){return modus},ST,ex,dz,bi,kp,wz,hf,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,sa,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};
+window.game={V,wald,uneb,rhAt,cam,kabineUm,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,NET,G,LG,cheat:()=>cheat,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},get modus(){return modus},ST,ex,dz,bi,kp,wz,hf,rl,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,sa,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};

@@ -3,8 +3,8 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=3,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-const NET={an:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0};
+const NV=4,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NET={an:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const netzWer=i=>{const s=NET.sitze[i];return s!=null&&s!==NET.nr?NET.leute.find(l=>l.nr===s):null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -37,7 +37,7 @@ function bodenLesen(u,abs){const d=u instanceof ArrayBuffer?new DataView(u):new 
     if(abs){dirty[c]=1;if(ci)dirty[c-1]=1;if(cj)dirty[c-CN]=1;if(ci<CN-1)dirty[c+1]=1;if(cj<CN-1)dirty[c+CN]=1}}}
 
 /* ---------- Maschinen ---------- */
-const NZUS=[()=>[auf3(ex.slew),auf3(ex.a1),auf3(ex.a2),auf3(ex.a3)],()=>[auf3(dz.blade),auf3(dz.push)],()=>[auf3(bi.air),auf3(bi.st),auf3(bi.rot),auf3(bi.dead)],()=>[auf3(kp.tilt),kp.holz.slice()],()=>[auf3(wz.cp)],()=>[auf3(hf.slew),auf3(hf.r),auf3(hf.y2),auf3(hf.kipp),auf3(hf.zu),hf.st,hf.baum,auf3(hf.baum>=0&&wald[hf.baum]?wald[hf.baum].zug:0),hf.hat.slice()]];
+const NZUS=[()=>[auf3(ex.slew),auf3(ex.a1),auf3(ex.a2),auf3(ex.a3)],()=>[auf3(dz.blade),auf3(dz.push)],()=>[auf3(bi.air),auf3(bi.st),auf3(bi.rot),auf3(bi.dead)],()=>[auf3(kp.tilt),kp.holz.slice()],()=>[auf3(wz.cp)],()=>[auf3(hf.slew),auf3(hf.r),auf3(hf.y2),auf3(hf.kipp),auf3(hf.zu),hf.st,hf.baum,auf3(hf.baum>=0&&wald[hf.baum]?wald[hf.baum].zug:0),hf.hat.slice()],()=>[auf3(rl.arm),auf3(rl.tilt),auf3(rl.knick)]];
 const netzPack=i=>{const v=V[i];return[i,auf3(v.x),auf3(v.y),auf3(v.z),auf3(v.yaw),auf3(v.pitch),auf3(v.roll),auf3(v.v),auf3(v.w),auf3(v.sunk),auf3(v.soft),auf3(v.load),...(v.mx||[0,0,0]).map(auf3),auf3(v.hoch),v.m.id,NZUS[i](),auf3(S.tank[i])]};
 function netzStand(a){if(!Array.isArray(a)||!V[a[0]]||!Array.isArray(a[17]))return;for(let i=1;i<16;i++)if(!Number.isFinite(a[i]))return;const l=NET.stand[a[0]];l.push({t:performance.now(),a});if(l.length>8)l.shift()}
 /* Fremde Maschine zeigen: 130 ms hinterher, dafuer fluessig */
@@ -54,6 +54,7 @@ function netzZeig(i,dt,sofort){const v=V[i],l=NET.stand[i];if(!l.length)return;c
   else if(i===2){bi.air=f[0];bi.st=n(1);bi.rot=f[2];bi.dead=f[3];bi.wh-=s/.38;for(const q of wheels)q.rotation.z=bi.wh;rider.rotation.x=bi.roll*-.25}
   else if(i===3){kp.tilt=n(0);bed.rotation.z=kp.tilt;for(const q of kp.wh)q.rotation.z-=s/.7;zeigMulde();netzHolz(kp,'holz',f[1],3,30);pflug.visible=map===4;pflug.position.y=damp(pflug.position.y,kp.v>.25?.6:1.05,7,dt)}
   else if(i===4){wz.cp=n(0);for(const q of drums)q.rotation.z-=s/.8/wz.g}
+  else if(i===6){rl.arm=n(0);rl.tilt=n(1);rl.knick=n(2);rlLa.rotation.z=rl.arm;rlSch.rotation.z=rl.tilt-rl.arm;rlVw.rotation.y=rl.knick/2;rlHw.rotation.y=-rl.knick/2;for(const q of rl.wh)q.rotation.z-=s/.9/rl.g}
   else{hf.slew=zahl(e[0])+wrap(zahl(f[0])-zahl(e[0]))*t;hf.r=n(1);hf.y2=n(2);hf.kipp=n(3);hf.zu=n(4);hf.st=f[5]|0;hf.ziel=null;for(const q of hf.wh)q.rotation.z-=s/.74/hf.g;zeigHolzer();netzHolz(hf,'hat',f[8],2,3);const b=Number.isInteger(f[6])?f[6]:-1;hf.baum=b;const q=wald[b];if(q&&hf.st===2&&q.st!==2){q.st=3;q.zug=zahl(f[7]);if(!q.stumpf){q.stumpf=true;stuempfe()}stell(b)}}
   v.root.updateMatrixWorld(true)}
 function netzHolz(v,n,neu,st,max){neu=nListe(neu,max);for(const i of v[n])if(!neu.includes(i)&&LG[i].st===st)LG[i].st=0;for(const i of neu)LG[i].st=st;v[n]=neu}
@@ -65,7 +66,7 @@ function netzSitz(n){const wer=netzWer(n);if(wer){toast('Da sitzt schon '+wer.na
   if(alt>=0)NET.sitze[alt]=null;NET.sitze[n]=0;netzUeber(n);netzSag({t:'sitze',l:NET.sitze});netzMalen();return true}
 /* Maschine uebernehmen: letzten Stand genau setzen und Federung beruhigen */
 function netzUeber(i){const v=V[i];if(NET.stand[i].length)netzZeig(i,.016,true);NET.stand[i]=[];v.gy=undefined;v.fy=v.fp=v.fr=0;v.vA=v.v;if(i===5&&hf.st){hf.st=0;hf.baum=-1}}
-const freierSitz=()=>[0,1,3,5,2,4].find(i=>NET.sitze[i]==null)??-1;
+const freierSitz=()=>[0,1,3,5,6,2,4].find(i=>NET.sitze[i]==null)??-1;
 
 /* ---------- Geld, Fortschritt, Fundstuecke ---------- */
 const NS=['cash','loads','dug'],NWZ=['sold','rock','zug','holz','faell'];

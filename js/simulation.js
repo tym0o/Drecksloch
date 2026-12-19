@@ -12,7 +12,7 @@ function settleBody(v,hl,hw,dt,k=9){const [fx,fz]=fwd(v.yaw),rx=-fz,rz=fx;const 
   const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2,y=Math.max((f+b)/2,(f+b+ml+mr)/4)-(v.soft*v.sink+(v.sunk||0)*v.tief)*(map===3?.35:1)+(v.hoch||0);
   // gy und hang: ruhige Werte fuer Schild und Steigung. y, pitch und roll federn auf der buckligen Oberflaeche
   if(v.gy===undefined||Math.abs(y-v.gy)>1.5){v.gy=y;v.hang=0}v.gy=damp(v.gy,y,k,dt);v.hang=damp(v.hang||0,Math.atan2(f-b,2*hl),k*.8,dt);feder(v,hl,hw,dt)}
-const FED=new Map([[ex,[11,.36,.007,.003]],[dz,[11.5,.38,.007,.003]],[kp,[8.5,.27,.012,.013]],[wz,[13,.42,.006,.004]],[hf,[9,.34,.01,.008]]]); // Haerte, Daempfung, Nicken beim Gasgeben, Neigen in Kurven
+const FED=new Map([[ex,[11,.36,.007,.003]],[dz,[11.5,.38,.007,.003]],[kp,[8.5,.27,.012,.013]],[wz,[13,.42,.006,.004]],[hf,[9,.34,.01,.008]],[rl,[10,.36,.009,.01]]]); // Haerte, Daempfung, Nicken beim Gasgeben, Neigen in Kurven
 function feder(v,hl,hw,dt){const [w,d0,nick,neig]=FED.get(v),d=calm?1:d0,[fx,fz]=fwd(v.yaw),s=(a,b)=>rhAt(v.x+fx*a-fz*b,v.z+fz*a+fx*b);
   const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2;v.tiefe=(v.soft*v.sink+(v.sunk||0)*v.tief)*(map===3?.35:1);
   v.be=damp(v.be||0,clamp((v.v-(v.vA??v.v))/dt,-14,14),9,dt);v.vA=v.v;
@@ -22,7 +22,7 @@ function feder(v,hl,hw,dt){const [w,d0,nick,neig]=FED.get(v),d=calm?1:d0,[fx,fz]
   v.pitch=clamp(v.pitch,-1.1,1.1);v.roll=clamp(v.roll,-.9,.9);
   if(v.y<y-.2){if(v.fy<-1.2&&v===V[cur]&&playing){shake=Math.max(shake,Math.min(1,-v.fy*.22));crunch=Math.max(crunch,Math.min(.5,-v.fy*.12))}v.y=y-.2;v.fy=Math.max(0,v.fy)}}
 /* Alles, was sich nebenbei bewegt: Raeder einzeln, Auspuff, Dreck am Lack */
-const PUFF=[[-1.5,3.5,.8],[.95,3,.45],null,[1.75,3.9,1.1],[-.75,3.2,0],[-1.4,3.6,.65]];
+const PUFF=[[-1.5,3.5,.8],[.95,3,.45],null,[1.75,3.9,1.1],[-.75,3.2,0],[-1.4,3.6,.65],[-1.2,3.4,.8]];
 function leben(dt){WIND.value=time;for(let i=0;i<V.length;i++){const v=V[i],an=i===cur&&playing,q=cell(v.x,v.z),f=FAHR.value[i],tempo=Math.abs(v.v)+Math.abs(v.w||0);
     if(v.mud===undefined)v.mud=.3;if(q>=0&&!v.air){if(v.y<wlAt(v.x,v.z)&&map<3&&!(v.soft>.3))v.mud=Math.max(.1,v.mud-dt*.25);else if(!road[q]&&!fix[q])v.mud=Math.min(1,v.mud+tempo*dt*(.003+.02*(v.soft||0)+.012*Math.min(1,loose[q]*4)))}f.set(v.x,v.y,v.z,v.mud);
     if(an&&PUFF[i]&&v.m.ton<2){const last=clamp(Math.abs(v.be||0)/5+(i===0?hydV:0)+(i===1?dz.push*2:0)+(v.dreh?.8:0),0,1);if(Math.random()<dt*(1.5+last*16)){lv.set(...PUFF[i]).applyMatrix4((i?v.root:up).matrixWorld);puff(lv.x,lv.y,lv.z,.35+last*.5,last>.4?0x3b3735:0x8b8681,1.6)}}}

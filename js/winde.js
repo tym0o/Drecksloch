@@ -1,5 +1,5 @@
 /* ---------- Versinken und Seilwinde ---------- */
-const NAME=['Bagger','Raupe','Bike','Kipper','Walze','Holzfäller'],DIE=['den Bagger','die Raupe','das Bike','den Kipper','die Walze','den Holzfäller'];
+const NAME=['Bagger','Raupe','Bike','Kipper','Walze','Holzfäller','Radlader'],DIE=['den Bagger','die Raupe','das Bike','den Kipper','die Walze','den Holzfäller','den Radlader'];
 const FEST=.55,REICH=32; // ab wann nichts mehr geht, Seillaenge in Metern
 let rope=null,ropeMsg=0;
 function sink(v,rate,dt){ // rate 0 bis 1: wie heftig gerade gewuehlt wird
