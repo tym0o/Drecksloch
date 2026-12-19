@@ -4,6 +4,8 @@ const K={},ptr={x:0,y:.1,down:false,alt:false,fresh:false},orb={yaw:.12,pitch:.5
 const cv=$('view'),pts=new Map();let gest=null;
 const setPtr=e=>{ptr.x=e.clientX/innerWidth*2-1;ptr.y=1-e.clientY/innerHeight*2};
 cv.addEventListener('contextmenu',e=>e.preventDefault());
+for(const id of ['view','joy','bAct'])document.getElementById(id).addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+for(const t of ['contextmenu','selectstart'])document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest('input')))e.preventDefault()});
 cv.addEventListener('pointerdown',e=>{audio();if(AC&&AC.state==='suspended')AC.resume();try{cv.setPointerCapture(e.pointerId)}catch(_){}
   pts.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerType==='mouse'&&cur===0&&isPro()&&e.button!==1){K[e.button?'KeyL':'KeyJ']=true;return}if(e.pointerType==='mouse'&&e.button){orb.drag=true;return}
   if(pts.size===2){ptr.down=false;gest=null;return}setPtr(e);ptr.down=ptr.fresh=true});

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7 (in Arbeit)
+
+- Kein Kopieren/Übersetzen-Pop-up mehr auf dem iPhone beim langen Drücken
+- Fundstücke in Schneepass und Tiefem Wald gefunden: die Ziele „Finde 8“ und „Finde 10“ sind jetzt schaffbar
+
 ## 0.6 (19.12.2026)
 
 - Maschinen sind schwerer: langsamer, zähes Anfahren, langes Ausrollen. Ein voller Kipper braucht am längsten
