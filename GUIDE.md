@@ -79,7 +79,7 @@ Anschließen und bewegen, ein Klick mit der Maus schaltet zurück. Zwei einzelne
 |---|---|---|
 | Raupe | Schild runter | Höhe halten und eben ziehen |
 | Kipper | Abkippen | Abkippen |
-| Walze | Teeren | Teeren |
+| Walze | fährt fest, nichts weiter | fährt fest, nichts weiter |
 | Holzfäller | Baum oder Stämme anklicken | Stämme ablegen |
 
 Bike: W Gas, S Bremse, in der Luft S für den Backflip. G setzt ein Tor, ab zwei Toren läuft die Rundenzeit.
@@ -200,7 +200,7 @@ Alternative: Schotter drunterkippen oder mit R den Abschleppdienst rufen.
 2. Rückwärts an den Sumpf fahren und abkippen. Etwa 40 cm Schotter tragen. Du kannst den Schlamm vorher auch ausbaggern.
 3. Raupe auf festen Boden vor den Schotter stellen, Leertaste halten, losfahren.
 4. Mit der Walze drüber, bis „Boden fest“ fast voll ist.
-5. Nochmal mit gehaltener Maus drüber: teeren. Auf Teer fährt alles schneller.
+5. Teermaschine losschicken (Pflöcke setzen). Auf Teer fährt alles schneller. Der Teer liegt 12 cm hoch mit klarer Kante, daneben läuft eine sanfte Böschung.
 
 Auf der Wiese reicht Walzen, da braucht es keinen Schotter.
 

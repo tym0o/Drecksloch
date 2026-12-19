@@ -24,7 +24,7 @@ const MODELLE=[
  {id:'merzedich',marke:'Merzedich',name:'Arock 33',preis:5200,text:'Edle Schnauze für dreckige Arbeit',lack:0xc3c9ce,cap:18,fahr:1.2,bog:.9,ton:.9},
  {id:'elch',marke:'Wolwo',name:'A 40 Elch',preis:8500,text:'Dicke Reifen, Geweih vorn. Läuft durch Matsch und steile Rampen',lack:0xf5c400,g:1.08,cap:20,fahr:1.05,bog:.45,steig:.14,ton:.8},
  {id:'skandalia',marke:'Skandalia',name:'V8 Skandal',preis:12000,text:'Vier Achsen, acht Zylinder, null Rücksicht',lack:0x146b45,g:1.08,cap:24,fahr:1.5,ton:.65,laut:1.35}],
-[{name:'Walze',text:'Macht platt und teert'},
+[{name:'Walze',text:'Walzt Boden und Schotter fest'},
  {id:'dynapuck',marke:'Dynapuck',name:'Flitzer 90',preis:1800,text:'Klein und schnell wie ein Puck auf Eis',lack:0xff8a00,g:.88,fahr:1.6,cap:1.1,bog:.8,ton:1.3,laut:.8},
  {id:'bommel',marke:'Bommel',name:'BW 213 Brummer',preis:4200,text:'Trommel vorn, dicke Reifen hinten. Kommt auch durch Matsch',lack:0xffd21a,g:1.08,cap:1.9,fahr:1.25,bog:.5,steig:.12,ton:.85},
  {id:'hammel',marke:'Hammel',name:'HD 140 Plattmacher',preis:7500,text:'Schwer, breit, stur. Einmal drüber reicht',lack:0x3f6b3a,g:1.22,cap:3,fahr:1.2,ton:.72,laut:1.1}],

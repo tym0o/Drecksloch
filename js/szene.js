@@ -52,7 +52,7 @@ const bodenMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tex,bumpSca
 bodenMat.onBeforeCompile=s=>{s.uniforms.beln=BELN;
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 belag;varying vec3 vBel;varying vec2 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBel=belag;vWp=position.xz;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vBel;varying vec2 vWp;uniform float beln;')
-   .replace('#include <color_fragment>','#include <color_fragment>\nfloat nzA=beln>.5?texture2D(map,vWp*1.7).r:.5;float nzB=beln>.5?texture2D(map,vWp*mix(2.6,4.6,vBel.z)+.37).r:.5;\nfloat mTe=smoothstep(.42,.58,vBel.x+(nzA-.5)*.5),mSc=smoothstep(.42,.58,vBel.y+(nzA-.5)*.5)*(1.-mTe),mFe=smoothstep(.55,.8,vBel.z)*(1.-mTe)*(1.-mSc)*(1.-smoothstep(.2,.6,vBel.y));\nvec3 cSc=vec3(.66,.64,.6)*mix(.5,.78,vBel.z)*(.55+1.1*nzB);\nvec3 cTe=vec3(.16,.165,.175)*(.8+.5*nzB);\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.03,.9),mFe*.7);diffuseColor.rgb=mix(diffuseColor.rgb,cSc,mSc);diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);')
+   .replace('#include <color_fragment>','#include <color_fragment>\nfloat nzA=beln>.5?texture2D(map,vWp*1.7).r:.5;float nzB=beln>.5?texture2D(map,vWp*mix(2.6,4.6,vBel.z)+.37).r:.5;\nfloat mTe=smoothstep(.42,.58,vBel.x+(nzA-.5)*.5),mSc=smoothstep(.42,.58,vBel.y+(nzA-.5)*.5)*(1.-mTe),mFe=smoothstep(.55,.8,vBel.z)*(1.-mTe)*(1.-mSc)*(1.-smoothstep(.2,.6,vBel.y));\nvec3 cSc=vec3(.66,.64,.6)*mix(.5,.78,vBel.z)*(.55+1.1*nzB);\nvec3 cTe=vec3(.065,.068,.075)*(.8+.5*nzB);\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.03,.9),mFe*.7);diffuseColor.rgb=mix(diffuseColor.rgb,cSc,mSc);diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);')
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.5,mTe);')};
 for(let b=0;b<TN2;b++)for(let a=0;a<TN2;a++){const i0=a*TK,j0=b*TK,w=Math.min(TK,N-1-i0)+1,d=Math.min(TK,N-1-j0)+1,g=new THREE.BufferGeometry(),uv=new Float32Array(w*d*2),ix=[];
   for(let j=0;j<d;j++)for(let i=0;i<w;i++){const k=j*w+i;uv[k*2]=(i0+i)*C/3;uv[k*2+1]=(j0+j)*C/3;if(i<w-1&&j<d-1)ix.push(k,k+w,k+1,k+1,k+w,k+w+1)}
@@ -78,7 +78,7 @@ function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.
   if(z<YARD+1)tmp.lerp(YD,smooth(YARD+1,YARD-.5,z+g)*clamp(1-L*5,0,1));
   if(wild[k]>.05&&b!==2&&b!==4){if(b===1)tmp2.copy(SW2).lerp(SW1,g);else tmp2.copy(G1).lerp(G2,g);tmp.lerp(tmp2,clamp(wild[k]*1.2,0,1)*(b===3?smooth(.5,.62,g)*.8:1))}
   const wet=map===3?smooth(wl[k]+.55,wl[k]+.05,h[k]):Math.max(smooth(0,.12,wd[k]),smooth(wl[k]+.55,wl[k]+.05,h[k])*(1-trock[k]));tmp.multiplyScalar((.8+g*.38)*(1-.35*tint[k]*(1-gr[k]*.7))*(1-(map===3?0:.5)*wet)*(1-.1*comp[k]));if(map===3&&wet)tmp.lerp(LAVA,wet*(.35+g*.4));
-  CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;WG[o]=road[k]?1:0;WG[o+1]=!road[k]&&gr[k]>.4&&(L>.02||comp[k]>.7)?clamp(gr[k]*1.4,0,1):0;WG[o+2]=comp[k]}
+  CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;WG[o]=rw[k];WG[o+1]=gw[k];WG[o+2]=comp[k]}
 
 /* Grasbueschel */
 const TN0=isTouch?9000:15000,TN=isTouch?19000:78000,tufts=Array.from({length:CN*CN},()=>[]),halme=[];
@@ -103,17 +103,27 @@ function dressTufts(){for(const l of tufts)for(const t of l){const b=bio[t.k];t.
 /* Lockere Erde ist im Bild huckelig, gewalzte glatt */
 const kl=Float32Array.from({length:NN},(_,k)=>(hash(k%N+3,(k/N|0)+11)-.5)*.8);
 /* rh ist die sichtbare Oberflaeche: Hoehenfeld plus Buckel plus Huckel. Walzen und Planieren (comp) machen sie glatt */
-const rh=k=>{if(road[k]||fix[k]&&loose[k]<.01)return h[k];const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])};
+/* Teer und Schotter liegen als eigene Schicht auf dem Boden. rw/gw sind die weichgezeichneten Felder (0 bis 1, 5x5), sie entstehen in weichChunk beim Neumalen eines Blocks.
+   Farbe und Höhe lesen dasselbe Feld, deshalb sind die Kanten rund statt Treppen. Teer: TEER_DICK hoch mit deutlicher Kante. Schotter: flache Rampe */
+const rw=new Float32Array(NN),gw=new Float32Array(NN),cw=new Float32Array(NN),TEER_DICK=.12,SCHOT_DICK=.04,BW=[1,4,6,4,1];
+function weichChunk(ci,cj){const j0=Math.max(0,cj*CH-1),j1=Math.min(N,cj*CH+CH+1),i0=Math.max(0,ci*CH-1),i1=Math.min(N,ci*CH+CH+1);
+  for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){let a=0,g=0,c=0;
+    for(let dj=-2;dj<=2;dj++){const jj=j+dj;if(jj<0||jj>=N)continue;for(let di=-2;di<=2;di++){const ii=i+di;if(ii<0||ii>=N)continue;const q=jj*N+ii,w=BW[di+2]*BW[dj+2];
+      if(road[q])a+=w;else{if(gr[q]>.4&&(loose[q]>.02||comp[q]>.7))g+=w*clamp(gr[q]*1.4,0,1);if(comp[q]>.6&&wild[q]<.3)c+=w}}}
+    rw[j*N+i]=a/256;gw[j*N+i]=g/256;cw[j*N+i]=c/256}}
+const dicke=k=>Math.max(TEER_DICK*smooth(.4,.62,rw[k]),SCHOT_DICK*smooth(.05,.8,gw[k]));
+const rh=k=>{const e=rw[k]>.02||gw[k]>.02?dicke(k):0;if(road[k]||fix[k]&&loose[k]<.01)return h[k]+e;return e+rh0(k)};
+const rh0=k=>{const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])};
 const rhAt=(x,z)=>{const u=clamp((x+H)/C,0,N-1.001),v=clamp((z-Z0)/C,0,N-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*N+i;return lerp(lerp(rh(k),rh(k+1),a),lerp(rh(k+N),rh(k+N+1),a),b)};
 const nahStr=k=>road[k]||road[k-1]||road[k+1]||road[k-N]||road[k+N]; // Teer oder 40 cm daneben: nichts waechst, nichts liegt
 let malAb=0; // wo es beim naechsten Bild weitergeht
-function remesh(max=10){for(let z=0;z<CN*CN&&max;z++){const c=malAb;malAb=(malAb+1)%(CN*CN);if(!dirty[c])continue;dirty[c]=0;max--;const ci=c%CN,cj=c/CN|0,j1=Math.min(N,cj*CH+CH),i1=Math.min(N,ci*CH+CH);
+function remesh(max=10){for(let z=0;z<CN*CN&&max;z++){const c=malAb;malAb=(malAb+1)%(CN*CN);if(!dirty[c])continue;dirty[c]=0;max--;const ci=c%CN,cj=c/CN|0,j1=Math.min(N,cj*CH+CH),i1=Math.min(N,ci*CH+CH);weichChunk(ci,cj);
     for(let j=cj*CH;j<j1;j++)for(let i=ci*CH;i<i1;i++){const k=j*N+i;P[k*3+1]=rh(k);
       const l=rh(i?k-1:k),r=rh(i<N-1?k+1:k),u=rh(j?k-N:k),d=rh(j<N-1?k+N:k),nx=l-r,nz=u-d,ny=2*C,m=1/Math.sqrt(nx*nx+ny*ny+nz*nz);
       NO[k*3]=nx*m;NO[k*3+1]=ny*m;NO[k*3+2]=nz*m;paint(k)}
     // der Rand gehoert auch zur Kachel links und oben
     const ta=Math.min(TN2-1,ci>>1),tb=Math.min(TN2-1,cj>>1),li=!(ci&1)&&ta?1:0,ob=!(cj&1)&&tb?1:0;for(let a=0;a<=li;a++)for(let b=0;b<=ob;b++)bodenNeu[(tb-b)*TN2+ta-a]=1;
-    for(const t of tufts[c]){const on=wild[t.k]>.5&&t.b>0&&!nahStr(t.k);if(on||t.on){O.position.set(t.x,rhAt(t.x,t.z)-.03,t.z);O.rotation.set(0,t.r,0);const q=on?t.s*t.b:0;O.scale.set(q,bio[t.k]===1?q*2.5:q,q);O.updateMatrix();tuft.ort(t.t,O.matrix)}t.on=on}
+    for(const t of tufts[c]){const on=wild[t.k]>.5&&t.b>0&&!nahStr(t.k);if(on||t.on){O.position.set(t.x,rhAt(t.x,t.z)-.03,t.z);O.rotation.set(0,t.r,0);const q=on?t.s*t.b:0,fl=smooth(.02,.4,Math.max(cw[t.k],rw[t.k]*.6)),br=1+.8*fl,hh=1-.72*fl; /* am Wegrand flach und dicht */O.scale.set(q*br,(bio[t.k]===1?q*2.5:q)*hh,q*br);O.updateMatrix();tuft.ort(t.t,O.matrix)}t.on=on}
     for(const t of clods[c]){const k=t.k;let s=0;if(nahStr(k)){}else if(bio[k]===3&&loose[k]<.06)s=t.big?.35+t.s*.3:t.s*.12;else if(loose[k]>.06&&comp[k]<.55&&!road[k])s=t.s*(gr[k]>.4?.14:.15)*(1-mu[k]*.6)*(1-sa[k]*.75);
       if(!s&&!t.alt)continue;t.alt=s;O.position.set(t.x,rhAt(t.x,t.z)+s*.25,t.z);O.rotation.set(t.r,t.r*2,0);O.scale.set(s,s*.75,s*.9);O.updateMatrix();clod.ort(t.t,O.matrix);if(bio[k]===3&&loose[k]<.06)tmp.copy(STONE);else mixCol(tmp,gr[k],mu[k],sa[k]);clod.farbe(t.t,tmp.multiplyScalar(.72+t.r*.07))}}
   bodenKacheln()}

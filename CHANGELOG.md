@@ -2,6 +2,10 @@
 
 ## 0.7 (in Arbeit)
 
+- Straße als echte Schicht: Teer liegt 12 cm hoch mit klarer Kante, Schotter als flache Rampe. Kanten sind rund statt zackig, der Teer ist dunkler
+- Neben dem Teer entsteht eine Böschung, damit alle Maschinen hinaufkommen (vorher stand dort eine senkrechte Wand)
+- Die Walze teert nicht mehr, sie walzt nur fest. Teeren macht die Teermaschine
+- Gras am Wegrand wächst flacher und dichter
 - Neuer Motorsound: Diesel, Raupe/Walze und Bike klingen nach echten Zündschlägen, tiefer und leiser als vorher. Das Kettenklappern ist weg
 - Neuer Name: Aus Dreckspatz wird Drecksloch. Spielstände bleiben, die Maschinen-Marke heißt weiter Dreckspatz
 - Wasser fließt: Bäche, Fluss und Sumpf laufen ab, wenn du einen Graben zu einer tieferen Stelle gräbst, füllen Gruben und stauen sich an Dämmen. Wie tief das Wasser steht, wird gespeichert
