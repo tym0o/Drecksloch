@@ -1,0 +1,41 @@
+# Dreckspatz
+
+3D-Baggerspiel im Browser. Reines HTML, CSS und JavaScript mit three.js 0.158 vom CDN. Kein Build, keine Pakete.
+
+## Aufbau
+
+`index.html` enthält nur das Gerüst und lädt die Skripte in genau dieser Reihenfolge:
+
+| Datei | Inhalt |
+|---|---|
+| `js/basis.js` | Hilfsfunktionen, Tastenhilfe, Zufall und Rauschen |
+| `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt beide Karten |
+| `js/spielstand.js` | `S` (alles) und `W` (aktuelle Karte), `restore()`, `save()` |
+| `js/erde.js` | Erdphysik: graben, schütten, rutschen. Lädt beim Start die Karte |
+| `js/szene.js` | Renderer, Licht, Materialien, Geländefarben, Umgebung |
+| `js/partikel.js` | Erdklumpen und Staub |
+| `js/maschinen.js` | 3D-Modelle: Bagger, Raupe, Bike, Laster, Kipper, Walze |
+| `js/objekte.js` | Fundstücke und Tore |
+| `js/ton.js` | Motor, Geräusche, Pieptöne |
+| `js/steuerung.js` | Maus, Tastatur, Touch, Maschinenwechsel |
+| `js/hud.js` | Anzeige, Ziele, Upgrades, Menüs, Kartenwechsel |
+| `js/simulation.js` | Fahren, Graben und Verhalten jeder Maschine |
+| `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
+
+`css/style.css` enthält das ganze Aussehen.
+
+## Regeln
+
+- **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
+- Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
+- **Alte Spielstände müssen laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1` und `dreckspatz-1-sumpf` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
+- `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
+- Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
+- Texte im Spiel auf Deutsch, kurz und locker.
+- Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
+
+## Testen
+
+`index.html` doppelklicken, beide Karten starten, jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
+
+GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Dreckspatz/.

@@ -1,0 +1,131 @@
+/* ---------- Simulation ---------- */
+function settleBody(v,hl,hw,dt,k=9){const [fx,fz]=fwd(v.yaw),rx=-fz,rz=fx;const s=(a,b)=>hAt(v.x+fx*a+rx*b,v.z+fz*a+rz*b);
+  let so=0,ro=0;for(const a of [-hl,0,hl])for(const b of [-hw,hw]){const q=cell(v.x+fx*a+rx*b,v.z+fz*a+rz*b);so+=softK(q)/6;if(q>=0&&road[q])ro+=1/6}v.soft=damp(v.soft||0,so,3,dt);v.road=ro;
+  const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2,y=Math.max((f+b)/2,(f+b+ml+mr)/4)-v.soft*v.sink;
+  v.y=damp(v.y,y,k,dt);v.pitch=damp(v.pitch,Math.atan2(f-b,2*hl),k*.8,dt);v.roll=damp(v.roll,-Math.atan2(fr+mr+br-fl-ml-bl,6*hw),k*.8,dt)}
+const place=v=>{v.root.position.set(v.x,v.y,v.z);v.root.rotation.set(v.roll,v.yaw,v.pitch,'YZX');v.root.updateMatrixWorld(true)};
+function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro();if(on){t=clamp((!only&&K.KeyW||K.ArrowUp?1:0)-(!only&&K.KeyS||K.ArrowDown?1:0)+joy.y,-1,1);s=clamp((!only&&K.KeyA||K.ArrowLeft?1:0)-(!only&&K.KeyD||K.ArrowRight?1:0)-joy.x*(Math.abs(joy.x)>.25),-1,1)}
+  const climb=clamp(1-Math.max(0,v.pitch*Math.sign(t||1))*.9,.25,1),so=v.soft||0;top*=climb*(1-v.bog*smooth(.05,.75,so))*(1+.4*(v.road||0));
+  if(wheel)s*=clamp(v.v/3.5,-1,1)*(Math.abs(v.v)>6?.75:1);
+  v.v=damp(v.v,t*top,wheel?1.8+(t*v.v<0||so>.4?4:0):4,dt);v.w=damp(v.w,s*(wheel?1:1.25),6,dt);v.yaw+=v.w*dt;const [fx,fz]=fwd(v.yaw);v.x+=fx*v.v*dt;v.z+=fz*v.v*dt;
+  v.x=clamp(v.x,-H+4,H-4);v.z=clamp(v.z,v.yard?-38:YARD+1.6,H-4);
+  if(v.yard&&Math.abs(v.x-truck.x)<6.5&&Math.abs(v.z-truck.z)<2.9&&Math.abs(truck.x)<H)v.z=truck.z+(v.z>truck.z?2.9:-2.9);
+  for(const o of V)if(o!==v){const dx=v.x-o.x,dzz=v.z-o.z,d=Math.hypot(dx,dzz)||1,m=v.rad+o.rad;if(d<m){const b=o===bi?o:v,g=o===bi?-1:1;b.x+=g*dx/d*(m-d);b.z+=g*dzz/d*(m-d)}}
+  v.tl+=(v.v-v.w*gap/2)*dt;v.tr+=(v.v+v.w*gap/2)*dt;
+  settleBody(v,hl,gap/2,dt);
+  if(Math.abs(v.v)+Math.abs(v.w)>.15){const rx=-fz,rz=fx;for(const sd of [-1,1])for(let q=-hl;q<=hl;q+=.4)for(const w of [-.2,.2]){const k=cell(v.x+fx*q+rx*(sd*gap/2+w),v.z+fz*q+rz*(sd*gap/2+w));if(k<0||road[k])continue;
+      tint[k]=Math.min(1,tint[k]+dt*1.4);wild[k]=Math.max(0,wild[k]-dt*.9);
+      if(loose[k]>.03&&comp[k]<.6&&!fix[k]){ // Spurrillen: Material wird zur Seite gedrueckt
+        const p=Math.min(loose[k],dt*.3*(1-comp[k])),o=cell(v.x+fx*q+rx*sd*(gap/2+.65),v.z+fz*q+rz*sd*(gap/2+.65));h[k]-=p;loose[k]-=p;if(o>=0)put(o,p*.7,gr[k],mu[k],sa[k]);comp[k]=Math.min(.6,comp[k]+dt*.9)}wake(k)}
+    for(let q=-hl;q<=hl;q+=.4)for(let w=-gap/2;w<=gap/2;w+=.4){const k=cell(v.x+fx*q+rx*w,v.z+fz*q+rz*w);if(k>=0&&wild[k]>.4){wild[k]=.4;wake(k)}}
+    const g=Math.sign(v.v||1);
+    if(so>.3){if(Math.random()<dt*14*so)clump(v.x-fx*hl+(Math.random()-.5)*gap,v.y+.6,v.z-fz*hl+(Math.random()-.5)*gap,-fx*(1+Math.random()*3)*g,2+Math.random()*2.5,-fz*(1+Math.random()*3)*g,0,.06+Math.random()*.08,0,1,0)}
+    else if(Math.random()<Math.abs(v.v)*dt*2.2)puff(v.x-fx*hl*g,v.y+.2,v.z-fz*hl*g,1.1)}}
+
+const ring=new THREE.Mesh(new THREE.RingGeometry(.62,.8,40),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,depthTest:false,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.renderOrder=9;scene.add(ring);
+const rc=new THREE.Raycaster(),lv=new THREE.Vector3();
+function pick(){rc.setFromCamera(ptr,cam);const o=rc.ray.origin,d=rc.ray.direction;let t=1;for(;t<90;t+=.35)if(o.y+d.y*t<surf(o.x+d.x*t,o.z+d.z*t))break;let a=t-.35,b=t;for(let i=0;i<7;i++){const m=(a+b)/2;if(o.y+d.y*m<surf(o.x+d.x*m,o.z+d.z*m))b=m;else a=m}aim.set(o.x+d.x*b,0,o.z+d.z*b);const T=overTruck(aim.x,aim.z);if(T){const [fx,fz]=fwd(T.yaw),u=clamp(BO.a,-1.7,1.7)-1.1,w=clamp(BO.b,-.5,.5);aim.x=T.x+fx*u-fz*w;aim.z=T.z+fz*u+fx*w}aim.y=surf(aim.x,aim.z)}
+
+function digger(on,dt){
+  crawl(ex,on,dt,3.6*moS(),1.6,2.7);place(ex);ex.spin(ex.tl,ex.tr);
+  const sp=hyS(),pro=isPro();if(on&&!pro)pick();
+  // Ziel in Maschinenkoordinaten
+  lv.copy(aim);ex.root.worldToLocal(lv);let want=ex.slew,ra=5,ay=aim.y;
+  if(on){want=Math.atan2(-lv.z,lv.x);ra=clamp(Math.hypot(lv.x,lv.z),3.6,9)}
+  if(on&&ptr.fresh){ptr.fresh=false;ex.act=ex.load>cap()*.75?'dump':'dig';ex.p=-1;ex.wait=0}
+  if(!on||!ptr.down)ex.act='';if(on&&(K.Space||ptr.alt))ex.act='dump';
+  if(pro){want=ex.slew;ex.act='';ex.p=-1}const e=wrap(want-ex.slew),was=[ex.slew,ex.a1,ex.a2,ex.a3];ex.sv=pro?damp(ex.sv,on?((K.KeyA?1:0)-(K.KeyD?1:0))*1.15*sp:0,4,dt):damp(ex.sv,clamp(e*5,-2.1*sp,2.1*sp),9,dt);ex.slew+=ex.sv*dt;
+  const ws=ex.yaw+ex.slew,[cx,cz]=fwd(ws),at=r=>[ex.x+cx*r,ex.z+cz*r];
+  let phi=-3.05,tr=ra+.65,ty,dig=false;const lined=Math.abs(e)<.3;
+  const hov=(r,q)=>{let m=-99;for(const d of [-.8,0,.8]){const [x,z]=at(r+d);m=Math.max(m,surf(x,z))}return m+q};
+  if(ex.act==='dig'&&ex.load<cap()*.98&&(lined||ex.p>=0)){
+    if(ex.p<0){ex.wait-=dt;if(ex.wait<=0){ex.p=0;ex.r0=ra}}
+    if(ex.p>=0){dig=true;const tipR=Math.max(2.9,ex.r0-2.3*smooth(0,1,ex.p));phi=lerp(-1.3,-2.95,smooth(.25,1,ex.p));const [x,z]=at(tipR),g=hAt(x,z),dep=lerp(.35,.62,Math.sin(ex.p*3.1));
+      tr=tipR-LB*Math.cos(phi);ty=g-dep-LB*Math.sin(phi)+smooth(.82,1,ex.p)*1.2;
+      const ready=ex.p>0||Math.abs(ex.y2+ex.y+2-ty)<.5;if(ready||(ex.tw=(ex.tw||0)+dt)>.7){ex.p+=dt*.82*sp;ex.tw=0}
+      if(ex.p>=1){ex.p=-1;ex.wait=.28/sp}}
+  }else if(ex.act==='dig')ex.p=-1;
+  if(!dig){if(ex.act==='dump'){phi=-.25;tr=ra-1;ty=hov(ra,2.45)}else ty=hov(ra+.2,ex.act==='dig'?1.7:1.75)}
+  // Weltziel -> Armhebel (Neigung der Maschine wird ausgeglichen)
+  const [tx,tz]=at(tr);lv.set(tx,ty,tz);ex.root.worldToLocal(lv);
+  const R0=Math.hypot(lv.x,lv.z)-1.15,Y0=lv.y-2;
+  const ease=(c,t,vn,m,a)=>{ex[vn]=damp(ex[vn]||0,clamp((t-c)*7,-m,m),a,dt);return c+ex[vn]*dt};
+  ex.r=ease(ex.r,R0,'vr',6.5*sp,14);ex.y2=ease(ex.y2,Y0,'vy2',6.5*sp,14);ex.phi=ease(ex.phi,phi,'vp',4.6*sp,14);
+  if(pro){const j=(n,a,b,m,lo,hi,key)=>{ex[n]=damp(ex[n]||0,on?((K[a]?1:0)-(K[b]?1:0))*m*sp:0,6,dt);const q=ex[key]+ex[n]*dt;ex[key]=clamp(q,lo,hi);if(q!==ex[key])ex[n]=0};
+    j('j1','KeyK','KeyI',.62,-.45,1.35,'a1');j('j2','KeyW','KeyS',.95,-2.65,-.4,'a2');j('j3','KeyL','KeyJ',1.9,-2.6,1.5,'a3');
+    ex.r=L1*Math.cos(ex.a1)+L2*Math.cos(ex.a1+ex.a2);ex.y2=L1*Math.sin(ex.a1)+L2*Math.sin(ex.a1+ex.a2);ex.phi=ex.a1+ex.a2+ex.a3}
+  let r=Math.max(1.3,ex.r),y=ex.y2,d=Math.hypot(r,y);const mx=L1+L2-.06,mn=2.1;if(d>mx){r*=mx/d;y*=mx/d;d=mx}if(d<mn){r*=mn/d;y*=mn/d;d=mn}
+  up.rotation.y=ex.slew;const a1=Math.atan2(y,r)+Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1)),a2=-(Math.PI-Math.acos(clamp((L1*L1+L2*L2-d*d)/(2*L1*L2),-1,1)));
+  if(!pro||ex.a1===undefined){ex.a1=a1;ex.a2=a2;ex.a3=ex.phi-a1-a2}bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;
+  const bs=1+S.lv[0]*.09;bk.scale.set(bs,bs,1+S.lv[0]*.2);ex.root.updateMatrixWorld(true);
+  if(pro){const deep=()=>{let m=-9;for(const p of [[1.6,0],[1.1,.7],[.5,1],[-.1,.5]]){lv.set(p[0],p[1],0).applyMatrix4(bk.matrixWorld);m=Math.max(m,surf(lv.x,lv.z)-lv.y)}return m},d=deep();
+    if(d>(ex.load<cap()*.98&&ex.phi<-.8?.55:.1)&&d>(ex.pen||0)+.0005){[ex.slew,ex.a1,ex.a2,ex.a3]=was;ex.sv=ex.j1=ex.j2=ex.j3=0;up.rotation.y=ex.slew;bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;ex.root.updateMatrixWorld(true)}
+    ex.pen=deep();dig=ex.pen>.02&&ex.phi<-.8&&ex.phi>-3.05;ex.vr=(ex.j2||0)*4;ex.vy2=(ex.j1||0)*6;ex.vp=(ex.j3||0)*2}
+  hydV=damp(hydV,clamp(Math.abs(ex.vr)/6+Math.abs(ex.vy2)/6+Math.abs(ex.vp)/5+Math.abs(ex.sv)/3,0,1),10,dt);
+  // Schneiden
+  let got=0,spill=0;if(dig&&ex.load<cap()){const n=8+S.lv[0]*2,w=.8;for(const bp of [[1.6,0],[1.35,.32],[1.1,.7],[.8,.88],[.5,.9]])for(let i=0;i<=n;i++){lv.set(bp[0],bp[1],-w+2*w*i/n).applyMatrix4(bk.matrixWorld);const k=cell(lv.x,lv.z);if(k<0)continue;const hard=bio[k]===3&&loose[k]<.02?3.2:1+Math.max(0,h0[k]-h[k])*.12;
+      const room=(cap()-ex.load)/(C*C);const q=cut(k,lv.y,Math.min(.02*sp/hard,room));if(q>0){got+=q;spill+=q*.1;if(bio[k]===3)W.rock=(W.rock||0)+q;fillUp(ex,q*.9,CM[0],CM[1],CM[2])}depth=Math.max(depth,h0[k]-h[k]);if(bio[k]!==1&&h[k]<wl[k]-.2)hitW=true}
+    if(spill>0)for(const s of [-1,1]){lv.set(1.35,.2,s*1.05).applyMatrix4(bk.matrixWorld);pour(lv.x,lv.z,spill/2,...ex.mx)}
+    if(got>0){S.dug+=got;lv.set(1.5,0,0).applyMatrix4(bk.matrixWorld);for(let i=0;i<3;i++)if(Math.random()<.5)clump(lv.x+(Math.random()-.5),lv.y+.5,lv.z+(Math.random()-.5),(Math.random()-.5)*2.5,1.5+Math.random()*2,(Math.random()-.5)*2.5,0,.05+Math.random()*.09,...ex.mx);if(Math.random()<.2)puff(lv.x,lv.y+.6,lv.z,1);shake=Math.max(shake,.35)}
+    if(ex.load>=cap()*.98&&ex.p>0&&ex.p<.75)ex.p=.75;if(ex.load>=cap()*.98&&!ex.full){ex.full=true;beep([520,780],.07)}}
+  if(ex.load<cap()*.7)ex.full=false;
+  crunch=damp(crunch,got>0?.55:0,got>0?20:7,dt);
+  // Auskippen
+  if(ex.load>cap()*.8&&Math.abs(ex.sv)>.9&&Math.random()<dt*16){lv.set(.6+Math.random()*.6,-.1,(Math.random()-.5)*1.7).applyMatrix4(bk.matrixWorld);clump(lv.x,lv.y,lv.z,0,0,0,0,.04+Math.random()*.06,...ex.mx)}
+  if(ex.load>0&&(pro?ex.phi>-.75:ex.act==='dump'&&ex.phi>-1.45&&Math.abs(e)<.5)){const out=Math.min(ex.load,cap()*dt*1.7*sp);ex.load-=out;const n=2+(Math.random()*2|0);for(let i=0;i<n;i++){lv.set(.35+Math.random()*1,.1+Math.random()*.3,(Math.random()-.5)*1.5).applyMatrix4(bk.matrixWorld);clump(lv.x,lv.y,lv.z,cx*.6+(Math.random()-.5)*.6,-1,cz*.6+(Math.random()-.5)*.6,out/n,.1+Math.random()*.13,...ex.mx)}if(ex.load<.01)ex.load=0;crunch=Math.max(crunch,.3)}
+  const f=clamp(ex.load/cap(),0,1);fill.visible=f>.02;mixCol(fill.material.color,...ex.mx);fill.position.set(.66,.5-f*.32,0);fill.scale.set(.42+f*.16,.2+f*.32,.6+f*.2);
+  // Fundstuecke
+  if(got>0||ex.act==='dig'||pro){lv.set(1.2,.3,0).applyMatrix4(bk.matrixWorld);for(const q of finds)if(!q.got&&Math.hypot(q.x-lv.x,q.y-lv.y,q.z-lv.z)<1.35&&hAt(q.x,q.z)<q.y+.45){q.got=true;W.found.push(q.i);earn(q.k[1],q.k[0]+' gefunden!')}}
+  const [rx,rz]=at(ra);ring.visible=on&&playing&&!isTouch&&!pro;ring.position.set(rx,surf(rx,rz)+.08,rz);ring.material.color.setHex(overTruck(rx,rz)?0x8dff5a:ex.full?0xff6a2a:0xffffff)}
+
+function dozer(on,dt){const low=on&&ptr.down&&!ptr.alt,spread=on&&(K.Space||ptr.alt);
+  crawl(dz,on,dt,(4.6*moS())*(1-clamp(dz.push*1.6,0,.55)),1.5,2.3);place(dz);dz.spin(dz.tl,dz.tr);
+  if(!spread)dz.grade=dz.y+.03;dz.blade=damp(dz.blade,low?0:spread?clamp(dz.grade-dz.y,-.2,.55):.85,7,dt);arm.rotation.z=Math.asin(clamp((dz.blade-.05)/3,-.2,.5));dz.root.updateMatrixWorld(true);
+  dz.sl=damp(dz.sl,dz.pitch,1.2,dt);let mv=0;const [fx,fz]=fwd(dz.yaw),rx=-fz,rz=fx;
+  if(dz.blade<.6&&dz.v>.05){const by=spread?Math.max(dz.grade,dz.y-.8):dz.y+Math.sin(dz.sl)*3+dz.blade-.05;
+    for(let s=-1.95;s<=1.95;s+=.2){let v=0;const A=[0,0,0];for(const a of [2.6,2.8,3,3.2]){const k=cell(dz.x+fx*a+rx*s,dz.z+fz*a+rz*s);if(k<0)continue;const q=cut(k,by,bio[k]===3&&loose[k]<.02?.01:.4);if(q>0){v+=q;for(let i=0;i<3;i++)A[i]+=(CM[i]-A[i])*q/v}}if(v>0){mv+=v;const q=cell(dz.x+fx*3.75+rx*s,dz.z+fz*3.75+rz*s);if(q<0)continue;for(const [o,w] of [[0,.5],[1,.15],[-1,.15],[N,.1],[-N,.1]]){const d=v*w/(C*C);put(q+o,d,A[0],A[1],A[2]);mob[q+o]=12}}}
+    if(mv>0&&Math.random()<.3)puff(dz.x+fx*3.6+rx*(Math.random()*4-2),dz.y+.6,dz.z+fz*3.6+rz*(Math.random()*4-2),1.2);
+    if(mv>0)for(const q of finds)if(!q.got&&Math.hypot(q.x-dz.x-fx*3,q.z-dz.z-fz*3)<1.8&&hAt(q.x,q.z)<q.y+.3){q.got=true;W.found.push(q.i);earn(q.k[1],q.k[0]+' gefunden!')}}
+  dz.push=damp(dz.push,mv*2.2,6,dt);if(on){crunch=damp(crunch,clamp(dz.push*1.5,0,.6),8,dt);hydV=0}}
+
+function tipper(on,dt){const low=on&&(ptr.down||K.Space||ptr.alt),[fx,fz]=fwd(kp.yaw);
+  crawl(kp,on,dt,9*moS()*(1-kp.load*.02)*(low?.45:1),2.3,2.4,true);place(kp);
+  kp.tilt=damp(kp.tilt,low?.92:0,low?2.4:2.2,dt);bed.rotation.z=kp.tilt;for(const w of kp.wh)w.rotation.z-=kp.v*dt/.7;
+  if(low&&kp.tilt>.35&&kp.load>0){const out=Math.min(kp.load,5*dt);kp.load-=out;bed.updateMatrixWorld(true);for(let i=0;i<3;i++){lv.set(-.3+Math.random()*.4,.35+Math.random()*.4,(Math.random()-.5)*2.4).applyMatrix4(bed.matrixWorld);clump(lv.x,lv.y,lv.z,-fx*1.4+kp.v*fx,-.8,-fz*1.4+kp.v*fz,out/3,.1+Math.random()*.12,...kp.mx)}if(kp.load<.02)kp.load=0;crunch=Math.max(crunch,.4)}
+  else if(on)crunch=damp(crunch,0,6,dt);
+  if(Math.hypot(kp.x-fx*1.1-SILO.x,kp.z-fz*1.1-SILO.z)<3.4&&kp.load<kp.cap&&!low){fillUp(kp,Math.min(9*dt,kp.cap-kp.load),1,0,0);crunch=.5;for(let i=0;i<2;i++)clump(SILO.x+(Math.random()-.5)*.8,4,SILO.z+(Math.random()-.5)*.8,0,-3,0,0,.08+Math.random()*.1,1,0,0);if(kp.load>=kp.cap-.01&&on){beep([520,780],.07);toast('Voll mit Schotter')}}
+  const moving=on&&(K.KeyW||K.KeyS||K.ArrowUp||K.ArrowDown||joy.y);if(kp.soft>.55&&moving){kp.stuck+=dt;if(kp.stuck>1.2&&kp.stuck<9){toast('Festgefahren!',2);beep([160,110],.15,'sawtooth');kp.stuck=10}}else if(kp.soft<.3)kp.stuck=0;
+  const f=clamp(kp.load/kp.cap,0,1);kp.fill.visible=f>.01;mixCol(kp.fill.material.color,...kp.mx);kp.fill.position.set(2.4-kp.tilt*.8,.15+f*.7,0);kp.fill.scale.set(2.6,.2+f*.8,1.36);if(on)hydV=damp(hydV,low?.7:0,6,dt)}
+
+function roller(on,dt){const tar=on&&(ptr.down||ptr.alt||K.Space);crawl(wz,on,dt,5*moS()*(tar?.7:1),1.75,2,true);place(wz);wz.dist+=wz.v*dt;for(const d of drums)d.rotation.z-=wz.v*dt/.8;
+  let need=0,cs=0,cnt=0;const [fx,fz]=fwd(wz.yaw),rx=-fz,rz=fx,dash=(Math.floor(wz.dist/1.7)%2)===0;
+  for(const a of [-1.75,1.55,1.95]){let m=0,n=0;const ks=[];for(let s=-1.2;s<=1.21;s+=.2){const k=cell(wz.x+fx*a+rx*s,wz.z+fz*a+rz*s);if(k<0)continue;ks.push([k,s]);m+=h[k];n++;cs+=comp[k];cnt++}
+    if(Math.abs(wz.v)<.08||!n)continue;m/=n;for(const [k,s] of ks){if(!road[k]&&!fix[k]&&softK(k)<.6){const d=clamp((m-h[k])*Math.min(1,dt*5),-.03,.03);h[k]+=d;if(loose[k]>0)loose[k]=Math.max(0,loose[k]+d);comp[k]=Math.min(1,comp[k]+dt*1.5);mob[k]=0;wild[k]=Math.max(0,wild[k]-dt*2)}
+      if(tar){if(road[k]||fix[k]||comp[k]>.5&&softK(k)<.25&&sa[k]*loose[k]<.15)road[k]=Math.abs(s)<.12?(dash?2:1):road[k]===2?2:1;else need++}wake(k)}}
+  wz.cp=damp(wz.cp,cnt?cs/cnt:0,6,dt);wz.need=tar&&need>9?1:0;if(on){crunch=damp(crunch,Math.abs(wz.v)*.05,6,dt);hydV=0;if(tar&&!wz.need&&Math.abs(wz.v)>.3&&Math.random()<dt*9)puff(wz.x-fx*2.2,wz.y+.5,wz.z-fz*2.2,.9,0xe8e4de,1.2)}}
+
+function bike(on,dt){const G=14.5,n=3;dt/=n;for(let q=0;q<n;q++){
+  const t=on?clamp((K.KeyW||K.ArrowUp||ptr.alt?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y,-1,1):0,s=on?clamp((K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-joy.x,-1,1):0;
+  if(bi.dead>0){bi.dead-=dt;bi.v=damp(bi.v,0,6,dt)}
+  bi.st=damp(bi.st,s,8,dt);const [fx,fz]=fwd(bi.yaw),gr=(a)=>hAt(bi.x+fx*a,bi.z+fz*a);
+  if(!bi.air){const q=cell(bi.x,bi.z),so=softK(q),wet=bi.y<wlAt(bi.x,bi.z);bi.soft=damp(bi.soft||0,so,8,dt);bi.v-=bi.v*so*2.2*dt;const vm=q>=0&&road[q]?23:19,acc=bi.dead>0?0:t>0?t*13*(1-bi.v/vm):t<0?(bi.v>.5?-22:bi.v>-4?-6:0):-bi.v*.5;bi.v+=(acc-G*.75*Math.sin(bi.gp)-(wet?bi.v*2:0))*dt;if(!t&&Math.abs(bi.v)<.25&&Math.abs(bi.gp)<.3)bi.v=0;
+    bi.yaw+=bi.st*2.5*clamp(bi.v/4,-1,1)*(1-bi.v/38)*dt}else bi.yaw+=bi.st*.7*dt;
+  bi.x+=fx*bi.v*dt;bi.z+=fz*bi.v*dt;const lx=clamp(bi.x,-H+2,H-2),lz=clamp(bi.z,-H+2,H-2);if(lx!==bi.x||lz!==bi.z){bi.x=lx;bi.z=lz;bi.v*=.9}
+  if(Math.abs(bi.x-truck.x)<4.6&&Math.abs(bi.z-truck.z)<2.1&&bi.y<2.6){bi.z=truck.z+(bi.z>truck.z?2.1:-2.1);bi.v*=.9}
+  const f=gr(.72),b=gr(-.72),g=(f+b)/2-(bi.soft||0)*.22;bi.gp=damp(bi.gp,Math.atan2(f-b,1.44),22,dt);
+  if(bi.air){bi.air+=dt;bi.vy-=G*dt;bi.y+=bi.vy*dt;if(t<=0)bi.arm=1;const dp=t&&(t<0||bi.arm)?-t*7.4*dt:wrap(Math.atan2(bi.vy,Math.max(4,bi.v))*.8-bi.pitch)*1.8*dt;bi.pitch+=dp;bi.rot+=dp;
+    if(bi.y<=g){const diff=Math.abs(wrap(bi.pitch-bi.gp)),im=bi.vy;bi.y=g;for(let i=0;i<5;i++)puff(bi.x,g+.2,bi.z,1.2);shake=Math.max(shake,clamp(-im/12,0,1));
+      if(diff>1.15){bi.dead=1;bi.v*=.15;if(on){toast('Gemault!');beep([180,120,80],.12,'sawtooth')}}
+      else if(on){const fl=Math.round(Math.abs(bi.rot)/6.283);bestAir=Math.max(bestAir,bi.air);if(fl){flips+=fl;earn(fl*200+bi.air*50|0,(fl>1?fl+'x ':'')+(bi.rot>0?'Backflip!':'Frontflip!'))}else if(bi.air>.75)earn(bi.air*50|0,bi.air.toFixed(1).replace('.',',')+' s Flug')}
+      bi.pitch=bi.gp+wrap(bi.pitch-bi.gp)*(diff>1.15?0:1);bi.air=0;bi.vy=0}}
+  else{const sv=(g-bi.y)/dt,yb=bi.y+bi.vy*dt-.5*G*dt*dt;if(yb>g+.01&&bi.v>4&&bi.vy>sv+.5){bi.air=dt;bi.rot=0;bi.arm=0;bi.y=yb}else{bi.y=g;bi.vy=damp(bi.vy,clamp(sv,-20,15),30,dt)}bi.pitch=damp(bi.pitch,bi.gp,18,dt)}
+  bi.wh-=bi.v*dt/.38}
+  dt*=n;bi.roll=damp(bi.roll,-bi.st*clamp(bi.v/12,0,1)*.65,9,dt);place(bi);for(const w of wheels)w.rotation.z=bi.wh;rider.rotation.x=bi.roll*-.25;rider.position.y=bi.air?.1:0;
+  if(!bi.air&&Math.abs(bi.v)>2){const k=cell(bi.x,bi.z);if(k>=0&&tint[k]<.9){tint[k]=Math.min(1,tint[k]+.1);wild[k]=Math.max(0,wild[k]-.06);wake(k)}if(Math.random()<bi.v*dt*1.6){const [fx,fz]=fwd(bi.yaw);puff(bi.x-fx*.9,bi.y+.15,bi.z-fz*.9,.8);clump(bi.x-fx*.8,bi.y+.2,bi.z-fz*.8,-fx*2,2.5,-fz*2,0,.05)}}
+  if(on){crunch=damp(crunch,bi.air?0:clamp(bi.v/60,0,.2),8,dt);
+    if(gates.length>1){if(lapT>=0)lapT+=dt;const g=gates[gi];if(Math.hypot(bi.x-g.x,bi.z-g.z)<2.9){if(gi===0){if(lapT>0){const nb=!W.best||lapT<W.best;if(nb)W.best=lapT;earn(100,nb?'Bestzeit '+lapT.toFixed(2).replace('.',',')+' s':'Runde '+lapT.toFixed(2).replace('.',',')+' s')}lapT=0}else beep([880],.08);gi=(gi+1)%gates.length}}}}
+
+function lorry(dt){const t=truck;if(t.stay&&t.load>=t.cap){t.stay=false;t.go=1;S.loads++;earn(300,'Laster voll!');setTimeout(()=>beep([233,233],.22,'sawtooth',.12),350)}
+  if(!t.stay){if(t.go){t.v=Math.min(14,t.v+4*dt);t.x+=t.v*dt;if(t.x>95){t.go=0;t.x=-95;t.load=0;t.v=14}}else{t.v=clamp((3.5-t.x)*.55,.4,14);t.x+=t.v*dt;if(t.x>=3.4){t.x=3.5;t.v=0;t.stay=true}}}
+  mixCol(t.fill.material.color,...t.mx);const y=Math.abs(t.x)<H?(hAt(t.x+2.5,t.z)+hAt(t.x-2,t.z))/2:0;t.y=damp(t.y||0,Math.max(0,y),8,dt);t.root.position.set(t.x,t.y,t.z);for(const w of t.wh)w.rotation.z-=t.v*dt/.58;
+  const f=clamp(t.load/t.cap,0,1);t.fill.visible=f>.01;t.fill.position.set(-1.1,1.4+f*.75,0);t.fill.scale.set(2.65,.25+f*.75,1.36)}

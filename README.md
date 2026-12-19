@@ -8,7 +8,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 **[Jetzt im Browser spielen](https://tym0o.github.io/Dreckspatz/)**
 
-Oder `index.html` herunterladen und doppelklicken. Das ganze Spiel steckt in dieser einen Datei. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden.
+Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Die Ordner `css` und `js` müssen daneben liegen. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden.
 
 Der Spielstand liegt im Browser, getrennt nach Ort: Die Version hier und die auf claude.ai haben jeweils ihren eigenen.
 
