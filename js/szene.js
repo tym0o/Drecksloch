@@ -81,7 +81,7 @@ function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.
   CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;WG[o]=rw[k];WG[o+1]=gw[k];WG[o+2]=cb[k]}
 
 /* Grasbueschel */
-const TN0=isTouch?9000:15000,TN=isTouch?19000:78000,tufts=Array.from({length:CN*CN},()=>[]),halme=[];
+const TN0=isTouch?9000:15000,TN=isTouch?25000:112000,tufts=Array.from({length:CN*CN},()=>[]),halme=[];
 const tuftGeo=(()=>{const v=[];for(let i=0;i<7;i++){const a=i*2.4,q=.05+i*.022,x=Math.cos(a)*q,z=Math.sin(a)*q;v.push(x-.04*Math.sin(a),0,z+.04*Math.cos(a),x+.04*Math.sin(a),0,z-.04*Math.cos(a),x*2.6,.4+.09*(i%3),z*2.6)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(v.map((_,i)=>i%3===1?1:0),3));return g})();
 const tuftMat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,envMapIntensity:.4});
 tuftMat.onBeforeCompile=s=>{s.uniforms.wind=WIND;s.uniforms.fahr=FAHR; // Halme wiegen im Wind und legen sich unter Maschinen flach
@@ -89,16 +89,27 @@ tuftMat.onBeforeCompile=s=>{s.uniforms.wind=WIND;s.uniforms.fahr=FAHR; // Halme 
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vHo;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.5+vHo*1.5;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
 const O=new THREE.Object3D();
 const blOrt=[]; // Blumen sitzen an jedem 12. Halm. Die Zufallszahl kommt aus hash(), damit rnd() in Reihe bleibt
-const halm=(x,z,s,r)=>{const k=cell(x,z);if(k<0)return;const bl=hash(halme.length,5.5)<.15?blOrt.length:-1;if(bl>=0)blOrt.push({x,z});tufts[((k/N|0)/CH|0)*CN+((k%N)/CH|0)].push({t:halme.length,x,z,k,s,r,on:true,bl});halme.push({x,z})};
+const halm=(x,z,s,r)=>{const k=cell(x,z);if(k<0)return;const nest=noise(x*.055+11,z*.055-7),bl=hash(halme.length,5.5)<(nest>.66?.5*smooth(.66,.74,nest):.012)?blOrt.length:-1; // Blumen wachsen in Nestern, dazwischen nur ganz vereinzelt
+    if(bl>=0)blOrt.push({x,z});tufts[((k/N|0)/CH|0)*CN+((k%N)/CH|0)].push({t:halme.length,x,z,k,s,r,on:true,bl});halme.push({x,z})};
 for(let t=0;t<TN0;t++){let x,z,n=0;do{x=(rnd()*2-1)*(H-2);z=YARD+2+rnd()*(Z1-YARD-4)}while(noise(x*.14,z*.14)<.42&&n++<6);if(cell(x,z)<0)continue;const s=.6+rnd()*1.1,r=rnd()*6;rnd();rnd();halm(x,z,s,r)} // rnd() bleibt in Reihe
 for(let t=TN0;t<TN;t++)halm((hash(t,3.1)*2-1)*(H-1.5),YARD+1.5+hash(t,7.7)*(Z1-YARD-3),.55+hash(t,1.3)*1.15,hash(t,9.2)*6);
 const tuft=new Kacheln(tuftGeo,tuftMat,halme,{weite:20,hoch:3,duenn:true});
 /* Blumen: dünner Stiel und ein Kranz aus Blütenblättern, die Farbe kommt je Blume aus der Instanzfarbe */
-const blumeGeo=(()=>{const v=[-.014,0,0,.014,0,0,0,.37,0],nv=[0,1,0,0,1,0,0,1,0];for(let i=0;i<6;i++){const a=i/6*6.283,b=(i+1)/6*6.283;v.push(0,.4,0,Math.cos(a)*.085,.415,Math.sin(a)*.085,Math.cos(b)*.085,.415,Math.sin(b)*.085);nv.push(0,1,0,0,1,0,0,1,0)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nv,3));return g})();
-const blumeMat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:.9,envMapIntensity:.4});
-blumeMat.onBeforeCompile=s=>{tuftMat.onBeforeCompile(s);s.fragmentShader=s.fragmentShader.replace('diffuseColor.rgb*=.5+vHo*1.5;','diffuseColor.rgb=vHo>.35?diffuseColor.rgb*(.9+vHo*.4):vec3(.14,.3,.07)*(.5+vHo*1.5);')};
+const blumeGeo=(()=>{const v=[],nv=[],T=6.283,tri=(a,b,c,n)=>{v.push(...a,...b,...c);for(let i=0;i<3;i++)nv.push(...n)};
+  // Stiel (leicht gebogen) und zwei Blätter
+  tri([-.012,0,0],[.012,0,0],[.02,.2,0],[0,0,1]);tri([-.012,0,0],[.02,.2,0],[.0,.37,0],[0,0,1]);tri([.0,0,-.012],[.0,0,.012],[.02,.2,.0],[1,0,0]);
+  for(const w of [0,3.1]){const c=Math.cos(w),s=Math.sin(w);tri([0,.03,0],[c*.09-s*.018,.13,s*.09+c*.018],[c*.09+s*.018,.12,s*.09-c*.018],[0,1,0])}
+  // Blüte: fünf Blütenblätter wie ein flacher Kelch, jedes mit Spitze, dazu eine dunkle Mitte
+  for(let i=0;i<5;i++){const a=i/5*T,b=(i+.5)/5*T,c=(i-.5)/5*T,ca=Math.cos(a),sa=Math.sin(a),n=[ca*.6,.75,sa*.6];
+    const base=[ca*.012,.375,sa*.012],tip=[ca*.085,.405,sa*.085],l=[Math.cos(c)*.052,.392,Math.sin(c)*.052],r=[Math.cos(b)*.052,.392,Math.sin(b)*.052];
+    tri(base,l,tip,n);tri(base,tip,r,n)}
+  for(let i=0;i<5;i++){const a=i/5*T,b=(i+1)/5*T;tri([0,.395,0],[Math.cos(a)*.02,.385,Math.sin(a)*.02],[Math.cos(b)*.02,.385,Math.sin(b)*.02],[0,1,0])}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nv,3));return g})();
+const blumeMat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,envMapIntensity:.25});
+blumeMat.onBeforeCompile=s=>{tuftMat.onBeforeCompile(s);s.vertexShader=s.vertexShader.replace('varying float vHo;','varying float vHo;varying float vR;').replace('vHo=position.y;','vHo=position.y;vR=length(position.xz);');
+  s.fragmentShader=s.fragmentShader.replace('varying float vHo;','varying float vHo;varying float vR;').replace('diffuseColor.rgb*=.5+vHo*1.5;','vec3 bl=diffuseColor.rgb*(.62+vHo*.5);diffuseColor.rgb=vHo<.37&&vR<.12?vec3(.09,.2,.045)*(.6+vHo*1.5):(vHo>.38&&vR<.022?vec3(.32,.2,.04):bl);')};
 const blume=new Kacheln(blumeGeo,blumeMat,blOrt.length?blOrt:[{x:0,z:0}],{weite:20,hoch:3,duenn:true});
-const BLUMEN=[0xffffff,0xfff3a0,0xffd23a,0xf08ab0,0xb48cf0,0xff6a5a,0x8fb8ff].map(c=>new THREE.Color(c));
+const BLUMEN=[0xd8d3c4,0xd8c05c,0xc9788f,0x9a88c4,0xb85a46,0x7490c8,0xe0d8b8].map(c=>new THREE.Color(c));
 
 /* Brocken: liegen nur auf lockerem Material und auf Fels */
 /* Klumpenform: verbeulte Kugel mit Kanten */
@@ -152,7 +163,30 @@ const tanne=schnee=>{const p=[],c=[],f=new THREE.Color(),teil=(g,fn)=>{g=g.toNon
   teil(new THREE.CylinderGeometry(.1,.27,6,6,1,true),(x,y,z)=>{f.setHex(y>0?0x3a2418:0x6a3f28);return[x,y+3,z]});
   for(let i=0;i<6;i++){const r=2-i*.29,hh=2.3-i*.14;teil(new THREE.ConeGeometry(r,hh,10,1,true),(x,y,z)=>{const u=y<0,a=(Math.round(Math.atan2(z,x)/.6283)+10)%10,q=u?.62+.6*hash(a,i+3):1;f.setHex(schnee?(u?0xe6eef6:0x587064):u?0x2b6631:0x0f3019);return[x*q,y+2.6+i*1.3-(u?hash(a,i+9)*.55:0),z*q]})}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g};
-const tanneGeo=tanne(false),tanneGeoS=tanne(true);
+/* Tanne aus der Nähe: Stamm mit Rinde und zwölf Etagen aus einzelnen hängenden Zweigen, jeder Zweig mit Seitenflügeln.
+   Die einfache Tanne oben dient für die Ferne. Kacheln tauscht pro Kachel nach Abstand (.fern) */
+const tanneNah=schnee=>{const p=[],c=[],nm=[],col=new THREE.Color(),T=6.283185;
+  const tri=(a,b,d,ca,cb,cc,na,nb,nd)=>{p.push(...a,...b,...d);for(const q of [ca,cb,cc])c.push(q.r,q.g,q.b);nm.push(...na,...nb,...nd)};
+  const mk=(h)=>new THREE.Color(h);
+  // Stamm, leicht verjüngt, mit Wurzelanlauf
+  const ring=[[0,.36],[.5,.24],[2.8,.15],[6.8,.085],[10.6,.03]],S=7,bark=[mk(0x2e1b11),mk(0x4a2e1c)];
+  for(let i=0;i<ring.length-1;i++)for(let k=0;k<S;k++){const a=k/S*T,b=(k+1)/S*T,[y0,r0]=ring[i],[y1,r1]=ring[i+1],ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),c0=bark[(k+i)&1],c1=bark[(k+i+1)&1];
+    const A=[ca*r0,y0,sa*r0],B=[cb*r0,y0,sb*r0],C=[ca*r1,y1,sa*r1],D=[cb*r1,y1,sb*r1],na=[ca,0,sa],nb=[cb,0,sb];tri(A,B,C,c0,c0,c1,na,nb,na);tri(B,D,C,c0,c1,c1,nb,nb,na)}
+  // Zweig: Wirbelsäule base-mid-tip, Flügel an zwei Stellen. 4 Dreiecke
+  const zweig=(th,r0,y,L,droop,w,cd,ch,seed)=>{const ct=Math.cos(th),st=Math.sin(th),tx=-st,tz=ct,P=(r,yy,s)=>[ct*r+tx*s,yy,st*r+tz*s],n=[ct*.5,.88,st*.5],lift=.05+.1*hash(seed,3.3),
+      s0=P(r0,y,0),l1=P(r0+L*.32,y-droop*.18,-w*.55),r1=P(r0+L*.32,y-droop*.18,w*.55),l2=P(r0+L*.68,y-droop*.55+lift,-w),r2=P(r0+L*.68,y-droop*.55+lift,w),tip=P(r0+L,y-droop,0);
+    const dark=cd,mid=cd.clone().lerp(ch,.5),lite=ch.clone().multiplyScalar(.85+.3*hash(seed,6.1));
+    tri(s0,l1,r1,dark,dark,dark,n,n,n);tri(l1,l2,r1,dark,mid,dark,n,n,n);tri(r1,l2,r2,dark,mid,mid,n,n,n);tri(l2,tip,r2,mid,lite,mid,n,n,n)};
+  const TI=12;let sd=1;
+  for(let t=0;t<TI;t++){const u=t/(TI-1),y=2.0+u*7.4,R=Math.max(.55,2.25*Math.pow(1-u,.85)+.3),n=Math.round(13-u*6),droop=.5+.32*(1-u);
+    for(let ring2=0;ring2<2;ring2++){const m=ring2?Math.max(5,n-2):n,L=R*(ring2?.64:1),yy=y+(ring2?.28:0),off=ring2?.5:0;
+      for(let i=0;i<m;i++,sd++){const th=(i+off+(hash(sd,1.7)-.5)*.4)/m*T+t*.7,Ln=L*(.82+.3*hash(sd,2.2)),w=Ln*(.2+.1*hash(sd,3.9));
+        let cd,ch;if(schnee){cd=mk(0x3d5a4a).lerp(mk(0xdfe8ee),.15+.4*u+.2*ring2);ch=mk(0x8fa89c).lerp(mk(0xf2f6fa),.55+.3*hash(sd,4.4))}else{cd=mk(0x0b2412).lerp(mk(0x143a1c),hash(sd,4.4));ch=mk(0x1f5a2a).lerp(mk(0x3f8a3e),.25+.55*hash(sd,5.5)*(.4+.6*(ring2||0.5)))}
+        zweig(th,.14,yy-(ring2?0:0),Ln,droop*Ln/R*(.8+.4*hash(sd,7.7)),w,cd,ch,sd)}}}
+  // Spitze
+  {const top=[0,10.9,0],cc=schnee?mk(0xe8f0f4):mk(0x2d6e33),cd=schnee?mk(0x6f8f82):mk(0x113a1a);for(let k=0;k<5;k++){const a=k/5*T,b=(k+1)/5*T,A=[Math.cos(a)*.32,9.5,Math.sin(a)*.32],B=[Math.cos(b)*.32,9.5,Math.sin(b)*.32],n=[Math.cos((a+b)/2)*.5,.85,Math.sin((a+b)/2)*.5];tri(A,B,top,cd,cd,cc,n,n,n)}}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nm,3));return g};
+const tanneFern=tanne(false),tanneFernS=tanne(true),tanneGeo=tanneNah(false),tanneGeoS=tanneNah(true);tanneGeo.fern=tanneFern;tanneGeoS.fern=tanneFernS;
 const tanneMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});
 /* Baeume zwischen Kamera und Maschine werden gepunktet durchsichtig. Wert: wie weit weg die Maschine ist, 0 = aus */
 const LUECKE={value:0};

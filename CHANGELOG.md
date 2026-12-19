@@ -2,6 +2,9 @@
 
 ## 0.7 (in Arbeit)
 
+- Neue Tannen: aus der Nähe mit gut 900 Dreiecken, Stamm mit Rinde und zwölf Etagen hängender Zweige. Weiter weg wechseln sie auf die einfache Form, das hält die Bildrate
+- Blumen sind echte kleine Blüten mit Stiel, Blättern und dunkler Mitte, in gedämpften Farben und in Nestern statt überall verstreut
+- Gras ist dichter und sieht etwas weiter
 - Schotter ist dunkler und grauer. Straßenlinien gibt es nicht mehr von allein, sie kommen später mit einer eigenen Maschine
 - Weiche Übergänge auch zwischen Gras, Erde und Feldweg statt eckiger Kanten
 - Wiese mit Abwechslung: frische, dunkle und trockene Flecken, dazu bunte Blumen
