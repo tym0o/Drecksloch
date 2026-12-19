@@ -105,6 +105,8 @@ Ab dem Sumpftal gibt es einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü we
 
 Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und schiebt den Schnee beim Vorwärtsfahren nach rechts weg. Für die Lawine nimm Raupe und Bagger. Auf Eis rutscht alles.
 
+Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
+
 ## Holz
 
 1. Mit dem Holzfäller nah an einen Baum fahren und draufklicken. Er sägt ihn ab und macht zwei bis drei Stämme draus.
