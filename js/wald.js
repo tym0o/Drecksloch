@@ -16,9 +16,9 @@ function dressWald(){if(waldK)waldK.weg();waldK=null;wald.length=0;const tief=ma
     else{x=(hash(i,51+map)*2-1)*(H-5);z=-14+hash(i,62+map)*(Z1+8);s=.45+hash(i,73)*.45}
     const k=cell(x,z),t={x,z,k,y:k<0?0:hAt(x,z)-.15,s,r:hash(i,84)*6,w:0,dw:0,t:5,st:0,dick:tief,zug:0};wald.push(t);
     if(tief){t.stumpf=weg.has(i);if(t.stumpf||k<0||h[k]<h0[k]-.5||bachD(x,z)<6.5||fern(PORTAL,x,z)<12||fern(ZONE,x,z)<8||noise(x*.09+12,z*.09)>.74)t.st=2}
-    else if(map>1||k<0||wild[k]<.45||bio[k]===1||z>Z1-6||Math.abs(x)<16&&hash(i,95)<.6||fern(PORTAL,x,z)<13||map&&fern(ZONE,x,z)<9||!map&&Math.abs(z-8)<5&&x>-24&&x<32||V.some(v=>Math.hypot(v.x-x,v.z-z)<6))t.st=2}
+    else if(map>1||k<0||wild[k]<.45||h[k]<wl[k]+.35||bio[k]===1||z>Z1-6||Math.abs(x)<16&&hash(i,95)<.6||fern(PORTAL,x,z)<13||map&&fern(ZONE,x,z)<9||!map&&Math.abs(z-8)<5&&x>-24&&x<32||V.some(v=>Math.hypot(v.x-x,v.z-z)<6))t.st=2}
   if(map>1&&!tief){wald.length=0;return stuempfe()}
-  waldK=new Kacheln(tanneGeo,tanneMat,wald,{weite:24,schatten:true,hoch:12});wald.forEach((t,i)=>{stell(i);waldK.farbe(i,tmp.setScalar((tief?.6:.8)+hash(i,77)*.4))});stuempfe()}
+  waldK=new BaumK([BAUM_ART],wald,{weite:16,schatten:true,hoch:12});wald.forEach((t,i)=>{stell(i);waldK.farbe(i,tmp.setScalar((tief?.8:.88)+hash(i,77)*.3))});stuempfe()}
 function faell(i,dx,dz2){const t=wald[i],l=Math.hypot(dx,dz2)||1;t.st=1;t.dx=dx/l;t.dz=dz2/l;t.dw=.5;wurzel(t);if(t.dick){merkWeg(i)}
   for(let n=0;n<6;n++)clump(t.x+Math.random()-.5,t.y+.4,t.z+Math.random()-.5,t.dx*2+Math.random()*2-1,2+Math.random()*2,t.dz*2+Math.random()*2-1,0,.08+Math.random()*.1,0,0,0,true);beep([140,95,60],.06,'sawtooth',.14)}
 const wurzel=t=>{for(const [a,b] of KER){const k=t.k+a+b*N;wild[k]=0;tint[k]=1;wake(k)}};
