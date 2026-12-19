@@ -5,7 +5,7 @@
 const BR_MAX=isTouch?30:60,brB=[],brIM=new THREE.InstancedMesh(brocken(0),mat(0x8d8a85,{roughness:1,flatShading:true,map:null}),BR_MAX),brO=new THREE.Object3D();
 brIM.castShadow=brIM.receiveShadow=true;brIM.frustumCulled=false;scene.add(brIM);
 for(let i=0;i<BR_MAX;i++){brO.scale.setScalar(0);brO.updateMatrix();brIM.setMatrixAt(i,brO.matrix);brB.push({on:false,x:0,y:0,z:0,vx:0,vy:0,vz:0,v:0,s:1,r:0,r2:0,alt:0,nr:0})}
-let brN=0,brAcc=0,brNext=.5,brMap=-1,brW=null,brSicher=false,brText0='';
+let brN=0,brAcc=0,brNext=.5,brMap=-1,brW=null,brSicher=false,brText0="",brStart=false;
 const BR={vol:0,mx:[1,0,0],aus:0,t:0},BR_TOP=3.4,BR_KAP=8,BR_RATE=.5;
 /* Modell: roter Brecher auf zwei Achsen, ausgeklappte Stuetzen, Trichter hinten, Foerderband nach vorn */
 const brG=new THREE.Group();
@@ -73,7 +73,8 @@ $('bBr').onclick=e=>{e.target.blur();if(!playing||paused)return;if(NET.gast)retu
   let lo=1e9,hi=-1e9,ok=cell(x,z)>=0;for(const a of [-3,0,3,6])for(const b of [-1.5,0,1.5]){const px=x+fx*a-fz*b,pz=z+fz*a+fx*b;if(cell(px,pz)<0){ok=false;break}const y=hAt(px,pz);lo=Math.min(lo,y);hi=Math.max(hi,y);if(y<wlAt(px,pz)+.2)ok=false}
   if(!ok||hi-lo>.7)return toast('Hier ist es zu schief oder zu nass');if(S.cash<kost)return toast('Umzug kostet '+eur(kost));
   S.cash-=kost;W.brPos=[+x.toFixed(2),+z.toFixed(2),+yaw.toFixed(3)];BR.vol=0;changed=true;beep([520,700]);toast(kost?'Brecher steht, '+eur(kost):'Brecher steht');hud(true);brText();save()};
-function brecher(dt){if(brMap!==map||brW!==W){brMap=map;brW=W;for(const b of brB)b.on=false;brAcc=0;BR.vol=0;BR.mx=[1,0,0];BR.aus=0;if(W.brPos===undefined)W.brPos=null;brIM.instanceMatrix.needsUpdate=true}
+function brecher(dt){if(brMap!==map||brW!==W){brMap=map;brW=W;for(const b of brB)b.on=false;brAcc=0;BR.vol=0;BR.mx=[1,0,0];BR.aus=0;brStart=false;if(W.brPos===undefined)W.brPos=null;brIM.instanceMatrix.needsUpdate=true}
+  if(playing&&!brStart&&!NET.gast){brStart=true;for(let i=0;i<8;i++){const a=i*2.4,r=1+i*.45;brocken0(-26+Math.cos(a)*r,hAt(-26,-24)+6+i*1.2,-24+Math.sin(a)*r,.4+Math.random()*.8,0,0)}} // ein paar Brocken zum Ausprobieren auf dem Bauhof
   if(!W.brPos)brG.visible=false;brText();if(paused&&!NET.an)return;brockenRechnen(dt);brockenNehmen(dt);brechen(dt)}
 /* Schottersilo: in Karriere und Knallhart sind je Welt die ersten 30 m³ gratis, danach 8 € pro m³. Wer pleite ist, bekommt Schotter mit einem Viertel Tempo */
 function siloMenge(dt,q){if(frei()||q<=0)return q;const fr=Math.max(0,30-(W.siloAb||0)),kost=Math.max(0,q-fr)*8;
