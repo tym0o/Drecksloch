@@ -21,6 +21,7 @@
 - Die Raupe hält auf einer Trasse von allein die Sollhöhe. „Gefälle glätten“ macht aus buckligen Pflöcken eine gleichmäßige Steigung
 - Teermaschine PECHVOGEL: fährt die Trasse von allein ab und legt die Teerdecke, 5 € pro Meter. Sie wartet, wenn es vor ihr zu locker, zu schief oder nicht frei ist
 - Felsen auf allen Welten, dazu Dynamit (Taste 9, 20 €): Der Fels zerfliegt in Steine für den Brecher, es bleibt ein Krater, Bäume fallen, Maschinen fliegen zur Seite
+- Neue Sounds, alle im Browser berechnet: Dieselmotoren, die unter Last hochziehen, Anlasser, Crossbike mit Gängen, Hydraulik mit Zischen, klappernde Ketten, Rückfahrpiepser, Schaben und Poltern der Erde, Steine, Brecher und eine Sprengung mit Echo. Dazu Wind je Welt, Vögel am Tag, Grillen in der Nacht und Grummeln am Vulkan. In der Kabine klingt alles dumpfer
 - Anzeige aufgeräumt: Alle Knöpfe hinter den drei Punkten stehen in Gruppen. Den Schnellwechsel zwischen den Maschinen gibt es nur noch in der Sandbox und im Mehrspieler, sonst mit Tab in die Maschine daneben, zu Fuß oder im Pausenmenü
 - Neu: Dateien js/brecher.js, js/details.js, js/sprengen.js und js/teerer.js, Mehrspieler-Format NV 7
 - Straßen sehen besser aus: Teer, Schotter und Feldweg sind jetzt scharf abgegrenzt, mit Körnung und Steinen. Die Mittellinie ohne Treppen kommt mit der Trasse

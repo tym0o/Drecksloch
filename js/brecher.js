@@ -51,7 +51,7 @@ const brG=new THREE.Group(),brWalz=[],brBand=new THREE.InstancedMesh(new THREE.B
 /* ---- Was gerade wo mitfährt ---- */
 const stTrag=n=>n===0?bk:n===6?rlSch:bed;
 function stSitz(s,n){let i=0;for(const q of steine){if(q===s)break;if(q.st===DRAUF&&q.von===s.von)i++}return n===0?stL.set(.62+(i>>1)*.1,.42-(i>>1)*.5,i?(i%2?.45:-.45):0):n===6?stL.set(.75,-.1+(i/3|0)*.55,[0,.95,-.95][i%3]):stL.set(4.2-(i>>1)%4*1.15,.15+s.r/V[3].g+(i/8|0)*.8,i%2?.72:-.72)}
-function auf(s,n){const t=stTrag(n);s.st=DRAUF;s.von=n;t.updateWorldMatrix(true,false);s.l.set(s.x,s.y,s.z);t.worldToLocal(s.l);t.getWorldQuaternion(stQ);s.lq.copy(stQ.invert()).multiply(s.q);if(n===cur&&playing){beep([210,150],.06,'triangle');shake=Math.max(shake,.3)}changed=true}
+function auf(s,n){const t=stTrag(n);s.st=DRAUF;s.von=n;t.updateWorldMatrix(true,false);s.l.set(s.x,s.y,s.z);t.worldToLocal(s.l);t.getWorldQuaternion(stQ);s.lq.copy(stQ.invert()).multiply(s.q);if(n===cur&&playing){klack(clamp(.3+s.v*.4,0,1),s.x,s.z,true);shake=Math.max(shake,.3)}changed=true}
 function ab(s,a,b,c){s.st=FREI;s.a=a;s.b=b;s.c=c;s.ruh=0;s.gA=-99;s.zu=time+.8;changed=true}
 const stPlatz=(o,s,max)=>{const l=steinLast(o);return !l&&o.load<max*.45||l+o.load+s.v<=max*1.1};
 /* Passt der Stein gerade in die Öffnung? Zählt nur, wo Löffel und Schaufel wirklich sind. So geht es mit Maus, Hebeln, Controller und für Mitspieler gleich */
@@ -69,7 +69,7 @@ function rollen(s,dt){const n=Math.hypot(s.a,s.b,s.c)>6?3:1;dt/=n;for(let i=0;i<
     s.x+=s.a*dt;s.y+=s.b*dt;s.z+=s.c*dt;if(!inMap(s.x,s.z,-2)){s.x=clamp(s.x,-H+2,H-2);s.z=clamp(s.z,Z0+2,Z1-2);s.a*=-.3;s.c*=-.3}
     const e=.35,gy=rhAt(s.x,s.z),gx=(rhAt(s.x+e,s.z)-rhAt(s.x-e,s.z))/(2*e),gz=(rhAt(s.x,s.z+e)-rhAt(s.x,s.z-e))/(2*e),l=1/Math.sqrt(1+gx*gx+gz*gz),nx=-gx*l,nz=-gz*l,ab0=(s.y-gy)*l-s.r*.82;
     if(ab0<0){s.x-=nx*ab0;s.y-=l*ab0;s.z-=nz*ab0;const vn=s.a*nx+s.b*l+s.c*nz;if(vn<0){const re=(vn<-2?1.22:1)*vn;s.a-=re*nx;s.b-=re*l;s.c-=re*nz;
-        if(vn<-2.5){const w=Math.min(1,-vn*s.v*.12);if(Math.hypot(s.x-look.x,s.z-look.z)<28){crunch=Math.max(crunch,.2+w*.3);shake=Math.max(shake,w*.6)}puff(s.x,gy+.2,s.z,.8+w);const k=cell(s.x,s.z);if(k>=0&&!fix[k]&&loose[k]>.06&&w>.2)delle(k,Math.min(.05,loose[k]*.3))}}
+        if(vn<-1.4)klack(clamp(-vn*.09+s.v*.25,.05,1),s.x,s.z);if(vn<-2.5){const w=Math.min(1,-vn*s.v*.12);if(Math.hypot(s.x-look.x,s.z-look.z)<28){shake=Math.max(shake,w*.6)}puff(s.x,gy+.2,s.z,.8+w);const k=cell(s.x,s.z);if(k>=0&&!fix[k]&&loose[k]>.06&&w>.2)delle(k,Math.min(.05,loose[k]*.3))}}
       const so=softK(cell(s.x,s.z)),sp=Math.hypot(s.a,s.b,s.c),br=(4.4+so*14)*dt;if(sp>br){const f=1-br/sp;s.a*=f;s.b*=f;s.c*=f}else s.a=s.b=s.c=0; // kantig: rollt erst ab etwa 20 Grad
       stW3.set(s.c,0,-s.a);const w=stW3.length();if(w>.01)s.q.premultiply(stQ.setFromAxisAngle(stW3.divideScalar(w),w/s.r*dt));
       if(sp<.16){if((s.ruh+=dt)>.35){s.a=s.b=s.c=0;s.gA=gy}}else s.ruh=0}

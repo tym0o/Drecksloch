@@ -26,8 +26,6 @@ function dynamit(){if(!playing||paused)return;if(NET.gast)return toast('Sprengen
   let x=o.x+fx*6,z=o.z+fz*6,y;if(best){const d=Math.hypot(o.x-best.x,o.z-best.z)||1;x=best.x+(o.x-best.x)/d*best.r*.85;z=best.z+(o.z-best.z)/d*best.r*.85;y=Math.max(hAt(x,z),best.y)+best.r*.15}else y=hAt(x,z);
   const k=cell(x,z);if(k<0||!best&&(fix[k]||road[k]))return toast('Hier lieber nicht');if(!frei()){S.cash-=FE_PREIS;hud(true)}
   const g=feStab.clone();g.position.set(x,y,z);g.rotation.y=o.yaw;scene.add(g);ladungen.push({o:g,f:best,x,y,z,t:FE_ZEIT,p:0});changed=true;toast(best?'Dynamit dran. Weg da!':'Dynamit liegt. Weg da!',2.4)}
-function knall(d){if(!AC||AC.state!=='running'||!snd)return;const n=AC.sampleRate*1.6|0,b=AC.createBuffer(1,n,AC.sampleRate),q=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l+=((Math.random()*2-1)-l)*.16;q[i]=l*Math.exp(-i/n*6)*2.4}
-  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=1.6*clamp(1.3-d/90,.12,1);s.connect(f);f.connect(g);g.connect(master);s.start()}
 let knallT=0;
 /* Was jeder sieht und hört, auch Gäste */
 function knallBild(x,y,z,gross){const d=Math.hypot(x-V[cur].x,z-V[cur].z);knall(d);shake=Math.max(shake,clamp(2.2-d/22,0,1.8));feGlut.position.set(x,y+1,z);knallT=1;feGlut.userData.g=gross*5;

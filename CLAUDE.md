@@ -21,7 +21,7 @@
 | `js/lader.js` | 3D-Modell vom Radlader (`rl`) |
 | `js/buendel.js` | `buendeln()` fasst feste Maschinenteile zu wenigen Meshes zusammen |
 | `js/objekte.js` | Fundstücke und Tore |
-| `js/ton.js` | Motor, Geräusche, Pieptöne |
+| `js/ton.js` | Ton ohne Dateien: Dauertöne in `mix()`, einmalige über `rausch()` und `klang()`, Orte über `nah(x,z)` |
 | `js/steuerung.js` | Maus, Tastatur, Touch, Maschinenwechsel |
 | `js/details.js` | Feinheiten an den Serienmaschinen: `teil()`, `strebe()`, Schläuche, Lampen (`v.lv`, `v.lh`, `lichtSchein()`), Schriftzüge |
 | `js/modelle.js` | Kaufbare Fahrzeuge: Werte (`MODELLE`), Aufbauten (`BAU`), `nimm()` stellt eins auf einen Platz |
