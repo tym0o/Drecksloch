@@ -2,7 +2,7 @@
    Auf jeder Karte stehen ein paar Felsen, die keine Maschine bewegt. Dynamit (Taste 9) macht daraus Steine aus brecher.js, dazu einen Krater.
    Die Plätze sind ausgerechnet, gespeichert werden nur die Nummern der gesprengten Felsen in W.felsweg. Im Mehrspieler zündet der Gastgeber */
 const FE_MAX=9,FE_PREIS=20,FE_ZEIT=4,felsen=[],ladungen=[];let feW=null;
-const feIM=new THREE.InstancedMesh(brocken(2),mat(0xffffff,{roughness:.95,flatShading:true,map:null}),FE_MAX),feF=new THREE.Color(),feO=new THREE.Object3D();
+const feIM=new THREE.InstancedMesh(gestein(isTouch?3:4,3),mat(0xffffff,{roughness:.95,map:null}),FE_MAX),feF=new THREE.Color(),feO=new THREE.Object3D();
 feIM.castShadow=feIM.receiveShadow=true;feIM.frustumCulled=false;feIM.setColorAt(0,feF);scene.add(feIM);
 const feFern=(p,x,z)=>Math.max(Math.abs(x-p.x),Math.abs(z-p.z));
 const feWeg=()=>Array.isArray(W.felsweg)?W.felsweg:W.felsweg=[];

@@ -2,6 +2,10 @@
 
 ## 0.7 (in Arbeit)
 
+- Schotter ist dunkler und grauer. Straßenlinien gibt es nicht mehr von allein, sie kommen später mit einer eigenen Maschine
+- Weiche Übergänge auch zwischen Gras, Erde und Feldweg statt eckiger Kanten
+- Wiese mit Abwechslung: frische, dunkle und trockene Flecken, dazu bunte Blumen
+- Felsen und Steine haben viel mehr Dreiecke und glatte Flächen, dazu Kanten wie echter Fels
 - Straße als echte Schicht: Teer liegt 12 cm hoch mit klarer Kante, Schotter als flache Rampe. Kanten sind rund statt zackig, der Teer ist dunkler
 - Neben dem Teer entsteht eine Böschung, damit alle Maschinen hinaufkommen (vorher stand dort eine senkrechte Wand)
 - Die Walze teert nicht mehr, sie walzt nur fest. Teeren macht die Teermaschine

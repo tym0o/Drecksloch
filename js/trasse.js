@@ -61,7 +61,8 @@ function trKorridor(v,o){const s=trKurve(v.t),a=[],d=[],ix=[];let z=0,vor=-9;for
 /* Gleichmäßiges Gefälle vom ersten zum letzten Pflock */
 function trasseGlatt(){if(!playing||paused)return;const n=trNah(25);if(!n)return toast('Keine Trasse in der Nähe');const p=n[0].p;if(p.length<3)return toast('Dafür braucht es drei Pflöcke');const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const a=p[0][2],e=p[p.length-1][2],g=L[L.length-1]||1;p.forEach((q,i)=>q[2]=+lerp(a,e,L[i]/g).toFixed(2));trDirty(n[0]);changed=true;trSync();toast('Gleichmäßig '+(Math.abs(e-a)/g*100).toFixed(1).replace('.',',')+' % Gefälle')}
 /* Linien als dünne Bänder 2 cm über der Fahrbahn, nur wo das Stück zu 90 % geteert ist */
-function trLinien(v){const s=trKurve(v.t),k=v.teer.map(a=>a?1:0).join('');if(k===v.linKey)return;v.linKey=k;const pos=[],ix=[];
+function trLinien(v){return; // Linien kommen nicht mehr von allein, dafür gibt es später eine eigene Maschine
+  const s=trKurve(v.t),k=v.teer.map(a=>a?1:0).join('');if(k===v.linKey)return;v.linKey=k;const pos=[],ix=[];
   const quad=(a,b,o,w)=>{const n=pos.length/3;for(const p of [a,b])for(const sg of [-1,1]){const nx=-p.tz,nz=p.tx,x=p.x+nx*(o+sg*w/2),z=p.z+nz*(o+sg*w/2);pos.push(x,rhAt(x,z)+.03,z)}ix.push(n,n+1,n+2,n+1,n+3,n+2)};
   for(let i=0;i<s.length-1;i++){if(!v.teer[i]||!v.teer[i+1])continue;quad(s[i],s[i+1],-2.15,.1);quad(s[i],s[i+1],2.15,.1);if(!(i&1))quad(s[i],s[i+1],0,.12)}
   const g=v.lin.geometry;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));g.setIndex(ix);g.computeBoundingSphere()}
