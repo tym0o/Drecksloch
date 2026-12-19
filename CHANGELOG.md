@@ -2,6 +2,7 @@
 
 ## 0.7 (in Arbeit)
 
+- Neuer Motorsound: Diesel, Raupe/Walze und Bike klingen nach echten Zündschlägen, tiefer und leiser als vorher. Das Kettenklappern ist weg
 - Neuer Name: Aus Dreckspatz wird Drecksloch. Spielstände bleiben, die Maschinen-Marke heißt weiter Dreckspatz
 - Wasser fließt: Bäche, Fluss und Sumpf laufen ab, wenn du einen Graben zu einer tieferen Stelle gräbst, füllen Gruben und stauen sich an Dämmen. Wie tief das Wasser steht, wird gespeichert
 - Schwimmpumpe (Taste 8): legt Wasser hinter einem Damm trocken, 300 € Pfand. Ein trockenes Bachbett wird fest und trägt auch den Kipper
