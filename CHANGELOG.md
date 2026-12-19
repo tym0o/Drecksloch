@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5 (19.12.2026)
+
+- Federung: Maschinen wippen, neigen sich in Kurven, nicken beim Bremsen und schaukeln beim Graben. Beim Kipper federt jedes Rad einzeln, vorne lenken sie
+- Boden ist richtig uneben. Ketten und Räder ziehen Spurrillen auch in feste Wiese. Raupe, Walze und Teer machen ihn glatt
+- Neue Optik: rostrote Erde, dichtes Gras im Wind, blauer Himmel, Tannenwald rundherum
+- Tannen auf der Wiese und im Sumpftal, schwere Maschinen fahren sie um. Das Bike lieber nicht
+- Kabinensicht mit C
+- Mehr Details an den Maschinen: Spiegel, Schläuche, Geländer, Reifenprofil, Lampen, dunkle Kanten. Beim Fahren werden sie dreckig, Wasser wäscht sie ab
+- Auspuffqualm, Ladung hüpft bei Schlaglöchern, Laster federt beim Beladen
+
 ## 0.4 (19.12.2026)
 
 - Händler: 19 neue Fahrzeuge zum Kaufen, vom Kuhbota Kälbchen bis zum Skandalia V8 Skandal. Jedes hat ein eigenes Modell und eigene Werte

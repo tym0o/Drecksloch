@@ -8,6 +8,7 @@
 | W A S D | Fahren |
 | Rechte Maustaste ziehen, Q / E | Kamera drehen |
 | Mausrad | Zoomen |
+| C | Kabinensicht an oder aus, am Handy „Kabine“ |
 | F | Seilwinde an oder ab |
 | R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €) |
 | M | Ton an oder aus |
@@ -55,6 +56,10 @@ Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle fünf Masc
 | Vulkan | Zwei Lavaflüsse und eine Felswand |
 
 Ab dem Sumpftal gibt es einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
+
+## Boden und Bäume
+
+Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, der Walze oder Teer. Tannen fahren alle Maschinen außer dem Bike um, das gibt 15 €.
 
 ## Festgefahren
 

@@ -11,7 +11,7 @@ function clump(x,y,z,a,b,c,vol,s,g=0,m=0,q=0){for(let n=0;n<CL;n++){cn=(cn+1)%CL
   Object.assign(p,{on:true,st:FLUG,x,y,z,a,b,c,v:vol,s,r:r()*6,r2:r()*6,g,m,q,age:0,gr:0,hit:false,ph:0,k:-1,t:0,sx:.85+r()*.4,sy:.7+r()*.3,sz:.85+r()*.4});
   clumps.setColorAt(cn,mixCol(tmp,g,m,q).multiplyScalar(.75+r()*.45));clumps.instanceColor.needsUpdate=true;return}if(vol)pour(x,z,vol,g,m,q)}
 const lift=p=>{if(p.ph){pile[p.k]=Math.max(0,pile[p.k]-p.ph);p.ph=0}};
-const bedCh=(x,z)=>{const k=cell(x,z);return hAt(x,z)+(k<0?0:Math.min(.9,pile[k]))};
+const bedCh=(x,z)=>{const k=cell(x,z);return rhAt(x,z)+(k<0?0:Math.min(.9,pile[k]))};
 function melt(p){lift(p);if(p.v)pour(p.x,p.z,p.v,p.g,p.m,p.q);p.v=0;p.st=WEG;p.t=.35}
 function flushClods(){for(const p of cp)if(p.on){if(p.v)pour(p.x,p.z,p.v,p.g,p.m,p.q);p.v=0;p.st=WEG;p.t=0}pile.fill(0)}
 const fillUp=(o,v,g,m,s)=>{o.load+=v;const a=Math.min(1,v/o.load);o.mx[0]=lerp(o.mx[0],g,a);o.mx[1]=lerp(o.mx[1],m,a);o.mx[2]=lerp(o.mx[2],s,a)};
@@ -43,7 +43,7 @@ function particles(dt){const eng=1+Math.max(0,cAct/CL-.35)*14;cAct=0; // viel lo
           if(p.gr>.35||Math.hypot(p.a,p.c)<.5&&gx*gx+gz*gz<1.2){p.gr=0;const k=cell(p.x,p.z);
             if(k<0)melt(p);else{p.st=LIEGT;p.k=k;p.off=Math.min(.9,pile[k]);p.ph=p.v?p.s*.75:0;pile[k]+=p.ph;p.t=p.v?1.5+Math.random()*3:.6+Math.random()*1.5}}}}
       if(p.y<-12)melt(p)}
-    else if(p.st===LIEGT){p.t-=dt*eng;p.off*=1-Math.min(1,dt*.25);const y=hAt(p.x,p.z)+p.off+p.s*.35;
+    else if(p.st===LIEGT){p.t-=dt*eng;p.off*=1-Math.min(1,dt*.25);const y=rhAt(p.x,p.z)+p.off+p.s*.35;
       if(!press(p)){if(p.y-y>.3){lift(p);p.st=FLUG;p.a=p.b=p.c=0;p.age=0}else{p.y=damp(p.y,y,12,dt);if(p.t<=0)melt(p)}}}
     else{p.t-=dt;sc=p.s*clamp(p.t/.35,0,1);p.y-=dt*.25;if(p.t<=0)p.on=false}
     if(p.on){O.position.set(p.x,p.y,p.z);O.rotation.set(p.r,p.r2,p.r*.7);O.scale.set(sc*p.sx,sc*p.sy,sc*p.sz)}else O.scale.setScalar(0);

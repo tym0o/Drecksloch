@@ -128,7 +128,7 @@ const KOLBEN=V.map(v=>scene.children.filter(o=>{let w=o.von;if(!w)return false;w
 const LACK=V.map((v,i)=>{const l=[];v.root.traverse(o=>{if(o.isMesh&&o.material===(i===2?M.bl:M.y))l.push(o)});return l.concat(KOLBEN[i].filter(o=>o.material===M.y))});
 const kpRad=kp.wh.slice(),gebaut={};
 function zeig(i,m){ // nur das Aussehen
-  if(m.id&&!gebaut[m.id]){const l=gebaut[m.id]=[];m.mat=mat(m.lack,{roughness:.4});if(m.trikot)m.stoff=mat(m.trikot);BAU[m.id](p=>{const g=new THREE.Group();p.add(g);l.push(g);return g},m.mat,m);l.forEach(shade)}
+  if(m.id&&!gebaut[m.id]){const l=gebaut[m.id]=[];m.mat=mat(m.lack,{roughness:.4});if(m.trikot)m.stoff=mat(m.trikot);BAU[m.id](p=>{const g=new THREE.Group();p.add(g);l.push(g);return g},m.mat,m);l.forEach(shade);l.forEach(kanten)}
   for(const q of MODELLE[i])if(gebaut[q.id])for(const g of gebaut[q.id])g.visible=q===m;
   for(const o of SERIENTEILE[i])o.visible=!m.id;const c=i===2?m.stoff||M.bl:m.mat||M.y;for(const o of LACK[i])o.material=c;
   V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;
