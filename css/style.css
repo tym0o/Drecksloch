@@ -11,6 +11,9 @@ h1,h2,.num{font-family:"Saira Extra Condensed",Impact,sans-serif;font-weight:900
 #top{top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
 #cash{background:var(--mach);border-radius:8px;padding:8px 14px;font-size:30px;height:44px;display:flex;align-items:center}
 #goal{background:var(--paper);border-radius:8px;padding:0 14px;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;line-height:1.2;flex:0 1 auto}
+#ziel{background:var(--ink);color:#fff;border-radius:8px;padding:0 14px;min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;line-height:1.2}
+#cars button.da{box-shadow:inset 0 -5px 0 #49b13a}#cars button.fest{box-shadow:inset 0 -5px 0 var(--hot)}
+.welten{display:flex;gap:6px;flex-wrap:wrap}#welten0{margin-top:10px}
 #menuBtns{margin-left:auto;display:flex;gap:8px}
 #bottom{left:12px;right:12px;bottom:12px;display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
 #cars{display:flex;gap:4px;background:var(--paper);border-radius:10px;padding:4px}
@@ -46,7 +49,7 @@ body:not(.play) .hud{visibility:hidden}
 #act{right:18px;bottom:160px;display:none}
 #act button{width:96px;height:96px;border-radius:50%;background:var(--mach);touch-action:none}
 .touch #joy,.touch #act{display:block}
-@media(max-width:640px){#goal{order:3;flex-basis:100%}#gauge{width:100%;padding:8px 12px}#bottom{gap:8px}#cars{flex:1}#cars button{padding:0 4px;flex:1 1 auto;font-size:14px}#menuBtns button{padding:0 10px;font-size:14px}#lap{top:124px}.touch #joy{bottom:170px}}
+@media(max-width:640px){#goal{order:3;flex-basis:100%}#ziel{order:4;min-height:34px;font-size:14px}#gauge{width:100%;padding:8px 12px}#bottom{gap:8px}#cars{flex:1}#cars button{padding:0 4px;flex:1 1 auto;font-size:14px}#menuBtns button{padding:0 10px;font-size:14px}#lap{top:124px}.touch #joy{bottom:170px}}
 #top{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
 #bottom{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
 /* Handy quer: alles klein, Joystick in die Ecke */
@@ -58,4 +61,4 @@ body:not(.play) .hud{visibility:hidden}
 .touch #gauge{width:128px;min-width:0;padding:5px 9px;font-size:11px}.touch #gauge b{font-size:11px}.touch #bar{height:6px;margin:3px 0}.touch #hint{display:none}
 .touch #cars{padding:3px;gap:2px}.touch #ctx{position:absolute;right:84px;bottom:48px}
 .touch #act{right:max(12px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 50px)}.touch #act button{width:66px;height:66px;padding:0;font-size:12px}
-#start{padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}#start h1{font-size:52px;margin-bottom:8px}#start p{font-size:13px;margin-bottom:8px}#start dl{font-size:12px;margin-bottom:8px}#start .go{font-size:17px;min-height:44px}#bWiese{min-height:44px!important}}
+#start{padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}#start h1{font-size:52px;margin-bottom:8px}#start p{font-size:13px;margin-bottom:8px}#start dl{font-size:12px;margin-bottom:8px}#start .go{font-size:17px;min-height:44px}.touch #ziel{font-size:12px;padding:0 9px;min-height:34px}}

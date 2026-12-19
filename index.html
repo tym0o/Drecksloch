@@ -15,13 +15,14 @@
 <div class="hud" id="top">
   <div id="cash" class="num">0 €</div>
   <div id="goal"></div>
+  <div id="ziel"></div>
   <div id="menuBtns"><button id="bShop">Werkstatt</button><button id="bSnd" aria-pressed="true">Ton an</button><button id="bMenu">Menü</button></div>
 </div>
 <div class="hud num" id="lap"></div>
 <div class="hud" id="toast" role="status"></div>
 <div class="hud" id="bottom">
   <div id="gauge"><b><span id="gName">Löffel</span><span id="gVal"></span></b><div id="bar"><i></i></div><div id="hint"></div></div>
-  <div id="ctx"><button id="bGate">Tor setzen</button><button id="bNoGate">Tore weg</button></div>
+  <div id="ctx"><button id="bSeil" hidden>Seilwinde</button><button id="bGate">Tor setzen</button><button id="bNoGate">Tore weg</button></div>
   <div id="cars"><button data-v="0">Bagger</button><button data-v="1">Raupe</button><button data-v="2">Bike</button><button data-v="3">Kipper</button><button data-v="4">Walze</button></div>
 </div>
 <div class="hud" id="joy"><i></i></div>
@@ -31,16 +32,19 @@
 <div class="panel" id="menu" hidden><h2>Menü</h2>
   <dl id="keys2"></dl>
   <div class="row"><span>Straße bauen<small>Kipper unterm Silo mit Schotter füllen, rückwärts an den Sumpf fahren und abkippen. Raupe auf festem Boden davor stellen, Leertaste (oder Knopf) halten und losfahren: Sie hält die Höhe und zieht den Schotter eben. Mit der Walze festfahren, dann mit der Walze teeren. Auf der Wiese reicht Walzen, im Sumpf tragen etwa 40 cm Schotter. Oder du baggerst den Schlamm ganz raus und füllst neu auf.</small></span></div>
-  <div class="row"><span>Karte: <b id="mapNow"></b><small>Jede Karte wird extra gespeichert</small></span><button id="bMap"></button></div>
+  <div class="row"><span>Welten<small>Bring alle fünf Maschinen ans Tor, dann geht die nächste auf. Jede wird extra gespeichert</small></span><div id="welten" class="welten"></div></div>
+  <div class="row"><span>Festgefahren?<small>Stell eine andere Maschine auf festen Boden in die Nähe und drück F (oder „Seilwinde“). Das Seil reicht 32 m. Das Bike kann nicht ziehen. Keiner da? R holt den Abschleppdienst, kostet 150 €.</small></span></div>
   <div class="row" id="ctlRow"><span>Baggersteuerung<small id="ctlNow"></small></span><button id="bCtl"></button></div>
   <div class="row"><span>Neues Gelände<small>Nur diese Karte wird zurückgesetzt, Kohle und Upgrades bleiben</small></span><button id="bReset">Platt machen</button></div>
   <button id="menuX" class="go" style="margin-top:14px">Weiterbaggern</button></div>
 
+<div class="panel" id="won" hidden><h2 id="wonT"></h2><p id="wonP"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="bNext"></button><button id="wonX" style="background:#eee4d6">Noch hierbleiben</button></div></div>
+
 <div id="start"><div>
   <h1>Dreckspatz</h1>
-  <p>Grab alles um. Schütte Dämme durch den Sumpf, bau Straßen drauf und flieg mit dem Bike über deine Rampen.</p>
+  <p>Bring alle fünf Maschinen ans Tor am anderen Ende, dann geht die nächste Welt auf. Dazwischen: Erdwall, Sumpf, Treibsand, Lava.</p>
   <dl id="keys"></dl>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="bStart" disabled>Lädt …</button><button id="bWiese" style="min-height:58px" hidden></button></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="bStart" disabled>Lädt …</button></div><div id="welten0" class="welten"></div>
 </div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
@@ -56,6 +60,8 @@
 <script src="js/steuerung.js"></script>
 <script src="js/hud.js"></script>
 <script src="js/simulation.js"></script>
+<script src="js/winde.js"></script>
+<script src="js/ziel.js"></script>
 <script src="js/start.js"></script>
 </body>
 </html>

@@ -8,7 +8,8 @@
 | W A S D | Fahren |
 | Rechte Maustaste ziehen, Q / E | Kamera drehen |
 | Mausrad | Zoomen |
-| R | Maschine befreien, steckende Kipper und Walzen werden abgeschleppt |
+| F | Seilwinde an oder ab |
+| R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €) |
 | M | Ton an oder aus |
 | Esc | Menü |
 
@@ -42,12 +43,28 @@ iPhone ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“, dann üb
 
 Bike: W Gas, S Bremse, in der Luft S für den Backflip. G setzt ein Tor, ab zwei Toren läuft die Rundenzeit.
 
-## Karten
+## Ziel
 
-- **Sumpftal:** Sumpf, Sanddünen, Felshang und ein Abladeplatz, der 30 € pro m³ zahlt.
-- **Wiese:** das erste Gelände, mit fertiger Startrampe fürs Bike.
+Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle fünf Maschinen gleichzeitig auf der Platte davor, ist die nächste Welt frei. Oben siehst du, wie viele schon da sind.
 
-Im Menü wechselst du die Karte. Jede wird extra gespeichert, Kohle und Upgrades gelten für beide.
+| Welt | Was im Weg ist |
+|---|---|
+| Wiese | Ein Erdwall. Durchgraben oder eine Rampe bauen |
+| Sumpftal | Zwei Sümpfe, da braucht es Dämme |
+| Treibsandwüste | Zweimal Treibsand, dazwischen eine Schlucht |
+| Vulkan | Zwei Lavaflüsse und eine Felswand |
+
+Ab dem Sumpftal gibt es einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
+
+## Festgefahren
+
+In Sumpf, Treibsand und Lava sinkst du ein, und Gas geben macht es schlimmer. Steckst du fest, hilft nur Ziehen:
+
+1. Eine andere Maschine auf festen Boden stellen, höchstens 32 m entfernt. Das Bike kann nicht ziehen.
+2. F drücken, am Handy „Seilwinde“. Das geht aus beiden Maschinen.
+3. Warten, bis sie frei ist. Mit dem Seil dran kannst du sie auch weiter abschleppen. F löst es.
+
+Alternative: Schotter drunterkippen oder mit R den Abschleppdienst rufen.
 
 ## Straße durch den Sumpf
 
@@ -64,6 +81,7 @@ Auf der Wiese reicht Walzen, da braucht es keinen Schotter.
 - Laster voll machen: 300 €
 - Abladeplatz beliefern: 30 € pro m³
 - Aufgaben oben links, Sprünge, Flips und Runden
-- 24 vergrabene Fundstücke pro Karte: 150 bis 500 €
+- Welt geschafft: 1.000 € in der ersten, jede weitere 1.000 € mehr
+- 36 vergrabene Fundstücke pro Karte: 150 bis 500 €
 
 In der Werkstatt gibt es dafür einen größeren Löffel, schnellere Hydraulik und mehr Motor, jeweils drei Stufen.
