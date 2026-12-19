@@ -37,6 +37,7 @@
 | `js/wald.js` | Tannen: auf Wiese und Sumpf zum Umfahren, im Tiefen Wald nur für den Holzfäller |
 | `js/holz.js` | Holzfäller-Simulation, Stämme (`LG`), Verladen und Verkaufen |
 | `js/laden.js` | Radlader-Verhalten: Schaufel füllen, kippen, glattziehen |
+| `js/brecher.js` | Felsbrocken, Steinbrecher (`W.brPos`), Schottersilo-Preis |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |

@@ -5,6 +5,7 @@
 - Straßen sehen besser aus: Teer, Schotter und Feldweg sind jetzt scharf abgegrenzt, mit Körnung und Steinen. Die Mittellinie ohne Treppen kommt mit der Trasse
 - Die Walze drückt den Rand neben der Straße zu einer Böschung
 - Auf und neben Teer wächst kein Gras und liegen keine Brocken
+- Felsbrocken: Fester Fels gibt jetzt Brocken statt Schotter. Bagger und Radlader nehmen sie auf, der Steinbrecher (Kleefrau Krümel, 3.500 €, ab dem Sumpftal, hinter den drei Punkten) macht Schotter daraus. Schottersilo: erste 30 m³ je Welt gratis, dann 8 €/m³
 - Neu: Radlader (Taste 7) mit Knicklenkung, fünf Kaufmodelle beim Händler, nimmt Haufen auf und belädt Kipper und Laster
 - Trasse abstecken: Pflöcke setzen, Sollhöhe als Band, Raupe hält die Höhe, Linien auf Teer, Bezahlung ab 80 %. Neu: Datei js/trasse.js, Mehrspieler-Format NV 3
 - Der Kipper streut beim Kippen und Vorwärtsfahren eine gleichmäßige Schicht statt eines Haufens

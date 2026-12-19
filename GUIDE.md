@@ -108,6 +108,9 @@ Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und s
 
 **Radlader (Taste 7):** Knicklenker, 3 m³ Schaufel. Halten senkt die Schaufel, dann vorwärts in einen Haufen fahren füllt sie (fester Boden nur dünn, Fels gar nicht). Loslassen bringt sie in Fahrhöhe. „Auskippen“ (Leertaste) hebt den Arm und kippt, am besten über einen Kipper. Leer, Schaufel unten und rückwärts fahren zieht die Fläche glatt.
 
+
+**Steinbrecher:** Fester Fels gibt Brocken. Bagger und Radlader nehmen sie auf und kippen sie in den Trichter vom Brecher (8 m³, 0,5 m³/s). Hinten kommt Schotter vom Band, auch direkt in einen Kipper darunter. „Brecher kaufen“ und „Brecher herholen“ (150 €) stehen hinter den drei Punkten. Das Schottersilo gibt je Welt 30 m³ gratis, danach 8 € pro m³.
+
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
 
 **Trasse:** Mit „Pflock setzen“ (Taste P, hinter den drei Punkten) steckst du Pflöcke ab. Ab zwei Pflöcken liegt ein Band in Straßenbreite (5 m) auf Sollhöhe: grün = passt, blau = auffüllen, rot = abtragen. Neben einem Pflock ändern „höher“ und „tiefer“ (Punkt und Komma) die Höhe um 25 cm. Die Raupe hält mit „Ebnen“ (Leertaste) auf der Trasse die Sollhöhe samt Gefälle. Ist ein Stück zu 90 % geteert, gibt es Mittel- und Randlinien. Ab 80 % Wert zahlt das Spiel: Schotter 8 €/m, Teer 20 €/m, jedes Stück nur einmal.
