@@ -1,5 +1,8 @@
 /* ---------- Gelaende: Hoehenfeld mit lockerem Material ---------- */
-const N=521,C=.4,H=(N-1)*C/2,CH=16,CN=Math.ceil(N/CH),ROCK=-9,YARD=-25,NN=N*N;
+/* Das Erztal (GROSSW) ist viermal so groß und braucht deshalb ein eigenes Raster. Die Rastergröße steht beim Laden der Seite fest, der Wechsel dahin und zurück lädt neu (weltWechsel in hud.js).
+   dreckspatz-gross im sessionStorage: ein Gast muss das Raster vom Gastgeber nehmen, egal was im eigenen Spielstand steht */
+const GROSSW=7,RASTER=521,GROSS=(()=>{const lies=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};try{const z=sessionStorage.getItem('dreckspatz-gross');if(z!==null){sessionStorage.removeItem('dreckspatz-gross');return z==='1'}const m=lies('dreckspatz-modus')||'karriere',s=lies(m==='karriere'?'dreckspatz-s':'dreckspatz-'+m+'-s');return !!s&&s.map===GROSSW}catch(e){return false}})();
+const N=GROSS?1041:RASTER,C=.4,H=(N-1)*C/2,HMAX=GROSS?78:32,HFEIN=GROSS?400:1000,CH=16,CN=Math.ceil(N/CH),ROCK=-9,YARD=-25,NN=N*N;
 const Z0=-48,Z1=Z0+2*H;       // x geht von -H bis H, z von Z0 (hinterm Bauhof) bis Z1 (hinterm Zieltor)
 const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&z>Z0-m&&z<Z1+m;
 const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN);
@@ -12,9 +15,9 @@ const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
   road=U8(),fix=U8(),mob=U8();
 const wd=F32(),trock=F32(); // Wassertiefe und wie trocken ein Bachbett ist, beides aus wasser.js
 const live=new Uint8Array(CN*CN),dirty=new Uint8Array(CN*CN),netD=new Uint8Array(CN*CN); // Bloecke, die rutschen, neu gemalt oder uebers Netz geschickt werden muessen
-const ZONE={x:-1,z:35},PORTAL={x:0,z:148};
-const WELT=['Wiese','Sumpftal','Treibsandwüste','Vulkan','Schneepass','Tiefer Wald','Steinbruch'],NACH=['auf die Wiese','ins Sumpftal','in die Wüste','zum Vulkan','auf den Schneepass','in den tiefen Wald','in den Steinbruch'];
-const HART=[1,1,1.3,1.6,1,1.1,1.1];     // wie schnell man versinkt
+const ZONE={x:-1,z:35},PORTAL={x:0,z:GROSS?-900:148}; // im Erztal gibt es kein Zieltor
+const WELT=['Wiese','Sumpftal','Treibsandwüste','Vulkan','Schneepass','Tiefer Wald','Steinbruch','Erztal'],KETTE=7,NACH=['auf die Wiese','ins Sumpftal','in die Wüste','zum Vulkan','auf den Schneepass','in den tiefen Wald','in den Steinbruch'];
+const HART=[1,1,1.3,1.6,1,1.1,1.1,1.1];     // wie schnell man versinkt
 
 /* Abstand zur Mitte der weichen Baender, quer ueber die ganze Karte */
 const swampD=(x,z)=>Math.min(Math.abs(z-(-1+4*Math.sin(x*.08)+(noise(x*.1+40,7)-.5)*4)),Math.abs(z-(66+2.5*Math.sin(x*.07+1)))+1.5,Math.abs(z-(112+3*Math.sin(x*.06+2))));
@@ -24,9 +27,9 @@ const flussD=(x,z)=>Math.abs(z-(64+3*Math.sin(x*.06)+(noise(x*.09+55,3)-.5)*2));
 const bachD=(x,z)=>Math.min(Math.abs(z-(50.5+2*Math.sin(x*.06)+(noise(x*.09+20,3)-.5)*2.5)),Math.abs(z-(106+4*Math.sin(x*.05+1))));
 const seeD=(x,z)=>Math.min(Math.hypot((x+22)/1.4,z-24),Math.hypot((x-6)/3.4,z-64),Math.hypot((x+58)/2.2,z-96),Math.hypot((x-62)/2,z-40)); // zugefrorene Seen
 /* Wasserstand beim Start der Welt. Danach fliesst das Wasser, wlAt ist der Stand jetzt (-99: trocken) */
-const wl0At=(x,z)=>map===1?lerp(-4,-1.05,1-smooth(9,15,swampD(x,z))):map===3?lerp(-4,-.6,1-smooth(5.5,9,lavaD(x,z))):map===5?lerp(-4,-.75,1-smooth(4.5,8,bachD(x,z))):map===6?lerp(-4,-.7,1-smooth(4,7,flussD(x,z))):-4;
+const wl0At=(x,z)=>map===GROSSW?wl[clamp(Math.round((z-Z0)/C),0,N-1)*N+clamp(Math.round((x+H)/C),0,N-1)]:map===1?lerp(-4,-1.05,1-smooth(9,15,swampD(x,z))):map===3?lerp(-4,-.6,1-smooth(5.5,9,lavaD(x,z))):map===5?lerp(-4,-.75,1-smooth(4.5,8,bachD(x,z))):map===6?lerp(-4,-.7,1-smooth(4,7,flussD(x,z))):-4;
 const wlAt=(x,z)=>{if(map===3)return wl0At(x,z);const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C),k=j*N+i;return i<0||j<0||i>=N||j>=N||wd[k]<.02?-99:h[k]+wd[k]};
-const PEGEL=[-4,-1.05,-4,-.6,-4,-.75,-.7],pegel=k=>wl[k]>-3.9?PEGEL[map]:-4; // ebener Wasserstand, wl faellt zum Ufer hin ab
+const PEGEL=[-4,-1.05,-4,-.6,-4,-.75,-.7,-1.9],pegel=k=>map===GROSSW?wl[k]:wl[k]>-3.9?PEGEL[map]:-4; // ebener Wasserstand, wl faellt zum Ufer hin ab
 let wdDa=false; // Wasserstand kam aus dem Spielstand
 function wasserStart(){wdDa=false;for(let k=0;k<NN;k++)wd[k]=map===3?0:Math.max(0,pegel(k)-h[k])}
 const weit=(x,z)=>Math.max(smooth(62,80,Math.abs(x)),smooth(76,90,z))*(Math.max(0,noise(x*.04+map*17,z*.04+5)-.42)*15+noise(x*.09,z*.09+30)*.8)*smooth(6,20,map===1?swampD(x,z)-3:map===2?sandD(x,z)-3:map===3?lavaD(x,z):map===5?bachD(x,z):map===6?flussD(x,z)+8:99); // Huegel draussen, wo frueher die Karte zu Ende war
@@ -40,7 +43,7 @@ const wall=(d,hg,top)=>clamp((top+hg/1.6-Math.abs(d))*1.6,0,hg); // Wall quer ue
 
 function genesis(stand){
   if(stand===undefined){const d=rd(wKey(map));stand=d&&d.h&&d.v===3?d.gel|0:1}gel=stand;
-  for(const a of [loose,tint,gr,mu,sa,comp,bio,road,fix,mob])a.fill(0);mb.fill(999);
+  for(const a of [loose,tint,gr,mu,sa,comp,bio,road,fix,mob])a.fill(0);mb.fill(999);if(map===GROSSW)return genesisGross();
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){
     const k=j*N+i,x=-H+i*C,z=Z0+j*C,rand=Math.min(x+H,H-x,z-Z0,Z1-z);
     const edge=smooth(0,9,rand),yard=smooth(YARD+1,YARD+9,z),pd=Math.max(Math.abs(x-ZONE.x),Math.abs(z-ZONE.z)),pp=Math.max(Math.abs(x-PORTAL.x),Math.abs(z-PORTAL.z));

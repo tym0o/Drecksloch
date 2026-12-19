@@ -2,16 +2,16 @@
    Auf jeder Karte liegen Steine herum. Sie rollen, stoßen aneinander und lassen sich nur als Ganzes aufheben (Bagger, Radlader). Mit einem Stein im Löffel gräbt nichts.
    Der rote Brecher am Bauhof macht Kies daraus. Gespeichert wird nur [x, z, Größe in m³] in W.steine und der Platz des Brechers in W.brPos=[x, z, Richtung].
    Im Mehrspieler rechnet der Gastgeber alle Steine, Gäste bekommen Ort und Zustand */
-const STN=isTouch?50:90,FREI=1,DRAUF=2,DRIN=3,steine=[]; // st: 0 weg, FREI liegt oder rollt, DRAUF auf einer Maschine (von), DRIN im Brecher
+const STN=(isTouch?50:90)*(GROSS?2:1),FREI=1,DRAUF=2,DRIN=3,steine=[]; // st: 0 weg, FREI liegt oder rollt, DRAUF auf einer Maschine (von), DRIN im Brecher
 const stIM=new THREE.InstancedMesh(gestein(isTouch?2:3,11),mat(0xffffff,{roughness:.95,map:null}),STN),stO=new THREE.Object3D(),stM=new THREE.Matrix4(),stQ=new THREE.Quaternion(),stA=new THREE.Vector3(),stL=new THREE.Vector3(),stF=new THREE.Color();
 stIM.castShadow=stIM.receiveShadow=true;stIM.frustumCulled=false;scene.add(stIM);
 for(let i=0;i<STN;i++){stIM.setColorAt(i,stF.setHex(0x888888));steine.push({i,st:0,von:0,x:0,y:0,z:0,a:0,b:0,c:0,v:0,r:0,q:new THREE.Quaternion(),lq:new THREE.Quaternion(),l:new THREE.Vector3(),ruh:0,gA:0,zu:0,v0:0,f:[.9+hash(i,4)*.35,.72+hash(i,5)*.25,.85+hash(i,6)*.3]})}
 const radVon=v=>Math.cbrt(v*.239)*1.12;
 let stW=null,felsN=0,stNetz=0,stVoll=0;
 const steinLast=o=>{let s=0;const n=V.indexOf(o);for(const q of steine)if(q.st===DRAUF&&q.von===n)s+=q.v;return s};
-function stein(x,y,z,v,a=0,b=0,c=0){const s=steine.find(q=>!q.st);if(!s)return null;Object.assign(s,{st:FREI,x,y,z,a,b,c,v,v0:v,r:radVon(v),ruh:0,gA:-99,zu:0});s.q.setFromEuler(new THREE.Euler(hash(s.i,x)*6,hash(s.i,z)*6,0));return s}
+function stein(x,y,z,v,a=0,b=0,c=0){let s=steine.find(q=>!q.st);if(!s&&GROSS){let bd=70;for(const q of steine)if(q.st===FREI&&!q.art){const d=Math.hypot(q.x-x,q.z-z);if(d>bd){bd=d;s=q}}}if(!s)return null;Object.assign(s,{st:FREI,art:0,x,y,z,a,b,c,v,v0:v,r:radVon(v),ruh:0,gA:-99,zu:0});s.q.setFromEuler(new THREE.Euler(hash(s.i,x)*6,hash(s.i,z)*6,0));return s}
 const steinOben=(x,z)=>{let m=felsOben(x,z);for(const s of steine)if(s.st===FREI&&s.y+s.r*.8>m&&Math.hypot(s.x-x,s.z-z)<s.r+.5)m=s.y+s.r*.8;return m}; // damit der Löffel über Steinen schwebt
-const steineListe=()=>stW===W?steine.filter(s=>s.st===FREI||s.st===DRAUF).map(s=>[+s.x.toFixed(2),+s.z.toFixed(2),+s.v.toFixed(2)]):W.steine;
+const steineListe=()=>stW===W?steine.filter(s=>s.st===FREI||s.st===DRAUF).map(s=>s.art?[+s.x.toFixed(2),+s.z.toFixed(2),+s.v.toFixed(2),s.art]:[+s.x.toFixed(2),+s.z.toFixed(2),+s.v.toFixed(2)]):W.steine;
 
 /* Der Platz ist auf jeder Karte flach: links neben dem Bauhof */
 const BR={vol:0,mx:[1,0,0],aus:0,lauf:0,y:0},BR_OBEN=3.5,BR_HEIM=[-36,-20,0];
@@ -24,7 +24,7 @@ function brSurf(x,z){if(!W.brPos)return null;const [a,b]=brLokal(x,z);return a>-
 function brHoehe(){let y=0;for(const [a,b] of [[-3,-1.2],[-3,1.2],[5,-1.2],[5,1.2]]){const [x,z]=brWelt(a,b);y+=hAt(x,z)/4}BR.y=y}
 
 function steineNeu(){for(const s of steine)s.st=0;stW=W;felsN=0;BR.vol=BR.aus=BR.lauf=0;if(!brOk(W.brPos))W.brPos=BR_HEIM.slice();brHoehe();if(NET.gast)return;
-  if(Array.isArray(W.steine)){for(const q of W.steine)if(Array.isArray(q)&&q.length>2&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){const v=clamp(q[2],.08,2);stein(q[0],rhAt(q[0],q[1])+radVon(v)*.8,q[1],v)}return}
+  if(Array.isArray(W.steine)){for(const q of W.steine)if(Array.isArray(q)&&q.length>2&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){const v=clamp(q[2],.08,2),s=stein(q[0],rhAt(q[0],q[1])+radVon(v)*.8,q[1],v);if(s&&ERZ[q[3]])s.art=q[3]}return}
   const mal=(x,z,v)=>{const k=cell(x,z);if(k<0||fix[k]||bio[k]===1||bio[k]===5||bio[k]===7||bio[k]===8||hAt(x,z)<wlAt(x,z)+.3||Math.hypot(hAt(x+1,z)-hAt(x-1,z),hAt(x,z+1)-hAt(x,z-1))>1.1)return false;return !!stein(x,rhAt(x,z)+radVon(v)*.8,z,v)}; // verstreuen mit hash(), damit rnd() gleich bleibt
   for(const [x,z,v] of [[-27,-15.5,.7],[-24.5,-17,.35],[-25,-13.5,1],[-29.5,-13.5,.5],[-21,-14.5,.25]])mal(x,z,v);
   const n=Math.min(isTouch?26:52,map===6||map===3?44:30);for(let i=0,c=5;i<n*8&&c<n;i++){const x=(hash(i,7.3+map)*2-1)*(H-18),z=YARD+12+hash(i,13.1+map)*(Z1-YARD-34);if(!map&&Math.abs(z-8)<4&&Math.abs(x-4)<20)continue;if(mal(x,z,.15+hash(i,3.7)**1.6*1.35))c++}}
@@ -90,7 +90,7 @@ function brWand(s){const [a,b]=brLokal(s.x,s.z),r=s.r*.8;if(a<-3.4-r||a>5.6+r||M
 function bewegen(dt){for(const s of steine){if(s.st===DRAUF){tragen(s,dt);continue}if(s.st!==FREI||NET.gast)continue;
     if(s.gA>-90){const k=cell(s.x,s.z);if(k>=0&&Math.abs(rhAt(s.x,s.z)-s.gA)>.03)wach(s)}
     if(s.gA<-90){const b=s.b<0?bedOf(s.x,s.z):null;
-      if(b&&s.y>b.y+1.2*b.g&&s.y-s.r<b.y+2.4*b.g){if(b===truck){if(truck.load<truck.cap+.5){ladeAuf(truck,s.v,1,0,0);s.st=0;for(let i=0;i<4;i++)puff(s.x,s.y+.4,s.z,1.2);crunch=Math.max(crunch,.5);beep([190,140],.07,'triangle');continue}}
+      if(b&&s.y>b.y+1.2*b.g&&s.y-s.r<b.y+2.4*b.g){if(b===truck){if(truck.load<truck.cap+.5){if(s.art)erzVerkauft(s,ERZ_BRECH);ladeAuf(truck,s.v,1,0,0);s.st=0;for(let i=0;i<4;i++)puff(s.x,s.y+.4,s.z,1.2);crunch=Math.max(crunch,.5);beep([190,140],.07,'triangle');continue}}
         else if(kp.load+steinLast(kp)+s.v<kp.cap+.6){auf(s,3);continue}}
       rollen(s,dt);if(s.st!==FREI)continue}
     brWand(s);if(s.st!==FREI)continue;schieben(s,dt);aufnehmen(s);if(s.st!==FREI)continue;
@@ -106,7 +106,7 @@ function mahlen(dt){const p=W.brPos;brG.visible=playing;if(!p)return;brHoehe();l
   if(!NET.gast){for(const s of steine)if(s.st===DRIN){const ich=s===unten;s.l.x=damp(s.l.x,clamp(s.l.x,-2.5,-.9),5,dt);s.l.z=damp(s.l.z,ich?0:clamp(s.l.z,-.8,.8),4,dt);let ziel=ich?2.62+s.r*.35:3.1+s.r*.5;for(const q of steine)if(q!==s&&q.st===DRIN&&q.l.y<s.l.y&&Math.hypot(q.l.x-s.l.x,q.l.z-s.l.z)<(q.r+s.r)*.7)ziel=Math.max(ziel,q.l.y+(q.r+s.r)*.75);
       s.l.y=Math.max(ziel,s.l.y-dt*(s.l.y>ziel+.3?5:1.2));if(s.l.y<ziel+.01)s.l.y=damp(s.l.y,ziel,8,dt);
       if(ich&&s.l.y<ziel+.25){const m=Math.min(s.v,BR_TEMPO*dt);s.v-=m;BR.vol+=m;BR.mx[0]=lerp(BR.mx[0],1,Math.min(1,m*6/BR.vol));BR.mx[1]*=1-Math.min(1,m*4);BR.mx[2]*=1-Math.min(1,m*4);s.r=radVon(Math.max(s.v,.01));s.l.x+=(Math.random()-.5)*.07;s.l.z+=(Math.random()-.5)*.07;s.q.premultiply(stQ.setFromAxisAngle(stW3.set(1,0,0),(Math.random()-.4)*.16));
-        if(s.v<.015){s.st=0;earn(Math.max(5,Math.round(s.v0*60)),'Stein zerbröselt!')}}
+        if(s.v<.015){s.st=0;if(s.art)erzVerkauft(s,ERZ_BRECH);else earn(Math.max(5,Math.round(s.v0*60)),'Stein zerbröselt!')}}
       const [x,z]=brWelt(s.l.x,s.l.z);s.x=x;s.z=z;s.y=BR.y+s.l.y}
     if(unten||BR.vol>.004)BR.lauf=1.2;else BR.lauf=Math.max(0,BR.lauf-dt);
     if(BR.vol>.004){const m=Math.min(BR.vol,Math.max(BR_TEMPO*1.2,BR.vol*.3)*dt);BR.vol-=m;BR.aus+=m}
@@ -134,15 +134,15 @@ function steinGriff(dt,sp,l,ra,e){const s=ex.stein,g=ex.g;ex.sT+=dt;if(!s||s.st!
   if(ex.ss>=2.15){ex.ss=0;ex.sT+=2}return[r,y,phi]}
 
 /* ---- Takt und Netz ---- */
-function steineNetz(dt){stNetz+=dt;if(stNetz<.15)return;stNetz=0;const voll=(stVoll=(stVoll+1)%12)===0,l=[];for(const s of steine){const da=s.st===FREI&&s.gA<-90||s.st===DRIN||s.st!==s.sA;if(!da&&!voll)continue;s.sA=s.st;l.push([s.i,s.st,s.von,auf3(s.x),auf3(s.y),auf3(s.z),auf3(s.v),...s.q.toArray().map(auf3)])}if(l.length||voll)netzSag({t:'steine',l,p:W.brPos,n:BR.lauf>0?1:0,f:feWeg(),te:teOk(W.teer)?[...W.teer.map(auf3),te.v>.2?1:0]:0})}
-function steineLesen(m){if(Array.isArray(m.f))W.felsweg=m.f.filter(Number.isInteger).slice(0,FE_MAX);if(teOk(m.te)){W.teer=m.te.slice(0,6);W.teer.lauf=m.te[6]}else W.teer=null;if(brOk(m.p))W.brPos=m.p.slice(0,3);BR.lauf=m.n?1:0;if(Array.isArray(m.l))for(const a of m.l){const s=Array.isArray(a)&&a.length===11&&a.every(Number.isFinite)&&steine[a[0]];if(!s)continue;const neu=s.st!==a[1];
+function steineNetz(dt){stNetz+=dt;if(stNetz<.15)return;stNetz=0;const voll=(stVoll=(stVoll+1)%12)===0,l=[];for(const s of steine){const da=s.st===FREI&&s.gA<-90||s.st===DRIN||s.st!==s.sA;if(!da&&!voll)continue;s.sA=s.st;l.push([s.i,s.st,s.von,auf3(s.x),auf3(s.y),auf3(s.z),auf3(s.v),...s.q.toArray().map(auf3),s.art||0])}if(l.length||voll)netzSag({t:'steine',l,p:W.brPos,n:BR.lauf>0?1:0,f:feWeg(),te:teOk(W.teer)?[...W.teer.map(auf3),te.v>.2?1:0]:0})}
+function steineLesen(m){if(Array.isArray(m.f))W.felsweg=m.f.filter(Number.isInteger).slice(0,FE_MAX);if(teOk(m.te)){W.teer=m.te.slice(0,6);W.teer.lauf=m.te[6]}else W.teer=null;if(brOk(m.p))W.brPos=m.p.slice(0,3);BR.lauf=m.n?1:0;if(Array.isArray(m.l))for(const a of m.l){const s=Array.isArray(a)&&a.length===12&&a.every(Number.isFinite)&&steine[a[0]];if(!s)continue;const neu=s.st!==a[1];s.art=ERZ[a[11]]?a[11]:0;
     s.v=clamp(a[6],.01,2);s.r=radVon(s.v);if(a[1]===DRAUF&&[0,3,6].includes(a[2])){if(neu||s.von!==a[2]){if(!s.st){s.x=a[3];s.y=a[4];s.z=a[5]}s.q.fromArray(a,7);auf(s,a[2])}continue}
     s.st=a[1]===FREI||a[1]===DRIN?a[1]:0;s.nx=a[3];s.ny=a[4];s.nz=a[5];(s.nq=s.nq||new THREE.Quaternion()).fromArray(a,7);if(neu&&Math.hypot(s.x-s.nx,s.z-s.nz)>4){s.x=s.nx;s.y=s.ny;s.z=s.nz;s.q.copy(s.nq)}}}
 let brTipp=false;
 function brecher(dt){if(stW!==W)steineNeu();
   if(NET.gast)for(const s of steine)if((s.st===FREI||s.st===DRIN)&&s.nq){s.x=damp(s.x,s.nx,10,dt);s.y=damp(s.y,s.ny,10,dt);s.z=damp(s.z,s.nz,10,dt);s.q.slerp(s.nq,Math.min(1,dt*9))}
   mahlen(dt);bewegen(dt);if(NET.an&&!NET.gast&&NET.leute.length>1)steineNetz(dt);
-  let n=0;for(const s of steine){if(!s.st)continue;stO.position.set(s.x,s.y,s.z);stO.quaternion.copy(s.q);const r=s.r*1.12;stO.scale.set(r*s.f[0],r*s.f[1],r*s.f[2]);stO.updateMatrix();stIM.setMatrixAt(n,stO.matrix);stIM.setColorAt(n++,stF.setHSL(.07+hash(s.i,1)*.05,.04+hash(s.i,2)*.08,(map===3?.1:map===4?.2:.24)+hash(s.i,3)*.12))}stIM.count=n;stIM.instanceMatrix.needsUpdate=true;if(stIM.instanceColor)stIM.instanceColor.needsUpdate=true;
+  let n=0;for(const s of steine){if(!s.st)continue;stO.position.set(s.x,s.y,s.z);stO.quaternion.copy(s.q);const r=s.r*1.12;stO.scale.set(r*s.f[0],r*s.f[1],r*s.f[2]);stO.updateMatrix();stIM.setMatrixAt(n,stO.matrix);stIM.setColorAt(n++,s.art?stF.setHex(ERZ[s.art].farbe).multiplyScalar(.85+hash(s.i,3)*.4):stF.setHSL(.07+hash(s.i,1)*.05,.04+hash(s.i,2)*.08,(map===3?.1:map===4?.2:.24)+hash(s.i,3)*.12))}stIM.count=n;stIM.instanceMatrix.needsUpdate=true;if(stIM.instanceColor)stIM.instanceColor.needsUpdate=true;
   if(!brTipp&&playing&&(cur===0||cur===6)&&steine.some(s=>s.st===FREI&&Math.hypot(s.x-V[cur].x,s.z-V[cur].z)<9)){brTipp=true;toast(cur?'Stein: Schaufel runter und reinfahren. Der rote Brecher macht Kies draus':'Stein anklicken hebt ihn auf. Der rote Brecher macht Kies draus',4)}}
 /* Wer festen Fels löst, bekommt ab und zu einen Stein dazu */
 function felsStein(q,x,y,z){if(NET.gast)return;felsN+=q;if(felsN>1.6){felsN=0;stein(x,y+.7,z,.12+Math.random()*.35,(Math.random()-.5)*2,2.5,(Math.random()-.5)*2)}}

@@ -9,7 +9,8 @@
 | Datei | Inhalt |
 |---|---|
 | `js/basis.js` | Hilfsfunktionen, Tastenhilfe, Zufall und Rauschen |
-| `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt alle sechs Welten |
+| `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt die Welten, `GROSS` und Rastergröße |
+| `js/erztal.js` | Welt 7 (Erztal, nur wenn `GROSS`): `genesisGross()`, Erzsorten `ERZ`, Vorkommen `ADERN`, Gewässer `SEEN`, `seeMessen()` |
 | `js/spielstand.js` | `S` (alles), `W` (aktuelle Karte), `modus`, `cheat`, `restore()`, `save()`, `saveSanft()` (in Häppchen) |
 | `js/erde.js` | Erdphysik: graben, schütten, rutschen. Lädt beim Start die Karte |
 | `js/grafik.js` | Grafikeinstellungen `G`, Stufen, `drossel` (automatische Auflösung) |
@@ -45,6 +46,7 @@
 | `js/brecher.js` | Steine mit Physik (`steine`, `W.steine`), Steinbrecher (`BR`, `W.brPos`), Aufheben und Tragen |
 | `js/sprengen.js` | Felsen (`felsen`, gesprengte Nummern in `W.felsweg`), Dynamit, Druckwelle (`v.kx`, `v.kz`) |
 | `js/teerer.js` | Teermaschine, fährt allein die Trasse ab (`W.teer`) |
+| `js/erz.js` | Erz: Brocken (`s.art`), Erzankauf, Lager, Tieflader, Liste im Menü, Übersichtskarte (`karte`) |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
@@ -57,9 +59,12 @@
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
 - Das Spiel hieß früher Dreckspatz. Schlüssel, Repository und die Maschinen-Marke heißen weiter so.
-- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-vulkan`, `-schnee` und `-wald` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
+- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-vulkan`, `-schnee`, `-wald`, `-steinbruch` und `-erztal` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:3`). Wer die Formeln dort ändert, verschiebt gespeichertes Gelände. Ältere Formate werden ignoriert. Ändert sich `N` (`S.raster`), bleiben nur Kohle, Upgrades, Fahrzeuge und freie Welten.
 - Zwei Geländestände: `gel` 0 ist das alte, 1 das schiefere. Es steht im Spielstand jeder Welt, fehlt es, gilt 0. `genesis(0)` muss bitgleich bleiben, sonst zerreißt es alte Welten.
+- Erztal (`GROSSW`, Karte 7): `N` ist dort 1041 statt 521 und steht beim Laden der Seite fest, darum lädt der Wechsel neu (`weltWechsel()`). `S.raster` bleibt immer `RASTER` (521). Höhen werden dort mit `HFEIN` 400 statt 1000 gespeichert. `genesisGross()`, `WEGE()`, `ADERN`, `SEEN` und `BROCKEN()` nicht ändern, sonst verschiebt sich gespeichertes Gelände. Die Reihenfolge von `ERZ` auch nicht.
+- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen acht Einträge. Die Zieltor-Kette endet bei `KETTE`, ob eine Welt offen ist, sagt `offen(i)`.
+- Aufträge nur hinten anhängen, die `id` nie ändern. Preise stehen in `MODELLE` als alter Preis, den neuen rechnet die Zeile darunter aus.
 - Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
 - Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr`. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.
 - Touch: `isTouch` gilt auch für iPads (die sich als Mac ausgeben), `istTablet` nur für große. `touchHebel()` heißt zwei Joysticks, Werte in `griffe`.

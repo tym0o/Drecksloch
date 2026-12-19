@@ -6,7 +6,7 @@ const KIND=[['Dino-Knochen',250,g=>{cyl(.1,1.1,M.bone,g,0,0,0,'x');for(const x o
  ['Oma ihr Klo',200,g=>{cyl(.3,.4,M.wh,g,.1,-.1,0,'y');const t=new THREE.Mesh(new THREE.TorusGeometry(.26,.08,8,16),M.wh);t.rotation.x=1.57;t.position.set(.1,.14,0);g.add(t);box(.25,.6,.6,M.wh,g,-.35,.35,0)}]];
 const finds=[];
 for(let i=0;i<64;i++){const k=KIND[i%5],g=new THREE.Group();k[2](g);shade(g);scene.add(g);finds.push({i,g,k,got:false,t:0})}
-function dressFinds(){seed=[4242,977,3131,8087,5519,6257,2718][map];for(const f of finds){let x=(rnd()*2-1)*38,z=YARD+6+rnd()*60;if(f.i===0){x=8;z=-12}if(f.i>23)z=44+rnd()*30;if(f.i>31){x=(rnd()*2-1)*(H-12);z=YARD+8+rnd()*(Z1-YARD-24)}const y=h0[cell(x,z)]-1-rnd()*2.6;f.g.rotation.set(rnd()-.5,rnd()*6,rnd()-.5);f.g.position.set(x,y,z);f.g.scale.setScalar(1);const got=W.found.includes(f.i);Object.assign(f,{x,y,z,got,t:0});f.g.visible=!got}}
+function dressFinds(){seed=[4242,977,3131,8087,5519,6257,2718,7411][map];for(const f of finds){let x=(rnd()*2-1)*38,z=YARD+6+rnd()*60;if(f.i===0){x=8;z=-12}if(f.i>23)z=44+rnd()*30;if(f.i>31){x=(rnd()*2-1)*(H-12);z=YARD+8+rnd()*(Z1-YARD-24)}const y=h0[cell(x,z)]-1-rnd()*2.6;f.g.rotation.set(rnd()-.5,rnd()*6,rnd()-.5);f.g.position.set(x,y,z);f.g.scale.setScalar(1);const got=W.found.includes(f.i);Object.assign(f,{x,y,z,got,t:0});f.g.visible=!got}}
 
 /* Tore */
 let gates=[],gi=0,lapT=-1;

@@ -35,7 +35,7 @@ function tageszeit(){let n=0,a=0;if(G.zeit===1)a=1;else if(G.zeit===2)n=1;else i
 
 /* Gras waechst nach, immer ein Block auf einmal. Festgefahrener Boden bleibt lange kahl und lockert sich nur langsam */
 let wBlock=0,wT=0;
-function wachsen(dt){if(NET.gast||map===2||map===3||map===4||(wT+=dt)<.1)return;wT=0;const c=wBlock;wBlock=(wBlock+1)%(CN*CN);let neu=false;const ci=c%CN*CH,cj=(c/CN|0)*CH;
+function wachsen(dt){if(NET.gast||map===2||map===3||map===4||(wT+=dt)<(GROSS?.03:.1))return;wT=0;const c=wBlock;wBlock=(wBlock+1)%(CN*CN);let neu=false;const ci=c%CN*CH,cj=(c/CN|0)*CH;
   for(let j=cj;j<Math.min(N,cj+CH);j++)for(let i=ci;i<Math.min(N,ci+CH);i++){const k=j*N+i;if(wild[k]>=1||bio[k]>1||fix[k]||road[k]||mob[k]||gr[k]*loose[k]>.04||sa[k]*loose[k]>.04||h[k]<wl[k]||wd[k]>.02)continue;
     const p=Math.max(0,1-comp[k]/.5);if(comp[k]<.8)comp[k]=Math.max(0,comp[k]-.006);if(p>0){wild[k]=Math.min(1,wild[k]+.06*p*p);tint[k]*=1-.12*p;neu=true}}
   if(neu)dirty[c]=netD[c]=1}

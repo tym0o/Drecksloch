@@ -16,7 +16,9 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 
 ## Was drin ist
 
-- **Sechs Welten**, je 208 mal 208 m: Wiese, Sumpftal, Treibsandwüste, Vulkan, Schneepass und Tiefer Wald
+- **Acht Welten:** Wiese, Sumpftal, Treibsandwüste, Vulkan, Schneepass, Tiefer Wald und Steinbruch mit je 208 mal 208 m, dazu das Erztal mit 416 mal 416 m
+- **Erz:** Kohle bis Smaragd im Fels, schwer zu erreichen, gut bezahlt
+- **Großaufträge:** Seen leeren, Becken fluten, Dämme aufschütten
 - **Sechs Maschinen:** Bagger, Raupe, Crossbike, Kipper, Walze und Holzfäller. Schwer, durstig und mit eigenem Cockpit
 - **Drei Modi:** Karriere, Sandbox mit Cheats und Geländepinsel, Knallhart
 - **Mehrspieler** mit Code oder Link, samt Chat

@@ -136,6 +136,27 @@ Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle Maschinen 
 
 Ab dem Sumpftal gibt es einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
 
+## Erztal
+
+Welt 8, von Anfang an offen und viermal so groß wie die anderen. Ein Zieltor gibt es hier nicht, dafür Erz und Großaufträge. Beim Wechsel dorthin und zurück lädt die Seite neu.
+
+| Erz | Preis je m³ | Wo | Bagger |
+|---|---|---|---|
+| Kohle | 90 € | Alter Tagebau, Westhügel | jeder |
+| Kupfer | 260 € | Flanke vom Zinken | ab Hatschi |
+| Eisen | 380 € | Rotwand, Eisenspitz | ab Katz |
+| Silber | 900 € | Grund vom Talsee, erst leerpumpen | ab Katz |
+| Gold | 2.200 € | Gipfel vom Eisenspitz | Liebfrau |
+| Smaragd | 4.500 € | Grund vom Bergsee | Liebfrau mit größerem Löffel |
+
+1. Such dir im Pausenmenü unter „Erz“ ein Vorkommen aus. „Zeigen“ setzt einen Lichtstrahl.
+2. Grab im farbigen Fels. Ab und zu kullert ein Brocken raus. Jede Löffelstufe aus der Werkstatt macht den Bagger 25 % stärker, dann reicht auch ein kleinerer. Dynamit löst jedes Erz.
+3. Brocken anklicken, auf den Kipper laden und am Erzankauf auf dem Bauhof abkippen (gelber Rahmen neben der blauen Halle). Der rote Brecher und der Laster zahlen nur 60 %.
+
+Über die Klamm kommst du an der Furt. Dahinter liegt das Lager mit einer zweiten Tanke. Warst du einmal dort, bringt dich der Tieflader für 250 € hin und zurück. Der Weg auf den Eisenspitz ist auf halber Höhe abgerutscht, und ganz oben brauchst du eine eigene Rampe.
+
+**Bergsee ablassen:** Grab den Damm an der Südseite durch. Das Wasser läuft die Rinne runter ins Speicherbecken, den Rest holt die Pumpe.
+
 ## Schnee
 
 Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und schiebt den Schnee beim Vorwärtsfahren nach rechts weg. Für die Lawine nimm Raupe und Bagger. Auf Eis rutscht alles.
@@ -146,7 +167,7 @@ Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und s
 
 **Steinbruch (Welt 7):** Unten die Grube mit Felsstufen zum Graben, dann ein Fluss (Damm bauen oder rüber springen) und dahinter ein steiler Hügel mit dem Dorf. Mit der Trasse eine Serpentine abstecken.
 
-**Aufträge:** Im Pausenmenü unter „Aufträge“ liegen drei Karten (nur Karriere und Knallhart). Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber.
+**Aufträge:** Im Pausenmenü unter „Aufträge“ liegen drei Karten (nur Karriere und Knallhart). Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber. Die Großaufträge kommen zum Schluss, dafür zahlen sie 5.000 bis 60.000 €.
 
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
 
@@ -225,6 +246,7 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 
 ## Geld
 
+- Erz aus dem Erztal: 90 bis 4.500 € pro m³
 - Laster voll machen: 300 €
 - Abladeplatz beliefern: 30 € pro m³
 - Bäume fällen: 25 €, Stämme verkaufen: 60 €
@@ -239,6 +261,7 @@ Im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dr
 
 - Für jede der sieben Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
 - „Hinstellen“ tauscht sofort, genau da, wo die alte Maschine steht.
+- Bagger sind das Teuerste: von 4.300 € (Kuhbota) bis 176.000 € (Liebfrau). Dafür schaffen sie härteres Erz.
 - Verkaufen bringt die Hälfte zurück. Die Dreckspatz-Serie gehört dir immer.
 - Werkstatt-Upgrades gelten für alle Modelle.
 - „Matsch: super“ heißt, es sinkt langsamer ein. Gut für Sumpf, Treibsand und Lava.

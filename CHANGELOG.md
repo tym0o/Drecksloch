@@ -2,6 +2,14 @@
 
 ## 0.7 (in Arbeit)
 
+- Neue Welt Erztal, viermal so groß wie die anderen (416 mal 416 m) und von Anfang an offen: Tal, Klamm mit Fluss und Furt, zwei Berge (56 und 40 m), Bergsee, Speicherbecken und ein Lager am Bergfuß mit Tanke. Der Wechsel dorthin lädt die Seite neu
+- Erz: Kohle, Kupfer, Eisen, Silber, Gold und Smaragd stecken im Fels. Beim Graben oder Sprengen kullern Brocken raus, verladen und am Erzankauf auf dem Bauhof verkaufen. Je wertvoller, desto schwerer zu erreichen und desto stärker muss der Bagger sein
+- Großaufträge: See leerpumpen, Bergsee durchstechen und ein Becken fluten, Tümpel zuschütten, Dämme aufschütten, Erz liefern, Felsen sprengen, Rampe zum Gipfel. Dreizehn Stück im Erztal, zwei neue in jeder anderen Welt, Lohn bis 60.000 €
+- Teurer: Bagger kosten jetzt 4.300 bis 176.000 €, andere Fahrzeuge zweieinhalbmal so viel, die Werkstatt drei- bis fünfmal so viel. Dafür zahlen die alten Aufträge 60 % mehr. Wer schon ein Fahrzeug hat, behält es und bekommt beim Verkauf die Hälfte vom alten Preis
+- Übersichtskarte (Taste 0: klein, groß, aus) mit Erz, Auftrag und Maschinen, auf allen Welten
+- Tieflader bringt die Maschine zwischen Bauhof und Bergfuß hin und her, 250 €
+- Flüssiger: Boden und Erdrutsche rechnen schneller, ferner Boden hat weniger Dreiecke, einfache Schatten werden jedes zweite Bild neu gerechnet
+- Neu: Dateien js/erztal.js und js/erz.js, Mehrspieler-Format NV 8
 - Kein Gras mehr im See oder auf Schotter, unter Wasser ist der Boden Erde oder Sand. Tannen stehen nicht mehr im Wasser
 - Blumen sind echte kleine Blüten mit Stiel, Blättern und dunkler Mitte, in gedämpften Farben und in Nestern statt überall verstreut
 - Gras ist dichter und sieht etwas weiter

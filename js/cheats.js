@@ -11,7 +11,7 @@ const pRing=new THREE.Mesh(new THREE.TorusGeometry(1,.045,6,56).rotateX(Math.PI/
 function pinseln(dt){if(!pinsel.an||!playing||paused){pRing.visible=false;return}pick();const r=pinsel.r,x=aim.x,z=aim.z;pRing.visible=true;pRing.position.set(x,hAt(x,z)+.15,z);pRing.scale.set(r,1,r);
   if(!ptr.down){pinsel.ziel=hAt(x,z);return}ptr.fresh=false;const m=PMAT[pinsel.mat],q=Math.ceil(r/C),a0=Math.round((x+H)/C),b0=Math.round((z-Z0)/C);crunch=Math.max(crunch,.3);
   for(let b=-q;b<=q;b++)for(let a=-q;a<=q;a++){const d=Math.hypot(a,b)*C/r,i=a0+a,j=b0+b;if(d>1||i<3||j<3||i>N-4||j>N-4)continue;const k=j*N+i,w=smooth(1,.15,d)*dt;if(fix[k]&&pinsel.art!=='weg')continue;
-    if(pinsel.art==='hoch'){if(h[k]<28)put(k,w*3.2,m[1],m[2],m[3]);comp[k]=Math.max(comp[k],.5)}
+    if(pinsel.art==='hoch'){if(h[k]<HMAX-4)put(k,w*3.2,m[1],m[2],m[3]);comp[k]=Math.max(comp[k],.5)}
     else if(pinsel.art==='runter')cut(k,ROCK+1,w*3.2);
     else if(pinsel.art==='glatt'){const t=(pinsel.ziel-h[k])*Math.min(1,w*5);if(t<0)cut(k,ROCK,-t);else if(t>0){put(k,t,m[1],m[2],m[3]);}comp[k]=Math.min(1,comp[k]+w*4);wake(k)}
     else if(pinsel.art==='mat'){if(loose[k]<.35)loose[k]=Math.min(.35,loose[k]+w*2);gr[k]=lerp(gr[k],m[1],Math.min(1,w*6));mu[k]=lerp(mu[k],m[2],Math.min(1,w*6));sa[k]=lerp(sa[k],m[3],Math.min(1,w*6));wild[k]=0;road[k]=0;wake(k)}

@@ -99,6 +99,6 @@ function mix(){if(!AC||!tn)return;const t=AC.currentTime,dt=clamp(t-tn.t,0,.1),s
   // Brecher knirscht in der Nähe
   if(on&&BR.lauf>0&&steine.some(s=>s.st===DRIN)&&Math.random()<dt*16){const q=nah(W.brPos[0],W.brPos[1]);rausch(900+Math.random()*1800,350,.07+Math.random()*.08,q*.3);if(Math.random()<.35)klang(130,60,.12,q*.28)}
   // Umgebung: Wind je Welt, Vögel am Tag, Grillen in der Nacht, Vulkan grummelt
-  const nacht=R.toneMappingExposure<.7,wi=[.018,.02,.05,.028,.075,.024,.034][map]*(1+.5*Math.sin(t*.31)+.35*Math.sin(t*.83+2));set(tn.wG.gain,on?wi:snd?wi*.5:0,.4);set(tn.wF.frequency,300+130*Math.sin(t*.23)+(map===4?220:0),.5);set(tn.gG.gain,on&&map===3?.3+.18*Math.sin(t*.4):0,.5);
+  const nacht=R.toneMappingExposure<.7,wi=[.018,.02,.05,.028,.075,.024,.034,.045][map]*(1+.5*Math.sin(t*.31)+.35*Math.sin(t*.83+2));set(tn.wG.gain,on?wi:snd?wi*.5:0,.4);set(tn.wF.frequency,300+130*Math.sin(t*.23)+(map===4?220:0),.5);set(tn.gG.gain,on&&map===3?.3+.18*Math.sin(t*.4):0,.5);
   if(on&&(tn.vogel-=dt)<0&&map!==3&&map!==4){if(nacht){tn.vogel=.8+Math.random()*.9;for(let i=0;i<3;i++)klang(4300,4250,.035,.012,{verz:i*.06,an:.008})}else if(map===2)tn.vogel=9;else{tn.vogel=2.5+Math.random()*6;vogel()}}
   set(tn.dumpf.frequency,cab?1500:18000,.12)}

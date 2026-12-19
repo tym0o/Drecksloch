@@ -1,14 +1,15 @@
 /* ---------- Felsen und Dynamit ----------
    Auf jeder Karte stehen ein paar Felsen, die keine Maschine bewegt. Dynamit (Taste 9) macht daraus Steine aus brecher.js, dazu einen Krater.
    Die Plätze sind ausgerechnet, gespeichert werden nur die Nummern der gesprengten Felsen in W.felsweg. Im Mehrspieler zündet der Gastgeber */
-const FE_MAX=9,FE_PREIS=20,FE_ZEIT=4,felsen=[],ladungen=[];let feW=null;
+const FE_MAX=GROSS?26:9,FE_PREIS=20,FE_ZEIT=4,felsen=[],ladungen=[];let feW=null;
 const feIM=new THREE.InstancedMesh(gestein(isTouch?3:4,3),mat(0xffffff,{roughness:.95,map:null}),FE_MAX),feF=new THREE.Color(),feO=new THREE.Object3D();
 feIM.castShadow=feIM.receiveShadow=true;feIM.frustumCulled=false;feIM.setColorAt(0,feF);scene.add(feIM);
 const feFern=(p,x,z)=>Math.max(Math.abs(x-p.x),Math.abs(z-p.z));
 const feWeg=()=>Array.isArray(W.felsweg)?W.felsweg:W.felsweg=[];
 /* Plätze hängen nur an Karte und Urgelände, nie am gegrabenen Boden. Sonst stünden sie nach dem Laden woanders */
-function felsenNeu(){feW=W;felsen.length=0;for(const l of ladungen)l.o.visible=false;ladungen.length=0;
-  for(let i=0,t=0;i<FE_MAX&&t<400;t++){const nah=i<2,r=nah?1.5+i*.5:1.7+hash(t,51+map)*1.7,x=nah?(hash(t,61+map)*2-1)*38:(hash(t,61+map)*2-1)*(H-22),z=nah?YARD+10+hash(t,71+map)*28:YARD+30+hash(t,71+map)*(Z1-YARD-60),k=cell(x,z);
+function felsenNeu(){feW=W;felsen.length=0;for(const l of ladungen)l.o.visible=false;ladungen.length=0;let n0=0;
+  if(GROSS)for(const [x,z,r] of BROCKEN())felsen.push({i:n0,x,z,r,y:hAt(x,z)+r*.3,b:0,f:[1.1,.95,1.05],w:hash(n0++,9)*6}); // versperren Wege und Adern
+  for(let i=n0,t=0;i<FE_MAX&&t<400;t++){const nah=i-n0<2,r=nah?1.5+(i-n0)*.5:1.7+hash(t,51+map)*1.7,x=nah?(hash(t,61+map)*2-1)*38:(hash(t,61+map)*2-1)*(H-22),z=nah?YARD+10+hash(t,71+map)*28:YARD+30+hash(t,71+map)*(Z1-YARD-60),k=cell(x,z);
     if(k<0||fix[k]||[1,5,7,8].includes(bio[k])||h0[k]<wl[k]+.5||feFern(ZONE,x,z)<16||feFern(PORTAL,x,z)<18||Math.hypot(x-BR_HEIM[0],z-BR_HEIM[1])<13||!map&&Math.abs(z-8)<8&&Math.abs(x-4)<30)continue;
     if(Math.abs(h0[k+3]-h0[k-3])+Math.abs(h0[k+3*N]-h0[k-3*N])>2.2||felsen.some(f=>Math.hypot(f.x-x,f.z-z)<12)||wald.some(b=>Math.hypot(b.x-x,b.z-z)<r+1.3))continue;
     felsen.push({i,x,z,r,y:hAt(x,z)+r*.3,b:0,f:[.95+hash(i,4+map)*.35,.8+hash(i,5+map)*.35,.95+hash(i,6+map)*.3],w:hash(i,9+map)*6});i++}}

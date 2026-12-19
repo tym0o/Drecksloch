@@ -1,7 +1,7 @@
 /* ---------- Tannen ----------
    Wiese und Sumpftal: schwere Maschinen fahren sie um, das Bike knallt dagegen. Nichts davon wird gespeichert, eine Tanne steht nur, wo noch Gras waechst.
    Tiefer Wald: dicke Staemme (dick), da hilft nur der Holzfaeller. Gefaellte stehen in W.weg, deshalb muss die Reihenfolge immer gleich bleiben */
-const WN=isTouch?110:220,WR=42,WZ=32,wald=[];let waldK=null;
+const WN=GROSS?(isTouch?320:760):isTouch?110:220,WR=42,WZ=32,wald=[];let waldK=null;
 const waQ=new THREE.Quaternion(),waV=new THREE.Vector3(),waM=new THREE.Matrix4();
 const stumpf=new THREE.InstancedMesh(new THREE.CylinderGeometry(.27,.36,.5,9),new THREE.MeshStandardMaterial({color:0x8a5c38,roughness:1}),WR*WZ);stumpf.castShadow=stumpf.receiveShadow=true;stumpf.frustumCulled=false;stumpf.count=0;scene.add(stumpf);
 function stell(i){const t=wald[i]; // st: 0 steht, 1 faellt oder liegt, 2 weg, 3 im Saegekopf
@@ -13,11 +13,11 @@ function stuempfe(){let n=0;O.rotation.set(0,0,0);for(const t of wald)if(t.stump
 function dressWald(){if(waldK)waldK.weg();waldK=null;wald.length=0;const tief=map===5,n=tief?WR*WZ:WN,weg=new Set(tief?W.weg||[]:[]),fern=(p,x,z)=>Math.max(Math.abs(x-p.x),Math.abs(z-p.z));
   for(let i=0;i<n;i++){let x,z,s;
     if(tief){x=-H+3+(i%WR+.5)*((2*H-6)/WR)+(hash(i,51)-.5)*2.6;z=-9+(i/WR|0)*4.5+(hash(i,62)-.5)*2.4;s=.72+hash(i,73)*.42}
-    else{x=(hash(i,51+map)*2-1)*(H-5);z=-14+hash(i,62+map)*(Z1+8);s=.45+hash(i,73)*.45}
+    else{x=(hash(i,51+map)*2-1)*(H-5);z=-14+hash(i,62+map)*(Z1+8);s=(GROSS?.6:.45)+hash(i,73)*(GROSS?.75:.45)}
     const k=cell(x,z),t={x,z,k,y:k<0?0:hAt(x,z)-.15,s,r:hash(i,84)*6,w:0,dw:0,t:5,st:0,dick:tief,zug:0};wald.push(t);
     if(tief){t.stumpf=weg.has(i);if(t.stumpf||k<0||h[k]<h0[k]-.5||bachD(x,z)<6.5||fern(PORTAL,x,z)<12||fern(ZONE,x,z)<8||noise(x*.09+12,z*.09)>.74)t.st=2}
-    else if(map>1||k<0||wild[k]<.45||h[k]<wl[k]+.35||bio[k]===1||z>Z1-6||Math.abs(x)<16&&hash(i,95)<.6||fern(PORTAL,x,z)<13||map&&fern(ZONE,x,z)<9||!map&&Math.abs(z-8)<5&&x>-24&&x<32||V.some(v=>Math.hypot(v.x-x,v.z-z)<6))t.st=2}
-  if(map>1&&!tief){wald.length=0;return stuempfe()}
+    else if(map>1&&!GROSS||GROSS&&noise(x*.045+8,z*.045)<.42||k<0||wild[k]<.45||h[k]<wl[k]+.35||bio[k]===1||z>Z1-6||Math.abs(x)<16&&hash(i,95)<.6||fern(PORTAL,x,z)<13||map&&fern(ZONE,x,z)<9||!map&&Math.abs(z-8)<5&&x>-24&&x<32||V.some(v=>Math.hypot(v.x-x,v.z-z)<6))t.st=2}
+  if(map>1&&!tief&&!GROSS){wald.length=0;return stuempfe()}
   waldK=new Kacheln(tanneGeo,tanneMat,wald,{weite:24,schatten:true,hoch:12});wald.forEach((t,i)=>{stell(i);waldK.farbe(i,tmp.setScalar((tief?.6:.8)+hash(i,77)*.4))});stuempfe()}
 function faell(i,dx,dz2){const t=wald[i],l=Math.hypot(dx,dz2)||1;t.st=1;t.dx=dx/l;t.dz=dz2/l;t.dw=.5;wurzel(t);if(t.dick){merkWeg(i)}
   for(let n=0;n<6;n++)clump(t.x+Math.random()-.5,t.y+.4,t.z+Math.random()-.5,t.dx*2+Math.random()*2-1,2+Math.random()*2,t.dz*2+Math.random()*2-1,0,.08+Math.random()*.1,0,0,0,true);beep([140,95,60],.06,'sawtooth',.14)}

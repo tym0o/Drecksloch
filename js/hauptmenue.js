@@ -1,13 +1,13 @@
 /* ---------- Hauptmenue: links die Seiten, dahinter dreht sich die echte Welt ---------- */
-const WTEXT=['Ein Erdwall und viel Platz zum Üben','Zwei Sümpfe, da braucht es Dämme','Treibsand und eine tiefe Schlucht','Lavaflüsse und eine Felswand','Schneewehen, glatter See und eine Lawine','Dichte Stämme und ein Bach','Felsstufen, ein Fluss und ein Dorf hoch oben'];
+const WTEXT=['Ein Erdwall und viel Platz zum Üben','Zwei Sümpfe, da braucht es Dämme','Treibsand und eine tiefe Schlucht','Lavaflüsse und eine Felswand','Schneewehen, glatter See und eine Lawine','Dichte Stämme und ein Bach','Felsstufen, ein Fluss und ein Dorf hoch oben','Riesig: Tal, Klamm, zwei Berge, Bergsee und Erz von Kohle bis Smaragd. Von Anfang an offen'];
 let seite='haupt',wahlM=modus,wahlW=map;
 const zeigSeite=s=>{seite=s;for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='spiel')spielMalen();if(s==='netz')netzMalen();if(s==='haupt')hauptMalen();$('start').scrollTop=0};
 function hauptMalen(){$('bStart').textContent=known?'Weiterspielen':'Losbaggern';$('standText').textContent=known?MODI[modus].name+', '+WELT[map]+(frei()?'':', '+eur(S.cash)):'Neuer Spielstand in der Karriere'}
 function spielMalen(){$('modi').innerHTML=Object.keys(MODI).map(m=>`<button data-m="${m}" aria-pressed="${m===wahlM}"><b>${MODI[m].name}</b><small>${MODI[m].text}</small></button>`).join('');
-  $('wKarten').innerHTML=WELT.map((w,i)=>`<button class="wk w${i}" data-w="${i}" aria-pressed="${i===wahlW}" ${i>S.frei?'disabled':''}><b>${w}</b><small>${i>S.frei?'Erst '+WELT[i-1]+' schaffen':WTEXT[i]}</small>${weltOf(i).fertig?'<i>Geschafft</i>':''}</button>`).join('');
+  $('wKarten').innerHTML=WELT.map((w,i)=>`<button class="wk w${i}" data-w="${i}" aria-pressed="${i===wahlW}" ${offen(i)?'':'disabled'}><b>${w}</b><small>${!offen(i)?'Erst '+WELT[i-1]+' schaffen':WTEXT[i]}</small>${weltOf(i).fertig?'<i>Geschafft</i>':''}</button>`).join('');
   $('bLos').textContent=(known?'Weiter: ':'Los: ')+WELT[wahlW]}
 /* Anderer Modus heisst anderer Spielstand */
-function ladeModus(m){if(m===modus)return;if(playing){flushClods();save()}ladeStand(m);wr('dreckspatz-modus',modus);genesis();restore();V.forEach((v,i)=>nimm(i,S.wahl[i]));bestAir=flips=0;dress();hud(true);cheatsMalen();ctl()}
+function ladeModus(m){if(m===modus)return;if(playing){flushClods();save()}const alt=modus;modus=m;const passt=(rd(sKey())?.map===GROSSW)===GROSS;if(!passt){wr('dreckspatz-modus',m);return neuLaden('spiel')}modus=alt;ladeStand(m);wr('dreckspatz-modus',modus);genesis();restore();V.forEach((v,i)=>nimm(i,S.wahl[i]));bestAir=flips=0;dress();hud(true);cheatsMalen();ctl()}
 $('modi').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;wahlM=b.dataset.m;ladeModus(wahlM);wahlW=map;spielMalen()};
 $('wKarten').onclick=e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)return;wahlW=+b.dataset.w;loadMap(wahlW);spielMalen()};
 $('bStart').onclick=$('bLos').onclick=()=>begin();

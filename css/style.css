@@ -67,7 +67,7 @@ body:not(.play) .hud{visibility:hidden}
 #modi button[aria-pressed=true]{background:var(--mach)}
 #wKarten button{min-height:108px;justify-content:flex-end;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);position:relative;border:3px solid transparent}
 #wKarten button[aria-pressed=true]{border-color:var(--mach)}#wKarten i{position:absolute;top:8px;right:8px;background:#49b13a;border-radius:5px;padding:4px 7px;font:700 12px/1 Saira,sans-serif;text-shadow:none;color:#0c2407}
-.w0{background:linear-gradient(#7fc0e8 34%,#4d8a2c 35%,#2f5f1b)}.w1{background:linear-gradient(#a9c4bb 34%,#5c6b2c 35%,#33280f)}.w2{background:linear-gradient(#f0bb72 34%,#c98f43 35%,#7d4f1c)}.w3{background:linear-gradient(#7a3a2c 34%,#3a302d 35%,#b3310a)}.w4{background:linear-gradient(#8db6d4 34%,#7f9db5 35%,#4a6a86)}.w5{background:linear-gradient(#89a897 34%,#23502a 35%,#12301a)}.w6{background:linear-gradient(#c9c4bc 34%,#8a8478 35%,#3f3a33)}
+.w0{background:linear-gradient(#7fc0e8 34%,#4d8a2c 35%,#2f5f1b)}.w1{background:linear-gradient(#a9c4bb 34%,#5c6b2c 35%,#33280f)}.w2{background:linear-gradient(#f0bb72 34%,#c98f43 35%,#7d4f1c)}.w3{background:linear-gradient(#7a3a2c 34%,#3a302d 35%,#b3310a)}.w4{background:linear-gradient(#8db6d4 34%,#7f9db5 35%,#4a6a86)}.w5{background:linear-gradient(#89a897 34%,#23502a 35%,#12301a)}.w6{background:linear-gradient(#c9c4bc 34%,#8a8478 35%,#3f3a33)}.w7{background:linear-gradient(#8ec3e6 34%,#64903a 35%,#8a5634 75%,#c98a1a)}
 #wKarten button:disabled{filter:grayscale(1) brightness(.6);color:#fff}
 #bLos{margin-top:16px}#keys{grid-template-columns:auto 1fr}
 .karte{background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 18px 14px}.karte .row:first-child{border-top:0}
@@ -79,7 +79,7 @@ input{font:700 18px/1 Saira,"Segoe UI",sans-serif;color:var(--ink);background:#f
 .mann{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:2px solid #eee4d6}.mann:first-child{border:0}.mann i{width:16px;height:16px;border-radius:4px}.mann span{margin-left:auto;color:#5d5248}
 /* Pausenmenue */
 #menu{width:min(640px,calc(100% - 24px));padding:20px 22px}.kopf{display:flex;align-items:center;gap:12px;margin-bottom:12px}.kopf h2{margin:0}.kopf .go{margin-left:auto}#modusName{background:var(--mach);border-radius:6px;padding:5px 10px;font-weight:700;font-size:15px}
-.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.tabs button{flex:1;background:#eee4d6}#menu .row:first-child{border-top:0}#cheats h3{font:900 24px/1 "Saira Extra Condensed",Impact,sans-serif;margin:10px 0 4px}#cheats{border-bottom:2px solid #eee4d6}#welten{flex:1 1 300px}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}.tabs button{flex:1 1 auto;padding:0 10px;background:#eee4d6}#menu .row:first-child{border-top:0}#cheats h3{font:900 24px/1 "Saira Extra Condensed",Impact,sans-serif;margin:10px 0 4px}#cheats{border-bottom:2px solid #eee4d6}#welten{flex:1 1 300px}
 /* Anzeige */
 #fps{right:12px;top:66px;background:rgba(31,26,21,.75);color:#fff;border-radius:6px;padding:4px 9px;font-size:14px;font-weight:700}
 #nCodeBox{left:12px;top:66px;background:var(--ink);color:#fff;border-radius:8px;padding:7px 12px;font-weight:700;font-size:15px}#nCodeBox b{color:var(--mach);letter-spacing:.14em;margin-left:4px;-webkit-user-select:all;user-select:all}
@@ -158,3 +158,9 @@ body.mehr #tiefe{right:352px}
 .tablet.mehr #ctx{position:static;width:auto;flex-flow:column;align-items:flex-end}.tablet.mehr #bMehr{margin-left:0}.tablet.mehr #mehr{width:400px}.tablet.mehr #mehr button{min-height:46px}
 @media(max-width:640px){#ctx{grid-column:2}}
 @media(max-height:500px){body.mehr #mehr{width:100%;max-height:calc(100vh - 180px);gap:6px;padding:8px}body.mehr #mehr button{min-height:34px}#strasse{top:74px}.touch.mehr #ctx{width:330px}}
+/* Übersichtskarte und Erzfarben */
+#karte{right:max(14px,env(safe-area-inset-right));top:74px;width:150px;height:150px;border-radius:10px;border:3px solid #1f1a15;pointer-events:none;background:#1f1a15}
+#karte.gross{width:min(72vh,64vw);height:min(72vh,64vw);left:0;right:0;top:calc(50% - min(36vh,32vw) - 24px);margin:auto;z-index:3}
+body.mehr #karte:not(.gross){right:352px}.touch #karte:not(.gross){width:104px;height:104px}.touch.mehr #karte:not(.gross){display:none}
+#karte:not([hidden]):not(.gross)~#tiefe{top:236px}.touch #karte:not([hidden]):not(.gross)~#tiefe{top:188px}
+.erz{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid #1f1a15;margin-right:7px;vertical-align:-2px}

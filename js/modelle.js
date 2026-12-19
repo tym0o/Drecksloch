@@ -39,6 +39,9 @@ const MODELLE=[
  {id:'katz-966',marke:'Katz',name:'966 Kater',preis:9000,text:'Drückt am stärksten in den Haufen',lack:0xffc414,g:1.14,cap:1.83,hyd:1.2,fahr:1.05,ton:.85},
  {id:'liebfrau-l',marke:'Liebfrau',name:'L 586 Oma',preis:15000,text:'Riesig. Füllt den Serienkipper in zwei Schaufeln',lack:0xe9e4d6,g:1.28,cap:2.67,fahr:.9,bog:1.2,ton:.68,laut:1.15}]
 ].map(l=>l.map(m=>Object.assign({},SERIE,m)));
+/* Seit dem Erztal sind Fahrzeuge teurer, große Bagger am meisten: oben steht der alte Preis (alt), hier wird daraus der neue. S.bez merkt sich, was neu gekauft wurde, sonst brächte ein alter Bagger beim Verkauf mehr, als er gekostet hat */
+MODELLE.forEach((l,i)=>{for(const m of l){m.alt=m.preis;m.preis=Math.round(m.alt*(i?2.5:3+m.alt/2000)/100)*100}});
+const rueck=m=>S.bez&&S.bez[m.id]?m.preis:m.alt;
 const hat=m=>!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c*(hart()?1.5:1));
 
 /* Schriftzuege. Werden neu gemalt, sobald die Schrift geladen ist */

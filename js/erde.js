@@ -10,6 +10,7 @@ const base=k=>{const b=bio[k];CM[0]=b===3?1:0;CM[1]=b===1&&h[k]-loose[k]>mb[k]?1
 function cut(k,y,max){ // traegt Material bis y ab, gibt Volumen zurueck
   const d=Math.min(h[k]-Math.max(y,floorOf(k)),max);if(d<=0)return 0;
   const l=Math.min(d,loose[k])/d;base(k);CM[0]=lerp(CM[0],gr[k],l);CM[1]=lerp(CM[1],mu[k],l);CM[2]=lerp(CM[2],sa[k],l);
+  if(GROSS&&ea[k])erzCut(k,h[k],d);
   h[k]-=d;loose[k]=Math.max(0,loose[k]-d);wild[k]=0;tint[k]*=.5;comp[k]=0;road[k]=0;mob[k]=20;wake(k);return d*C*C}
 function put(k,d,g,m,s){ // legt Material obendrauf, oberste 25 cm bestimmen die Mischung
   const a=d/(Math.min(loose[k],.25)+d);gr[k]=lerp(gr[k],g,a);mu[k]=lerp(mu[k],m,a);sa[k]=lerp(sa[k],s,a);
@@ -19,14 +20,14 @@ function pour(x,z,vol,g=0,m=0,s=0){const k=cell(x,z);if(k<0)return;for(const [a,
 // 0 = traegt, 1 = bodenloser Sumpf. Schotter hilft schnell, Erde braucht viel mehr Hoehe
 const softK=k=>{if(k<0||road[k])return 0;if(map===4)return smooth(.45,1.15,loose[k]*sa[k])*(1-smooth(.35,.75,comp[k]))*.95;if(map===3)return h[k]<wl[k]?1:0;let s=bio[k]===1||bio[k]===5?smooth(.1,.6,h[k]-loose[k]-mb[k])*(1-.9*trock[k]):0;
   s*=1-clamp(loose[k]*(1-mu[k])*(gr[k]>.45?2.7:.9)*(1+.4*comp[k]),0,1);return Math.max(s,mu[k]*clamp(loose[k]*2,0,.9))};
-const NB=[[1,0,C],[0,1,C],[1,1,C*1.414],[-1,1,C*1.414]];
+const NBA=[1,0,1,-1],NBB=[0,1,1,1],NBQ=[1,N,N+1,N-1],NBL=[C,C,C*1.414,C*1.414],NBG=NBL.map(l=>.26*l); // rechts, unten, schraeg: Richtung, Schritt im Feld, Abstand, ab hier lohnt das Hinsehen
 let crumbs=0,rumble=0;
 function settle(){ // Ruhe haelt steiler als Bewegung, dadurch entstehen richtige Rutschungen. Steile Waende brechen als Scholle ab
   for(let cj=0;cj<CN;cj++)for(let ci=0;ci<CN;ci++){const c=cj*CN+ci;if(!live[c])continue;let act=false;
     for(let j=Math.max(3,cj*CH);j<Math.min(N-4,cj*CH+CH);j++)for(let i=Math.max(3,ci*CH);i<Math.min(N-4,ci*CH+CH);i++){const k=j*N+i;
       if(mob[k]){mob[k]--;act=true}
-      for(const [a,b,l] of NB){const q=k+a+b*N;let t=k,o=q,d=h[k]-h[q];if(d<0){t=q;o=k;d=-d}
-        if(d<.26*l)continue;
+      for(let e=0;e<4;e++){const q=k+NBQ[e];let t=k,o=q,d=h[k]-h[q];if(d<0){t=q;o=k;d=-d}
+        if(d<NBG[e])continue;const a=NBA[e],b=NBB[e],l=NBL[e];
         const lo=loose[t]>.02&&comp[t]<.5;let li;
         if(lo)li=.66+.1*gr[t]+(map===4?.22:-.1)*sa[t]-.34*mu[t]+(mob[t]?-.04:.16);
         else li=bio[t]===2||bio[t]===5?.66:bio[t]===3?6:bio[t]===1&&h[t]-loose[t]>mb[t]?1.1:2.5;
