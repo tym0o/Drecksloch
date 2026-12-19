@@ -160,8 +160,16 @@ function remesh(max=10){for(let z=0;z<CN*CN&&max;z++){const c=malAb;malAb=(malAb
       if(!s&&!t.alt)continue;t.alt=s;O.position.set(t.x,rhAt(t.x,t.z)+s*.25,t.z);O.rotation.set(t.r,t.r*2,0);O.scale.set(s,s*.75,s*.9);O.updateMatrix();clod.ort(t.t,O.matrix);if(bio[k]===3&&loose[k]<.06)tmp.copy(STONE);else mixCol(tmp,gr[k],mu[k],sa[k]);clod.farbe(t.t,tmp.multiplyScalar(.72+t.r*.07))}}
   bodenKacheln()}
 
+/* Tanne: Stamm und sechs ausgefranste Etagen in einem Stueck. Mit Schnee liegt auf jeder Etage eine weisse Haube */
+const tanne=schnee=>{const p=[],c=[],f=new THREE.Color(),teil=(g,fn)=>{g=g.toNonIndexed();const a=g.attributes.position;for(let i=0;i<a.count;i++){const [x,y,z]=fn(a.getX(i),a.getY(i),a.getZ(i));p.push(x,y,z);c.push(f.r,f.g,f.b)}};
+  teil(new THREE.CylinderGeometry(.1,.27,6,6,1,true),(x,y,z)=>{f.setHex(y>0?0x3a2418:0x6a3f28);return[x,y+3,z]});
+  for(let i=0;i<6;i++){const r=2-i*.29,hh=2.3-i*.14;teil(new THREE.ConeGeometry(r,hh,10,1,true),(x,y,z)=>{const u=y<0,a=(Math.round(Math.atan2(z,x)/.6283)+10)%10,q=u?.62+.6*hash(a,i+3):1;f.setHex(schnee?(u?0xe6eef6:0x587064):u?0x2b6631:0x0f3019);return[x*q,y+2.6+i*1.3-(u?hash(a,i+9)*.55:0),z*q]})}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g};
+const tanneGeo=tanne(false),tanneGeoS=tanne(true);
+const tanneMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});
 /* Baeume zwischen Kamera und Maschine werden gepunktet durchsichtig. Wert: wie weit weg die Maschine ist, 0 = aus */
 const LUECKE={value:0};
+tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float luecke;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vViewPosition.z<luecke){float w=length(vViewPosition.xy-vec2(0.,.4)*vViewPosition.z/max(luecke,1.))/(1.1+2.4*vViewPosition.z/luecke),p=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));if(w<.75+p*.4&&p>.1)discard;}')};
 
 /* Umgebung */
 const waterM=new THREE.Mesh(new THREE.PlaneGeometry(2*H,2*H,104,104).rotateX(-Math.PI/2).translate(0,0,Z0+H),new THREE.MeshStandardMaterial({color:0x2f7f86,transparent:true,opacity:.78,roughness:.06,metalness:.3}));scene.add(waterM);
