@@ -42,17 +42,23 @@ const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;co
   for(let i=0;i<5200;i++){const v=150+Math.random()*105|0,r=Math.random()**3*4+.6;g.fillStyle=`rgba(${v},${v},${v},.55)`;g.beginPath();g.arc(Math.random()*256,Math.random()*256,r,0,7);g.fill()}
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t})();
 /* Boden: eine grosse Rechenflaeche (P, NO, CO), gezeichnet in Kacheln von 32 mal 32 Feldern */
-const P=new Float32Array(NN*3),NO=new Float32Array(NN*3),CO=new Float32Array(NN*3),TK=CH*2,TN2=Math.ceil((N-1)/TK),boden=[],bodenNeu=new Uint8Array(TN2*TN2);
+const P=new Float32Array(NN*3),NO=new Float32Array(NN*3),CO=new Float32Array(NN*3),WG=new Float32Array(NN*3),TK=CH*2,TN2=Math.ceil((N-1)/TK),boden=[],bodenNeu=new Uint8Array(TN2*TN2);
 for(let k=0;k<NN;k++){P[k*3]=-H+(k%N)*C;P[k*3+2]=Z0+(k/N|0)*C}
-const bodenMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tex,bumpScale:3,roughness:1,envMapIntensity:.35});
+const bodenMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tex,bumpScale:3,roughness:1,envMapIntensity:.35}),BELN={value:1};
+/* Belag (Teer, Schotter, Feldweg) wird im Shader ueber die Erde gemischt: scharfe Kanten, Koernung, Steine */
+bodenMat.onBeforeCompile=s=>{s.uniforms.beln=BELN;
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 belag;varying vec3 vBel;varying vec2 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBel=belag;vWp=position.xz;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vBel;varying vec2 vWp;uniform float beln;')
+   .replace('#include <color_fragment>','#include <color_fragment>\nfloat nzA=beln>.5?texture2D(map,vWp*1.7).r:.5;float nzB=beln>.5?texture2D(map,vWp*mix(2.6,4.6,vBel.z)+.37).r:.5;\nfloat mTe=smoothstep(.42,.58,vBel.x+(nzA-.5)*.5),mSc=smoothstep(.42,.58,vBel.y+(nzA-.5)*.5)*(1.-mTe),mFe=smoothstep(.55,.8,vBel.z)*(1.-mTe)*(1.-mSc)*(1.-smoothstep(.2,.6,vBel.y));\nvec3 cSc=vec3(.66,.64,.6)*mix(.5,.78,vBel.z)*(.55+1.1*nzB);\nvec3 cTe=vec3(.16,.165,.175)*(.8+.5*nzB);\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.03,.9),mFe*.7);diffuseColor.rgb=mix(diffuseColor.rgb,cSc,mSc);diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.5,mTe);')};
 for(let b=0;b<TN2;b++)for(let a=0;a<TN2;a++){const i0=a*TK,j0=b*TK,w=Math.min(TK,N-1-i0)+1,d=Math.min(TK,N-1-j0)+1,g=new THREE.BufferGeometry(),uv=new Float32Array(w*d*2),ix=[];
   for(let j=0;j<d;j++)for(let i=0;i<w;i++){const k=j*w+i;uv[k*2]=(i0+i)*C/3;uv[k*2+1]=(j0+j)*C/3;if(i<w-1&&j<d-1)ix.push(k,k+w,k+1,k+1,k+w,k+w+1)}
   g.setIndex(ix);g.setAttribute('uv',new THREE.BufferAttribute(uv,2));const t={g,i0,j0,w,d};
-  for(const n of ['position','normal','color'])g.setAttribute(n,t[n]=new THREE.BufferAttribute(new Float32Array(w*d*3),3).setUsage(THREE.DynamicDrawUsage));
+  for(const n of ['position','normal','color','belag'])g.setAttribute(n,t[n]=new THREE.BufferAttribute(new Float32Array(w*d*3),3).setUsage(THREE.DynamicDrawUsage));
   g.boundingSphere=new THREE.Sphere(new THREE.Vector3(-H+(i0+w/2)*C,1,Z0+(j0+d/2)*C),15);const m=new THREE.Mesh(g,bodenMat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);t.m=m;boden.push(t)}
 function bodenKacheln(){for(let q=0;q<boden.length;q++){if(!bodenNeu[q])continue;bodenNeu[q]=0;const t=boden[q];let lo=1e9,hi=-1e9;
-    for(let j=0;j<t.d;j++){const s=((t.j0+j)*N+t.i0)*3,e=s+t.w*3,o=j*t.w*3;t.position.array.set(P.subarray(s,e),o);t.normal.array.set(NO.subarray(s,e),o);t.color.array.set(CO.subarray(s,e),o);for(let y=s+1;y<e;y+=3){if(P[y]<lo)lo=P[y];if(P[y]>hi)hi=P[y]}}
-    t.position.needsUpdate=t.normal.needsUpdate=t.color.needsUpdate=true;const b=t.g.boundingSphere;b.center.y=(lo+hi)/2;b.radius=9.2+(hi-lo)/2}}
+    for(let j=0;j<t.d;j++){const s=((t.j0+j)*N+t.i0)*3,e=s+t.w*3,o=j*t.w*3;t.position.array.set(P.subarray(s,e),o);t.normal.array.set(NO.subarray(s,e),o);t.color.array.set(CO.subarray(s,e),o);t.belag.array.set(WG.subarray(s,e),o);for(let y=s+1;y<e;y+=3){if(P[y]<lo)lo=P[y];if(P[y]>hi)hi=P[y]}}
+    t.position.needsUpdate=t.normal.needsUpdate=t.color.needsUpdate=t.belag.needsUpdate=true;const b=t.g.boundingSphere;b.center.y=(lo+hi)/2;b.radius=9.2+(hi-lo)/2}}
 const col=x=>new THREE.Color(x);
 const SILO={x:30,z:-34.5};
 const G1=col(0x5c9a34),G2=col(0x93b94a),LAY=[[0,col(0x5c2c1b)],[.6,col(0x96492a)],[2,col(0xb25a2f)],[3.6,col(0xc2733f)],[4.8,col(0x8f8981)],[12,col(0x77726d)]],LO=col(0x9b6636),YD=col(0xb5a48c);
@@ -62,7 +68,6 @@ const mixCol=(o,g,m,s)=>o.copy(LO).lerp(GRAV,g).lerp(MUD,m).lerp(SAND,s);
 const ASH=col(0x3b3634),ASH2=col(0x57504c),LAVA=col(0xff5a14);
 const tmp2=new THREE.Color();
 function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.5,b=bio[k],L=loose[k],o=k*3;
-  if(road[k]){tmp.copy(road[k]===2?LINE:TAR).multiplyScalar(.85+g*.25);CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;return}
   if(b===4)tmp.copy(CONC);else if(b===2)tmp.copy(SAND);else if(b===5)tmp.copy(SAND).multiplyScalar(.62+.1*Math.sin(h0[k]*60+g*4));else if(b>5)tmp.copy(ASH).lerp(ASH2,g);else if(b===8)tmp.copy(ICE).lerp(ICE2,smooth(.45,.7,g));else if(b===3)tmp.copy(STONE).lerp(STON2,.5+.5*Math.sin(h[k]*5+g*2.5));
   else{let a=LAY[0],q=LAY[1];for(let i=1;i<LAY.length-1&&d>LAY[i][0];i++){a=LAY[i];q=LAY[i+1]}
     tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85)}
@@ -70,7 +75,7 @@ function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.
   if(z<YARD+1)tmp.lerp(YD,smooth(YARD+1,YARD-.5,z+g)*clamp(1-L*5,0,1));
   if(wild[k]>.05&&b!==2&&b!==4){if(b===1)tmp2.copy(SW2).lerp(SW1,g);else tmp2.copy(G1).lerp(G2,g);tmp.lerp(tmp2,clamp(wild[k]*1.2,0,1)*(b===3?smooth(.5,.62,g)*.8:1))}
   const wet=smooth(wl[k]+.55,wl[k]+.05,h[k]);tmp.multiplyScalar((.8+g*.38)*(1-.35*tint[k]*(1-gr[k]*.7))*(1-(map===3?0:.5)*wet)*(1-.1*comp[k]));if(map===3&&wet)tmp.lerp(LAVA,wet*(.35+g*.4));
-  CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b}
+  CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;WG[o]=road[k]?1:0;WG[o+1]=!road[k]&&gr[k]>.4&&(L>.02||comp[k]>.7)?clamp(gr[k]*1.4,0,1):0;WG[o+2]=comp[k]}
 
 /* Grasbueschel */
 const TN0=isTouch?9000:15000,TN=isTouch?19000:78000,tufts=Array.from({length:CN*CN},()=>[]),halme=[];
@@ -97,6 +102,7 @@ const kl=Float32Array.from({length:NN},(_,k)=>(hash(k%N+3,(k/N|0)+11)-.5)*.8);
 /* rh ist die sichtbare Oberflaeche: Hoehenfeld plus Buckel plus Huckel. Walzen und Planieren (comp) machen sie glatt */
 const rh=k=>{if(road[k]||fix[k]&&loose[k]<.01)return h[k];const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2));return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])};
 const rhAt=(x,z)=>{const u=clamp((x+H)/C,0,N-1.001),v=clamp((z-Z0)/C,0,N-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*N+i;return lerp(lerp(rh(k),rh(k+1),a),lerp(rh(k+N),rh(k+N+1),a),b)};
+const nahStr=k=>road[k]||road[k-1]||road[k+1]||road[k-N]||road[k+N]; // Teer oder 40 cm daneben: nichts waechst, nichts liegt
 let malAb=0; // wo es beim naechsten Bild weitergeht
 function remesh(max=10){for(let z=0;z<CN*CN&&max;z++){const c=malAb;malAb=(malAb+1)%(CN*CN);if(!dirty[c])continue;dirty[c]=0;max--;const ci=c%CN,cj=c/CN|0,j1=Math.min(N,cj*CH+CH),i1=Math.min(N,ci*CH+CH);
     for(let j=cj*CH;j<j1;j++)for(let i=ci*CH;i<i1;i++){const k=j*N+i;P[k*3+1]=rh(k);
@@ -104,8 +110,8 @@ function remesh(max=10){for(let z=0;z<CN*CN&&max;z++){const c=malAb;malAb=(malAb
       NO[k*3]=nx*m;NO[k*3+1]=ny*m;NO[k*3+2]=nz*m;paint(k)}
     // der Rand gehoert auch zur Kachel links und oben
     const ta=Math.min(TN2-1,ci>>1),tb=Math.min(TN2-1,cj>>1),li=!(ci&1)&&ta?1:0,ob=!(cj&1)&&tb?1:0;for(let a=0;a<=li;a++)for(let b=0;b<=ob;b++)bodenNeu[(tb-b)*TN2+ta-a]=1;
-    for(const t of tufts[c]){const on=wild[t.k]>.5&&t.b>0;if(on||t.on){O.position.set(t.x,rhAt(t.x,t.z)-.03,t.z);O.rotation.set(0,t.r,0);const q=on?t.s*t.b:0;O.scale.set(q,bio[t.k]===1?q*2.5:q,q);O.updateMatrix();tuft.ort(t.t,O.matrix)}t.on=on}
-    for(const t of clods[c]){const k=t.k;let s=0;if(bio[k]===3&&loose[k]<.06)s=t.big?.35+t.s*.3:t.s*.12;else if(loose[k]>.06&&comp[k]<.55&&!road[k])s=t.s*(gr[k]>.4?.14:.15)*(1-mu[k]*.6)*(1-sa[k]*.75);
+    for(const t of tufts[c]){const on=wild[t.k]>.5&&t.b>0&&!nahStr(t.k);if(on||t.on){O.position.set(t.x,rhAt(t.x,t.z)-.03,t.z);O.rotation.set(0,t.r,0);const q=on?t.s*t.b:0;O.scale.set(q,bio[t.k]===1?q*2.5:q,q);O.updateMatrix();tuft.ort(t.t,O.matrix)}t.on=on}
+    for(const t of clods[c]){const k=t.k;let s=0;if(nahStr(k)){}else if(bio[k]===3&&loose[k]<.06)s=t.big?.35+t.s*.3:t.s*.12;else if(loose[k]>.06&&comp[k]<.55&&!road[k])s=t.s*(gr[k]>.4?.14:.15)*(1-mu[k]*.6)*(1-sa[k]*.75);
       if(!s&&!t.alt)continue;t.alt=s;O.position.set(t.x,rhAt(t.x,t.z)+s*.25,t.z);O.rotation.set(t.r,t.r*2,0);O.scale.set(s,s*.75,s*.9);O.updateMatrix();clod.ort(t.t,O.matrix);if(bio[k]===3&&loose[k]<.06)tmp.copy(STONE);else mixCol(tmp,gr[k],mu[k],sa[k]);clod.farbe(t.t,tmp.multiplyScalar(.72+t.r*.07))}}
   bodenKacheln()}
 

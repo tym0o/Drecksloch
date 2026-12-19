@@ -125,11 +125,15 @@ function tipper(on,dt){const low=on&&(ptr.down&&!pinsel.an||K.Space||ptr.alt),[f
   if(Math.hypot(kp.x-fx*1.1*kp.g-SILO.x,kp.z-fz*1.1*kp.g-SILO.z)<3.4&&kp.load<kp.cap&&!low&&!kp.holz.length){fillUp(kp,Math.min(kp.cap*.75*dt,kp.cap-kp.load),1,0,0);crunch=.5;for(let i=0;i<2;i++)clump(SILO.x+(Math.random()-.5)*.8,4,SILO.z+(Math.random()-.5)*.8,0,-3,0,0,.08+Math.random()*.1,1,0,0);if(kp.load>=kp.cap-.01&&on){beep([520,780],.07);toast('Voll mit Schotter')}}
   zeigMulde();if(on)hydV=damp(hydV,low?.7:0,6,dt)}
 
+/* Boeschung: neben der Walze wird der Rand zu einer Schraege von hoechstens 1:1,5 gedrueckt, Material wird nur verschoben */
+function boeschung(wz,fx,fz,rx,rz,g,dt){const mv=(k,d)=>{h[k]+=d;if(loose[k]>0)loose[k]=Math.max(0,loose[k]+d);comp[k]=Math.min(1,comp[k]+.01);wake(k)},ok=k=>k>=0&&!road[k]&&!fix[k]&&softK(k)<.6&&h[k]>wlAt(P[k*3],P[k*3+2])+.1,r=Math.min(.04,dt*.25);
+  for(const a of [-1.2*g,0,1.2*g])for(const sd of [-1,1]){let kp=cell(wz.x+fx*a+rx*sd*1.2*g,wz.z+fz*a+rz*sd*1.2*g);for(let s=.4;s<=1.21;s+=.4){const k=cell(wz.x+fx*a+rx*sd*(1.2*g+s),wz.z+fz*a+rz*sd*(1.2*g+s));if(k<0||kp<0)break;if(ok(k)&&ok(kp)){const e=Math.abs(h[k]-h[kp])-.267;if(e>0){const d=Math.min(r,e/2)*Math.sign(h[kp]-h[k]);mv(k,d);mv(kp,-d)}}kp=k}}}
 function roller(on,dt){const tar=on&&(ptr.down&&!pinsel.an||ptr.alt||K.Space);const g=wz.g;crawl(wz,on,dt,3.2*moS()*wz.m.fahr*(tar?.7:1),1.75*g,2*g,true);place(wz);wz.dist+=wz.v*dt;for(const d of drums)d.rotation.z-=(wz.v+(wz.dreh||0))*dt/.8/g;
   let need=0,cs=0,cnt=0;const [fx,fz]=fwd(wz.yaw),rx=-fz,rz=fx,dash=(Math.floor(wz.dist/1.7)%2)===0;
   for(const a of [-1.75*g,1.55*g,1.95*g]){let m=0,n=0;const ks=[];for(let s=-1.2*g;s<=1.21*g;s+=.2){const k=cell(wz.x+fx*a+rx*s,wz.z+fz*a+rz*s);if(k<0)continue;ks.push([k,s]);m+=h[k];n++;cs+=comp[k];cnt++}
     if(Math.abs(wz.v)<.08||!n)continue;m/=n;for(const [k,s] of ks){if(!road[k]&&!fix[k]&&softK(k)<.6){const d=clamp((m-h[k])*Math.min(1,dt*5),-.03,.03);h[k]+=d;if(loose[k]>0)loose[k]=Math.max(0,loose[k]+d);comp[k]=Math.min(1,comp[k]+dt*1.5*wz.m.cap);mob[k]=0;wild[k]=Math.max(0,wild[k]-dt*2)}
       if(tar){if(road[k]||fix[k]||comp[k]>.5&&softK(k)<.25&&sa[k]*loose[k]<.15)road[k]=Math.abs(s)<.12?(dash?2:1):road[k]===2?2:1;else need++}wake(k)}}
+  if(Math.abs(wz.v)>.08)boeschung(wz,fx,fz,rx,rz,g,dt);
   wz.cp=damp(wz.cp,cnt?cs/cnt:0,6,dt);wz.need=tar&&need>9?1:0;if(on){crunch=damp(crunch,Math.abs(wz.v)*.05,6,dt);hydV=0;if(tar&&!wz.need&&Math.abs(wz.v)>.3&&Math.random()<dt*9)puff(wz.x-fx*2.2,wz.y+.5,wz.z-fz*2.2,.9,0xe8e4de,1.2)}}
 
 function bike(on,dt){const G=cheat.mond?4.5:14.5,n=3;dt/=n;for(let q=0;q<n;q++){

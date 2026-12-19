@@ -17,5 +17,5 @@ const GRASW=[0,55,95],SICHT=[[40,150],[70,300]];
 function grafikAn(){drossel=1;size();
   const s=G.schatten,m=s>1?2048:1024,c=sun.shadow.camera;sun.castShadow=s>0;R.shadowMap.enabled=s>0;R.shadowMap.type=s>1?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   if(sun.shadow.mapSize.x!==m){sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}c.left=c.bottom=-30;c.right=c.top=30;c.updateProjectionMatrix();
-  scene.fog.near=SICHT[G.sicht][0];scene.fog.far=SICHT[G.sicht][1];KANTE.visible=G.kanten;bodenMat.bumpMap=G.relief?tex:null;
+  scene.fog.near=SICHT[G.sicht][0];scene.fog.far=SICHT[G.sicht][1];KANTE.visible=G.kanten;BELN.value=G.stufe==="niedrig"?0:1;bodenMat.bumpMap=G.relief?tex:null;
   scene.traverse(o=>{if(o.material)for(const q of [].concat(o.material))q.needsUpdate=true});$('fps').hidden=!G.fps}

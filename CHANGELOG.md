@@ -2,6 +2,10 @@
 
 ## 0.7 (in Arbeit)
 
+- Straßen sehen besser aus: Teer, Schotter und Feldweg sind jetzt scharf abgegrenzt, mit Körnung und Steinen. Die Mittellinie ohne Treppen kommt mit der Trasse
+- Die Walze drückt den Rand neben der Straße zu einer Böschung
+- Auf und neben Teer wächst kein Gras und liegen keine Brocken
+
 - Kein Kopieren/Übersetzen-Pop-up mehr auf dem iPhone beim langen Drücken
 - Fundstücke in Schneepass und Tiefem Wald gefunden: die Ziele „Finde 8“ und „Finde 10“ sind jetzt schaffbar
 
