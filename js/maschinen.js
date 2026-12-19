@@ -92,7 +92,7 @@ const wz={root:new THREE.Group(),x:12,z:-31,y:0,yaw:0,pitch:0,roll:0,v:0,w:0,tl:
 const fwd=a=>[Math.cos(a),-Math.sin(a)],BO={a:0,b:0};
 function bedOf(x,z,g=0){for(const t of [truck,kp]){if(t===truck?!t.stay:(Math.abs(t.v)>.8||t.tilt>.08))continue;const [fx,fz]=fwd(t.yaw),dx=x-t.x,dz=z-t.z,a=dx*fx+dz*fz+1.1*t.g,b=dx*-fz+dz*fx;if(Math.abs(a)<2.7*t.g+g&&Math.abs(b)<1.6*t.g+g){BO.a=a;BO.b=b;return t}}return null}
 const overTruck=(x,z)=>bedOf(x,z,.3);
-const surf=(x,z)=>{const b=bedOf(x,z,.3);if(b)return b.y+2.8*b.g;const r=typeof brSurf==="function"?brSurf(x,z):null;return r!==null?r:hAt(x,z)};
+const surf=(x,z)=>{const b=bedOf(x,z,.3);return b?b.y+2.8*b.g:hAt(x,z)};
 
 /* Ladungen sind keine glatten Huegel, obendrauf liegen Brocken */
 function lumps(f,n,sx,sy,sz,r){const m=f.material.clone();m.flatShading=true;m.color=f.material.color;const im=new THREE.InstancedMesh(brocken(0),m,n);

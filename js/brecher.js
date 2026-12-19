@@ -50,10 +50,10 @@ function brockenRechnen(dt){let da=false;
 /* Bagger nimmt einen Brocken pro Schaufel, der Radlader zwei */
 function brockenNehmen(dt){if(NET.gast)return;BR.t-=dt;if(BR.t>0)return;
   let o=null,pos=null,max=1;
-  if(netzMein(ex)&&ex.act==="dig"&&ex.load<cap()*.98){lv.set(1.3,.1,0).applyMatrix4(bk.matrixWorld);o=ex;pos=[lv.x,lv.y,lv.z];max=1}
+  if(ex.tip&&netzMein(ex)&&ex.act==='dig'&&ex.load<cap()*.98){o=ex;pos=ex.tip;max=1}
   else if(rl.act==='dig'&&netzMein(rl)&&rl.v>.05&&rl.load<rl.cap*.98){lv.set(1.5,-.4,0).applyMatrix4(rlSch.matrixWorld);o=rl;pos=[lv.x,lv.y,lv.z];max=2}
   if(!o)return;let n=0;
-  for(const b of brB){if(!b.on||n>=max)continue;if(Math.hypot(b.x-pos[0],b.y-pos[1],b.z-pos[2])<(o===rl?2.4:2.3)*Math.max(1,o.g)&&b.v<=(o===ex?cap()-o.load:o.cap-o.load)+.6){fillUp(o,b.v,1,0,0);b.on=false;n++;BR.t=.45;beep([300,260],.04)}}}
+  for(const b of brB){if(!b.on||n>=max)continue;if(Math.hypot(b.x-pos[0],b.y-pos[1],b.z-pos[2])<(o===rl?2.1:1.6)*Math.max(1,o.g)&&b.v<=(o===ex?cap()-o.load:o.cap-o.load)+.05){fillUp(o,b.v,1,0,0);b.on=false;n++;BR.t=.45;beep([300,260],.04)}}}
 
 /* ---- Brecher ---- */
 function brechen(dt){const p=W.brPos;if(!p)return;
@@ -74,15 +74,9 @@ $('bBr').onclick=e=>{e.target.blur();if(!playing||paused)return;if(NET.gast)retu
   if(!ok||hi-lo>.7)return toast('Hier ist es zu schief oder zu nass');if(S.cash<kost)return toast('Umzug kostet '+eur(kost));
   S.cash-=kost;W.brPos=[+x.toFixed(2),+z.toFixed(2),+yaw.toFixed(3)];BR.vol=0;changed=true;beep([520,700]);toast(kost?'Brecher steht, '+eur(kost):'Brecher steht');hud(true);brText();save()};
 function brecher(dt){if(brMap!==map||brW!==W){brMap=map;brW=W;for(const b of brB)b.on=false;brAcc=0;BR.vol=0;BR.mx=[1,0,0];BR.aus=0;brStart=false;if(W.brPos===undefined)W.brPos=null;brIM.instanceMatrix.needsUpdate=true}
-  if(playing&&!brStart&&!NET.gast){brStart=true;brVerteilen();for(let i=0;i<8;i++){const a=i*2.4,r=1+i*.45;brocken0(-26+Math.cos(a)*r,hAt(-26,-24)+6+i*1.2,-24+Math.sin(a)*r,.4+Math.random()*.8,0,0)}} // ein paar Brocken zum Ausprobieren auf dem Bauhof
+  if(playing&&!brStart&&!NET.gast){brStart=true;for(let i=0;i<8;i++){const a=i*2.4,r=1+i*.45;brocken0(-26+Math.cos(a)*r,hAt(-26,-24)+6+i*1.2,-24+Math.sin(a)*r,.4+Math.random()*.8,0,0)}} // ein paar Brocken zum Ausprobieren auf dem Bauhof
   if(!W.brPos)brG.visible=false;brText();if(paused&&!NET.an)return;brockenRechnen(dt);brockenNehmen(dt);brechen(dt)}
 /* Schottersilo: in Karriere und Knallhart sind je Welt die ersten 30 m³ gratis, danach 8 € pro m³. Wer pleite ist, bekommt Schotter mit einem Viertel Tempo */
 function siloMenge(dt,q){if(frei()||q<=0)return q;const fr=Math.max(0,30-(W.siloAb||0)),kost=Math.max(0,q-fr)*8;
   if(kost>0){if(S.cash>=kost){S.cash-=kost;changed=true}else q*=.25;if((W.siloAb||0)<30&&(W.siloAb||0)+q>30)toast('Freier Schotter ist alle. Jetzt 8 € pro m³',2.4)}
   W.siloAb=(W.siloAb||0)+q;return q}
-/* Hoehe der Brecher-Oberkante, damit der Arm darueber bleibt (wie beim Laster). null, wenn dort kein Brecher steht */
-function brSurf(x,z){const p=W.brPos;if(!p||!brG.visible)return null;const [a,b]=brLokal(x,z);return a>-3.4&&a<7.2&&Math.abs(b)<1.9?(p.y||0)+3.4:null}
-/* Brocken liegen auf den Karten herum: fest verteilt, ohne rnd() zu benutzen */
-function brVerteilen(){const n=isTouch?12:24;let c=0;for(let i=0;i<n*6&&c<n;i++){const x=(hash(i,7.3)*2-1)*(H-14),z=YARD+10+hash(i,13.1)*(Z1-YARD-26),k=cell(x,z);if(k<0||bio[k]===1||bio[k]===5||bio[k]>5)continue;
-  const y=hAt(x,z);if(y<wlAt(x,z)+.4||Math.abs(hAt(x+.6,z)-hAt(x-.6,z))>.5||Math.abs(hAt(x,z+.6)-hAt(x,z-.6))>.5)continue;
-  brocken0(x,y+.5,z,.35+hash(i,3.7)*1.1,0,0);brB.find(b=>b.nr===brN).vy=0;c++}}
