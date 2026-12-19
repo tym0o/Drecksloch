@@ -10,6 +10,7 @@ function lader(on,dt){const g=rl.g,m=rl.m,sp=(1+S.lv[1]*.28)*cheat.arm*(tot(rl)?
   // Arm und Schaufel
   let ta=RL_FAHR,tt=rl.load>.05?-.55:-.3;if(rl.act==='dig'){ta=RL_AB;tt=0}else if(rl.act==='dump'){ta=RL_OBEN;tt=rl.arm>.5?.9:-.5}
   const a0=rl.arm,t0=rl.tilt;rl.arm=damp(rl.arm,ta,3.4*sp,dt);rl.tilt=damp(rl.tilt,tt,4*sp,dt);rlLa.rotation.z=rl.arm;rlSch.rotation.z=rl.tilt-rl.arm;rl.root.updateMatrixWorld(true);
+  {const f=clamp(rl.load/rl.cap,0,1);rl.fill.visible=f>.02;mixCol(rl.fill.material.color,...rl.mx);rl.fill.position.set(.7,-.45+f*.3,0);rl.fill.scale.set(.75,.12+f*.5,1.3)}
   hydV=damp(hydV,clamp((Math.abs(rl.arm-a0)+Math.abs(rl.tilt-t0))/dt/1.5,0,1),10,dt);
   const [fx,fz]=fwd(rl.yaw);let got=0;
   // Fuellen: vorwaerts in lockeres Material fahren

@@ -16,4 +16,5 @@ const rlVw=new THREE.Group(),rlHw=new THREE.Group(),rlLa=new THREE.Group(),rlSch
  rlSch.position.set(3.55,0,0);rlLa.add(rlSch);
  ext([[-.3,-.55],[1.45,-.55],[1.58,-.4],[1.05,-.3],[.25,.05],[.3,.75],[-.4,.8],[-.45,-.1]],3,d,rlSch,0,0,0,.04);box(.14,.07,3.04,M.ch,rlSch,1.52,-.5,0);for(const z of [-1.2,-.4,.4,1.2])box(.4,.06,.1,M.ch,rlSch,1.66,-.47,z);
  for(const z of [-1.4,1.4])box(1.9,.5,.08,d,rlSch,.45,.1,z);
+  rl.fill=fill.clone();rl.fill.material=fill.material.clone();rl.fill.userData.einzeln=true;rlSch.add(rl.fill);rl.fill.visible=false;
  shade(t);scene.add(t);kanten(t);t.updateMatrixWorld(true)}
