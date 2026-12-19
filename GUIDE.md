@@ -109,6 +109,8 @@ Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und s
 **Radlader (Taste 7):** Knicklenker, 3 m³ Schaufel. Halten senkt die Schaufel, dann vorwärts in einen Haufen fahren füllt sie (fester Boden nur dünn, Fels gar nicht). Loslassen bringt sie in Fahrhöhe. „Auskippen“ (Leertaste) hebt den Arm und kippt, am besten über einen Kipper. Leer, Schaufel unten und rückwärts fahren zieht die Fläche glatt.
 
 
+**Steinbruch (Welt 7):** Unten die Grube mit Felsstufen zum Graben, dann ein Fluss (Damm bauen oder rüber springen) und dahinter ein steiler Hügel mit dem Dorf. Mit der Trasse eine Serpentine abstecken.
+
 **Aufträge:** Im Pausenmenü unter „Aufträge“ liegen drei Karten (nur Karriere und Knallhart). Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber.
 
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.

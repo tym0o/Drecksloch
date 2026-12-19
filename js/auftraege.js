@@ -8,7 +8,8 @@ const AUF=[ // je Welt: [id, Art, Auftraggeber, Titel, Menge, Extra]. Menge: Kan
  [['t1','aushub','Baufirma Sand','Baugrube in der Wüste',10,2],['t2','liefern','Baustelle Ost','Sand für die Baustelle',60,'sand'],['t3','strasse','Karawane GmbH','Piste zum Tor',50],['t4','stunt','Crossclub','Weit und hoch springen',2]],
  [['v1','liefern','Lavawerk','Material für den Lavadamm',40,''],['v2','planieren','Vulkanwarte','Aussichtsplatz planieren',12],['v3','aushub','Forscher Lava','Messgrube graben',8,2],['v4','strasse','Bergwacht','Weg hoch zum Krater',50]],
  [['p1','strasse','Straßenwacht','Passstraße räumen und bauen',40],['p2','strasse','Berghütte','Straße zur Berghütte',50],['p3','bergen','Bergrettung','Laster aus der Lawine ziehen',1],['p4','planieren','Gemeinde','Parkplatz planieren',14]],
- [['f1','strasse','Förster','Schneise bis zum Bach',40],['f2','strasse','Biberschutz','Damm mit Schotterpiste',30],['f3','holz','Sägewerk','Stämme zum Sägewerk',20],['f4','planieren','Sägewerk','Holzplatz planieren',14]]];
+ [['f1','strasse','Förster','Schneise bis zum Bach',40],['f2','strasse','Biberschutz','Damm mit Schotterpiste',30],['f3','holz','Sägewerk','Stämme zum Sägewerk',20],['f4','planieren','Sägewerk','Holzplatz planieren',14]],
+ [['b1','strasse','Steinbruch AG','Serpentine hoch ins Dorf',60],['b2','liefern','Schotterplatz','Schotter zum Schotterplatz',40,''],['b3','liefern','Hafen','Material zum Hafen',60,''],['b4','stunt','Crossclub','Flusssprung mit dem Bike',2]]];
 const AUFART={liefern:'Liefern',planieren:'Planieren',aushub:'Aushub',strasse:'Straße',bergen:'Bergen',stunt:'Stunt',holz:'Holz'};
 const aufInfo=(id,w)=>{ // Auftrag zu einer id
   for(let m=0;m<AUF.length;m++){const a=AUF[m].findIndex(q=>q[0]===id);if(a>=0){const q=AUF[m][a];return{id,tp:q[1],giver:q[2],titel:q[3],menge:q[4],extra:q[5],idx:a,fest:true}}}
