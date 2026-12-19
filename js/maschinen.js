@@ -7,7 +7,7 @@ function makeTracks(L,r,w,gap,parent){ // Laufwerk mit echten Kettengliedern
     if(d<L){x=-L/2+d;y=0;t=0}else if(d<L+Math.PI*r){t=(d-L)/r;x=L/2+Math.sin(t)*r;y=r-Math.cos(t)*r}else if(d<2*L+Math.PI*r){x=L/2-(d-L-Math.PI*r);y=2*r;t=Math.PI}else{const e=(d-2*L-Math.PI*r)/r;t=Math.PI+e;x=-L/2-Math.sin(e)*r;y=r+Math.cos(e)*r}
     O.position.set(x,y,s*gap/2);O.rotation.set(0,0,t);O.scale.setScalar(1);O.updateMatrix();im.setMatrixAt(q++,O.matrix)}im.instanceMatrix.needsUpdate=true}}
 const pistons=[],v1=new THREE.Vector3(),v2=new THREE.Vector3(),UP=new THREE.Vector3(0,1,0);
-function piston(a,pa,b,pb,r=.1){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,12),M.y),i=new THREE.Mesh(new THREE.CylinderGeometry(r*.55,r*.55,1,10),M.ch);o.castShadow=i.castShadow=true;scene.add(o,i);pistons.push(()=>{v1.fromArray(pa).applyMatrix4(a.matrixWorld);v2.fromArray(pb).applyMatrix4(b.matrixWorld);const l=v1.distanceTo(v2);i.position.copy(v1).add(v2).multiplyScalar(.5);i.scale.y=l;o.position.copy(v1).lerp(v2,.31);o.scale.y=l*.6;v2.sub(v1).normalize();i.quaternion.setFromUnitVectors(UP,v2);o.quaternion.copy(i.quaternion)})}
+function piston(a,pa,b,pb,r=.1){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,12),M.y),i=new THREE.Mesh(new THREE.CylinderGeometry(r*.55,r*.55,1,10),M.ch);o.castShadow=i.castShadow=true;scene.add(o,i);o.von=i.von=a;pistons.push(()=>{v1.fromArray(pa).applyMatrix4(a.matrixWorld);v2.fromArray(pb).applyMatrix4(b.matrixWorld);const l=v1.distanceTo(v2);i.position.copy(v1).add(v2).multiplyScalar(.5);i.scale.y=l;o.position.copy(v1).lerp(v2,.31);o.scale.y=l*.6;v2.sub(v1).normalize();i.quaternion.setFromUnitVectors(UP,v2);o.quaternion.copy(i.quaternion)})}
 
 /* Bagger */
 const L1=4.7,L2=3.2,LB=1.45;
@@ -42,7 +42,7 @@ piston(bm,[2.2,1.35,0],stick,[-.82,.22,0],.11);piston(stick,[.3,.6,0],bk,[-.12,.
 
 /* Raupe */
 const dz={root:new THREE.Group(),x:-9,z:-17,y:0,yaw:-.7,pitch:0,roll:0,v:0,w:0,tl:0,tr:0,blade:.7,sl:0,push:0,rad:2.6};
-dz.spin=makeTracks(2.9,.55,.7,2.3,dz.root);
+dz.spin=makeTracks(2.9,.55,.7,2.3,dz.root);dz.lauf=[...dz.root.children];
 ext([[-1.6,0],[1.7,0],[1.7,.95],[.3,1.15],[-1.6,1.1]],1.45,M.y,dz.root,0,.75,0,.08);for(let i=0;i<5;i++)box(.05,.09,1.1,M.dk,dz.root,1.72,1.05+i*.15,0);
 ext([[-1.35,0],[.25,0],[.05,1.5],[-1.2,1.5]],1.4,M.gl,dz.root,0,1.85,0,.04);for(const x of [-1.25,.12])for(const z of [-.68,.68])box(.12,1.5,.12,M.y,dz.root,x,2.6,z);box(1.75,.14,1.65,M.y,dz.root,-.57,3.42,0);cyl(.09,1,M.dk,dz.root,.95,2.3,.45,'y');
 const arm=new THREE.Group();arm.position.set(0,.6,0);dz.root.add(arm);for(const z of [-1.62,1.62])box(2.9,.26,.2,M.y,arm,1.3,0,z);
@@ -61,7 +61,7 @@ for(const s of [-1,1]){limb([.08,1.6,s*.2],[.18,1.32,s*.36],.06,M.bl);limb([.18,
 shade(bi.root);scene.add(bi.root);
 
 /* Laster */
-const truck={root:new THREE.Group(),mx:[0,0,0],y:0,yaw:0,x:3.5,z:-27.6,v:0,load:0,cap:10,stay:true,wh:[]};
+const truck={g:1,root:new THREE.Group(),mx:[0,0,0],y:0,yaw:0,x:3.5,z:-27.6,v:0,load:0,cap:10,stay:true,wh:[]};
 {const t=truck.root;box(8,.3,1.1,M.dk,t,0,.95,0);for(const x of [2.8,-1.3,-2.7])for(const z of [-1.1,1.1]){const g=new THREE.Group();g.position.set(x,.58,z);t.add(g);cyl(.58,.5,M.dk,g,0,0,0);cyl(.3,.54,M.wh,g,0,0,0,'z',6);truck.wh.push(g)}
  ext([[1.95,0],[4.15,0],[4.2,1.1],[3.85,2.2],[1.95,2.2]],2.5,M.rd,t,0,1,0,.08);ext([[3.95,1.15],[4.24,1.15],[3.92,2],[3.7,2]],2.1,M.gl,t,0,1,0,.02);ext([[2.6,1.1],[3.9,1.1],[3.6,1.95],[2.6,1.95]],2.54,M.gl,t,0,1,0,.02);box(.15,.4,2.4,M.ch,t,4.22,1.25,0);for(const z of [-.9,.9])box(.1,.22,.4,M.wh,t,4.27,1.6,z);
  box(5.6,.2,2.9,M.wh,t,-1.1,1.3,0);for(const z of [-1.5,1.5]){box(5.6,1.3,.14,M.wh,t,-1.1,2,z);for(let i=0;i<6;i++)box(.12,1.3,.24,M.wh,t,-3.6+i,2,z)}box(.14,1.5,3,M.wh,t,1.7,2.1,0);box(.14,1.2,3,M.wh,t,-3.85,1.95,0)}
@@ -81,9 +81,9 @@ const wz={root:new THREE.Group(),x:12,z:-31,y:0,yaw:0,pitch:0,roll:0,v:0,w:0,tl:
 
 /* Wer hat gerade eine Ladeflaeche ueber x,z? */
 const fwd=a=>[Math.cos(a),-Math.sin(a)],BO={a:0,b:0};
-function bedOf(x,z,g=0){for(const t of [truck,kp]){if(t===truck?!t.stay:(Math.abs(t.v)>.8||t.tilt>.08))continue;const [fx,fz]=fwd(t.yaw),dx=x-t.x,dz=z-t.z,a=dx*fx+dz*fz+1.1,b=dx*-fz+dz*fx;if(Math.abs(a)<2.7+g&&Math.abs(b)<1.6+g){BO.a=a;BO.b=b;return t}}return null}
+function bedOf(x,z,g=0){for(const t of [truck,kp]){if(t===truck?!t.stay:(Math.abs(t.v)>.8||t.tilt>.08))continue;const [fx,fz]=fwd(t.yaw),dx=x-t.x,dz=z-t.z,a=dx*fx+dz*fz+1.1*t.g,b=dx*-fz+dz*fx;if(Math.abs(a)<2.7*t.g+g&&Math.abs(b)<1.6*t.g+g){BO.a=a;BO.b=b;return t}}return null}
 const overTruck=(x,z)=>bedOf(x,z,.3);
-const surf=(x,z)=>{const b=bedOf(x,z,.3);return b?b.y+2.8:hAt(x,z)};
+const surf=(x,z)=>{const b=bedOf(x,z,.3);return b?b.y+2.8*b.g:hAt(x,z)};
 
 /* Ladungen sind keine glatten Huegel, obendrauf liegen Brocken */
 function lumps(f,n,sx,sy,sz,r){const m=f.material.clone();m.flatShading=true;m.color=f.material.color;const im=new THREE.InstancedMesh(brocken(0),m,n);

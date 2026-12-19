@@ -21,10 +21,10 @@ const dust=[];for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMat
 function puff(x,y,z,g=1,c=0xc99a68,u=.5){const d=dust[dn=(dn+1)%70];d.s.visible=true;d.s.position.set(x,y,z);d.s.material.color.setHex(c);d.t=0;d.l=.7+Math.random()*.6;d.g=g;d.u=u}
 const HULL=[[1.9,1.8],[1.8,1.6],[.9,.3],[3.6,1.6],[2.7,1.4]]; // halbe Laenge und Breite der Fahrwerke
 function press(p){ // Maschinen druecken liegende Klumpen platt, Schild schiebt, Loeffel nimmt mit
-  for(let i=0;i<5;i++){const v=V[i],dx=p.x-v.x,dz2=p.z-v.z;if(Math.abs(dx)+Math.abs(dz2)>7||v.air)continue;const [fx,fz]=fwd(v.yaw),a=dx*fx+dz2*fz,b=dz2*fx-dx*fz;
+  for(let i=0;i<5;i++){const v=V[i],dx=p.x-v.x,dz2=p.z-v.z;if(Math.abs(dx)+Math.abs(dz2)>7*v.g||v.air)continue;const [fx,fz]=fwd(v.yaw),a=(dx*fx+dz2*fz)/v.g,b=(dz2*fx-dx*fz)/v.g;
     if(i===1&&dz.blade<.6&&dz.v>.2&&a>2.3&&a<3.5&&Math.abs(b)<2.1){const q=dz.v*1.25+.5;lift(p);p.st=FLUG;p.hit=true;p.age=0;p.a=fx*q;p.c=fz*q;p.b=.9;return true}
     if(Math.abs(a)<HULL[i][0]&&Math.abs(b)<HULL[i][1]&&Math.abs(v.v)+Math.abs(v.w||0)>.1){melt(p);return true}}
-  if(ex.tip&&ex.load<cap()&&Math.hypot(p.x-ex.tip[0],p.y-ex.tip[1],p.z-ex.tip[2])<1&&p.v){fillUp(ex,p.v,p.g,p.m,p.q);lift(p);p.v=0;p.st=WEG;p.t=0;return true}
+  if(ex.tip&&ex.load<cap()&&Math.hypot(p.x-ex.tip[0],p.y-ex.tip[1],p.z-ex.tip[2])<Math.max(1,ex.g)&&p.v){fillUp(ex,p.v,p.g,p.m,p.q);lift(p);p.v=0;p.st=WEG;p.t=0;return true}
   return false}
 function particles(dt){const eng=1+Math.max(0,cAct/CL-.35)*14;cAct=0; // viel los: Klumpen zerfallen schneller
   for(let i=0;i<CL;i++){const p=cp[i];if(!p.on)continue;cAct++;let sc=p.s;

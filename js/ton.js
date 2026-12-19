@@ -6,6 +6,6 @@ function audio(){if(AC)return;const A=window.AudioContext||window.webkitAudioCon
   hyd=AC.createOscillator();hyd.type='triangle';hydG=AC.createGain();hydG.gain.value=0;hyd.connect(hydG);hydG.connect(master);hyd.start()}
 function beep(fs,t=.09,ty='triangle',v=.22){if(!AC||!snd)return;fs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+i*t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+t*2.2);o.connect(g);g.connect(master);o.start(s);o.stop(s+t*2.3)})}
 let crunch=0,hydV=0;
-function mix(){if(!AC)return;const t=AC.currentTime,v=cur===2?Math.abs(bi.v)/17:Math.abs(V[cur].v)/5,f=cur===2?55+v*125+(bi.air?35:0):34+v*16+hydV*9+crunch*-4,on=snd&&playing;
-  eng.frequency.setTargetAtTime(f,t,.08);eng.e2.frequency.setTargetAtTime(f*.502,t,.08);eng.lp.frequency.setTargetAtTime(cur===2?500+v*900:230+v*130+hydV*120,t,.1);engG.gain.setTargetAtTime(on?(cur===2?.11:.2):0,t,.1);
+function mix(){if(!AC)return;const t=AC.currentTime,v=cur===2?Math.abs(bi.v)/17:Math.abs(V[cur].v)/5,f=cur===2?55+v*125+(bi.air?35:0):34+v*16+hydV*9+crunch*-4,m=V[cur].m,on=snd&&playing;
+  eng.frequency.setTargetAtTime(f*m.ton,t,.08);eng.e2.frequency.setTargetAtTime(f*m.ton*.502,t,.08);eng.lp.frequency.setTargetAtTime(cur===2?500+v*900:230+v*130+hydV*120,t,.1);engG.gain.setTargetAtTime(on?(cur===2?.11:.2)*m.laut:0,t,.1);
   noiG.gain.setTargetAtTime(on?Math.min(.9,crunch):0,t,.04);hyd.frequency.setTargetAtTime(260+hydV*190,t,.06);hydG.gain.setTargetAtTime(on&&cur===0?hydV*.022:0,t,.06)}

@@ -13,7 +13,7 @@ cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);
   setPtr(e)});
 const upP=e=>{if(isPro()&&e.pointerType==='mouse')K.KeyL=K.KeyJ=false;pts.delete(e.pointerId);gest=null;orb.drag=false;if(!pts.size)ptr.down=false};cv.addEventListener('pointerup',upP);cv.addEventListener('pointercancel',upP);
 cv.addEventListener('wheel',e=>{e.preventDefault();orb.d=clamp(orb.d*(1+Math.sign(e.deltaY)*.1),6,34)},{passive:false});
-const go=n=>{cur=n;ptr.down=false;orb.hold=0;document.querySelectorAll('#cars button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('bAct').textContent=['Kippen','Ebnen','Gas','Abkippen','Teeren'][n];$('bGate').hidden=$('bNoGate').hidden=n!==2&&!W.gates.length;orb.d=[15,15,9,17,13][n];orb.pitch=n===2?.28:.5;hud(true)};
+const go=n=>{cur=n;ptr.down=false;orb.hold=0;document.querySelectorAll('#cars button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('bAct').textContent=['Kippen','Ebnen','Gas','Abkippen','Teeren'][n];$('bGate').hidden=$('bNoGate').hidden=n!==2&&!W.gates.length;orb.d=[15,15,9,17,13][n]*V[n].g;orb.pitch=n===2?.28:.5;hud(true)};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||!playing)return;const c=e.code;
   if(c==='Escape'){if(paused)panel(null);else panel('menu');return}if(paused)return;
   if(/^(Arrow|Space)/.test(c))e.preventDefault();K[c]=true;if(e.repeat)return;

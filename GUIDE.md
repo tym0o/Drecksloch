@@ -84,4 +84,26 @@ Auf der Wiese reicht Walzen, da braucht es keinen Schotter.
 - Welt geschafft: 1.000 € in der ersten, jede weitere 1.000 € mehr
 - 36 vergrabene Fundstücke pro Karte: 150 bis 500 €
 
-In der Werkstatt gibt es dafür einen größeren Löffel, schnellere Hydraulik und mehr Motor, jeweils drei Stufen.
+## Händler
+
+Oben rechts auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
+
+- Für jede der fünf Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
+- „Hinstellen“ tauscht sofort, genau da, wo die alte Maschine steht.
+- Verkaufen bringt die Hälfte zurück. Die Dreckspatz-Serie gehört dir immer.
+- Werkstatt-Upgrades gelten für alle Modelle.
+- „Matsch: super“ heißt, es sinkt langsamer ein. Gut für Sumpf, Treibsand und Lava.
+
+| Platz | Modelle |
+|---|---|
+| Bagger | Kuhbota, Hatschi, Wolwo (Strom), Katz, Liebfrau |
+| Raupe | Kommazu, Liebfrau, Katz |
+| Bike | Hundi, Jammerha, Surrli (Strom), Kathi M |
+| Laster | Frau, Merzedich, Wolwo, Skandalia |
+| Walze | Dynapuck, Bommel, Hammel |
+
+Alle Marken sind ausgedacht.
+
+## Werkstatt
+
+Für deine Kohle gibt es hier einen größeren Löffel, schnellere Hydraulik und mehr Motor, jeweils drei Stufen.

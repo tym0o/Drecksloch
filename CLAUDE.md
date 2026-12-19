@@ -18,10 +18,12 @@
 | `js/objekte.js` | Fundstücke und Tore |
 | `js/ton.js` | Motor, Geräusche, Pieptöne |
 | `js/steuerung.js` | Maus, Tastatur, Touch, Maschinenwechsel |
+| `js/modelle.js` | Kaufbare Fahrzeuge: Werte (`MODELLE`), Aufbauten (`BAU`), `nimm()` stellt eins auf einen Platz |
 | `js/hud.js` | Anzeige, Ziele, Upgrades, Menüs, Kartenwechsel |
 | `js/simulation.js` | Fahren, Graben und Verhalten jeder Maschine |
 | `js/winde.js` | Versinken, Festfahren, Seilwinde |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
+| `js/haendler.js` | Händler-Fenster mit 3D-Vorschau, kaufen und verkaufen |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -34,6 +36,8 @@
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:2`). Wer die Formeln dort ändert, verschiebt gespeichertes Gelände. Das alte 241er-Format lädt `restoreOld()`.
 - `x` geht von `-H` bis `H`, `z` von `Z0` bis `Z1`. Nicht verwechseln.
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
+- Fahrzeuge vom Händler: `id` nie ändern, sie steht im Spielstand (`S.kauf`, `S.wahl`). Nur Parodie-Marken, keine echten Namen oder Logos.
+- Maschinen können größer oder kleiner sein (`v.g`). Feste Maße in der Simulation immer mit `v.g` malnehmen.
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
