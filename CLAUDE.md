@@ -14,6 +14,7 @@
 | `js/erde.js` | Erdphysik: graben, schütten, rutschen. Lädt beim Start die Karte |
 | `js/grafik.js` | Grafikeinstellungen `G`, Stufen, `drossel` (automatische Auflösung) |
 | `js/kacheln.js` | Klasse `Kacheln`: viele gleiche Teile (Gras, Bäume), zeichnet nur sichtbare Kacheln |
+| `js/baeume.js` | Tanne, Eiche, Birke in vier Detailstufen, `BaumK` blendet die Stufen nach Abstand über |
 | `js/szene.js` | Renderer, Licht, Materialien, Geländefarben, Umgebung |
 | `js/partikel.js` | Erdklumpen (tragen Volumen, rollen, stapeln sich) und Staub |
 | `js/maschinen.js` | 3D-Modelle: Bagger, Raupe, Bike, Laster, Kipper, Walze |
