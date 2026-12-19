@@ -12,17 +12,18 @@ const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
   road=U8(),fix=U8(),mob=U8();
 const live=new Uint8Array(CN*CN),dirty=new Uint8Array(CN*CN),netD=new Uint8Array(CN*CN); // Bloecke, die rutschen, neu gemalt oder uebers Netz geschickt werden muessen
 const ZONE={x:-1,z:35},PORTAL={x:0,z:148};
-const WELT=['Wiese','Sumpftal','Treibsandwüste','Vulkan','Schneepass','Tiefer Wald'],NACH=['auf die Wiese','ins Sumpftal','in die Wüste','zum Vulkan','auf den Schneepass','in den tiefen Wald'];
-const HART=[1,1,1.3,1.6,1,1.1];     // wie schnell man versinkt
+const WELT=['Wiese','Sumpftal','Treibsandwüste','Vulkan','Schneepass','Tiefer Wald','Steinbruch'],NACH=['auf die Wiese','ins Sumpftal','in die Wüste','zum Vulkan','auf den Schneepass','in den tiefen Wald','in den Steinbruch'];
+const HART=[1,1,1.3,1.6,1,1.1,1.1];     // wie schnell man versinkt
 
 /* Abstand zur Mitte der weichen Baender, quer ueber die ganze Karte */
 const swampD=(x,z)=>Math.min(Math.abs(z-(-1+4*Math.sin(x*.08)+(noise(x*.1+40,7)-.5)*4)),Math.abs(z-(66+2.5*Math.sin(x*.07+1)))+1.5,Math.abs(z-(112+3*Math.sin(x*.06+2))));
 const sandD=(x,z)=>Math.min(Math.abs(z-(6+4*Math.sin(x*.06))),Math.abs(z-(64+3*Math.sin(x*.05+2)))+1,Math.abs(z-(92+3*Math.sin(x*.06+4))));
 const lavaD=(x,z)=>Math.min(Math.abs(z-(3+4*Math.sin(x*.07))),Math.abs(z-(62+3*Math.sin(x*.05)))-1,Math.abs(z-(92+4*Math.sin(x*.06+1))));
+const flussD=(x,z)=>Math.abs(z-(64+3*Math.sin(x*.06)+(noise(x*.09+55,3)-.5)*2));
 const bachD=(x,z)=>Math.min(Math.abs(z-(50.5+2*Math.sin(x*.06)+(noise(x*.09+20,3)-.5)*2.5)),Math.abs(z-(106+4*Math.sin(x*.05+1))));
 const seeD=(x,z)=>Math.min(Math.hypot((x+22)/1.4,z-24),Math.hypot((x-6)/3.4,z-64),Math.hypot((x+58)/2.2,z-96),Math.hypot((x-62)/2,z-40)); // zugefrorene Seen
-const wlAt=(x,z)=>map===1?lerp(-4,-1.05,1-smooth(9,15,swampD(x,z))):map===3?lerp(-4,-.6,1-smooth(5.5,9,lavaD(x,z))):map===5?lerp(-4,-.75,1-smooth(4.5,8,bachD(x,z))):-4;
-const weit=(x,z)=>Math.max(smooth(62,80,Math.abs(x)),smooth(76,90,z))*(Math.max(0,noise(x*.04+map*17,z*.04+5)-.42)*15+noise(x*.09,z*.09+30)*.8)*smooth(6,20,map===1?swampD(x,z)-3:map===2?sandD(x,z)-3:map===3?lavaD(x,z):map===5?bachD(x,z):99); // Huegel draussen, wo frueher die Karte zu Ende war
+const wlAt=(x,z)=>map===1?lerp(-4,-1.05,1-smooth(9,15,swampD(x,z))):map===3?lerp(-4,-.6,1-smooth(5.5,9,lavaD(x,z))):map===5?lerp(-4,-.75,1-smooth(4.5,8,bachD(x,z))):map===6?lerp(-4,-.7,1-smooth(4,7,flussD(x,z))):-4;
+const weit=(x,z)=>Math.max(smooth(62,80,Math.abs(x)),smooth(76,90,z))*(Math.max(0,noise(x*.04+map*17,z*.04+5)-.42)*15+noise(x*.09,z*.09+30)*.8)*smooth(6,20,map===1?swampD(x,z)-3:map===2?sandD(x,z)-3:map===3?lavaD(x,z):map===5?bachD(x,z):map===6?flussD(x,z)+8:99); // Huegel draussen, wo frueher die Karte zu Ende war
 const wall=(d,hg,top)=>clamp((top+hg/1.6-Math.abs(d))*1.6,0,hg); // Wall quer ueber die Karte, zu steil zum Hochfahren
 
 function genesis(){
@@ -57,6 +58,9 @@ function genesis(){
       y=ziel(lerp(1,y,smooth(4,8,pd)))*edge;y=lerp(y,.2,see);y=lerp(y,.6*edge,smooth(10,5,Math.abs(z-6))*.8);
       bio[k]=see>.6?8:noise(x*.1+70,z*.1)>.72&&see<.01?3:0;
       snee=z<YARD+2||pd<4.2||pp<8.8?0:(.16+.34*noise(x*.13+8,z*.13)+Math.max(wehe,law))*smooth(0,3,rand)*smooth(YARD+2,YARD+8,z)*smooth(4.2,6.5,pd)*smooth(8.8,12,pp)*(see>.5?.35+1.1*smooth(.45,.7,noise(x*.16+3,z*.16)):1)}
+    else if(map===6){const fl=flussD(x,z),b=1-smooth(3,5,fl),sx=Math.abs(x),stufe=(smooth(30,34,sx)+smooth(44,48,sx)+smooth(58,62,sx))*3*smooth(2,8,z)*(1-smooth(70,78,z)),dorf=9*smooth(80,100,z+3*Math.sin(x*.05))*(1-smooth(122,138,z));g=0; // Steinbruch: Grube mit Felsstufen, Fluss, Dorf auf dem Huegel
+      y=noise(x*.08+90,z*.08)*.9*yard+stufe+dorf;y=ziel(lerp(1,y,smooth(4,8,pd)))*edge;y=lerp(y,-1.2+(noise(x*.4,z*.4)-.5)*.5,b);
+      bio[k]=b>.45?1:(stufe>.4&&z<76)||(dorf>.6&&dorf<8.4)?3:0;if(b>.45)mb[k]=y-1.2}
     else{const b=1-smooth(2.6,4.4,bachD(x,z)); // Tiefer Wald mit Bach
       y=(noise(x*.07+80,z*.07)*2.2-.4)*yard;y+=(3.5*Math.exp(-((x-34)**2+(z-18)**2)/140)+4*Math.exp(-((x+38)**2+(z-66)**2)/150));
       y=ziel(lerp(1,y,smooth(4,8,pd)))*edge;y=lerp(y,-1.2+(noise(x*.4,z*.4)-.5)*.5,b);if(b>.45){bio[k]=1;mb[k]=y-1.2}}

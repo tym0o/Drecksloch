@@ -1,11 +1,11 @@
 /* ---------- Sprit: Verbrauch, Tank und Tanksaeule ----------
    Die Anzeige zeigt echte Liter pro Stunde. Damit man davon was merkt, laeuft die Tankuhr ZEITR mal schneller als die echte Zeit.
    S.tank: Fuellstand je Platz von 0 bis 1, gilt auf allen Karten */
-const ZEITR=30,SAEULE={x:-30,z:-31.5},TANKWEIT=9,VERB=[42,60,7,65,25,30],TANK=[400,420,12,380,250,300]; // Liter pro Stunde bei Vollgas, Liter im Tank
+const ZEITR=30,SAEULE={x:-30,z:-31.5},TANKWEIT=9,VERB=[42,60,7,65,25,30,55],TANK=[400,420,12,380,250,300,360]; // Liter pro Stunde bei Vollgas, Liter im Tank
 const strom=v=>v.m.ton>=2,spritEgal=()=>cheat.sprit,gross=(v,i)=>i===2?1:v.g**3,tankL=i=>Math.round(TANK[i]*gross(V[i],i)),leer0=v=>!spritEgal()&&S.tank[V.indexOf(v)]<=0;
 const sprit={jetzt:0,kosten:0,an:false,arm:false};
 function lastVon(i){const v=V[i];if(i===2)return clamp(.12+Math.abs(v.v)/19*.6+clamp((v.be||0)/10,0,.3),0,1);
-  return clamp(.13+Math.min(1,Math.abs(v.v)/3)*.25+Math.max(0,Math.abs(v.be||0)-.2)*.12+Math.max(0,(v.hang||0)*Math.sign(v.v))*1.4+(v.soft||0)*.35+(v.fest&&v.dreh?.5:0)+(i===0||i===5?hydV*.5:0)+(i===1?dz.push*1.3:0)+(i===3?kp.load/kp.cap*.2*Math.min(1,Math.abs(v.v)):0),0,1)}
+  return clamp(.13+Math.min(1,Math.abs(v.v)/3)*.25+Math.max(0,Math.abs(v.be||0)-.2)*.12+Math.max(0,(v.hang||0)*Math.sign(v.v))*1.4+(v.soft||0)*.35+(v.fest&&v.dreh?.5:0)+(i===0||i===5||i===6?hydV*.5:0)+(i===1?dz.push*1.3:0)+(i===3?kp.load/kp.cap*.2*Math.min(1,Math.abs(v.v)):0),0,1)*(1-.15*smooth(2.5,3,v.bel||0))}
 function tanken(dt){const i=cur,v=V[i];if(!playing||paused||NET.an&&NET.sitze[i]!==NET.nr)return;
   if(i===2){bi.be=damp(bi.be||0,clamp((bi.v-(bi.vA??bi.v))/dt,-14,14),6,dt);bi.vA=bi.v}
   const max=VERB[i]*gross(v,i),hat0=S.tank[i];sprit.jetzt=damp(sprit.jetzt,tot(v)?0:max*lastVon(i),2.5,dt);

@@ -21,7 +21,7 @@ let zoneV=0,zoneT=0;
 const dt64=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 const dust=[];for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dt64,color:0xffffff,transparent:true,depthWrite:false,opacity:0}));s.visible=false;scene.add(s);dust.push({s,t:0,l:1,g:1,u:0})}let dn=0;
 function puff(x,y,z,g=1,c=STAUB,u=.5){const d=dust[dn=(dn+1)%70];d.s.visible=true;d.s.position.set(x,y,z);d.s.material.color.setHex(c);d.t=0;d.l=.7+Math.random()*.6;d.g=g;d.u=u}
-const HULL=[[1.9,1.8],[1.8,1.6],[.9,.3],[3.6,1.6],[2.7,1.4],[2.9,1.5]]; // halbe Laenge und Breite der Fahrwerke
+const HULL=[[1.9,1.8],[1.8,1.6],[.9,.3],[3.6,1.6],[2.7,1.4],[2.9,1.5],[3.6,1.6]]; // halbe Laenge und Breite der Fahrwerke
 function press(p){ // Maschinen druecken liegende Klumpen platt, Schild schiebt, Loeffel nimmt mit
   for(let i=0;i<V.length;i++){const v=V[i],dx=p.x-v.x,dz2=p.z-v.z;if(Math.abs(dx)+Math.abs(dz2)>7*v.g||v.air)continue;const [fx,fz]=fwd(v.yaw),a=(dx*fx+dz2*fz)/v.g,b=(dz2*fx-dx*fz)/v.g;
     if(i===1&&dz.blade<.6&&dz.v>.2&&a>2.3&&a<3.5&&Math.abs(b)<2.1){const q=dz.v*1.25+.5;lift(p);p.st=FLUG;p.hit=true;p.age=0;p.a=fx*q;p.c=fz*q;p.b=.9;return true}
@@ -34,6 +34,7 @@ function particles(dt){const eng=1+Math.max(0,cAct/CL-.35)*14;cAct=0;let n=0;con
       const t=p.v&&p.b<0&&!p.hit?bedOf(p.x,p.z):null,gy=bedCh(p.x,p.z);
       if(t&&t.load<t.cap+.5&&p.y<t.y+1.5+1.5*Math.min(1,t.load/t.cap)){ladeAuf(t,p.v,p.g,p.m,p.q);p.v=0;p.st=WEG;p.t=0}
       else if(p.y-p.s*.45<gy){
+        if(p.v&&aufKlumpen(p))p.v=0;
         if(p.v&&map&&Math.abs(p.x-ZONE.x)<3.9&&Math.abs(p.z-ZONE.z)<3.9){zoneV+=p.v;zoneT=.8;p.v=0}
         if(p.y<wlAt(p.x,p.z)){if(map===3){puff(p.x,-.3,p.z,1.1,Math.random()<.5?0xff7a1f:0x57504c,1.8)}else puff(p.x,p.y+.5,p.z,.7,0xbcd6cf,1.4);melt(p)}
         else{const e=.25,gx=(bedCh(p.x+e,p.z)-bedCh(p.x-e,p.z))/(2*e),gz=(bedCh(p.x,p.z+e)-bedCh(p.x,p.z-e))/(2*e),l=1/Math.sqrt(1+gx*gx+gz*gz),nx=-gx*l,nz=-gz*l,vn=p.a*nx+p.b*l+p.c*nz;

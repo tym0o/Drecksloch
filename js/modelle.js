@@ -31,6 +31,13 @@ const MODELLE=[
 [{name:'Holzfäller',text:'Sägt Tannen um und stapelt die Stämme'},
  {id:'ponsel',marke:'Ponsel',name:'Skorpion 8',preis:3600,text:'Kommt aus dem tiefsten Finnland und redet nicht viel. Sägt dafür schnell',lack:0xd8b400,hyd:1.5,fahr:1.15,bog:.75,ton:.95},
  {id:'reh',marke:'John Reh',name:'1270 Bambi',preis:7800,text:'Scheu? Von wegen. Großer Kran, flotte Säge, läuft überall durch',lack:0x2f7d32,g:1.12,hyd:2,fahr:1.35,bog:.5,steig:.1,ton:.85}]
+,
+[{name:'Schaufler',text:'Knicklenker mit großer Schaufel. Nimmt Haufen auf und belädt Kipper und Laster'},
+ {id:'weidefrau',marke:'Weidefrau',name:'1160 Hofkatze',preis:1600,text:'Winzig, wendig und sinkt kaum ein',lack:0xc9e0a0,g:.72,cap:.6,hyd:1.3,fahr:1.15,bog:.5,ton:1.4,laut:.7},
+ {id:'kommazu-wa',marke:'Kommazu',name:'WA 47 Semikolon',preis:3900,text:'Flotter Allrounder, der nie ein Komma vergisst',lack:0xf2c200,g:1.02,cap:1.27,fahr:1.1,ton:1.05},
+ {id:'wolwo-l',marke:'Wolwo',name:'L 120 Elchkuh',preis:6200,text:'Gut in Matsch und an Steigungen',lack:0xf5c400,g:1.08,cap:1.5,fahr:1.05,bog:.5,steig:.14,ton:.9},
+ {id:'katz-966',marke:'Katz',name:'966 Kater',preis:9000,text:'Drückt am stärksten in den Haufen',lack:0xffc414,g:1.14,cap:1.83,hyd:1.2,fahr:1.05,ton:.85},
+ {id:'liebfrau-l',marke:'Liebfrau',name:'L 586 Oma',preis:15000,text:'Riesig. Füllt den Serienkipper in zwei Schaufeln',lack:0xe9e4d6,g:1.28,cap:2.67,fahr:.9,bog:1.2,ton:.68,laut:1.15}]
 ].map(l=>l.map(m=>Object.assign({},SERIE,m)));
 const hat=m=>!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c*(hart()?1.5:1));
 
@@ -129,12 +136,12 @@ reh(n,c){const G=n(hf.root);box(1.9,.1,2.06,M.gold,G,-2,2.1,0);auspuff(G,-1.4,2.
 /* Welche Teile gehoeren zur Serie (werden ausgeblendet) und welche werden nur umlackiert */
 const BASIS=V.map(v=>({bog:v.bog||0,wuehl:v.wuehl,steig:v.steig||0,rad:v.rad}));
 const SERIENTEILE=[[bm.children[1],...up.children.filter(o=>o!==boom&&o!==beacon)],dz.root.children.filter(o=>o!==arm&&!dz.lauf.includes(o)),bb.children.filter(o=>o!==rider&&!wheels.includes(o)),
-  [...kp.root.children.filter((o,i)=>i&&o!==bed&&!kp.wh.includes(o)),...bed.children.filter(o=>o!==kp.fill)],wz.root.children.slice(6),[]];
+  [...kp.root.children.filter((o,i)=>i&&o!==bed&&!kp.wh.includes(o)),...bed.children.filter(o=>o!==kp.fill)],wz.root.children.slice(6),[],[]];
 const KOLBEN=V.map(v=>scene.children.filter(o=>{let w=o.von;if(!w)return false;while(w.parent&&w.parent!==scene)w=w.parent;return w===v.root}));
 const LACK=V.map((v,i)=>{const l=[];v.root.traverse(o=>{if(o.isMesh&&o.material===(i===2?M.bl:M.y))l.push(o)});return l.concat(KOLBEN[i].filter(o=>o.material===M.y))});
 const kpRad=kp.wh.slice(),gebaut={};
 function zeig(i,m){ // nur das Aussehen
-  if(m.id&&!gebaut[m.id]){const l=gebaut[m.id]=[];m.mat=mat(m.lack,{roughness:.4});if(m.trikot)m.stoff=mat(m.trikot);BAU[m.id](p=>{const g=new THREE.Group();p.add(g);l.push(g);return g},m.mat,m);l.forEach(shade);l.forEach(kanten)}
+  if(m.id&&!gebaut[m.id]){const l=gebaut[m.id]=[];m.mat=mat(m.lack,{roughness:.4});if(m.trikot)m.stoff=mat(m.trikot);(BAU[m.id]||(()=>0))(p=>{const g=new THREE.Group();p.add(g);l.push(g);return g},m.mat,m);l.forEach(shade);l.forEach(kanten)}
   for(const q of MODELLE[i])if(gebaut[q.id])for(const g of gebaut[q.id])g.visible=q===m;
   for(const o of SERIENTEILE[i])o.visible=!m.id;const c=i===2?m.stoff||M.bl:m.mat||M.y;for(const o of LACK[i])o.material=c;
   V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;

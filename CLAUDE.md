@@ -18,6 +18,7 @@
 | `js/partikel.js` | Erdklumpen (tragen Volumen, rollen, stapeln sich) und Staub |
 | `js/maschinen.js` | 3D-Modelle: Bagger, Raupe, Bike, Laster, Kipper, Walze |
 | `js/holzer.js` | 3D-Modell vom Holzfäller (`hf`) |
+| `js/lader.js` | 3D-Modell vom Radlader (`rl`) |
 | `js/buendel.js` | `buendeln()` fasst feste Maschinenteile zu wenigen Meshes zusammen |
 | `js/objekte.js` | Fundstücke und Tore |
 | `js/ton.js` | Motor, Geräusche, Pieptöne |
@@ -30,10 +31,13 @@
 | `js/fahrer.js` | Aussteigen (`fuss`), Motor, Handbremse, Licht, Tageszeit, Gras wächst nach |
 | `js/simulation.js` | Fahren, Graben und Verhalten jeder Maschine |
 | `js/winde.js` | Versinken, Festfahren, Seilwinde |
+| `js/trasse.js` | Trasse: Pflöcke, Sollhöhe als Band, Linien, Bezahlung (`W.trassen`) |
+| `js/auftraege.js` | Aufträge: feste und zufällige, Messen, Lohn, Sterne und Ruf (`W.auf`, `W.jetzt`, `S.ruf`) |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
 | `js/haendler.js` | Händler-Fenster mit 3D-Vorschau, kaufen und verkaufen |
 | `js/wald.js` | Tannen: auf Wiese und Sumpf zum Umfahren, im Tiefen Wald nur für den Holzfäller |
 | `js/holz.js` | Holzfäller-Simulation, Stämme (`LG`), Verladen und Verkaufen |
+| `js/laden.js` | Radlader-Verhalten: Schaufel füllen, kippen, glattziehen |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |

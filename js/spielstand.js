@@ -1,12 +1,12 @@
 /* ---------- Spielstand: S gilt fuer alles, W nur fuer die aktuelle Karte ----------
    Drei Modi, jeder mit eigenen Schluesseln. Die Karriere behaelt die alten, damit fruehere Spielstaende laden */
 const MODI={karriere:{name:'Karriere',text:'Aufgaben schaffen, Kohle verdienen, Welten freischalten'},frei:{name:'Sandbox',text:'Alles offen, alles umsonst, Cheats und Pinsel dabei'},hart:{name:'Knallhart',text:'Karriere, aber du versinkst doppelt so schnell, alles ist teurer und Abschleppen kostet 500 €'}};
-const KEY=['dreckspatz-1','dreckspatz-1-sumpf','dreckspatz-1-wueste','dreckspatz-1-vulkan','dreckspatz-1-schnee','dreckspatz-1-wald'];
-const WKEY=['','sumpf','wueste','vulkan','schnee','wald'];
+const KEY=['dreckspatz-1','dreckspatz-1-sumpf','dreckspatz-1-wueste','dreckspatz-1-vulkan','dreckspatz-1-schnee','dreckspatz-1-wald','dreckspatz-1-steinbruch'];
+const WKEY=['','sumpf','wueste','vulkan','schnee','wald','steinbruch'];
 const sKey=()=>modus==='karriere'?'dreckspatz-s':'dreckspatz-'+modus+'-s',wKey=m=>modus==='karriere'?KEY[m]:'dreckspatz-'+modus+'-'+m;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0});
+const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],auf:{},jetzt:null,autoN:0});
 /* Cheats wirken nur in der Sandbox, sonst gelten immer diese Werte */
 const OHNE={fest:false,sprit:false,tempo:1,loeffel:1,arm:1,mond:false,flug:false};
 let cheat={...OHNE},modus='karriere',known=false,S,W,map=0;
@@ -14,12 +14,12 @@ const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S;
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
 function ladeStand(m){modus=MODI[m]?m:'karriere';
-  S={raster:N,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','','',''],sumpf:leer(),wueste:leer(),vulkan:leer(),schnee:leer(),wald:leer()};
+  S={raster:N,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],auf:{},jetzt:null,autoN:0,ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),vulkan:leer(),schnee:leer(),wald:leer(),steinbruch:leer()};
   const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==N?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]])):q;known=!!k; // nach einem Kartenwechsel bleiben nur Kohle, Upgrades, Fahrzeuge und freie Welten
   if(k)S=Object.assign(S,k);
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
-  if(!Array.isArray(S.kauf))S.kauf=[];if(!Array.isArray(S.wahl))S.wahl=[];while(S.wahl.length<6)S.wahl.push(''); // gekaufte Fahrzeuge (Kuerzel) und was je Platz gerade dasteht
-  S.tank=[0,1,2,3,4,5].map(i=>Array.isArray(S.tank)&&Number.isFinite(S.tank[i])?clamp(S.tank[i],0,1):1); // alte Spielstaende starten vollgetankt
+  if(!Array.isArray(S.kauf))S.kauf=[];if(!Array.isArray(S.wahl))S.wahl=[];while(S.wahl.length<7)S.wahl.push(''); // gekaufte Fahrzeuge (Kuerzel) und was je Platz gerade dasteht
+  S.tank=[0,1,2,3,4,5,6].map(i=>Array.isArray(S.tank)&&Number.isFinite(S.tank[i])?clamp(S.tank[i],0,1):1); // alte Spielstaende starten vollgetankt
   for(let i=1;i<WELT.length;i++)if(weltOf(i-1).fertig)S.frei=Math.max(S.frei,i); // wer den Vulkan schon geschafft hatte, darf gleich in den Schnee
   S.frei=frei()?WELT.length-1:clamp(S.frei|0,0,WELT.length-1);S.map=clamp(S.map|0,0,S.frei);
   cheat={...OHNE};if(frei()){S.lv=[3,3,3];S.cheat=cheat=Object.assign(cheat,{fest:true,sprit:true},S.cheat)}

@@ -1,5 +1,5 @@
 /* ---------- Hauptmenue: links die Seiten, dahinter dreht sich die echte Welt ---------- */
-const WTEXT=['Ein Erdwall und viel Platz zum Üben','Zwei Sümpfe, da braucht es Dämme','Treibsand und eine tiefe Schlucht','Lavaflüsse und eine Felswand','Schneewehen, glatter See und eine Lawine','Dichte Stämme und ein Bach'];
+const WTEXT=['Ein Erdwall und viel Platz zum Üben','Zwei Sümpfe, da braucht es Dämme','Treibsand und eine tiefe Schlucht','Lavaflüsse und eine Felswand','Schneewehen, glatter See und eine Lawine','Dichte Stämme und ein Bach','Felsstufen, ein Fluss und ein Dorf hoch oben'];
 let seite='haupt',wahlM=modus,wahlW=map;
 const zeigSeite=s=>{seite=s;for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='spiel')spielMalen();if(s==='netz')netzMalen();if(s==='haupt')hauptMalen();$('start').scrollTop=0};
 function hauptMalen(){$('bStart').textContent=known?'Weiterspielen':'Losbaggern';$('standText').textContent=known?MODI[modus].name+', '+WELT[map]+(frei()?'':', '+eur(S.cash)):'Neuer Spielstand in der Karriere'}
