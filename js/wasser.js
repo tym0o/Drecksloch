@@ -1,0 +1,89 @@
+/* ---------- Wasser, das fliesst ----------
+   wd ist die Wassertiefe je Zelle (Meter), wu und wv das Tempo zur rechten und zur unteren Nachbarzelle.
+   Gerechnet wird nur in wachen Bloecken (wAn), stehendes Wasser kostet nichts. Lava (Welt 3) bleibt, wie sie war.
+   Unter dem Grundwasserspiegel (gwAt) sickert Wasser nach, am Kartenrand laeuft der Bach oder Fluss nach.
+   W.pumpen: [[x,z,Ufer-x,Ufer-z],...] schwimmende Pumpen. Im Mehrspieler schickt der Gastgeber den echten Stand */
+const wu=F32(),wv=F32(),wAn=new Uint8Array(CN*CN),WB=32,WBN=Math.ceil((N-1)/WB),wNeu=new Uint8Array(WBN*WBN),wKachel=[];
+const WDT=.05,P_MAX=4,P_LEISTUNG=.9,P_PFAND=300;
+const gwAt=k=>map===1?pegel(k):-4;
+const wWach=k=>{const i=k%N,j=k/N|0,c=(j/CH|0)*CN+(i/CH|0),a=i%CH,b=j%CH;wAn[c]=1;if(!a&&i)wAn[c-1]=1;if(a===CH-1&&i<N-1)wAn[c+1]=1;if(!b&&j)wAn[c-CN]=1;if(b===CH-1&&j<N-1)wAn[c+CN]=1};
+const wZeigen=c=>{const i=c%CN*CH,j=(c/CN|0)*CH,a=Math.min(WBN-1,i/WB|0),b=Math.min(WBN-1,j/WB|0);wNeu[b*WBN+a]=1;if(a&&!(i%WB))wNeu[b*WBN+a-1]=1;if(b&&!(j%WB))wNeu[(b-1)*WBN+a]=1;if(a&&b)wNeu[(b-1)*WBN+a-1]=1};
+
+const wListe=[];let wZeit=0,wTakt=0;
+function wasserSchritt(){const G=4,dt=WDT,vmax=1.9;wListe.length=0;for(let c=0;c<CN*CN;c++)if(wAn[c]){wAn[c]=0;wListe.push(c)}
+  const bach=map===5||map===6,gwRate=(map===1?.002:.12)*dt;wTakt++;
+  // 1. Tempo aus dem Gefaelle
+  for(const c of wListe){const i0=c%CN*CH,j0=(c/CN|0)*CH,i1=Math.min(N-3,i0+CH),j1=Math.min(N-3,j0+CH);
+    for(let j=Math.max(2,j0);j<j1;j++)for(let i=Math.max(2,i0);i<i1;i++){const k=j*N+i,d=wd[k],s=h[k]+d;
+      let q=k+1;if(d>0||wd[q]>0){const t=h[q]+wd[q],f=Math.max(s,t)-Math.max(h[k],h[q]);wu[k]=f<.004?0:clamp((wu[k]+G*dt*(s-t)/C)*(1-.6*dt)/(1+.001/(f*f)),-vmax,vmax)}else wu[k]=0;
+      q=k+N;if(d>0||wd[q]>0){const t=h[q]+wd[q],f=Math.max(s,t)-Math.max(h[k],h[q]);wv[k]=f<.004?0:clamp((wv[k]+G*dt*(s-t)/C)*(1-.6*dt)/(1+.001/(f*f)),-vmax,vmax)}else wv[k]=0}}
+  // 2. Wasser verschieben, hoechstens ein Viertel je Seite, dann wird nie etwas negativ
+  for(const c of wListe){const i0=c%CN*CH,j0=(c/CN|0)*CH,i1=Math.min(N-3,i0+CH),j1=Math.min(N-3,j0+CH);let act=false,nass=false;
+    for(let j=Math.max(2,j0);j<j1;j++)for(let i=Math.max(2,i0);i<i1;i++){const k=j*N+i;
+      for(let r=0;r<2;r++){const v=r?wv[k]:wu[k];if(!v)continue;const q=r?k+N:k+1,o=v>0?k:q,z=v>0?q:k,f=Math.min(3,h[o]+wd[o]-Math.max(h[o],h[z]));if(f<=0)continue;
+        const m=Math.min(Math.abs(v)*f*dt/C,wd[o]*.24);wd[o]-=m;wd[z]+=m;if(m>.0004){act=true;if(i===i0||j===j0||i===i1-1||j===j1-1)wWach(k)}}
+      let d=wd[k];const g=gwAt(k)-h[k];
+      if(g>0&&d<g-.005){d=Math.min(g,d+gwRate);act=true}
+      if(bach&&(i<6||i>N-7)&&bio[k]===1&&PEGEL[map]>h[k]){const e=PEGEL[map]-h[k]-d;if(Math.abs(e)>.004){d+=e*.15;act=true}}
+      if(d>0&&d<.015&&g<=0&&Math.max(wd[k-1],wd[k+1],wd[k-N],wd[k+N])<.03){d-=.01*dt;act=true} // duenner Film versickert
+      if(d<.0005)d=0;wd[k]=d;if(d>0)nass=true}
+    if(act)wAn[c]=1;if(nass||act){wZeigen(c);if(act&&(wTakt+c)%12===0)dirty[c]=1}}}
+
+/* ---------- Trockenes Bachbett wird fest: ein Block nach dem anderen ---------- */
+let trBlock=0;
+function trocknen(c,voll){const i0=c%CN*CH,j0=(c/CN|0)*CH;let neu=false;for(let j=Math.max(8,j0);j<Math.min(N-8,j0+CH);j++)for(let i=Math.max(8,i0);i<Math.min(N-8,i0+CH);i++){const k=j*N+i;if(bio[k]!==1)continue;
+    const t=trock[k],n=Math.max(wd[k],wd[k-6],wd[k+6],wd[k-6*N],wd[k+6*N])>.12;trock[k]=voll?n?0:1:clamp(t+(n?-.25:.12),0,1);if(trock[k]>.5&&wd[k]>0&&wd[k]<.12){wd[k]=Math.max(0,wd[k]*.85-.002);wWach(k)}if(t!==trock[k])neu=true}
+  if(neu)dirty[c]=1}
+function dressWasser(){if(!wdDa&&map!==3){if(map===1||map>4)for(let i=0;i<300&&live.some(x=>x);i++)settle();wasserStart()} // erst rutscht der Boden, dann kommt das Wasser
+  waterM.visible=map===3;wu.fill(0);wv.fill(0);trock.fill(0);wAn.fill(map===3?0:1);wNeu.fill(1);if(map===5||map===6)for(let c=0;c<CN*CN;c++)trocknen(c,true);if(!Array.isArray(W.pumpen))W.pumpen=[];pumpenNeu()}
+
+/* ---------- Anzeige: Kacheln mit 32 mal 32 Feldern, nur wo Wasser steht ---------- */
+const WFARBE=[[0x3f93b8,0x1d5878],[0x5c8f80,0x2c5548],[0x3f93b8,0x1d5878],[0,0],[0x62a6c4,0x2d6685],[0x5f9a92,0x27504f],[0x55a3b4,0x1f5f74]].map(l=>l.map(x=>new THREE.Color(x)));
+const wasserMat=new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.08,metalness:.15,depthWrite:false});
+wasserMat.onBeforeCompile=s=>{s.uniforms.wind=WIND;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWo;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWo=position;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float wind;varying vec3 vWo;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec2 p=vWo.xz;vec2 w=.045*vec2(sin(p.x*2.1+p.y*.9+wind*1.9)+sin(p.x*4.7-p.y*3.1-wind*2.6)*.6,sin(p.y*2.4-p.x*1.1+wind*1.6)+sin(p.y*5.3+p.x*2.7+wind*2.9)*.6);normal=normalize(normal+(viewMatrix*vec4(w.x,0.,w.y,0.)).xyz);}')};
+function wKachelNeu(b){const i0=b%WBN*WB,j0=(b/WBN|0)*WB,w=Math.min(N,i0+WB+1)-i0,d=Math.min(N,j0+WB+1)-j0,g=new THREE.BufferGeometry(),ix=[];
+  for(let j=0;j<d-1;j++)for(let i=0;i<w-1;i++){const k=j*w+i;ix.push(k,k+w,k+1,k+1,k+w,k+w+1)}g.setIndex(ix);
+  const t={i0,j0,w,d,p:new Float32Array(w*d*3),n:new Float32Array(w*d*3),c:new Float32Array(w*d*4)};
+  t.ap=new THREE.BufferAttribute(t.p,3);t.an=new THREE.BufferAttribute(t.n,3);t.ac=new THREE.BufferAttribute(t.c,4);for(const a of [t.ap,t.an,t.ac])a.setUsage(THREE.DynamicDrawUsage);
+  g.setAttribute('position',t.ap);g.setAttribute('normal',t.an);g.setAttribute('color',t.ac);g.boundingSphere=new THREE.Sphere(new THREE.Vector3(-H+(i0+w/2)*C,-1,Z0+(j0+d/2)*C),13);
+  t.m=new THREE.Mesh(g,wasserMat);t.m.matrixAutoUpdate=false;t.m.receiveShadow=true;t.m.renderOrder=1;scene.add(t.m);return t}
+function wasserBild(max=4){const [hell,tief]=WFARBE[map];for(let b=0;b<wNeu.length&&max;b++){if(!wNeu[b])continue;wNeu[b]=0;let t=wKachel[b];const i0=b%WBN*WB,j0=(b/WBN|0)*WB,i1=Math.min(N,i0+WB+1),j1=Math.min(N,j0+WB+1);
+    let da=false;if(map!==3)for(let j=j0;j<j1&&!da;j++)for(let i=i0;i<i1;i++)if(wd[j*N+i]>.004){da=true;break}
+    if(!da){if(t)t.m.visible=false;continue}if(!t)t=wKachel[b]=wKachelNeu(b);t.m.visible=true;max--;let a=0,lo=99,hi=-99;
+    const s=(i,j)=>{const k=clamp(j,0,N-1)*N+clamp(i,0,N-1);if(wd[k]>.004)return h[k]+wd[k];let m=-99;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const e=i+u,f=j+v;if(e<0||f<0||e>=N||f>=N)continue;const q=f*N+e;if(wd[q]>.004)m=Math.max(m,h[q]+wd[q])}return m<-50?m:Math.min(m,h[k]+.02)};
+    for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++,a++){const k=j*N+i,d=wd[k],y=s(i,j),o=a*3,f=a*4;t.p[o]=-H+i*C;t.p[o+2]=Z0+j*C;
+      if(y<-50){t.p[o+1]=h[k]-.6;t.n[o]=t.n[o+2]=0;t.n[o+1]=1;t.c[f+3]=0;t.c[f]=hell.r;t.c[f+1]=hell.g;t.c[f+2]=hell.b;continue}
+      const e=q=>q<-50?y:q,nx=e(s(i-1,j))-e(s(i+1,j)),nz=e(s(i,j-1))-e(s(i,j+1)),ny=2*C,m=1/Math.sqrt(nx*nx+ny*ny+nz*nz),u=Math.hypot(wu[k],wv[k]),x=smooth(0,1.1,d),sch=d>.004?smooth(.5,1.5,u)*.75:0;
+      t.p[o+1]=y;lo=Math.min(lo,y);hi=Math.max(hi,y);t.n[o]=nx*m;t.n[o+1]=ny*m;t.n[o+2]=nz*m;t.c[f]=lerp(lerp(hell.r,tief.r,x),.92,sch);t.c[f+1]=lerp(lerp(hell.g,tief.g,x),.96,sch);t.c[f+2]=lerp(lerp(hell.b,tief.b,x),1,sch);t.c[f+3]=lerp(.5,.88,x)+sch*.1}
+    t.ap.needsUpdate=t.an.needsUpdate=t.ac.needsUpdate=true;const bs=t.m.geometry.boundingSphere;if(hi>-50){bs.center.y=(lo+hi)/2;bs.radius=9.5+(hi-lo)/2}}}
+
+/* ---------- Schwimmpumpe ---------- */
+const pumpG=new THREE.Group();scene.add(pumpG);let pumpK='';
+const schlauchMat=new THREE.MeshStandardMaterial({color:0x2c5fa8,roughness:.7});
+function pumpenNeu(){const k=JSON.stringify(W.pumpen);if(k===pumpK&&pumpG.children.length===W.pumpen.length)return;pumpK=k;while(pumpG.children.length){const g=pumpG.children[0];g.traverse(o=>{if(o.geometry)o.geometry.dispose()});pumpG.remove(g)}
+  for(const p of W.pumpen){const g=new THREE.Group(),f=new THREE.Group();g.add(f);for(const z of [-.5,.5])cyl(.24,1.5,M.or,f,0,.05,z,'x',14);box(.9,.5,.6,M.y,f,0,.45,0);cyl(.16,.5,M.st,f,.2,.9,0,'y',12);box(.3,.2,.4,M.dk,f,-.3,.78,0);cyl(.09,.4,M.dk,f,-.35,1,.12,'y',8);
+    const dx=p[2]-p[0],dz=p[3]-p[1],l=[[0,.5,0]];for(let i=1;i<=6;i++){const q=i/6,x=p[0]+dx*q,z=p[1]+dz*q;l.push([dx*q,Math.max(hAt(x,z),wlAt(x,z))+.12-hAt(p[0],p[1]),dz*q])}
+    const s=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l.map(a=>new THREE.Vector3(...a))),30,.11,8),schlauchMat);s.castShadow=true;g.add(s);const e=l[6];box(.7,.35,.7,M.dk,g,e[0],e[1],e[2]);cyl(.2,.3,M.ch,g,e[0],e[1]+.25,e[2],'y',12);
+    shade(f);g.userData.f=f;g.position.set(p[0],hAt(p[0],p[1]),p[1]);pumpG.add(g)}}
+/* Tiefste Stelle im Umkreis */
+function wasserNah(x,z,r){let b=-1,bd=.12;const q=Math.ceil(r/C);for(let j=-q;j<=q;j++)for(let i=-q;i<=q;i++){const e=Math.hypot(i,j)*C;if(e>r)continue;const k=cell(x+i*C,z+j*C);if(k>=0){const d=Math.min(1.5,wd[k])-e*.015;if(d>bd){bd=d;b=k}}}return b}
+function pumpe(){if(!playing||paused)return;const o=trOrt();if(!Array.isArray(W.pumpen))W.pumpen=[];
+  const i=W.pumpen.findIndex(p=>Math.min(Math.hypot(p[0]-o.x,p[1]-o.z),Math.hypot(p[2]-o.x,p[3]-o.z))<7);
+  if(i>=0){W.pumpen.splice(i,1);if(!frei())S.cash+=P_PFAND;toast('Pumpe eingepackt'+(frei()?'':', '+eur(P_PFAND)+' Pfand zurück'))}
+  else{if(map===3)return toast('Lava pumpt hier keiner');if(W.pumpen.length>=P_MAX)return toast('Mehr Pumpen hab ich nicht');const k=wasserNah(o.x,o.z,10);if(k<0)return toast('Hier ist kein Wasser zum Abpumpen');
+    if(!frei()&&S.cash<P_PFAND)return toast('Pumpe kostet '+eur(P_PFAND)+' Pfand');if(!frei())S.cash-=P_PFAND;W.pumpen.push([+(-H+k%N*C).toFixed(2),+(Z0+(k/N|0)*C).toFixed(2),+o.x.toFixed(2),+o.z.toFixed(2)]);toast('Pumpe läuft!');beep([90,120,150],.08,'sawtooth')}
+  changed=true;pumpenNeu();hud(true)}
+const puLies=a=>Array.isArray(a)?a.filter(p=>Array.isArray(p)&&p.length===4&&p.every(Number.isFinite)).slice(0,P_MAX):[];
+function pumpen(dt,t){W.pumpen.forEach((p,n)=>{const g=pumpG.children[n],ks=[];let voll=0;for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++){if(i*i+j*j>25)continue;const k=cell(p[0]+i*C,p[1]+j*C);if(k>=0&&wd[k]>.01){ks.push(k);voll+=wd[k]}}
+    if(t&&ks.length){const m=Math.min(1,P_LEISTUNG*WDT/(C*C)/voll);for(const k of ks)wd[k]-=wd[k]*m;for(const k of ks)wWach(k)}
+    if(g){const f=g.userData.f,k=cell(p[0],p[1]);f.position.y=damp(f.position.y,k>=0?wd[k]:0,5,dt)+Math.sin(time*31+n)*.004;f.rotation.y=.4*n;if(ks.length&&Math.random()<dt*5)puff(p[2],hAt(p[2],p[3])+.6,p[3],.5,0xcfe6ee,.9)}})}
+
+function wasser(dt){if(map===3)return;wZeit+=dt;let n=0;while(wZeit>=WDT){wZeit-=WDT;if(n++<2){pumpen(dt,true);wasserSchritt()}}if(!n)pumpen(dt,false);
+  if(map===5||map===6)for(let i=0;i<4;i++){trocknen(trBlock,false);trBlock=(trBlock+1)%(CN*CN)}wasserBild()}
+
+/* ---------- Netz: der Gastgeber schickt bewegte Bloecke, 1 mm genau ---------- */
+let wNetz=0;const wOffen=new Uint8Array(CN*CN);
+function wasserPacken(){for(let c=0;c<CN*CN;c++)if(wAn[c])wOffen[c]=1;const l=[];for(let z=0;z<CN*CN&&l.length<24;z++){const c=wNetz;wNetz=(wNetz+1)%(CN*CN);if(wOffen[c]){wOffen[c]=0;l.push(c)}}if(!l.length)return null;
+  const u=new Uint16Array(l.length*(1+CH*CH));let p=0;for(const c of l){u[p++]=c;for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const a=c%CN*CH+i,b=(c/CN|0)*CH+j;u[p++]=a<N&&b<N?Math.min(65535,wd[b*N+a]*1000+.5):0}}return new Uint8Array(u.buffer)}
+function wasserLesen(d){const r=d instanceof ArrayBuffer?d.slice(0):d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength);if(r.byteLength%514)return;const u=new Uint16Array(r);let p=0;while(p<u.length){const c=u[p++];if(c>=CN*CN)return;for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const a=c%CN*CH+i,b=(c/CN|0)*CH+j,v=u[p++]/1000;if(a<N&&b<N)wd[b*N+a]=v}wAn[c]=1;wZeigen(c)}}

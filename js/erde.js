@@ -1,7 +1,7 @@
 const hAt=(x,z)=>{const u=clamp((x+H)/C,0,N-1.001),v=clamp((z-Z0)/C,0,N-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*N+i;return lerp(lerp(h[k],h[k+1],a),lerp(h[k+N],h[k+N+1],a),b)};
 const cell=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C);return i<3||j<3||i>N-4||j>N-4?-1:j*N+i};
-const wake=k=>{const i=k%N,j=k/N|0,c=(j/CH|0)*CN+(i/CH|0);live[c]=dirty[c]=netD[c]=1;
-  const a=i%CH,b=j%CH;if(!a&&i)dirty[c-1]=1;if(a===CH-1&&i<N-1)dirty[c+1]=1;if(!b&&j)dirty[c-CN]=1;if(b===CH-1&&j<N-1)dirty[c+CN]=1;changed=true};
+const wake=k=>{const i=k%N,j=k/N|0,c=(j/CH|0)*CN+(i/CH|0);live[c]=dirty[c]=netD[c]=wAn[c]=1;
+  const a=i%CH,b=j%CH;if(!a&&i)dirty[c-1]=wAn[c-1]=1;if(a===CH-1&&i<N-1)dirty[c+1]=wAn[c+1]=1;if(!b&&j)dirty[c-CN]=wAn[c-CN]=1;if(b===CH-1&&j<N-1)dirty[c+CN]=wAn[c+CN]=1;changed=true};
 const floorOf=k=>fix[k]?h0[k]:ROCK;
 const CM=[0,0,0]; // Mischung des zuletzt abgetragenen Materials: Schotter, Matsch, Sand
 const base=k=>{const b=bio[k];CM[0]=b===3?1:0;CM[1]=b===1&&h[k]-loose[k]>mb[k]?1:0;CM[2]=b===2||b===5?1:0};
@@ -15,7 +15,7 @@ function put(k,d,g,m,s){ // legt Material obendrauf, oberste 25 cm bestimmen die
 const KER=[[0,0,4],[1,0,2],[-1,0,2],[0,1,2],[0,-1,2],[1,1,1],[1,-1,1],[-1,1,1],[-1,-1,1]];
 function pour(x,z,vol,g=0,m=0,s=0){const k=cell(x,z);if(k<0)return;for(const [a,b,w] of KER){const q=k+a+b*N;put(q,vol*w/16/(C*C),g,m,s);mob[q]=10}}
 // 0 = traegt, 1 = bodenloser Sumpf. Schotter hilft schnell, Erde braucht viel mehr Hoehe
-const softK=k=>{if(k<0||road[k])return 0;if(map===4)return smooth(.45,1.15,loose[k]*sa[k])*(1-smooth(.35,.75,comp[k]))*.95;if(map===3)return h[k]<wl[k]?1:0;let s=bio[k]===1||bio[k]===5?smooth(.1,.6,h[k]-loose[k]-mb[k]):0;
+const softK=k=>{if(k<0||road[k])return 0;if(map===4)return smooth(.45,1.15,loose[k]*sa[k])*(1-smooth(.35,.75,comp[k]))*.95;if(map===3)return h[k]<wl[k]?1:0;let s=bio[k]===1||bio[k]===5?smooth(.1,.6,h[k]-loose[k]-mb[k])*(1-.9*trock[k]):0;
   s*=1-clamp(loose[k]*(1-mu[k])*(gr[k]>.45?2.7:.9)*(1+.4*comp[k]),0,1);return Math.max(s,mu[k]*clamp(loose[k]*2,0,.9))};
 const NB=[[1,0,C],[0,1,C],[1,1,C*1.414],[-1,1,C*1.414]];
 let crumbs=0,rumble=0;

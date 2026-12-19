@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Dreckspatz Baggerspiel</title>
+<title>Drecksloch Baggerspiel</title>
 <meta name="claude:search" content="3D-Baggerspiel im Browser: Gelände frei umgraben, Erde aufhäufen, mit Kipper, Raupe und Walze Dämme und geteerte Straßen durch einen Sumpf bauen und mit dem Crossbike über eigene Rampen springen. Sechs Welten von Wiese bis Schneepass, Mehrspieler, Karriere und Sandbox, dazu Upgrades und Fundstücke. Excavator digging sandbox, road builder, Bagger-Simulator.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dreckspatz">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Drecksloch">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -22,14 +22,18 @@
 <div class="hud" id="chat" role="log"></div>
 <form class="hud" id="chatZeile" hidden><input id="chatText" maxlength="120" placeholder="Nachricht, dann Enter" autocomplete="off" aria-label="Nachricht"></form>
 <div class="hud" id="pinsel" hidden></div>
+<canvas class="hud" id="tiefe" width="480" height="300" aria-label="Tiefenanzeige" hidden></canvas>
+<div class="hud" id="strasse" hidden></div>
 <div class="hud" id="toast" role="status"></div>
 <div class="hud" id="hint" role="status"></div>
 <div class="hud" id="bottom">
   <div id="gauge"><b><span id="gName">Löffel</span><span id="gVal"></span></b><div id="bar"><i></i></div><div id="tank"><b><span id="tName">Tank</span><span id="tVal"></span></b><div><i id="tBar"></i></div></div></div>
   <div id="cars"><button data-v="0" aria-label="Bagger" title="Bagger (1)">Bagger</button><button data-v="1" aria-label="Raupe" title="Raupe (2)">Raupe</button><button data-v="2" aria-label="Bike" title="Bike (3)">Bike</button><button data-v="3" aria-label="Kipper" title="Kipper (4)">Kipper</button><button data-v="4" aria-label="Walze" title="Walze (5)">Walze</button><button data-v="5" aria-label="Holzfäller" title="Holzfäller (6)">Holzfäller</button><button data-v="6" aria-label="Radlader" title="Radlader (7)">Radlader</button></div>
-  <div id="ctx"><button id="bSeil" data-k="F" hidden>Seilwinde</button><button id="bTank" data-k="R" hidden>Tankwagen</button><button id="bCab" data-k="C">Kabine</button><button id="bRaus" data-k="U">Aussteigen</button><button id="bMotor" data-k="N" aria-pressed="true">Motor</button><button id="bHand" data-k="H" aria-pressed="false">Handbremse</button><button id="bLicht" data-k="V" aria-pressed="false">Licht</button><button id="bGate" data-k="G">Tor setzen</button><button id="bNoGate">Tore weg</button><button id="bPfl" data-k="P">Pflock setzen</button><button id="bPflHoch" data-k=".">Pflock höher</button><button id="bPflTief" data-k=",">Pflock tiefer</button><button id="bTrWeg">Trasse weg</button><button id="bPinsel" data-k="B" hidden aria-pressed="false">Pinsel</button><button id="bMehr" aria-label="Mehr Knöpfe" aria-expanded="false" title="Mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
+  <div id="ctx"><button id="bSeil" data-k="F" hidden>Seilwinde</button><button id="bTank" data-k="R" hidden>Tankwagen</button><button id="bUm" data-k="Tab" hidden>Umsteigen</button><div id="mehr"><div class="gr"><b>Maschine</b><button id="bCab" data-k="C">Kabine</button><button id="bRaus" data-k="U">Aussteigen</button><button id="bMotor" data-k="N" aria-pressed="true">Motor</button><button id="bHand" data-k="H" aria-pressed="false">Handbremse</button><button id="bLicht" data-k="V" aria-pressed="false">Licht</button><button id="bGate" data-k="G">Tor setzen</button><button id="bNoGate">Tore weg</button></div><div class="gr"><b>Löffel</b><button id="bHebel">Zwei Hebel</button><button id="bLoeffel" data-k="O" aria-pressed="false">Planierlöffel</button><button id="bKipL" data-k="Y">Links kippen</button><button id="bKipR" data-k="X">Rechts kippen</button><button id="bSoll" data-k="Z" aria-pressed="false">Sollhöhe</button></div><div class="gr"><b>Straße</b><button id="bPfl" data-k="P">Pflock setzen</button><button id="bPflHoch" data-k=".">Pflock höher</button><button id="bPflTief" data-k=",">Pflock tiefer</button><button id="bTrGl">Gefälle glätten</button><button id="bTeer">Teermaschine</button><button id="bTrWeg">Trasse weg</button></div><div class="gr"><b>Baustelle</b><button id="bDyn" data-k="9">Dynamit</button><button id="bBr">Brecher herholen</button><button id="bPumpe" data-k="8">Pumpe</button><button id="bPinsel" data-k="B" hidden aria-pressed="false">Pinsel</button></div></div><button id="bMehr" aria-label="Mehr Knöpfe" aria-expanded="false" title="Mehr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div>
 </div>
 <div class="hud" id="joy"><i></i></div>
+<div class="hud" id="joy2"><i></i></div>
+<div class="hud" id="fahr"><button id="bFahr" aria-pressed="false">Fahren</button></div>
 <div class="hud" id="act"><button id="bAct">Kippen</button></div>
 
 <div class="panel" id="shop" hidden><h2>Werkstatt</h2><div id="shopList"></div><button id="shopX" style="margin-top:14px;background:#eee4d6">Zurück zum Dreck</button></div>
@@ -44,6 +48,7 @@
   <div class="kopf"><h2>Pause</h2><span id="modusName"></span><button id="menuX" class="go">Weiterbaggern</button></div>
   <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="grafik" aria-pressed="false">Grafik</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
   <div data-blatt="spiel"><div id="schnell"><button id="bLaden">Händler</button><button id="bShop">Werkstatt</button><button id="bSnd" aria-pressed="true">Ton an</button><button id="bLeute" hidden></button></div><div id="cheats" hidden></div>
+    <div class="row"><span><b>Maschine wechseln</b><small>In Karriere und Knallhart geht es draußen nur zu Fuß oder daneben, hier immer</small></span><div id="mListe" class="welten"></div></div>
     <div class="row"><span><b>Welten</b><small>Jede wird extra gespeichert</small></span><div id="welten" class="welten"></div></div>
     <div class="row" id="ctlRow"><span><b>Baggersteuerung</b><small id="ctlNow"></small></span><button id="bCtl"></button></div>
     <div class="row"><span><b>Neues Gelände</b><small>Nur diese Karte wird zurückgesetzt, Kohle und Upgrades bleiben</small></span><button id="bReset">Platt machen</button></div>
@@ -53,6 +58,11 @@
   <div data-blatt="netz" id="netzMenue" hidden></div>
   <div data-blatt="hilfe" hidden><dl id="keys2"></dl>
     <div class="row"><span><b>Straße bauen</b><small>Kipper unterm Silo mit Schotter füllen, rückwärts an den Sumpf fahren und abkippen. Raupe auf festem Boden davor stellen, Leertaste (oder Knopf) halten und losfahren: Sie hält die Höhe und zieht den Schotter eben. Mit der Walze festfahren, dann mit der Walze teeren. Auf der Wiese reicht Walzen, im Sumpf tragen etwa 40 cm Schotter.</small></span></div>
+    <div class="row"><span><b>Straße nach Plan</b><small>Mit P Pflöcke setzen. Das grüne Gitter zeigt die Sollhöhe: rote Linien müssen weg, blaue brauchen Boden. Raupe draufhalten und fahren, sie folgt dem Gitter. Festwalzen, dann die Teermaschine rufen.</small></span></div>
+    <div class="row"><span><b>Sprengen</b><small>Vor einen Felsen fahren, 9 drücken und abhauen. Die Trümmer macht der rote Brecher zu Kies.</small></span></div>
+    <div class="row"><span><b>Glatt ziehen</b><small>Im Bagger mit O den Planierlöffel dranmachen. Halten zieht die Schneide auf einer Höhe zu dir ran. Z steckt die Sollhöhe da, wo die Maus ist, Punkt und Komma verstellen sie. Y und X neigen den Löffel für Böschungen, mit Shift dreht er sich. Mit Hebeln geht beides auch mit Shift und den Pfeiltasten.</small></span></div>
+    <div class="row"><span><b>Wasser ablassen</b><small>Wasser fließt. Grab einen Graben zu einer tieferen Stelle, dann läuft es ab. Oder schütte links und rechts einen Damm und stell mit 8 eine Pumpe rein. Ein trockenes Bachbett wird nach kurzer Zeit fest und trägt auch den Kipper.</small></span></div>
+    <div class="row"><span><b>Controller</b><small>Einfach anschließen und bewegen. Im Bagger: links schwenken und Stiel, rechts Ausleger und Löffel, Trigger fahren, LB und RB neigen, A Sollhöhe, X Löffel wechseln. Sonst: links lenken, Trigger Gas und zurück, A und B arbeiten. Y Kabine, Select nächste Maschine.</small></span></div>
     <div class="row"><span><b>Holz machen</b><small>Holzfäller (6) neben einen Baum stellen und draufklicken. Klick auf die Stämme nimmt bis zu drei, Klick auf den Kipper lädt sie auf. Am Abladeplatz auskippen bringt 60 € pro Stamm.</small></span></div>
     <div class="row"><span><b>Schnee räumen</b><small>Auf dem Schneepass hat der Kipper einen Pflug. Losfahren reicht. Für hohe Wehen nimm die Raupe.</small></span></div>
     <div class="row"><span><b>Festgefahren?</b><small>Stell eine andere Maschine auf festen Boden in die Nähe und drück F (oder „Seilwinde“). Das Seil reicht 32 m. Das Bike kann nicht ziehen. Keiner da? R holt den Abschleppdienst, kostet was.</small></span></div></div>
@@ -61,7 +71,7 @@
 <div class="panel" id="won" hidden><h2 id="wonT"></h2><p id="wonP"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="bNext"></button><button id="wonX" style="background:#eee4d6">Noch hierbleiben</button></div></div>
 
 <div id="start"><div class="blatt">
-  <h1>Dreckspatz</h1>
+  <h1>Drecksloch</h1>
   <section data-s="haupt">
     <p id="standText"></p>
     <nav><button class="go" id="bStart" disabled>Lädt …</button><button data-zu="spiel">Spielmodus und Welten</button><button data-zu="netz">Mehrspieler</button><button data-zu="grafik">Grafik</button><button data-zu="steuer">Steuerung</button></nav>
@@ -93,6 +103,7 @@
 <script src="js/objekte.js"></script>
 <script src="js/ton.js"></script>
 <script src="js/steuerung.js"></script>
+<script src="js/details.js"></script>
 <script src="js/modelle.js"></script>
 <script src="js/hud.js"></script>
 <script src="js/schnee.js"></script>
@@ -102,12 +113,18 @@
 <script src="js/simulation.js"></script>
 <script src="js/winde.js"></script>
 <script src="js/trasse.js"></script>
+<script src="js/wasser.js"></script>
+<script src="js/loeffel.js"></script>
+<script src="js/gamepad.js"></script>
 <script src="js/auftraege.js"></script>
 <script src="js/ziel.js"></script>
 <script src="js/haendler.js"></script>
 <script src="js/wald.js"></script>
 <script src="js/holz.js"></script>
 <script src="js/laden.js"></script>
+<script src="js/brecher.js"></script>
+<script src="js/sprengen.js"></script>
+<script src="js/teerer.js"></script>
 <script src="js/kabine.js"></script>
 <script src="js/netz.js"></script>
 <script src="js/hauptmenue.js"></script>

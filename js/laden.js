@@ -17,7 +17,7 @@ function lader(on,dt){const g=rl.g,m=rl.m,sp=(1+S.lv[1]*.28)*cheat.arm*(tot(rl)?
   if(rl.act==='dig'&&rl.v>.15&&rl.load<rl.cap*.99&&rl.arm<-.3&&!tot(rl)){const n=8;
     for(let i=0;i<=n;i++){lv.set(1.5,-.5,-1.4+2.8*i/n).applyMatrix4(rlSch.matrixWorld);const k=cell(lv.x,lv.z);if(k<0)continue;
       if(bio[k]===3&&loose[k]<.02)continue; // Fels geht nicht
-      const dick=loose[k]>.02?.07:.012,room=(rl.cap-rl.load)/(C*C),q=cut(k,lv.y-.03,Math.min(dick,room));if(q>0){got+=q;fillUp(rl,q,CM[0],CM[1],CM[2])}}
+      const dick=loose[k]>.02?.07:.028,room=(rl.cap-rl.load)/(C*C),q=cut(k,lv.y-(loose[k]>.02?.03:.07),Math.min(dick,room));if(q>0){got+=q;fillUp(rl,q,CM[0],CM[1],CM[2])}}
     if(got>0){S.dug+=got;crunch=damp(crunch,.5,20,dt);lv.set(1.6,-.4,0).applyMatrix4(rlSch.matrixWorld);if(Math.random()<dt*10)clump(lv.x+(Math.random()-.5),lv.y+.4,lv.z+(Math.random()-.5),(Math.random()-.5)*2,1+Math.random()*1.5,(Math.random()-.5)*2,0,.05+Math.random()*.08,...rl.mx);if(Math.random()<dt*4)puff(lv.x,lv.y+.5,lv.z,1);shake=Math.max(shake,.2)}}
   // Leer und unten rueckwaerts: Flaeche glatt ziehen
   else if(rl.act==='dig'&&rl.load<.05&&rl.v<-.3){for(let i=0;i<=8;i++){lv.set(1.5,-.5,-1.4+2.8*i/8).applyMatrix4(rlSch.matrixWorld);const k=cell(lv.x,lv.z);if(k<0||road[k]||fix[k])continue;const d=clamp(lv.y-h[k],-.02,.02);if(Math.abs(lv.y-h[k])<.15){h[k]+=d;if(loose[k]>0)loose[k]=Math.max(0,loose[k]+d);comp[k]=Math.min(1,comp[k]+dt*.8);wake(k)}}}

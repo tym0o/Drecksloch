@@ -24,14 +24,17 @@ function spiegelung(){const s=new THREE.Scene();s.add(sky);const n=PM.fromScene(
 const VZ=7,FAHR={value:Array.from({length:VZ},()=>new THREE.Vector4(0,-99,0,0))},LEHM={value:new THREE.Color(0x7a3a22)},WIND={value:0};
 function dreckig(s){s.uniforms.fahr=FAHR;s.uniforms.lehm=LEHM;
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWe,vLo;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvLo=transformed;vWe=(modelMatrix*wq).xyz;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWe,vLo;uniform vec4 fahr[7];uniform vec3 lehm;\nfloat dh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat dn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(dh(i),dh(i+vec3(1,0,0)),f.x),mix(dh(i+vec3(0,1,0)),dh(i+vec3(1,1,0)),f.x),f.y),mix(mix(dh(i+vec3(0,0,1)),dh(i+vec3(1,0,1)),f.x),mix(dh(i+vec3(0,1,1)),dh(i+vec3(1,1,1)),f.x),f.y),f.z);}')
-   .replace('#include <color_fragment>','#include <color_fragment>\nfloat dreckA=0.;for(int i=0;i<7;i++){vec4 f=fahr[i];float d=distance(vWe.xz,f.xz);if(d<4.){float n=dn(vLo*2.7+9.)*2.2+dn(vLo*8.+3.)*.9-1.5;dreckA=max(dreckA,f.w*(1.-smoothstep(.2,2.3,vWe.y-f.y+n*.55))*(1.-smoothstep(3.4,4.,d)));}}\ndiffuseColor.rgb=mix(diffuseColor.rgb,lehm,dreckA*.9);')
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,1.,dreckA);')}
-const mat=(c,o)=>{const m=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.05,envMapIntensity:.7},o));m.onBeforeCompile=dreckig;return m};
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWe,vLo;uniform vec4 fahr[7];uniform vec3 lehm;\nfloat feinN,bodenN=9.,schmutz=0.;\nfloat dh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat dn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(dh(i),dh(i+vec3(1,0,0)),f.x),mix(dh(i+vec3(0,1,0)),dh(i+vec3(1,1,0)),f.x),f.y),mix(mix(dh(i+vec3(0,0,1)),dh(i+vec3(1,0,1)),f.x),mix(dh(i+vec3(0,1,1)),dh(i+vec3(1,1,1)),f.x),f.y),f.z);}')
+   .replace('#include <color_fragment>','#include <color_fragment>\nfloat dreckA=0.;for(int i=0;i<7;i++){vec4 f=fahr[i];float d=distance(vWe.xz,f.xz);if(d<4.8){bodenN=min(bodenN,vWe.y-f.y);schmutz=max(schmutz,f.w);}if(d<4.){float n=dn(vLo*2.7+9.)*2.2+dn(vLo*8.+3.)*.9-1.5;dreckA=max(dreckA,f.w*(1.-smoothstep(.2,2.3,vWe.y-f.y+n*.55))*(1.-smoothstep(3.4,4.,d)));}}\ndiffuseColor.rgb=mix(diffuseColor.rgb,lehm,dreckA*.9);\nfeinN=dn(vLo*1.4+3.);diffuseColor.rgb*=.86+.2*feinN+.08*dn(vLo*vec3(9.,31.,9.));')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nvec3 nWe=inverseTransformDirection(normal,viewMatrix);diffuseColor.rgb=mix(diffuseColor.rgb,lehm*1.25+.05,schmutz*.26*smoothstep(.55,1.,nWe.y)*smoothstep(.35,.75,dn(vLo*3.1+5.)));')
+   .replace('#include <aomap_fragment>','#include <aomap_fragment>\nfloat unten=smoothstep(-1.,.6,nWe.y)*(.55+.45*smoothstep(.1,1.6,bodenN));reflectedLight.indirectDiffuse*=mix(.42,1.08,unten);reflectedLight.indirectSpecular*=mix(.3,1.,unten);')
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(mix(roughnessFactor+(feinN-.5)*.22,1.,dreckA),.05,1.);')}
+const mat=(c,o={})=>{const {lack,...q}=o,w=Object.assign({color:c,roughness:.6,metalness:.05,envMapIntensity:.7},q),m=lack&&!schwach?new THREE.MeshPhysicalMaterial({...w,clearcoat:.55,clearcoatRoughness:.18}):new THREE.MeshStandardMaterial(w); // Klarlack nur auf starken Geräten
+  m.onBeforeCompile=dreckig;return m};
 /* Dunkle Kanten wie getuscht */
 const KANTE=new THREE.LineBasicMaterial({color:0x120d09,transparent:true,opacity:.6});
 function kanten(o){const l=[];o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&/Extrude|Cylinder/.test(m.geometry.type))l.push(m)});for(const m of l){m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius>.3)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,40),KANTE))}}
-const M={y:mat(0xffa800,{roughness:.42}),dk:mat(0x2a2825,{roughness:.8}),st:mat(0x6d6a66,{roughness:.45,metalness:.5}),ch:mat(0xdcdcdc,{roughness:.2,metalness:.8}),gl:mat(0x2c4653,{roughness:.08,metalness:.4}),rd:mat(0xd8391b),wh:mat(0xf4f0e8),or:mat(0xff5a1f),bl:mat(0x2767a8),dirt:mat(0x96492a,{roughness:1,envMapIntensity:.3}),wood:mat(0x6b4427,{roughness:1}),gold:mat(0xffc83a,{metalness:.7,roughness:.25}),bone:mat(0xefe3c4)};
+const M={y:mat(0xffa800,{roughness:.42,lack:true}),dk:mat(0x2a2825,{roughness:.8}),st:mat(0x6d6a66,{roughness:.45,metalness:.5}),ch:mat(0xdcdcdc,{roughness:.2,metalness:.8}),gl:mat(0x2c4653,{roughness:.08,metalness:.4}),rd:mat(0xd8391b,{lack:true}),wh:mat(0xf4f0e8),or:mat(0xff5a1f),bl:mat(0x2767a8),dirt:mat(0x96492a,{roughness:1,envMapIntensity:.3}),wood:mat(0x6b4427,{roughness:1}),gold:mat(0xffc83a,{metalness:.7,roughness:.25}),bone:mat(0xefe3c4)};
 const shade=o=>{o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});return o};
 function ext(pts,d,m,p,x=0,y=0,z=0,bev=.04){const s=new THREE.Shape(pts.map(a=>new THREE.Vector2(a[0],a[1])));const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bev,bevelEnabled:bev>0,bevelSize:bev,bevelThickness:bev,bevelSegments:2,curveSegments:8});g.translate(0,0,-d/2+bev);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
 const box=(w,hh,d,m,p,x,y,z)=>ext([[-w/2,-hh/2],[w/2,-hh/2],[w/2,hh/2],[-w/2,hh/2]],d,m,p,x,y,z,Math.min(.05,w/5,hh/5,d/5));
@@ -70,11 +73,11 @@ const tmp2=new THREE.Color();
 function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.5,b=bio[k],L=loose[k],o=k*3;
   if(b===4)tmp.copy(CONC);else if(b===2)tmp.copy(SAND);else if(b===5)tmp.copy(SAND).multiplyScalar(.62+.1*Math.sin(h0[k]*60+g*4));else if(b>5)tmp.copy(ASH).lerp(ASH2,g);else if(b===8)tmp.copy(ICE).lerp(ICE2,smooth(.45,.7,g));else if(b===3)tmp.copy(STONE).lerp(STON2,.5+.5*Math.sin(h[k]*5+g*2.5));
   else{let a=LAY[0],q=LAY[1];for(let i=1;i<LAY.length-1&&d>LAY[i][0];i++){a=LAY[i];q=LAY[i+1]}
-    tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85)}
+    tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85-.5*trock[k])}
   if(L>.02)tmp.lerp(mixCol(tmp2,gr[k],mu[k],sa[k]),clamp(L*(gr[k]>.4?9:5),0,gr[k]+mu[k]+sa[k]>.3?.96:.65));
   if(z<YARD+1)tmp.lerp(YD,smooth(YARD+1,YARD-.5,z+g)*clamp(1-L*5,0,1));
   if(wild[k]>.05&&b!==2&&b!==4){if(b===1)tmp2.copy(SW2).lerp(SW1,g);else tmp2.copy(G1).lerp(G2,g);tmp.lerp(tmp2,clamp(wild[k]*1.2,0,1)*(b===3?smooth(.5,.62,g)*.8:1))}
-  const wet=smooth(wl[k]+.55,wl[k]+.05,h[k]);tmp.multiplyScalar((.8+g*.38)*(1-.35*tint[k]*(1-gr[k]*.7))*(1-(map===3?0:.5)*wet)*(1-.1*comp[k]));if(map===3&&wet)tmp.lerp(LAVA,wet*(.35+g*.4));
+  const wet=map===3?smooth(wl[k]+.55,wl[k]+.05,h[k]):Math.max(smooth(0,.12,wd[k]),smooth(wl[k]+.55,wl[k]+.05,h[k])*(1-trock[k]));tmp.multiplyScalar((.8+g*.38)*(1-.35*tint[k]*(1-gr[k]*.7))*(1-(map===3?0:.5)*wet)*(1-.1*comp[k]));if(map===3&&wet)tmp.lerp(LAVA,wet*(.35+g*.4));
   CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;WG[o]=road[k]?1:0;WG[o+1]=!road[k]&&gr[k]>.4&&(L>.02||comp[k]>.7)?clamp(gr[k]*1.4,0,1):0;WG[o+2]=comp[k]}
 
 /* Grasbueschel */
@@ -100,7 +103,7 @@ function dressTufts(){for(const l of tufts)for(const t of l){const b=bio[t.k];t.
 /* Lockere Erde ist im Bild huckelig, gewalzte glatt */
 const kl=Float32Array.from({length:NN},(_,k)=>(hash(k%N+3,(k/N|0)+11)-.5)*.8);
 /* rh ist die sichtbare Oberflaeche: Hoehenfeld plus Buckel plus Huckel. Walzen und Planieren (comp) machen sie glatt */
-const rh=k=>{if(road[k]||fix[k]&&loose[k]<.01)return h[k];const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2));return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])};
+const rh=k=>{if(road[k]||fix[k]&&loose[k]<.01)return h[k];const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])};
 const rhAt=(x,z)=>{const u=clamp((x+H)/C,0,N-1.001),v=clamp((z-Z0)/C,0,N-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*N+i;return lerp(lerp(rh(k),rh(k+1),a),lerp(rh(k+N),rh(k+N+1),a),b)};
 const nahStr=k=>road[k]||road[k-1]||road[k+1]||road[k-N]||road[k+N]; // Teer oder 40 cm daneben: nichts waechst, nichts liegt
 let malAb=0; // wo es beim naechsten Bild weitergeht
@@ -128,7 +131,7 @@ tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.fragmentShader=s.fragmen
 
 /* Umgebung */
 const waterM=new THREE.Mesh(new THREE.PlaneGeometry(2*H,2*H,104,104).rotateX(-Math.PI/2).translate(0,0,Z0+H),new THREE.MeshStandardMaterial({color:0x2f7f86,transparent:true,opacity:.78,roughness:.06,metalness:.3}));scene.add(waterM);
-function dressWater(){const p=waterM.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,wlAt(p.getX(i),p.getZ(i)));p.needsUpdate=true;waterM.geometry.computeVertexNormals();waterM.geometry.computeBoundingSphere();const m=waterM.material,l=map===3;m.color.setHex([0x2f7fa6,0x3d7480,0x2f7fa6,0x7a1c05,0x3f86a8,0x35636a,0x3a7a8c][map]);m.emissive.setHex(l?0xff4a08:0);m.emissiveIntensity=1.3;m.emissiveMap=l?LAVT:null;m.opacity=l?1:.78;m.roughness=l?.9:.06;m.metalness=l?0:.3;m.needsUpdate=true}
+function dressWater(){const p=waterM.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,wl0At(p.getX(i),p.getZ(i)));p.needsUpdate=true;waterM.geometry.computeVertexNormals();waterM.geometry.computeBoundingSphere();const m=waterM.material,l=map===3;m.color.setHex([0x2f7fa6,0x3d7480,0x2f7fa6,0x7a1c05,0x3f86a8,0x35636a,0x3a7a8c][map]);m.emissive.setHex(l?0xff4a08:0);m.emissiveIntensity=1.3;m.emissiveMap=l?LAVT:null;m.opacity=l?1:.78;m.roughness=l?.9:.06;m.metalness=l?0:.3;m.needsUpdate=true}
 const LAVT=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),d=g.createImageData(256,256);for(let i=0;i<65536;i++){const x=i%256/256,y=(i>>8)/256,n=(a,b)=>noise(a*9+noise(a*20,b*20)*1.4,b*9),e=lerp(lerp(n(x+1,y),n(x,y),smooth(0,.25,x)),lerp(n(x+1,y+1),n(x,y+1),smooth(0,.25,x)),1-smooth(0,.25,y)),v=1-smooth(0,.16,Math.abs(e-.5)),q=60+195*v;d.data.set([q,q*(.45+.5*v),q*.4*v,255],i*4)}g.putImageData(d,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(9,9);return t})();
 /* Himmel, Nebel und Umland je Welt */
 let STAUB=0xc99a68;

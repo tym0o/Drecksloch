@@ -49,6 +49,8 @@ function schrift(p,t,w,hh,x,y,z,ry=0,fg='#1f1a15',bg='',rz=0){const c=document.c
 const beide=(p,t,w,hh,x,y,z,fg,bg,rz=0)=>{schrift(p,t,w,hh,x,y,z,0,fg,bg,rz);schrift(p,t,w,hh,x,y,-z,Math.PI,fg,bg,-rz)};
 if(document.fonts)document.fonts.load('900 88px "Saira Extra Condensed"').then(()=>{for(const m of schilder)m()}).catch(()=>{});
 
+beschriften();
+
 /* Bausteine */
 const AN={rot:mat(0xd8291b),gruen:mat(0x35e07a,{emissive:0x1fae50,emissiveIntensity:.8}),licht:mat(0xfff6d8,{emissive:0xffe9a8,emissiveIntensity:.5}),grau:mat(0x565b60,{roughness:.55}),schwarz:mat(0x1b1a19,{roughness:.6}),horn:mat(0xb48a58)};
 const stab=(p,a,b,r,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),o=new THREE.Mesh(new THREE.CapsuleGeometry(r,A.distanceTo(B),4,8),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,B.sub(A).normalize());p.add(o)};
@@ -141,7 +143,7 @@ const KOLBEN=V.map(v=>scene.children.filter(o=>{let w=o.von;if(!w)return false;w
 const LACK=V.map((v,i)=>{const l=[];v.root.traverse(o=>{if(o.isMesh&&o.material===(i===2?M.bl:M.y))l.push(o)});return l.concat(KOLBEN[i].filter(o=>o.material===M.y))});
 const kpRad=kp.wh.slice(),gebaut={};
 function zeig(i,m){ // nur das Aussehen
-  if(m.id&&!gebaut[m.id]){const l=gebaut[m.id]=[];m.mat=mat(m.lack,{roughness:.4});if(m.trikot)m.stoff=mat(m.trikot);(BAU[m.id]||(()=>0))(p=>{const g=new THREE.Group();p.add(g);l.push(g);return g},m.mat,m);l.forEach(shade);l.forEach(kanten)}
+  if(m.id&&!gebaut[m.id]){const l=gebaut[m.id]=[];m.mat=mat(m.lack,{roughness:.4,lack:true});if(m.trikot)m.stoff=mat(m.trikot);(BAU[m.id]||(()=>0))(p=>{const g=new THREE.Group();p.add(g);l.push(g);return g},m.mat,m);l.forEach(shade);l.forEach(kanten)}
   for(const q of MODELLE[i])if(gebaut[q.id])for(const g of gebaut[q.id])g.visible=q===m;
   for(const o of SERIENTEILE[i])o.visible=!m.id;const c=i===2?m.stoff||M.bl:m.mat||M.y;for(const o of LACK[i])o.material=c;
   V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;

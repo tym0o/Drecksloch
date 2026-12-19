@@ -27,7 +27,7 @@ function gehen(dt){if(!fuss.an||!playing||paused)return;const f=fuss,t=clamp((K.
 const lampe=new THREE.SpotLight(0xfff0cf,0,60,.62,.6,2);lampe.visible=false;scene.add(lampe,lampe.target);
 const NFOG=new THREE.Color(0x0a1220),AFOG=new THREE.Color(0xd98a5a),NSONNE=new THREE.Color(0x8fb0ff),ASONNE=new THREE.Color(0xff9a55);let tagNr=-1,tagK='',tagB=null;
 function tageszeit(){let n=0,a=0;if(G.zeit===1)a=1;else if(G.zeit===2)n=1;else if(G.zeit===3){const c=-Math.cos((time/720+.35)*6.283);n=smooth(.1,-.45,c);a=smooth(.55,.15,c)*(1-n)}
-  const v=V[cur],[fx,fz]=fwd(v.yaw+(cur===0?ex.slew:0)),g=v.g;lampe.visible=!!v.licht&&playing;if(lampe.visible){lampe.intensity=lerp(160,1500,n);lampe.position.set(v.x+fx*1.6*g,v.y+(cur===2?1.1:3.1*g),v.z+fz*1.6*g);lampe.target.position.set(v.x+fx*14,v.y+Math.tan(v.pitch||0)*8-.5,v.z+fz*14);lampe.target.updateMatrixWorld()}
+  const v=V[cur],[fx,fz]=fwd(v.yaw+(cur===0?ex.slew:0)),g=v.g;lichtSchein(n);lampe.visible=!!v.licht&&playing;if(lampe.visible){lampe.intensity=lerp(160,1500,n);lampe.position.set(v.x+fx*1.6*g,v.y+(cur===2?1.1:3.1*g),v.z+fz*1.6*g);lampe.target.position.set(v.x+fx*14,v.y+Math.tan(v.pitch||0)*8-.5,v.z+fz*14);lampe.target.updateMatrixWorld()}
   const sch=G.schatten>0&&!(n>.95&&lampe.visible);if(sun.castShadow!==sch)sun.castShadow=sch; // nachts mit Licht ohne Mondschatten, das spart viel
   if(tagNr!==ENV.nr){tagNr=ENV.nr;tagK='';tagB={f:scene.fog.color.clone(),s:sky.material.uniforms.f.value.clone(),c:sun.color.clone(),i:sun.intensity,h:ENV.hemi.intensity}}
   const k=n.toFixed(2)+a.toFixed(2);if(k===tagK)return;tagK=k;R.toneMappingExposure=lerp(1.12,.3,n);scene.fog.color.copy(tagB.f).lerp(AFOG,a*.55).lerp(NFOG,n);
@@ -36,7 +36,7 @@ function tageszeit(){let n=0,a=0;if(G.zeit===1)a=1;else if(G.zeit===2)n=1;else i
 /* Gras waechst nach, immer ein Block auf einmal. Festgefahrener Boden bleibt lange kahl und lockert sich nur langsam */
 let wBlock=0,wT=0;
 function wachsen(dt){if(NET.gast||map===2||map===3||map===4||(wT+=dt)<.1)return;wT=0;const c=wBlock;wBlock=(wBlock+1)%(CN*CN);let neu=false;const ci=c%CN*CH,cj=(c/CN|0)*CH;
-  for(let j=cj;j<Math.min(N,cj+CH);j++)for(let i=ci;i<Math.min(N,ci+CH);i++){const k=j*N+i;if(wild[k]>=1||bio[k]>1||fix[k]||road[k]||mob[k]||gr[k]*loose[k]>.04||sa[k]*loose[k]>.04||h[k]<wl[k])continue;
+  for(let j=cj;j<Math.min(N,cj+CH);j++)for(let i=ci;i<Math.min(N,ci+CH);i++){const k=j*N+i;if(wild[k]>=1||bio[k]>1||fix[k]||road[k]||mob[k]||gr[k]*loose[k]>.04||sa[k]*loose[k]>.04||h[k]<wl[k]||wd[k]>.02)continue;
     const p=Math.max(0,1-comp[k]/.5);if(comp[k]<.8)comp[k]=Math.max(0,comp[k]-.006);if(p>0){wild[k]=Math.min(1,wild[k]+.06*p*p);tint[k]*=1-.12*p;neu=true}}
   if(neu)dirty[c]=netD[c]=1}
 for(const [id,f] of [['bMotor',motor],['bHand',handbremse],['bLicht',licht],['bRaus',ausEin]])$(id).onclick=e=>{f();e.target.blur()};
