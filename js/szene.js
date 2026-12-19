@@ -178,13 +178,13 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  for(const [w,d,x,z] of [[800,300,0,Z1+150],[800,300,0,Z0-150],[328,2*H,H+164,Z0+H],[328,2*H,-H-164,Z0+H]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gm);m.rotation.x=-Math.PI/2;m.position.set(x,-.02,z);m.receiveShadow=true;scene.add(m)}
  for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(250,9),mat(0xb5a48c,{roughness:1,map:tex}));m.rotation.x=-Math.PI/2;m.position.set(s*(H+125),.01,-29);m.receiveShadow=true;scene.add(m)}
  // Baeume und Buesche rundherum
- const T0=230,T=isTouch?560:1500,bm=[],bo=[],im=[],map0Art=t=>{const r=hash(t,21);return r<.58?0:r<.84?1:2}; // Mischwald: 58 % Tanne, 26 % Eiche, 16 % Birke
+ const T0=230,T=isTouch?560:1500,bm=[],bo=[],im=[],map0Art=t=>{const r=hash(t,21);return r<.4?0:r<.76?1:2}; // Mischwald: 58 % Tanne, 26 % Eiche, 16 % Birke
  
  for(let t=0;t<T;t++){let x,z,s;if(t<T0){do{const a=rnd()*6.283,r=112+rnd()**1.5*80;x=Math.cos(a)*r;z=Z0+H+Math.sin(a)*r}while(Math.abs(z+29)<9||inMap(x,z,4));s=1+rnd()*1.3;for(let q=0;q<13;q++)rnd()} // rnd() bleibt in Reihe, Berge und Wolken haengen daran
   else{let n=0;do{x=(hash(t,n+.3)*2-1)*(H+62);z=Z0-55+hash(t,n+.7)*(2*H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,5.5))&&n<40);s=.9+hash(t,5)*1.1}
   bm.push({x,z,a:map0Art(t)});im.push(s);const q=hash(t,11)*4|0,u=(hash(t,12)*2-1)*(H+4),w=H+1+hash(t,13)*5;bo.push({x:q<2?(q?w:-w):u,z:q<2?Z0+H+u:Z0+H+(q>2?w:-w)})}
  const tr=ENV.baum=new BaumK([BAUM_ART,BAUM_EICHE,BAUM_BIRKE],bm,{weite:48,schatten:true,hoch:14}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
- for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setRGB(.94+hash(t,10)*.14,1+hash(t,17)*.08,.82+hash(t,18)*.3));
+ for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setRGB(.88+hash(t,10)*.2,.95+hash(t,17)*.12,.8+hash(t,18)*.3));
   O.position.set(bo[t].x,.15,bo[t].z);O.scale.setScalar(Math.abs(O.position.z+29)<8?0:.5+hash(t,14)*1.1);O.scale.y*=.75;O.updateMatrix();bu.ort(t,O.matrix);bu.farbe(t,tmp.setHSL(.27+hash(t,15)*.07,.5,.13+hash(t,16)*.1))}
  O.rotation.set(0,0,0);
  // Kakteen fuer die Wueste, Berg fuer den Vulkan
