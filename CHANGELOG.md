@@ -5,6 +5,7 @@
 - Straßen sehen besser aus: Teer, Schotter und Feldweg sind jetzt scharf abgegrenzt, mit Körnung und Steinen. Die Mittellinie ohne Treppen kommt mit der Trasse
 - Die Walze drückt den Rand neben der Straße zu einer Böschung
 - Auf und neben Teer wächst kein Gras und liegen keine Brocken
+- Aufträge (Karriere und Knallhart): im Pausenmenü unter „Aufträge“ drei Karten, annehmen, Lichtstrahl am Ort, Geld läuft schon unterwegs, bis zu drei Sterne, Sterne geben Ruf. Vier feste Aufträge je Welt, danach zufällige. Arten: Liefern, Planieren, Aushub, Straße, Bergen, Stunt, Holz
 - Neu: Radlader (Taste 7) mit Knicklenkung, fünf Kaufmodelle beim Händler, nimmt Haufen auf und belädt Kipper und Laster
 - Trasse abstecken: Pflöcke setzen, Sollhöhe als Band, Raupe hält die Höhe, Linien auf Teer, Bezahlung ab 80 %. Neu: Datei js/trasse.js, Mehrspieler-Format NV 3
 - Der Kipper streut beim Kippen und Vorwärtsfahren eine gleichmäßige Schicht statt eines Haufens
