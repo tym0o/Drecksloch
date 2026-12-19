@@ -84,3 +84,8 @@ const fwd=a=>[Math.cos(a),-Math.sin(a)],BO={a:0,b:0};
 function bedOf(x,z,g=0){for(const t of [truck,kp]){if(t===truck?!t.stay:(Math.abs(t.v)>.8||t.tilt>.08))continue;const [fx,fz]=fwd(t.yaw),dx=x-t.x,dz=z-t.z,a=dx*fx+dz*fz+1.1,b=dx*-fz+dz*fx;if(Math.abs(a)<2.7+g&&Math.abs(b)<1.6+g){BO.a=a;BO.b=b;return t}}return null}
 const overTruck=(x,z)=>bedOf(x,z,.3);
 const surf=(x,z)=>{const b=bedOf(x,z,.3);return b?b.y+2.8:hAt(x,z)};
+
+/* Ladungen sind keine glatten Huegel, obendrauf liegen Brocken */
+function lumps(f,n,sx,sy,sz,r){const m=f.material.clone();m.flatShading=true;m.color=f.material.color;const im=new THREE.InstancedMesh(brocken(0),m,n);
+  for(let i=0;i<n;i++){const a=hash(i,n)*6.283,q=Math.sqrt(hash(i,n+1))*.86,s=r*(.6+hash(i,n+2)*.8);O.position.set(Math.cos(a)*q,Math.sqrt(1-q*q)*.9,Math.sin(a)*q);O.rotation.set(i,i*2,0);O.scale.set(s/sx,s/sy,s/sz);O.updateMatrix();im.setMatrixAt(i,O.matrix)}O.rotation.set(0,0,0);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;f.add(im)}
+lumps(fill,16,.55,.45,.75,.17);lumps(truck.fill,42,2.65,.8,1.36,.24);lumps(kp.fill,42,2.6,.8,1.36,.24);
