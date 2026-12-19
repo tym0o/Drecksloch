@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=2,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=3,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const netzWer=i=>{const s=NET.sitze[i];return s!=null&&s!==NET.nr?NET.leute.find(l=>l.nr===s):null};
@@ -69,22 +69,23 @@ const freierSitz=()=>[0,1,3,5,2,4].find(i=>NET.sitze[i]==null)??-1;
 
 /* ---------- Geld, Fortschritt, Fundstuecke ---------- */
 const NS=['cash','loads','dug'],NWZ=['sold','rock','zug','holz','faell'];
-const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','best','fertig','weg'].map(k=>[k,W[k]??0])),c:cheat,l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
-const merkAlt=()=>{NET.alt={s:Object.fromEntries(NS.map(k=>[k,S[k]||0])),w:Object.fromEntries(NWZ.map(k=>[k,W[k]||0])),found:W.found.length,gates:JSON.stringify(W.gates),best:W.best,lv:S.lv.join(),kauf:S.kauf.join()}};
+const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','best','fertig','weg'].map(k=>[k,W[k]??0])),c:cheat,l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
+const merkAlt=()=>{NET.alt={s:Object.fromEntries(NS.map(k=>[k,S[k]||0])),w:Object.fromEntries(NWZ.map(k=>[k,W[k]||0])),found:W.found.length,gates:JSON.stringify(W.gates),tr:JSON.stringify(W.trassen),best:W.best,lv:S.lv.join(),kauf:S.kauf.join()}};
 const ganze=l=>Array.isArray(l)?l.filter(Number.isInteger):[],tore=l=>Array.isArray(l)?l.filter(g=>Array.isArray(g)&&g.length===3&&g.every(Number.isFinite)).slice(0,12):[],kuerzel=l=>Array.isArray(l)?l.filter(q=>MODELLE.some(r=>r.some(m=>m.id&&m.id===q))):[];
-function netzInfoLesen(d){const s=d.s||{},w=d.w||{},a=NET.alt,torAlt=JSON.stringify(W.gates);for(const k of NS){const offen=(S[k]||0)-(a.s[k]||0);S[k]=zahl(s[k])+offen;}for(const k of NWZ){const offen=(W[k]||0)-(a.w[k]||0);W[k]=zahl(w[k])+offen}
-  const os=NS.map(k=>S[k]-zahl(s[k])),ow=NWZ.map(k=>W[k]-zahl(w[k])),eigen=W.found.slice(a.found),torNeu=torAlt!==a.gates;S.lv=[0,1,2].map(i=>clamp(Math.max(zahl(s.lv?.[i]),S.lv[i]),0,3));if(S.kauf.join()===a.kauf)S.kauf=kuerzel(s.kauf);
+function netzInfoLesen(d){const s=d.s||{},w=d.w||{},a=NET.alt,torAlt=JSON.stringify(W.gates),trAlt=JSON.stringify(W.trassen);for(const k of NS){const offen=(S[k]||0)-(a.s[k]||0);S[k]=zahl(s[k])+offen;}for(const k of NWZ){const offen=(W[k]||0)-(a.w[k]||0);W[k]=zahl(w[k])+offen}
+  const os=NS.map(k=>S[k]-zahl(s[k])),ow=NWZ.map(k=>W[k]-zahl(w[k])),eigen=W.found.slice(a.found),torNeu=torAlt!==a.gates,trNeu=trAlt!==a.tr;S.lv=[0,1,2].map(i=>clamp(Math.max(zahl(s.lv?.[i]),S.lv[i]),0,3));if(S.kauf.join()===a.kauf)S.kauf=kuerzel(s.kauf);
   W.goals=zahl(w.goals)|0;W.found=ganze(w.found);W.fertig=!!w.fertig;for(const f of finds)if(W.found.includes(f.i)&&!f.got){f.got=true;f.t=0}
   if(!torNeu){W.gates=tore(w.gates);W.best=zahl(w.best);if(JSON.stringify(W.gates)!==torAlt)drawGates()}
+  if(!trNeu)W.trassen=trLies(w.trassen);
   if(map===5)for(const i of ganze(w.weg))if(wald[i]&&!wald[i].st&&!wald[i].stumpf)baumWeg(i,true);
   if(d.c)for(const k in OHNE)if(typeof d.c[k]===typeof OHNE[k])cheat[k]=d.c[k];if(Array.isArray(d.l)&&d.l.slice(0,4).every(Number.isFinite)&&Array.isArray(d.l[4]))NET.laster=d.l;
-  const lv=S.lv.join(),ka=S.kauf.join();merkAlt();NS.forEach((k,i)=>NET.alt.s[k]-=os[i]);NWZ.forEach((k,i)=>NET.alt.w[k]-=ow[i]);for(const f of eigen)if(!W.found.includes(f))W.found.push(f);if(torNeu)NET.alt.gates=a.gates;hud()}
+  const lv=S.lv.join(),ka=S.kauf.join();merkAlt();NS.forEach((k,i)=>NET.alt.s[k]-=os[i]);NWZ.forEach((k,i)=>NET.alt.w[k]-=ow[i]);for(const f of eigen)if(!W.found.includes(f))W.found.push(f);if(torNeu)NET.alt.gates=a.gates;if(trNeu)NET.alt.tr=a.tr;hud()}
 /* Gast: was hab ich verdient, gefunden, gekauft? Nur der Unterschied geht raus */
 function netzBeitrag(){const a=NET.alt,m={t:'plus',s:{},w:{}};let da=false;for(const k of NS){const d=(S[k]||0)-a.s[k];if(d){m.s[k]=d;da=true}}for(const k of NWZ){const d=(W[k]||0)-a.w[k];if(d){m.w[k]=d;da=true}}
-  if(W.found.length>a.found){m.found=W.found.slice(a.found);da=true}if(JSON.stringify(W.gates)!==a.gates){m.gates=W.gates;da=true}if(W.best!==a.best){m.best=W.best;da=true}if(S.lv.join()!==a.lv){m.lv=S.lv;da=true}if(S.kauf.join()!==a.kauf){m.kauf=S.kauf;da=true}
+  if(W.found.length>a.found){m.found=W.found.slice(a.found);da=true}if(JSON.stringify(W.gates)!==a.gates){m.gates=W.gates;da=true}if(JSON.stringify(W.trassen)!==a.tr){m.trassen=W.trassen;da=true}if(W.best!==a.best){m.best=W.best;da=true}if(S.lv.join()!==a.lv){m.lv=S.lv;da=true}if(S.kauf.join()!==a.kauf){m.kauf=S.kauf;da=true}
   const r=[auf3(bestAir),flips,auf3(depth),+hitW,auf3(eisZeit)].join();if(r!==a.rek){m.rek=r.split(',').map(Number);da=true}if(da){netzSag(m);merkAlt()}NET.alt.rek=r}
 function netzPlus(m){for(const k of NS)if(m.s)S[k]=(S[k]||0)+zahl(m.s[k]);for(const k of NWZ)if(m.w)W[k]=(W[k]||0)+zahl(m.w[k]);for(const i of ganze(m.found)){if(W.found.includes(i))continue;W.found.push(i);const f=finds.find(q=>q.i===i);if(f&&!f.got){f.got=true;f.t=0}}
-  if(m.gates){W.gates=tore(m.gates);drawGates()}if(Number.isFinite(m.best))W.best=m.best;if(Array.isArray(m.lv))S.lv=[0,1,2].map(i=>clamp(Math.max(S.lv[i],zahl(m.lv[i])|0),0,3));if(m.kauf)S.kauf=kuerzel(m.kauf);
+  if(m.trassen)W.trassen=trLies(m.trassen);  if(m.gates){W.gates=tore(m.gates);drawGates()}if(Number.isFinite(m.best))W.best=m.best;if(Array.isArray(m.lv))S.lv=[0,1,2].map(i=>clamp(Math.max(S.lv[i],zahl(m.lv[i])|0),0,3));if(m.kauf)S.kauf=kuerzel(m.kauf);
   if(Array.isArray(m.rek)){const [a,b,c,d,e]=m.rek.map(q=>zahl(q));bestAir=Math.max(bestAir,a);flips=Math.max(flips,b);depth=Math.max(depth,c);hitW=hitW||!!d;eisZeit=Math.max(eisZeit,e)}changed=true;hud(true)}
 
 /* ---------- Nachrichten ---------- */
@@ -129,7 +130,7 @@ function netzWeltPost(nr){flushClods();const o={v:3};for(const [n,a,f] of FELD)o
 function netzWelt(){netzRef();for(const [nr,c] of NET.verb)if(NET.leute.some(l=>l.nr===nr)){for(const i in NET.stand)NET.stand[i]=[];schick(c,netzWeltPost(nr))}}
 function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;NET.nr=m.nr|0;NET.leute=m.leute;modus=m.modus;const s=m.S||{};
   S.cash=zahl(s.cash);S.loads=zahl(s.loads);S.dug=zahl(s.dug);S.lv=[0,1,2].map(q=>clamp(zahl(s.lv?.[q])|0,0,3));S.kauf=kuerzel(s.kauf);S.frei=WELT.length-1;map=i;W=i?(S[WKEY[i]]=leer()):S;const w=m.W||{};
-  Object.assign(W,{goals:zahl(w.goals)|0,found:ganze(w.found),gates:tore(w.gates),best:zahl(w.best),fertig:!!w.fertig,weg:ganze(w.weg),staemme:Array.isArray(w.staemme)?w.staemme.filter(Array.isArray):[],pos:Array.isArray(w.pos)?w.pos:null});for(const k of NWZ)W[k]=zahl(w[k]);
+  Object.assign(W,{goals:zahl(w.goals)|0,found:ganze(w.found),gates:tore(w.gates),trassen:trLies(w.trassen),best:zahl(w.best),fertig:!!w.fertig,weg:ganze(w.weg),staemme:Array.isArray(w.staemme)?w.staemme.filter(Array.isArray):[],pos:Array.isArray(w.pos)?w.pos:null});for(const k of NWZ)W[k]=zahl(w[k]);
   cheat={...OHNE};genesis();restore(m.o);NET.sitze=V.map((_,q)=>Number.isInteger(m.sitze[q])?m.sitze[q]:null);NET.seq=0;NET.seil=null;dress();netzRef();NET.stand=V.map(()=>[]);for(const a of m.z||[])netzStand(a);for(let q=0;q<V.length;q++){if(NET.stand[q].length)netzZeig(q,.016,true)}
   merkAlt();NET.bereit=true;netzStatus('');netzInfoLesen(m.info||{});if(!playing)begin();const meiner=NET.sitze.indexOf(NET.nr);NET.stand[meiner]&&(NET.stand[meiner]=[]);if(meiner>=0){V[meiner].gy=undefined;go(meiner)}panel(null);toast(WELT[map]+(meiner<0?', alle Maschinen besetzt':''),2);netzMalen();cheatsMalen()}
 

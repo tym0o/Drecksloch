@@ -113,7 +113,7 @@ function zeigLoeffel(){const f=clamp(ex.load/cap(),0,1);fill.visible=f>.02;mixCo
 function zeigMulde(){const f=clamp(kp.load/kp.cap,0,1);kp.fill.visible=f>.01;mixCol(kp.fill.material.color,...kp.mx);kp.fill.position.set(2.4-kp.tilt*.8,.15+f*.7,0);kp.fill.scale.set(2.6,.2+f*.8,1.36)}
 function dozer(on,dt){const g=dz.g,low=on&&ptr.down&&!ptr.alt&&!pinsel.an,spread=on&&(K.Space||ptr.alt);
   crawl(dz,on,dt,(3.1*moS()*dz.m.fahr)*(1-clamp(dz.push*1.6,0,.55)),1.5*g,2.3*g);place(dz);dz.spin(dz.tl/g,dz.tr/g);
-  if(!spread)dz.grade=dz.gy+.03;dz.blade=damp(dz.blade,low?0:spread?clamp(dz.grade-dz.gy,-.2,.55):.85*g,7,dt);arm.rotation.z=Math.asin(clamp((dz.blade-.05)/3/g,-.2,.5));dz.root.updateMatrixWorld(true);
+  if(!spread)dz.grade=dz.gy+.03;else{const [gx,gz]=fwd(dz.yaw),ty=trasseHoehe(dz.x+gx*3*g,dz.z+gz*3*g);if(ty!==null)dz.grade=ty}dz.blade=damp(dz.blade,low?0:spread?clamp(dz.grade-dz.gy,-.2,.55):.85*g,7,dt);arm.rotation.z=Math.asin(clamp((dz.blade-.05)/3/g,-.2,.5));dz.root.updateMatrixWorld(true);
   dz.sl=damp(dz.sl,dz.hang,1.2,dt);let mv=0;const [fx,fz]=fwd(dz.yaw),rx=-fz,rz=fx;
   if(dz.blade<.6&&dz.v>.05){const by=spread?Math.max(dz.grade,dz.gy-.8):dz.gy+Math.sin(dz.sl)*3*g+dz.blade-.05;
     for(let s=-1.95*g;s<=1.95*g;s+=.2){let v=0;const A=[0,0,0];for(const a of [2.6,2.8,3,3.2]){const k=cell(dz.x+fx*a*g+rx*s,dz.z+fz*a*g+rz*s);if(k<0)continue;const q=cut(k,by,bio[k]===3&&loose[k]<.02?.01:.4);if(q>0){v+=q;comp[k]=.4;for(let i=0;i<3;i++)A[i]+=(CM[i]-A[i])*q/v}}if(v>0){mv+=v;v*=.86;dz.sp=(dz.sp||0)+v*.163;const q=cell(dz.x+fx*3.75*g+rx*s,dz.z+fz*3.75*g+rz*s);if(q<0)continue;for(const [o,w] of [[0,.5],[1,.15],[-1,.15],[N,.1],[-N,.1]]){const d=v*w/(C*C);put(q+o,d,A[0],A[1],A[2]);mob[q+o]=12}}}

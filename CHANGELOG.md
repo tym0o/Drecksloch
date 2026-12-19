@@ -5,6 +5,7 @@
 - Straßen sehen besser aus: Teer, Schotter und Feldweg sind jetzt scharf abgegrenzt, mit Körnung und Steinen. Die Mittellinie ohne Treppen kommt mit der Trasse
 - Die Walze drückt den Rand neben der Straße zu einer Böschung
 - Auf und neben Teer wächst kein Gras und liegen keine Brocken
+- Trasse abstecken: Pflöcke setzen, Sollhöhe als Band, Raupe hält die Höhe, Linien auf Teer, Bezahlung ab 80 %. Neu: Datei js/trasse.js, Mehrspieler-Format NV 3
 - Der Kipper streut beim Kippen und Vorwärtsfahren eine gleichmäßige Schicht statt eines Haufens
 - Vier Beläge mit eigenem Tempo (Acker, Feldweg +10 %, Schotterpiste +25 %, Teer +50 %), Schotter trägt im Sumpf, Teer spart Sprit. Voller Kipper nutzt Feldweg und Schotter ab.
 

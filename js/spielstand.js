@@ -6,7 +6,7 @@ const WKEY=['','sumpf','wueste','vulkan','schnee','wald'];
 const sKey=()=>modus==='karriere'?'dreckspatz-s':'dreckspatz-'+modus+'-s',wKey=m=>modus==='karriere'?KEY[m]:'dreckspatz-'+modus+'-'+m;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0});
+const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[]});
 /* Cheats wirken nur in der Sandbox, sonst gelten immer diese Werte */
 const OHNE={fest:false,sprit:false,tempo:1,loeffel:1,arm:1,mond:false,flug:false};
 let cheat={...OHNE},modus='karriere',known=false,S,W,map=0;
@@ -14,7 +14,7 @@ const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S;
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
 function ladeStand(m){modus=MODI[m]?m:'karriere';
-  S={raster:N,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','','',''],sumpf:leer(),wueste:leer(),vulkan:leer(),schnee:leer(),wald:leer()};
+  S={raster:N,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','','',''],sumpf:leer(),wueste:leer(),vulkan:leer(),schnee:leer(),wald:leer()};
   const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==N?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]])):q;known=!!k; // nach einem Kartenwechsel bleiben nur Kohle, Upgrades, Fahrzeuge und freie Welten
   if(k)S=Object.assign(S,k);
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es

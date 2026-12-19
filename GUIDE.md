@@ -107,6 +107,8 @@ Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und s
 
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
 
+**Trasse:** Mit „Pflock setzen“ (Taste P, hinter den drei Punkten) steckst du Pflöcke ab. Ab zwei Pflöcken liegt ein Band in Straßenbreite (5 m) auf Sollhöhe: grün = passt, blau = auffüllen, rot = abtragen. Neben einem Pflock ändern „höher“ und „tiefer“ (Punkt und Komma) die Höhe um 25 cm. Die Raupe hält mit „Ebnen“ (Leertaste) auf der Trasse die Sollhöhe samt Gefälle. Ist ein Stück zu 90 % geteert, gibt es Mittel- und Randlinien. Ab 80 % Wert zahlt das Spiel: Schotter 8 €/m, Teer 20 €/m, jedes Stück nur einmal.
+
 ## Holz
 
 1. Mit dem Holzfäller nah an einen Baum fahren und draufklicken. Er sägt ihn ab und macht zwei bis drei Stämme draus.

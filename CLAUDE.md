@@ -30,6 +30,7 @@
 | `js/fahrer.js` | Aussteigen (`fuss`), Motor, Handbremse, Licht, Tageszeit, Gras wächst nach |
 | `js/simulation.js` | Fahren, Graben und Verhalten jeder Maschine |
 | `js/winde.js` | Versinken, Festfahren, Seilwinde |
+| `js/trasse.js` | Trasse: Pflöcke, Sollhöhe als Band, Linien, Bezahlung (`W.trassen`) |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
 | `js/haendler.js` | Händler-Fenster mit 3D-Vorschau, kaufen und verkaufen |
 | `js/wald.js` | Tannen: auf Wiese und Sumpf zum Umfahren, im Tiefen Wald nur für den Holzfäller |

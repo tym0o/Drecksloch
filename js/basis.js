@@ -4,7 +4,7 @@ const KEYSP = [['Pfeiltasten','Ketten fahren'],['A / D','Oberwagen schwenken'],[
 const KEYST = [['Finger halten','Graben. Löffel voll? Nochmal drücken: auskippen'],['Joystick','Fahren'],['Zwei Finger','Kamera drehen und zoomen']];
 const isTouch = matchMedia('(pointer:coarse)').matches;
 if (isTouch) document.body.classList.add('touch');
-const showKeys = () => { for (const id of ['keys','keys2']) $(id).innerHTML = (isTouch?KEYST:[...(S.pro?KEYSP:KEYS),...(frei()?[['B','Pinsel an und aus'],['T','Maschine zur Maus stellen'],['Shift / X','Hoch und runter, wenn Fliegen an ist']]:[]),['U','Aussteigen und einsteigen'],['N / H / V','Motor, Handbremse, Licht'],['Enter','Chat im Mehrspieler']]).map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('') };
+const showKeys = () => { for (const id of ['keys','keys2']) $(id).innerHTML = (isTouch?KEYST:[...(S.pro?KEYSP:KEYS),...(frei()?[['B','Pinsel an und aus'],['T','Maschine zur Maus stellen'],['Shift / X','Hoch und runter, wenn Fliegen an ist']]:[]),['U','Aussteigen und einsteigen'],['P  . ,','Trasse: Pflock setzen, höher, tiefer'],['N / H / V','Motor, Handbremse, Licht'],['Enter','Chat im Mehrspieler']]).map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('') };
 $('keys2').style.cssText='display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:15px';
 
 if (!window.THREE) { $('bStart').textContent='3D-Teil lädt nicht. Seite neu laden'; throw new Error('three fehlt'); }
