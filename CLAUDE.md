@@ -1,4 +1,4 @@
-# Dreckspatz
+# Drecksloch
 
 3D-Baggerspiel im Browser. Reines HTML, CSS und JavaScript mit three.js 0.158 vom CDN. Kein Build, keine Pakete.
 
@@ -23,6 +23,7 @@
 | `js/objekte.js` | Fundstücke und Tore |
 | `js/ton.js` | Motor, Geräusche, Pieptöne |
 | `js/steuerung.js` | Maus, Tastatur, Touch, Maschinenwechsel |
+| `js/details.js` | Feinheiten an den Serienmaschinen: `teil()`, `strebe()`, Schläuche, Lampen (`v.lv`, `v.lh`, `lichtSchein()`), Schriftzüge |
 | `js/modelle.js` | Kaufbare Fahrzeuge: Werte (`MODELLE`), Aufbauten (`BAU`), `nimm()` stellt eins auf einen Platz |
 | `js/hud.js` | Anzeige, Ziele, Upgrades, Menüs, Kartenwechsel |
 | `js/schnee.js` | Schneepflug am Kipper, Eis, Schneeflocken |
@@ -32,12 +33,18 @@
 | `js/simulation.js` | Fahren, Graben und Verhalten jeder Maschine |
 | `js/winde.js` | Versinken, Festfahren, Seilwinde |
 | `js/trasse.js` | Trasse: Pflöcke, Sollhöhe als Band, Linien, Bezahlung (`W.trassen`) |
+| `js/wasser.js` | Fließendes Wasser (`wd` Tiefe je Zelle), Pumpen (`W.pumpen`), trockenes Bachbett (`trock`), Wasserkacheln |
+| `js/loeffel.js` | Planierlöffel mit Tiltrotator (`ex.loe`, `ex.kipp`, `ex.ldreh`), Sollhöhe (`ex.soll`), Tiefenanzeige `profil()` |
+| `js/gamepad.js` | Controller und Joysticks (`pad`) |
 | `js/auftraege.js` | Aufträge: feste und zufällige, Messen, Lohn, Sterne und Ruf (`W.auf`, `W.jetzt`, `S.ruf`) |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
 | `js/haendler.js` | Händler-Fenster mit 3D-Vorschau, kaufen und verkaufen |
 | `js/wald.js` | Tannen: auf Wiese und Sumpf zum Umfahren, im Tiefen Wald nur für den Holzfäller |
 | `js/holz.js` | Holzfäller-Simulation, Stämme (`LG`), Verladen und Verkaufen |
 | `js/laden.js` | Radlader-Verhalten: Schaufel füllen, kippen, glattziehen |
+| `js/brecher.js` | Steine mit Physik (`steine`, `W.steine`), Steinbrecher (`BR`, `W.brPos`), Aufheben und Tragen |
+| `js/sprengen.js` | Felsen (`felsen`, gesprengte Nummern in `W.felsweg`), Dynamit, Druckwelle (`v.kx`, `v.kz`) |
+| `js/teerer.js` | Teermaschine, fährt allein die Trasse ab (`W.teer`) |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
@@ -49,13 +56,19 @@
 
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
+- Das Spiel hieß früher Dreckspatz. Schlüssel, Repository und die Maschinen-Marke heißen weiter so.
 - **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-vulkan`, `-schnee` und `-wald` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:3`). Wer die Formeln dort ändert, verschiebt gespeichertes Gelände. Ältere Formate werden ignoriert. Ändert sich `N` (`S.raster`), bleiben nur Kohle, Upgrades, Fahrzeuge und freie Welten.
+- Zwei Geländestände: `gel` 0 ist das alte, 1 das schiefere. Es steht im Spielstand jeder Welt, fehlt es, gilt 0. `genesis(0)` muss bitgleich bleiben, sonst zerreißt es alte Welten.
+- Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
+- Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr`. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.
+- Touch: `isTouch` gilt auch für iPads (die sich als Mac ausgeben), `istTablet` nur für große. `touchHebel()` heißt zwei Joysticks, Werte in `griffe`.
 - `x` geht von `-H` bis `H`, `z` von `Z0` bis `Z1`. Nicht verwechseln.
 - `h` ist das Höhenfeld zum Graben, `rh()`/`rhAt()` die sichtbare Oberfläche mit Buckeln (`uneb`, nicht gespeichert). Fahrwerke und Deko stehen auf `rhAt()`. `v.y`, `v.pitch`, `v.roll` federn, ruhige Werte sind `v.gy` und `v.hang`.
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
 - Fahrzeuge vom Händler: `id` nie ändern, sie steht im Spielstand (`S.kauf`, `S.wahl`). Nur Parodie-Marken, keine echten Namen oder Logos.
 - Maschinen können größer oder kleiner sein (`v.g`). Feste Maße in der Simulation immer mit `v.g` malnehmen.
+- `wl` ist nur der Wasserstand beim Start. Wie hoch das Wasser gerade steht, sagen `wd[k]` und `wlAt(x,z)` (-99 heißt trocken). Lava auf dem Vulkan fließt nicht. Wer `h` ändert, muss `wake(k)` rufen, sonst schläft das Wasser weiter.
 - Auf dem Schneepass (Karte 4) ist Sand (`sa`) Schnee.
 - Reihenfolge und Anzahl der Bäume im Tiefen Wald nicht ändern: `W.weg` speichert Nummern.
 - Neue bewegliche Teile an Maschinen in `BEWEGT` eintragen, sonst werden sie mit dem Rest verschmolzen. Teile erst nach `entbuendeln()` umbauen.

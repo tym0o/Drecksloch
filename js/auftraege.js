@@ -30,7 +30,7 @@ const aufAn=()=>!frei()&&!NET.gast;
 /* Trockenen, ebenen Platz in der Nähe eines Wunschortes suchen */
 function aufOrt(id,a){const n=[...id].reduce((s,c)=>s+c.charCodeAt(0),0);let x0=(hash(n,5.1)*2-1)*45,z0=YARD+30+hash(n,9.3)*(Z1-YARD-90);
   for(let r=0;r<80;r+=5)for(let q=0;q<8;q++){const x=clamp(x0+Math.cos(q*.785)*r,-H+16,H-16),z=clamp(z0+Math.sin(q*.785)*r,YARD+12,Z1-16),k=cell(x,z);if(k<0||bio[k]===1||bio[k]===5||bio[k]>5)continue;const y=hAt(x,z);
-    if(y<wlAt(x,z)+.5||Math.abs(hAt(x+3,z)-hAt(x-3,z))>1.6||Math.abs(hAt(x,z+3)-hAt(x,z-3))>1.6)continue;return[+x.toFixed(1),+z.toFixed(1),+y.toFixed(2)]}
+    if(y<wl0At(x,z)+.5||Math.abs(hAt(x+3,z)-hAt(x-3,z))>1.6||Math.abs(hAt(x,z+3)-hAt(x,z-3))>1.6)continue;return[+x.toFixed(1),+z.toFixed(1),+y.toFixed(2)]}
   return[0,YARD+40,hAt(0,YARD+40)]}
 function aufAnnehmen(id){const a=aufInfo(id,map);if(!aufAn())return;const [x,z,y]=aufOrt(id,a);
   const base=a.tp==='strasse'?(W.trassen||[]).reduce((s,t)=>s+(t.bez||0),0):a.tp==='bergen'?(W.zug||0):a.tp==='holz'?(W.holz||0):0;

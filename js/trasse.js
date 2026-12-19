@@ -31,24 +31,35 @@ function pflock(){if(!playing||paused)return;if(!Array.isArray(W.trassen))W.tras
   else{if(W.trassen.length>=TR_MAX)return toast('Mehr Trassen hab ich nicht');const id=W.trassen.reduce((m,t)=>Math.max(m,t.id+1),0);W.trassen.push({id,b:TR_B,p:[[x,z,y]],bez:0,bz:''});toast('Neue Trasse: Pflock 1 gesetzt')}
   changed=true;trSync();if(typeof beep==='function')beep([520,700],.05)}
 function trNah(r){const o=trOrt();let best=null,bd=r;for(const t of W.trassen||[])for(const q of t.p){const d=Math.hypot(q[0]-o.x,q[1]-o.z);if(d<bd){bd=d;best=[t,q]}}return best}
-function pflockHoch(d){if(!playing||paused)return;const n=trNah(4);if(!n)return toast('Stell dich neben einen Pflock');n[1][2]=+(n[1][2]+d).toFixed(2);trDirty(n[0]);changed=true;trSync();toast('Pflock auf '+n[1][2].toFixed(2)+' m')}
+function pflockHoch(d){if(!playing||paused)return;if(sollHoch(d))return;const n=trNah(4);if(!n)return toast('Stell dich neben einen Pflock');n[1][2]=+(n[1][2]+d).toFixed(2);trDirty(n[0]);changed=true;trSync();toast('Pflock auf '+n[1][2].toFixed(2)+' m')}
 function trasseWeg(){if(!playing||paused)return;const n=trNah(15);if(!n)return toast('Keine Trasse in der Nähe');W.trassen.splice(W.trassen.indexOf(n[0]),1);changed=true;trSync();toast('Trasse weg')}
 
 /* ---- Anzeige: Band, Pflöcke, Linien ---- */
-const trBandMat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.34,depthWrite:false,depthTest:false,side:THREE.DoubleSide,fog:false}),
+/* Höhenlinien auf dem Boden: rot liegt über Soll, blau darunter, alle 20 cm eine Linie. Auf Sollhöhe verschwinden sie */
+const trKorMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,
+  vertexShader:'attribute vec2 dw;varying vec2 v;void main(){v=dw;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'varying vec2 v;void main(){float q=v.x/.2,w=max(fwidth(q),1e-4),l=1.-smoothstep(.7,1.7,abs(fract(q-.5)-.5)/w),a=abs(v.x);l*=1.-smoothstep(.7,1.6,w);float f=.1*smoothstep(.1,.3,a);float s=(max(l,f)*smoothstep(.09,.13,a))*v.y;if(s<.02)discard;gl_FragColor=vec4(v.x>0.?vec3(1.,.16,.1):vec3(.12,.42,1.),s*.95);}'});
+const TR_K=33,trBandMat=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.95,depthWrite:false,depthTest:false,fog:false}),
   trLinMat=new THREE.MeshBasicMaterial({color:0xf6f2e6,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3}),
   trPfMat=new THREE.MeshBasicMaterial({color:0xff5a1f}),trPfGeo=new THREE.CylinderGeometry(.05,.05,1.7,6),trFlGeo=new THREE.BoxGeometry(.5,.3,.04);
-function trVisNeu(t){const v={t,key:'',band:new THREE.Mesh(new THREE.BufferGeometry(),trBandMat),lin:new THREE.Mesh(new THREE.BufferGeometry(),trLinMat),pf:new THREE.Group(),score:0,q:[],teer:[],bel:[],linKey:'',gemeldet:false};
-  v.band.frustumCulled=v.lin.frustumCulled=false;v.band.renderOrder=5;trG.add(v.band,v.lin,v.pf);return v}
-function trVisWeg(v){trG.remove(v.band,v.lin,v.pf);v.band.geometry.dispose();v.lin.geometry.dispose()}
+function trVisNeu(t){const v={t,key:'',kor:new THREE.Mesh(new THREE.BufferGeometry(),trKorMat),st:[0,0,0,0],band:new THREE.LineSegments(new THREE.BufferGeometry(),trBandMat),lin:new THREE.Mesh(new THREE.BufferGeometry(),trLinMat),pf:new THREE.Group(),score:0,q:[],teer:[],bel:[],linKey:'',gemeldet:false};
+  v.band.frustumCulled=v.lin.frustumCulled=v.kor.frustumCulled=false;v.band.renderOrder=5;v.kor.renderOrder=4;trG.add(v.band,v.lin,v.pf,v.kor);return v}
+function trVisWeg(v){trG.remove(v.band,v.lin,v.pf,v.kor);v.kor.geometry.dispose();v.band.geometry.dispose();v.lin.geometry.dispose()}
 function trSync(){const L=W.trassen||[];for(const [t,v] of trVis)if(!L.includes(t)){trVisWeg(v);trVis.delete(t)}
   for(const t of L){let v=trVis.get(t);if(!v){v=trVisNeu(t);trVis.set(t,v)}
     const key=JSON.stringify(t.p);if(v.key!==key){v.key=key;trDirty(t);v.linKey='';
       while(v.pf.children.length)v.pf.remove(v.pf.children[0]);
       for(const q of t.p){const m=new THREE.Mesh(trPfGeo,trPfMat);m.position.set(q[0],q[2]+.85,q[1]);const f=new THREE.Mesh(trFlGeo,trPfMat);f.position.set(.25,.7,0);m.add(f);v.pf.add(m)}
-      const s=trKurve(t),n=s.length,pos=new Float32Array(n*6),col=new Float32Array(n*6),ix=[];
-      for(let i=0;i<n;i++){const q=s[i],nx=-q.tz,nz=q.tx;for(const [j,o] of [[0,-TR_B/2],[1,TR_B/2]]){const a=i*6+j*3;pos[a]=q.x+nx*o;pos[a+1]=q.y+.06;pos[a+2]=q.z+nz*o;col[a]=.3;col[a+1]=.8;col[a+2]=.3}if(i<n-1)ix.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)}
-      const g=v.band.geometry;g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(ix);g.computeBoundingSphere()}}}
+      const s=trKurve(t),n=s.length,pos=new Float32Array(n*12),col=new Float32Array(n*12);
+      for(let i=0;i<n;i++){const q=s[i],e=s[Math.min(i+1,n-1)],nx=-q.tz,nz=q.tx;pos.set([q.x-nx*TR_B*.6,q.y+.05,q.z-nz*TR_B*.6,q.x+nx*TR_B*.6,q.y+.05,q.z+nz*TR_B*.6,q.x,q.y+.05,q.z,e.x,e.y+.05,e.z],i*12);for(let j=0;j<12;j+=3)col.set([.2,.85,.3],i*12+j)}
+      const g=v.band.geometry;g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeBoundingSphere()}}}
+/* Streifen von 8 m links und rechts, nur rund um den Spieler */
+function trKorridor(v,o){const s=trKurve(v.t),a=[],d=[],ix=[];let z=0,vor=-9;for(let i=0;i<s.length*3-2;i++){const j=i/3|0,f=i%3/3,p=s[j],e=s[Math.min(j+1,s.length-1)],x=lerp(p.x,e.x,f),zz=lerp(p.z,e.z,f);if(Math.hypot(x-o.x,zz-o.z)>42)continue;const y=lerp(p.y,e.y,f),tx=lerp(p.tx,e.tx,f),tz=lerp(p.tz,e.tz,f);
+    for(let q=0;q<TR_K;q++){const w=(q-(TR_K-1)/2)*.5,X=x-tz*w,Z=zz+tx*w,k=cell(X,Z),b=k<0?y:rhAt(X,Z);a.push(X,b+.05,Z);d.push(b-y,k<0?0:1-smooth(5.5,8,Math.abs(w)))}
+    if(vor===i-1)for(let q=0;q<TR_K-1;q++){const n=(z-1)*TR_K+q,m=n+TR_K;ix.push(n,m,n+1,n+1,m,m+1)}vor=i;z++}
+  const g=v.kor.geometry;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(a),3));g.setAttribute('dw',new THREE.BufferAttribute(new Float32Array(d),2));g.setIndex(ix)}
+/* Gleichmäßiges Gefälle vom ersten zum letzten Pflock */
+function trasseGlatt(){if(!playing||paused)return;const n=trNah(25);if(!n)return toast('Keine Trasse in der Nähe');const p=n[0].p;if(p.length<3)return toast('Dafür braucht es drei Pflöcke');const L=[0];for(let i=1;i<p.length;i++)L.push(L[i-1]+Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]));const a=p[0][2],e=p[p.length-1][2],g=L[L.length-1]||1;p.forEach((q,i)=>q[2]=+lerp(a,e,L[i]/g).toFixed(2));trDirty(n[0]);changed=true;trSync();toast('Gleichmäßig '+(Math.abs(e-a)/g*100).toFixed(1).replace('.',',')+' % Gefälle')}
 /* Linien als dünne Bänder 2 cm über der Fahrbahn, nur wo das Stück zu 90 % geteert ist */
 function trLinien(v){const s=trKurve(v.t),k=v.teer.map(a=>a?1:0).join('');if(k===v.linKey)return;v.linKey=k;const pos=[],ix=[];
   const quad=(a,b,o,w)=>{const n=pos.length/3;for(const p of [a,b])for(const sg of [-1,1]){const nx=-p.tz,nz=p.tx,x=p.x+nx*(o+sg*w/2),z=p.z+nz*(o+sg*w/2);pos.push(x,rhAt(x,z)+.03,z)}ix.push(n,n+1,n+2,n+1,n+3,n+2)};
@@ -57,21 +68,24 @@ function trLinien(v){const s=trKurve(v.t),k=v.teer.map(a=>a?1:0).join('');if(k==
 
 /* ---- Auswerten, einmal pro Sekunde ---- */
 function trRechnen(v){const t=v.t,s=trKurve(t),n=s.length;v.q.length=v.teer.length=v.bel.length=n;if(n<2){v.score=0;return}
-  const col=v.band.geometry.getAttribute('color');let sum=0,steil=0;
-  for(let i=0;i<n;i++){const q=s[i],nx=-q.tz,nz=q.tx;let eb=0,bl=0,te=0,dv=0,c=0;
-    for(let o=-TR_B/2;o<=TR_B/2+.01;o+=.5){const k=cell(q.x+nx*o,q.z+nz*o);if(k<0)continue;c++;const d=h[k]-q.y;dv+=d;if(Math.abs(d)<.15)eb++;const b=belag(k);if(b>=2)bl++;if(b===3)te++}
-    c=c||1;const lq=(eb/c+bl/c)/2;v.q[i]=lq;v.teer[i]=te/c>=.9&&eb/c>=.8;v.bel[i]=te/c>=.9?2:bl/c>=.9?1:0;sum+=lq;
+  const col=v.band.geometry.getAttribute('color');let sum=0,steil=0,fe=0,eS=0,tS=0,gS=0;
+  for(let i=0;i<n;i++){const q=s[i],nx=-q.tz,nz=q.tx;let eb=0,bl=0,te=0,dv=0,c=0,fs=0,sc=0;
+    for(let o=-TR_B/2;o<=TR_B/2+.01;o+=.5){const k=cell(q.x+nx*o,q.z+nz*o);if(k<0)continue;c++;const d=h[k]-q.y;dv+=d;if(Math.abs(d)<.15)eb++;const b=belag(k);if(b||comp[k]>.7)fs++;if(b>=2)sc++;if(b>=2)bl++;if(b===3)te++}
+    c=c||1;eS+=eb/c;fe+=fs/c;gS+=sc/c;tS+=te/c;const lq=(eb/c+bl/c)/2;v.q[i]=lq;v.teer[i]=te/c>=.9&&eb/c>=.8;v.bel[i]=te/c>=.9?2:bl/c>=.9?1:0;sum+=lq;
     if(i<n-1)steil=Math.max(steil,Math.abs(s[i+1].y-q.y)/TR_DS);
-    const m=dv/c,r=m>.15?[.95,.25,.2]:m<-.15?[.25,.45,.95]:[.3,.8,.3];if(col){for(const j of [0,1]){col.array[i*6+j*3]=r[0];col.array[i*6+j*3+1]=r[1];col.array[i*6+j*3+2]=r[2]}}}
+    if(col){const r=eb/c>.85?[.45,1,.4]:[.1,.62,.25];for(let j=0;j<12;j+=3)col.array.set(r,i*12+j)}}
+  v.st=[eS/n,fe/n,gS/n,tS/n];
   if(col)col.needsUpdate=true;v.score=sum/n*(1-clamp((steil-.12)*5,0,.5));trLinien(v)}
 function trZahlen(v){if(NET.gast)return;const t=v.t,L=v.q.length;let bz=t.bz||'';if(bz.length<L)bz=bz.padEnd(L,'0');const a=bz.split('');let geld=0,neu=0;
   for(let i=0;i<L;i++){const w=v.bel[i];if(w<1||v.q[i]<.8)continue;const b=+a[i]||0;if(w>b){geld+=(w===2?20:8)*TR_DS-(b===1?8*TR_DS:0);if(!b)neu+=TR_DS;a[i]=String(w)}}
   if(geld>0){t.bz=a.join('');t.bez=(t.bez||0)+neu;changed=true;earn(geld,v.gemeldet?'Straße weitergebaut':'Straße steht!');v.gemeldet=true}}
-let trZ=0;
+let trZ=0,trKT=0;const strNAME=['Glatt','Fest','Schotter','Teer'];
+function strAnzeige(v){const b=$('strasse');b.hidden=!v||v.q.length<2;if(b.hidden)return;b.innerHTML='<b>Straße '+Math.round((v.q.length-1)*TR_DS)+' m</b>'+strNAME.map((n,i)=>`<span><i style="width:${Math.round(v.st[i]*100)}%"></i>${n} ${Math.round(v.st[i]*100)} %</span>`).join('')}
 function trasse(dt){if(!Array.isArray(W.trassen))W.trassen=[];
   if(trVis.size!==W.trassen.length||W.trassen.some(t=>!trVis.has(t)))trSync();
-  trG.visible=playing;trZ+=dt;if(trZ<1)return;trZ=0;if(!playing||paused)return;
+  trG.visible=playing;trKT+=dt;if(trKT>.3&&playing&&!paused){trKT=0;const o=trOrt();for(const [t,v] of trVis){const nah=t.p.length>1&&t.p.some(q=>Math.hypot(q[0]-o.x,q[1]-o.z)<50);v.kor.visible=nah&&v.st[3]<.97;if(v.kor.visible)trKorridor(v,o);v.band.visible=v.st[3]<.97}}
+  trZ+=dt;if(trZ<1)return;trZ=0;if(!playing||paused)return;
   const o=trOrt();let nah=null,bd=40;for(const [t,v] of trVis){trRechnen(v);for(const q of t.p){const d=Math.hypot(q[0]-o.x,q[1]-o.z);if(d<bd){bd=d;nah=v}}}
-  if(nah&&nah.score>=.8)trZahlen(nah);else if(nah&&nah.score<.7)nah.gemeldet=false}
+  strAnzeige(nah);if(nah&&nah.score>=.8)trZahlen(nah);else if(nah&&nah.score<.7)nah.gemeldet=false}
 const trTaste=(id,f)=>{const b=$(id);if(b)b.onclick=e=>{f();e.target.blur()}};
-trTaste('bPfl',pflock);trTaste('bPflHoch',()=>pflockHoch(.25));trTaste('bPflTief',()=>pflockHoch(-.25));trTaste('bTrWeg',trasseWeg);
+trTaste('bPfl',pflock);trTaste('bPflHoch',()=>pflockHoch(.25));trTaste('bPflTief',()=>pflockHoch(-.25));trTaste('bTrWeg',trasseWeg);trTaste('bTrGl',trasseGlatt);

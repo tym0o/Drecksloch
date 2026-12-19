@@ -6,7 +6,7 @@ const WKEY=['','sumpf','wueste','vulkan','schnee','wald','steinbruch'];
 const sKey=()=>modus==='karriere'?'dreckspatz-s':'dreckspatz-'+modus+'-s',wKey=m=>modus==='karriere'?KEY[m]:'dreckspatz-'+modus+'-'+m;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
-const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],auf:{},jetzt:null,autoN:0});
+const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,auf:{},jetzt:null,autoN:0}); // steine null: werden neu verstreut
 /* Cheats wirken nur in der Sandbox, sonst gelten immer diese Werte */
 const OHNE={fest:false,sprit:false,tempo:1,loeffel:1,arm:1,mond:false,flug:false};
 let cheat={...OHNE},modus='karriere',known=false,S,W,map=0;
@@ -14,7 +14,7 @@ const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S;
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
 function ladeStand(m){modus=MODI[m]?m:'karriere';
-  S={raster:N,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],auf:{},jetzt:null,autoN:0,ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),vulkan:leer(),schnee:leer(),wald:leer(),steinbruch:leer()};
+  S={raster:N,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,auf:{},jetzt:null,autoN:0,ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),vulkan:leer(),schnee:leer(),wald:leer(),steinbruch:leer()};
   const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==N?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]])):q;known=!!k; // nach einem Kartenwechsel bleiben nur Kohle, Upgrades, Fahrzeuge und freie Welten
   if(k)S=Object.assign(S,k);
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
@@ -29,7 +29,7 @@ ladeStand(rd('dreckspatz-modus')||'karriere');showKeys();
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
 const unb=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
 /* Format 3: nur der Unterschied zum frisch erzeugten Gelaende, Nullen zusammengefasst. Sonst platzt der Browserspeicher */
-const FELD=[['h',h,1000],['l',loose,1000],['w',wild,255],['g',gr,255],['m',mu,255],['q',sa,255],['c',comp,255],['r',road,1]];
+const FELD=[['h',h,1000],['l',loose,1000],['w',wild,255],['g',gr,255],['m',mu,255],['q',sa,255],['c',comp,255],['r',road,1],['a',wd,1000]];
 const snap={};
 const ganz=(a,f)=>{const o=new Int16Array(NN);for(let k=0;k<NN;k++)o[k]=Math.round(f===255?clamp(a[k],0,1)*f:clamp(a[k]*f,-32767,32767));return o};
 function snapshot(){for(const [n,a,f] of FELD)snap[n]=ganz(a,f)}
@@ -39,16 +39,16 @@ function pack(d){const o=[];let k=0; // [Nullen, Werte, Werte...] als 16-Bit-Zah
 function unpack(s){const o=new Int16Array(unb(s)),d=new Int16Array(NN);let k=0,p=0;while(p<o.length){k+=o[p++]&65535;const n=o[p++]&65535;for(let q=0;q<n;q++)d[k++]=o[p++]}return d}
 function restore(d=rd(wKey(map))){if(!d||!d.h)return;try{
   if(d.v!==3)return; // kleinere Karten bis 0.6
-  for(const [n,a,f] of FELD)if(d[n]){const q=unpack(d[n]);for(let k=0;k<NN;k++)if(q[k])a[k]=(snap[n][k]+q[k])/f}}catch(e){}}
+  for(const [n,a,f] of FELD)if(d[n]){const q=unpack(d[n]);for(let k=0;k<NN;k++)if(q[k])a[k]=(snap[n][k]+q[k])/f}if(d.a)wdDa=true;else wasserStart()}catch(e){}}
 genesis();restore();
 let changed=false,full=false,spar=null;
 const packFeld=(n,a,f)=>{const q=ganz(a,f);for(let k=0;k<NN;k++)q[k]-=snap[n][k];return pack(q)};
-const merke=()=>{W.pos=V.map(v=>[+v.x.toFixed(2),+v.z.toFixed(2),+v.yaw.toFixed(3),+(v.sunk||0).toFixed(2)]);W.staemme=stammListe()};
+const merke=()=>{W.pos=V.map(v=>[+v.x.toFixed(2),+v.z.toFixed(2),+v.yaw.toFixed(3),+(v.sunk||0).toFixed(2)]);W.staemme=stammListe();W.steine=steineListe()};
 const voll=()=>{if(!full){full=true;toast('Speichern klappt hier nicht')}};
-function save(){if(NET.gast)return;spar=null;merke();const o={v:3,S:modus==='karriere'&&!map?S:0};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);
+function save(){if(NET.gast)return;spar=null;merke();const o={v:3,gel,S:modus==='karriere'&&!map?S:0};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);
   if(wr(sKey(),S)&wr(wKey(map),o))changed=false;else voll();wr('dreckspatz-modus',modus)}
 /* Nebenbei speichern: erst schnell alles kopieren, dann pro Bild nur ein Feld packen. So ruckelt es nicht */
 const SPAR=FELD.map(([n,a])=>a.slice());
-function saveSanft(){if(NET.gast||spar)return;FELD.forEach(([n,a],i)=>SPAR[i].set(a));merke();changed=false;spar={i:0,o:{v:3,S:modus==='karriere'&&!map?S:0}}}
+function saveSanft(){if(NET.gast||spar)return;FELD.forEach(([n,a],i)=>SPAR[i].set(a));merke();changed=false;spar={i:0,o:{v:3,gel,S:modus==='karriere'&&!map?S:0}}}
 function sparen(){if(!spar)return;const i=spar.i++;if(i<FELD.length){spar.o[FELD[i][0]]=packFeld(FELD[i][0],SPAR[i],FELD[i][2]);return}
   const o=spar.o;spar=null;if(!(wr(sKey(),S)&wr(wKey(map),o))){changed=true;voll()}}

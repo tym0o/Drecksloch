@@ -1,4 +1,4 @@
-# Dreckspatz
+# Drecksloch
 
 Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, Schnee räumen, Bäume fällen und mit dem Crossbike drüberballern. Beim Händler gibt es 21 weitere Fahrzeuge von garantiert erfundenen Marken. Arbeite dich durch sechs Welten, tob dich in der Sandbox aus oder bagger mit bis zu vier Freunden zusammen.
 
@@ -22,7 +22,8 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 - **Mehrspieler** mit Code oder Link, samt Chat
 - **Sprit und Tanke**, Motor, Handbremse, Licht, Aussteigen, Tag und Nacht
 - **Boden, der sich merkt, was du tust:** Er rutscht, verdichtet sich, und Gras wächst nur langsam nach
-- **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy
+- **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
+- **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad, dort mit zwei Hebeln für den Bagger
 
 Landwirtschaft mit eigener großer Karte ist geplant.
 

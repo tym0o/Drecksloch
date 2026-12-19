@@ -1,0 +1,55 @@
+/* ---------- Felsen und Dynamit ----------
+   Auf jeder Karte stehen ein paar Felsen, die keine Maschine bewegt. Dynamit (Taste 9) macht daraus Steine aus brecher.js, dazu einen Krater.
+   Die Plätze sind ausgerechnet, gespeichert werden nur die Nummern der gesprengten Felsen in W.felsweg. Im Mehrspieler zündet der Gastgeber */
+const FE_MAX=9,FE_PREIS=20,FE_ZEIT=4,felsen=[],ladungen=[];let feW=null;
+const feIM=new THREE.InstancedMesh(brocken(2),mat(0xffffff,{roughness:.95,flatShading:true,map:null}),FE_MAX),feF=new THREE.Color(),feO=new THREE.Object3D();
+feIM.castShadow=feIM.receiveShadow=true;feIM.frustumCulled=false;feIM.setColorAt(0,feF);scene.add(feIM);
+const feFern=(p,x,z)=>Math.max(Math.abs(x-p.x),Math.abs(z-p.z));
+const feWeg=()=>Array.isArray(W.felsweg)?W.felsweg:W.felsweg=[];
+/* Plätze hängen nur an Karte und Urgelände, nie am gegrabenen Boden. Sonst stünden sie nach dem Laden woanders */
+function felsenNeu(){feW=W;felsen.length=0;for(const l of ladungen)l.o.visible=false;ladungen.length=0;
+  for(let i=0,t=0;i<FE_MAX&&t<400;t++){const nah=i<2,r=nah?1.5+i*.5:1.7+hash(t,51+map)*1.7,x=nah?(hash(t,61+map)*2-1)*38:(hash(t,61+map)*2-1)*(H-22),z=nah?YARD+10+hash(t,71+map)*28:YARD+30+hash(t,71+map)*(Z1-YARD-60),k=cell(x,z);
+    if(k<0||fix[k]||[1,5,7,8].includes(bio[k])||h0[k]<wl[k]+.5||feFern(ZONE,x,z)<16||feFern(PORTAL,x,z)<18||Math.hypot(x-BR_HEIM[0],z-BR_HEIM[1])<13||!map&&Math.abs(z-8)<8&&Math.abs(x-4)<30)continue;
+    if(Math.abs(h0[k+3]-h0[k-3])+Math.abs(h0[k+3*N]-h0[k-3*N])>2.2||felsen.some(f=>Math.hypot(f.x-x,f.z-z)<12)||wald.some(b=>Math.hypot(b.x-x,b.z-z)<r+1.3))continue;
+    felsen.push({i,x,z,r,y:hAt(x,z)+r*.3,b:0,f:[.95+hash(i,4+map)*.35,.8+hash(i,5+map)*.35,.95+hash(i,6+map)*.3],w:hash(i,9+map)*6});i++}}
+const felsDa=f=>!feWeg().includes(f.i);
+/* Oberkante für den Löffel, -99 ohne Fels */
+const felsOben=(x,z)=>{let m=-99;for(const f of felsen){const d=Math.hypot(f.x-x,f.z-z);if(d<f.r&&felsDa(f))m=Math.max(m,f.y+Math.sqrt(f.r*f.r-d*d)*.95)}return m};
+
+/* ---- Zünden ---- */
+const feStab=new THREE.Group();for(const [y,z] of [[0,-.09],[0,.09],[.15,0]])cyl(.085,.5,mat(0xc8201c,{roughness:.5}),feStab,0,.1+y,z,'x',10);box(.1,.36,.34,M.dk,feStab,0,.16,0);
+{const u=cyl(.06,.08,new THREE.MeshBasicMaterial({color:0xffd23a}),feStab,0,.4,0,'y',8);u.name='licht'}
+const feGlut=new THREE.Sprite(new THREE.SpriteMaterial({map:dt64,color:0xffb050,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));feGlut.visible=false;scene.add(feGlut);
+function dynamit(){if(!playing||paused)return;if(NET.gast)return toast('Sprengen darf nur der Gastgeber');if(ladungen.length>=5)return toast('Erst mal die hier hochgehen lassen');
+  if(!frei()&&S.cash<FE_PREIS)return toast('Dynamit kostet '+eur(FE_PREIS));const o=fuss.an?fuss:V[cur],[fx,fz]=fwd(o.yaw);let best=null,bd=9;
+  for(const f of felsen){if(!felsDa(f)||ladungen.some(l=>l.f===f))continue;const d=Math.hypot(f.x-o.x,f.z-o.z)-f.r;if(d<bd){bd=d;best=f}}
+  let x=o.x+fx*6,z=o.z+fz*6,y;if(best){const d=Math.hypot(o.x-best.x,o.z-best.z)||1;x=best.x+(o.x-best.x)/d*best.r*.85;z=best.z+(o.z-best.z)/d*best.r*.85;y=Math.max(hAt(x,z),best.y)+best.r*.15}else y=hAt(x,z);
+  const k=cell(x,z);if(k<0||!best&&(fix[k]||road[k]))return toast('Hier lieber nicht');if(!frei()){S.cash-=FE_PREIS;hud(true)}
+  const g=feStab.clone();g.position.set(x,y,z);g.rotation.y=o.yaw;scene.add(g);ladungen.push({o:g,f:best,x,y,z,t:FE_ZEIT,p:0});changed=true;toast(best?'Dynamit dran. Weg da!':'Dynamit liegt. Weg da!',2.4)}
+function knall(d){if(!AC||AC.state!=='running'||!snd)return;const n=AC.sampleRate*1.6|0,b=AC.createBuffer(1,n,AC.sampleRate),q=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l+=((Math.random()*2-1)-l)*.16;q[i]=l*Math.exp(-i/n*6)*2.4}
+  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=900;g.gain.value=1.6*clamp(1.3-d/90,.12,1);s.connect(f);f.connect(g);g.connect(master);s.start()}
+let knallT=0;
+/* Was jeder sieht und hört, auch Gäste */
+function knallBild(x,y,z,gross){const d=Math.hypot(x-V[cur].x,z-V[cur].z);knall(d);shake=Math.max(shake,clamp(2.2-d/22,0,1.8));feGlut.position.set(x,y+1,z);knallT=1;feGlut.userData.g=gross*5;
+  for(let i=0;i<(isTouch?16:28);i++){const a=i*2.4,r=Math.random()*gross*1.3;puff(x+Math.cos(a)*r,y+.4+Math.random()*gross*1.2,z+Math.sin(a)*r,2.4+Math.random()*2.6,i%5?0xa89c8c:0x57504a,2+Math.random()*2.4)}}
+function bumm(l){const f=l.f&&felsDa(l.f)?l.f:null,R=f?f.r*.95+.6:2.5,x=f?f.x:l.x,z=f?f.z:l.z,y=f?f.y:l.y;scene.remove(l.o);if(NET.an)netzSag({t:'bumm',x:auf3(x),y:auf3(y),z:auf3(z),g:auf3(R)});knallBild(x,y,z,R);
+  // Krater: Erde fliegt als Brocken raus und landet drumherum
+  const tief=f?.55:1.25,n=Math.ceil(R/C);let vol=0;const A=[0,0,0],m=cell(x,z);if(m>=0)for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const q=(i*i+j*j)*C*C/(R*R),k=m+j*N+i;if(q>=1||k<0||k>=NN||cell(x+i*C,z+j*C)<0||fix[k])continue;road[k]=0;const w=cut(k,ROCK,tief*(1-q));if(w>0){vol+=w;for(let e=0;e<3;e++)A[e]+=(CM[e]-A[e])*w/vol}comp[k]=0;wild[k]=0;mob[k]=14;wake(k)}
+  vol*=C*C;const kl=isTouch?22:40;for(let i=0;i<kl;i++){const a=i*2.399,v=2.5+Math.random()*5;clump(x+Math.cos(a)*R*.5,y+.6,z+Math.sin(a)*R*.5,Math.cos(a)*v,4+Math.random()*6,Math.sin(a)*v,vol/kl,.12,...A)}
+  for(const s of steine)if(s.st===FREI){const dx=s.x-x,dz=s.z-z,d=Math.hypot(dx,dz);if(d<R+6){const w=(1-d/(R+6))*9/(.6+s.v);s.a+=dx/(d||1)*w;s.c+=dz/(d||1)*w;s.b+=w*.8;s.ruh=0;s.gA=-99}}
+  if(f){feWeg().push(f.i);let rest=Math.round(5+f.r*3);for(let i=0;rest>0;i++,rest--){const a=i*2.399+f.w,w=2.2+Math.random()*4,r=f.r*(.35+Math.random()*.4),s=stein(f.x+Math.cos(a)*r,f.y+.3+Math.random()*f.r,f.z+Math.sin(a)*r,.18+Math.random()**2*1.1,Math.cos(a)*w,3.5+Math.random()*4.5,Math.sin(a)*w);
+      if(!s)for(let e=0;e<3;e++)clump(f.x,f.y+1,f.z,Math.cos(a+e)*w,5,Math.sin(a+e)*w,.12,.14,1,0,0)}
+    earn(60,'Felsen gesprengt!')}
+  wald.forEach((b,i)=>{if(!b.st&&!b.dick&&Math.hypot(b.x-x,b.z-z)<R+3.5)faell(i,b.x-x,b.z-z)});
+  V.forEach((v,i)=>{const dx=v.x-x,dz=v.z-z,d=Math.hypot(dx,dz)-v.rad*.5;if(d<R+5&&netzMein(v)){const w=(1-Math.max(0,d)/(R+5))*[6,5,13,5,6,5,5][i];v.kx=(v.kx||0)+dx/(d+v.rad)*w;v.kz=(v.kz||0)+dz/(d+v.rad)*w;v.v*=.3}});changed=true}
+
+function sprengen(dt){if(feW!==W)felsenNeu();
+  for(let i=ladungen.length-1;i>=0;i--){const l=ladungen[i],a=Math.ceil(l.t*2);l.t-=dt;if(Math.ceil(l.t*2)!==a)beep([l.t<1?1200:800],.04);l.o.getObjectByName('licht').visible=l.t*(l.t<1.5?8:3)%1>.45;if(!l.f)l.o.position.y=hAt(l.x,l.z);if(l.t<=0){ladungen.splice(i,1);bumm(l)}}
+  knallT=Math.max(0,knallT-dt*2.6);feGlut.visible=knallT>0;if(knallT>0){feGlut.material.opacity=knallT;feGlut.scale.setScalar(feGlut.userData.g*(1.5-knallT*.8))}
+  let n=0;for(const f of felsen){if(!felsDa(f))continue;const yz=hAt(f.x,f.z)+f.r*.3;if(f.y>yz+.01){f.b-=13*dt;f.y=Math.max(yz,f.y+f.b*dt);if(f.y===yz){if(f.b<-1.5){puff(f.x,f.y,f.z,2);shake=Math.max(shake,.4)}f.b=0}}else f.y=yz; // untergraben? Dann sackt er nach
+    feO.position.set(f.x,f.y,f.z);feO.rotation.set(f.w*.3,f.w,f.w*.2);feO.scale.set(f.r*1.18*f.f[0],f.r*1.18*f.f[1],f.r*1.18*f.f[2]);feO.updateMatrix();feIM.setMatrixAt(n,feO.matrix);feIM.setColorAt(n++,feF.setHSL(.07+hash(f.i,1)*.04,.07,(map===3?.09:map===4?.2:.2)+hash(f.i,3)*.08));
+    for(const v of V){if(!netzMein(v)||v.air&&v.y>f.y+f.r)continue;const dx=v.x-f.x,dz=v.z-f.z,d=Math.hypot(dx,dz)||1,m=f.r*.95+v.rad*.6;if(d<m){v.x=f.x+dx/d*m;v.z=f.z+dz/d*m;if(Math.abs(v.v)>1.5&&v===V[cur]){shake=Math.max(shake,.6);crunch=.5;if(tt<=0)toast('Den kriegt nur Dynamit klein (Drei Punkte oder 9)',2.4)}v.v*=.5}}
+    if(fuss.an){const dx=fuss.x-f.x,dz=fuss.z-f.z,d=Math.hypot(dx,dz)||1,m=f.r+.35;if(d<m){fuss.x=f.x+dx/d*m;fuss.z=f.z+dz/d*m}}}
+  feIM.count=n;feIM.instanceMatrix.needsUpdate=true;feIM.instanceColor.needsUpdate=true;
+  for(const v of V)if(v.kx||v.kz){const nx=v.x+v.kx*dt,nz=v.z+v.kz*dt;if(inMap(nx,nz,-4)){v.x=nx;v.z=nz}const q=Math.exp(-4*dt);v.kx*=q;v.kz*=q;if(Math.hypot(v.kx,v.kz)<.1)v.kx=v.kz=0}}
+$('bDyn').onclick=e=>{dynamit();e.target.blur()};

@@ -1,7 +1,7 @@
 /* ---------- Buendeln: hunderte Einzelteile zu wenigen Stuecken zusammenfassen ----------
    Teile mit gleichem Material, die sich nie gegeneinander bewegen, werden ein einziges Mesh. Bewegliche Gruppen stehen in BEWEGT.
    Was userData.einzeln hat, bleibt, wie es ist. entbuendeln() macht alles wieder rueckgaengig, das braucht der Haendler */
-const BEWEGT=new Set([up,bm,stick,bucket,bk,bed,arm,rider,bb,...wheels,...kp.wh,...drums,...truck.wh,...HFTEILE,...RLTEILE]);
+const BEWEGT=new Set([up,bm,stick,bucket,bk,bkT,bkP,bed,arm,rider,bb,...wheels,...kp.wh,...drums,...truck.wh,...HFTEILE,...RLTEILE]);
 for(const o of [fill,truck.fill,kp.fill])o.userData.einzeln=true;
 const bM=new THREE.Matrix4(),bM2=new THREE.Matrix4(),bN=new THREE.Matrix3();
 function buendeln(w){w.updateMatrixWorld(true);const weg=[],neu=[];

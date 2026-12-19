@@ -28,6 +28,10 @@ button:disabled{background:#e8e1d6;color:#74695d;cursor:default}
 body:not(.play) .hud{visibility:hidden}
 #joy{left:18px;bottom:150px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid #fff;pointer-events:auto;touch-action:none;display:none}
 #joy i{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:#fff}
+#joy2{right:18px;bottom:150px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.35);border:3px solid #fff;pointer-events:auto;touch-action:none;display:none}
+#joy2 i{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:var(--mach)}
+#fahr{left:154px;bottom:150px;display:none}#fahr button{pointer-events:auto}#fahr button[aria-pressed=true]{background:var(--mach);color:var(--ink)}
+.hebel #joy::after,.hebel #joy2::after{position:absolute;left:-20px;right:-20px;top:-24px;text-align:center;color:#fff;font:700 13px/1 Saira,sans-serif;text-shadow:0 1px 3px #000;content:'Schwenken, Stiel'}.hebel #joy2::after{content:'Ausleger, Löffel'}.hebel.fahrt #joy::after{content:'Ketten'}
 #act{right:18px;bottom:160px;display:none}
 #act button{width:96px;height:96px;border-radius:50%;background:var(--mach);touch-action:none}
 /* Handy quer: alles klein, Joystick in die Ecke */
@@ -120,7 +124,7 @@ body.mehr #ctx button:not(#bMehr):not([hidden]),#ctx #bSeil.jetzt:not([hidden]),
 #lap{left:0;right:0;top:20px;text-align:center;color:#fff;font-size:30px;text-shadow:0 2px 0 rgba(40,20,5,.7)}
 #nCodeBox{top:auto;left:16px;bottom:118px}#fps{top:66px}#pinsel button{color:var(--ink)}#pinsel button[aria-pressed=true]{color:#fff}
 #schnell{display:flex;gap:6px;margin:4px 0 10px}#schnell button{flex:1;background:var(--mach);min-height:50px}#schnell button:hover{background:#ffc93d}
-.touch #joy,.touch #act{display:block}
+.touch #joy,.touch #act,.touch.hebel #joy2,.touch.hebel #fahr{display:block}.touch.hebel #act,.touch.mehr #joy2{display:none!important}body:not(.play) #joy,body:not(.play) #joy2,body:not(.play) #act,body:not(.play) #fahr{display:none!important}
 #act button{background:var(--mach);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){#hint,#toast{transition:none}}
 @media(max-width:900px){#cars button{width:48px;height:44px}#gauge{width:150px}}
@@ -130,3 +134,27 @@ body.mehr #ctx button:not(#bMehr):not([hidden]),#ctx #bSeil.jetzt:not([hidden]),
  .touch #bottom{left:calc(max(12px,env(safe-area-inset-left)) + 118px);bottom:8px;gap:8px}.touch #gauge{width:112px;padding:6px 8px}.touch #gauge b{font-size:11px}.touch #tank{margin-top:5px}
  .touch #cars button{width:40px;height:38px}.touch #ctx{position:absolute;right:0;bottom:0;width:290px;flex-flow:row wrap;justify-content:flex-end;align-items:flex-end}.touch #act{right:calc(max(14px,env(safe-area-inset-right)) + 2px);bottom:66px}.touch #act button{width:72px;height:72px;padding:0;font-size:13px}.touch.mehr #act{display:none}.touch #hint{bottom:66px;font-size:14px;left:140px;right:110px}}
 #hint{width:fit-content}
+#tiefe{right:max(14px,env(safe-area-inset-right));top:74px;width:216px;height:135px;border-radius:10px}
+body.mehr #tiefe{right:190px}.touch #tiefe{width:152px;height:95px}.touch.mehr #tiefe{display:none}
+/* iPad und andere Tablets: große Hebel dort, wo die Daumen liegen */
+.tablet #joy,.tablet #joy2{width:168px;height:168px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 116px)}.tablet #joy{left:max(26px,env(safe-area-inset-left))}.tablet #joy2{right:max(26px,env(safe-area-inset-right))}
+.tablet #joy i,.tablet #joy2 i{left:49px;top:49px;width:64px;height:64px}
+.tablet #act{right:max(34px,env(safe-area-inset-right));bottom:calc(max(14px,env(safe-area-inset-bottom)) + 130px)}.tablet #act button{width:128px;height:128px;font-size:19px}.tablet.mehr #act{display:none}
+.tablet #fahr{left:calc(max(26px,env(safe-area-inset-left)) + 184px);bottom:calc(max(14px,env(safe-area-inset-bottom)) + 116px)}.tablet #fahr button{min-height:54px;padding:0 20px}
+.tablet #cars button{width:76px;height:58px}.tablet #ctx button:not(#bMehr){min-height:46px;font-size:16px}.tablet #bMenu,.tablet #bMehr{width:56px;height:56px}.tablet #hint{bottom:100px}
+@media(orientation:portrait){.tablet #cars button{width:54px;height:50px}.tablet #gauge{width:140px}}
+.tablet.mehr #ctx{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));width:400px;flex-flow:row wrap;justify-content:flex-end}.tablet.mehr #bottom{align-items:end}
+.tablet.mehr #bMehr{margin-left:340px}
+/* Handy quer: wenig Höhe, beide Hebel nach unten */
+@media(max-height:500px){.touch #joy2{right:max(12px,env(safe-area-inset-right));bottom:66px;width:104px;height:104px}.touch #joy2 i{left:25px;top:25px;width:48px;height:48px}.touch #fahr{left:calc(max(12px,env(safe-area-inset-left)) + 118px);bottom:80px}}
+/* Unten rechts: alle Knöpfe in Gruppen, Schnellwechsel nur wo er erlaubt ist */
+#ctx{grid-column:3}body:not(.flott) #cars{display:none!important}#mehr{display:contents}.gr{display:contents}.gr>b{display:none}
+body.mehr #mehr{display:flex;flex-direction:column;gap:9px;width:324px;max-width:calc(100vw - 28px);max-height:calc(100vh - 170px);overflow-y:auto;background:var(--glas);border-radius:12px;padding:11px 12px;box-sizing:border-box;pointer-events:auto}
+body.mehr .gr{display:flex;flex-wrap:wrap;gap:5px}body.mehr .gr:not(:has(button:not([hidden]))){display:none}body.mehr .gr>b{display:block;width:100%;color:#fff;font-size:12px;line-height:1;opacity:.75}
+body.mehr #mehr button{flex:1 1 auto;justify-content:center;min-height:36px;padding:0 10px;background:rgba(255,255,255,.14);color:#fff}body.mehr #mehr button[aria-pressed=true]:not(#bMotor),body.mehr #mehr #bMotor[aria-pressed=false]{background:var(--mach);color:var(--ink)}
+#ctx #bUm.jetzt:not([hidden]){display:flex!important}
+body.mehr #tiefe{right:352px}
+#strasse{left:max(16px,env(safe-area-inset-left));top:190px;width:132px;color:#fff;background:var(--glas);border-radius:10px;padding:9px 11px;font-size:12px;font-weight:700}#strasse b{display:block;font-size:13px}#strasse span{position:relative;display:block;padding:5px 0 5px;line-height:1}#strasse span i{position:absolute;left:0;bottom:0;height:3px;border-radius:2px;background:var(--mach)}
+.tablet.mehr #ctx{position:static;width:auto;flex-flow:column;align-items:flex-end}.tablet.mehr #bMehr{margin-left:0}.tablet.mehr #mehr{width:400px}.tablet.mehr #mehr button{min-height:46px}
+@media(max-width:640px){#ctx{grid-column:2}}
+@media(max-height:500px){body.mehr #mehr{width:100%;max-height:calc(100vh - 180px);gap:6px;padding:8px}body.mehr #mehr button{min-height:34px}#strasse{top:74px}.touch.mehr #ctx{width:330px}}

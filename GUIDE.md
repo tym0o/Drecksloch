@@ -4,7 +4,9 @@
 
 | Taste | Was passiert |
 |---|---|
-| 1 bis 7 | Bagger, Raupe, Bike, Kipper, Walze, Holzfäller, Radlader |
+| 1 bis 7 | Bagger, Raupe, Bike, Kipper, Walze, Holzfäller, Radlader (Sandbox und Mehrspieler) |
+| Tab | In die Maschine daneben umsteigen. Sonst aussteigen und hinlaufen oder im Pausenmenü wechseln |
+| 9 | Dynamit legen |
 | W A S D | Fahren |
 | Rechte Maustaste ziehen, Q / E | Kamera drehen |
 | Mausrad | Zoomen |
@@ -13,30 +15,63 @@
 | R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €, in Knallhart 500 €) |
 | U | Aussteigen. Neben einer Maschine wieder einsteigen. Shift rennt |
 | N / H / V | Motor, Handbremse, Licht |
+| O / Z | Bagger: Planierlöffel dran oder ab / Sollhöhe stecken |
+| Y / X | Planierlöffel neigen, mit Shift drehen |
+| 8 | Pumpe ins Wasser stellen oder einpacken |
 | M | Ton an oder aus |
 | Enter | Chat im Mehrspieler |
 | B, T, Shift, X | Nur Sandbox, siehe unten |
 | Esc | Menü |
 
-Am Handy: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
+Am Handy und iPad: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
 
-iPhone ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“, dann über das Symbol starten. Der Spielstand dort ist ein eigener.
+Den Bagger gibt es auch mit zwei Hebeln: drei Punkte, „Zwei Hebel“. Links schwenken und Stiel, rechts Ausleger und Löffel, ein Finger aufs Bild dreht die Kamera. „Fahren“ legt den linken Hebel auf die Ketten, nochmal antippen schaltet zurück.
+
+iPhone und iPad ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“, dann über das Symbol starten. Der Spielstand dort ist ein eigener.
 
 ### Bagger mit Maus
 
 - Maus zielt den Arm.
-- Linke Taste halten: graben. Ist der Löffel voll, nochmal drücken: auskippen.
+- Linke Taste halten: graben. Der Löffel zieht eine dünne Schicht zu dir ran und füllt sich dabei langsam. Ziehst du die Maus mit zum Bagger, bestimmst du die Strecke selbst. Ist der Löffel voll, nochmal drücken: auskippen.
 - Leertaste: jederzeit auskippen.
 
 ### Bagger mit Hebeln (Menü, „Auf Hebel umstellen“)
 
 | Taste | Gelenk |
 |---|---|
-| Pfeiltasten | Ketten |
+| Shift + W A S D | Ketten fahren und lenken |
 | A / D | Schwenken |
 | W / S | Stiel raus / ran |
-| I / K | Ausleger runter / hoch |
-| J / L | Löffel eindrehen / auskippen, auch linke und rechte Maustaste |
+| Pfeil hoch / runter | Ausleger runter / hoch, wie am Hebel: drücken senkt, ziehen hebt |
+| Pfeil links / rechts | Löffel eindrehen / auskippen, auch linke und rechte Maustaste |
+| Shift + Pfeil hoch / runter | Planierlöffel neigen |
+| Shift + Pfeil links / rechts | Planierlöffel drehen |
+
+I / K und J / L gehen für Ausleger und Löffel weiterhin.
+
+### Planierlöffel und Sollhöhe
+
+- O macht den breiten Planierlöffel dran. Halten zieht die Schneide auf einer Höhe zu dir ran, Dellen füllt er aus dem Löffel auf.
+- Z steckt die Sollhöhe da, wo die Maus ist, mit Hebeln oder in der Kabine an der Schneide. Punkt und Komma verstellen sie um 10 cm. Wo das blaue Gitter rausschaut, fehlt Erde.
+- Ohne eigene Sollhöhe hält sich der Löffel an eine Trasse oder an den Platz aus einem Planier-Auftrag.
+- Y und X neigen die Schneide, so ziehst du Böschungen. Mit Shift dreht sich der Löffel.
+- Die Anzeige oben rechts zeigt Tiefe, Abstand zur Sollhöhe und Reichweite. In der Kabine steht sie auf dem Bildschirm.
+
+### Controller und Joysticks
+
+Anschließen und bewegen, ein Klick mit der Maus schaltet zurück. Zwei einzelne Joysticks gehen auch, fahren dann mit den Pfeiltasten. Beim Graben rüttelt der Controller, wenn er und der Browser das können.
+
+| | Bagger | Andere Maschinen |
+|---|---|---|
+| Linker Stick | Schwenken, Stiel | Lenken |
+| Rechter Stick | Löffel, Ausleger | Kamera |
+| Trigger | Rechts vor, links zurück | Gas, zurück |
+| Steuerkreuz links / rechts | Lenken | |
+| LB / RB | Planierlöffel neigen | |
+| A / B | A: Sollhöhe | Arbeiten wie Maus / Leertaste |
+| X | Löffel wechseln | Bike: Tor, sonst Handbremse |
+| Y, Select, Start | Kabine, nächste Maschine, Menü | Kabine, nächste Maschine, Menü |
+| Steuerkreuz hoch / runter | Licht, Seilwinde | Licht, Seilwinde |
 
 ### Andere Maschinen
 
@@ -115,7 +150,7 @@ Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und s
 
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
 
-**Trasse:** Mit „Pflock setzen“ (Taste P, hinter den drei Punkten) steckst du Pflöcke ab. Ab zwei Pflöcken liegt ein Band in Straßenbreite (5 m) auf Sollhöhe: grün = passt, blau = auffüllen, rot = abtragen. Neben einem Pflock ändern „höher“ und „tiefer“ (Punkt und Komma) die Höhe um 25 cm. Die Raupe hält mit „Ebnen“ (Leertaste) auf der Trasse die Sollhöhe samt Gefälle. Ist ein Stück zu 90 % geteert, gibt es Mittel- und Randlinien. Ab 80 % Wert zahlt das Spiel: Schotter 8 €/m, Teer 20 €/m, jedes Stück nur einmal.
+**Trasse:** Mit „Pflock setzen“ (Taste P, hinter den drei Punkten) steckst du Pflöcke ab. Ab zwei Pflöcken liegt ein grünes Gitter auf Sollhöhe, dazu Linien am Boden: blau = auffüllen, rot = abtragen. Die Straße ist 5 m breit. Neben einem Pflock ändern „höher“ und „tiefer“ (Punkt und Komma) die Höhe um 25 cm. Die Raupe hält mit „Ebnen“ (Leertaste) auf der Trasse die Sollhöhe samt Gefälle. Ist ein Stück zu 90 % geteert, gibt es Mittel- und Randlinien. Ab 80 % Wert zahlt das Spiel: Schotter 8 €/m, Teer 20 €/m, jedes Stück nur einmal.
 
 ## Holz
 
@@ -127,6 +162,27 @@ Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 
 ## Boden und Bäume
 
 Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, der Walze oder Teer. Tannen auf der Wiese und im Sumpftal fahren alle Maschinen außer dem Bike um, das gibt 15 €. Im Tiefen Wald sind sie zu dick dafür.
+
+## Straße nach Plan
+
+1. Mit P Pflöcke entlang der Strecke setzen. „Gefälle glätten“ zieht die Höhen dazwischen gerade.
+2. Raupe auf die Trasse stellen, Maus halten und fahren. Sie hält das grüne Gitter. Rote Linien müssen weg, blaue brauchen Boden. Rechne mit mehreren Zügen.
+3. Mit der Walze festfahren, bis „Fest“ links voll ist. Im Sumpf vorher Schotter drunter.
+4. Am Anfang der Trasse „Teermaschine“ holen. Sie fährt allein bis zum letzten Pflock und kostet 5 € pro Meter. Bleibt sie stehen, sagt sie warum.
+
+## Felsen sprengen
+
+Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber, er holt auch die Teermaschine.
+
+## Steine und Brecher
+
+1. Mit dem Bagger auf einen Stein zielen und drücken. Der Löffel nimmt nur den Stein, keine Erde. Das geht nur, wenn im Löffel noch nicht viel Erde ist.
+2. Über den Trichter vom roten Brecher schwenken und nochmal drücken. Vorne fällt Kies vom Band, und es gibt Kohle.
+
+- Der Radlader schiebt die Schaufel unten unter den Stein. Leertaste kippt ihn aus.
+- Viele Steine fährst du am besten mit dem Kipper. Den Kies kannst du für Straßen und Dämme nehmen.
+- Steht der Brecher zu weit weg: drei Punkte, „Brecher herholen“. Kostet nichts.
+- Steine rollen bergab. Wer am Hang arbeitet, sollte nicht drunter stehen.
 
 ## Festgefahren
 
@@ -147,6 +203,16 @@ Alternative: Schotter drunterkippen oder mit R den Abschleppdienst rufen.
 5. Nochmal mit gehaltener Maus drüber: teeren. Auf Teer fährt alles schneller.
 
 Auf der Wiese reicht Walzen, da braucht es keinen Schotter.
+
+## Wasser ablassen
+
+Wasser fließt dahin, wo es tiefer ist. Auf der Lava geht das nicht.
+
+1. Schütte links und rechts einen Damm durch den Bach, sonst läuft vom Kartenrand immer neues Wasser nach.
+2. Grab einen Graben zu einer tieferen Grube, oder stell dich ans Wasser und drück 8 für die Pumpe. Kostet 300 € Pfand, beim Einpacken gibt es die zurück. Bis zu vier Pumpen pro Welt.
+3. Kurz warten: Das trockene Bett wird fest und trägt auch den Kipper. Kommt das Wasser zurück, wird es wieder weich.
+
+Im Sumpftal sickert das Grundwasser langsam nach.
 
 ## Tanken
 

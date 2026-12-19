@@ -37,16 +37,20 @@ const bm=new THREE.Group();boom.add(bm);ext([[-.28,-.22],[2.1,.5],[4.55,-.2],[4.
 for(const z of [-.27,-.2,.27])schlauch(bm,[[.1,.4,z],[1.2,.95,z],[2.2,1.3,z],[3.6,.75,z],[4.6,.45,z],[5,.55,z*.8]]);
 const stick=new THREE.Group();stick.position.x=L1;bm.add(stick);ext([[-.95,.08],[-.9,.34],[.1,.44],[3.15,.17],[3.3,0],[3.15,-.16],[.1,-.26]],.38,M.y,stick);cyl(.13,.62,M.st,stick,0,0,0);cyl(.11,.55,M.st,stick,L2,0,0);
 const bucket=new THREE.Group();stick.add(bucket);bucket.position.x=L2;
-const bk=new THREE.Group();bucket.add(bk);
+const bk=new THREE.Group(),bkT=new THREE.Group(),bkP=new THREE.Group();bucket.add(bk);bk.add(bkT,bkP); // bkT Tieflöffel, bkP Planierlöffel
 const BP=[[-.08,.02],[-.12,.5],[.12,.86],[.55,1],[1.02,.82],[1.3,.42],[LB,0]];
-ext([...BP,...[[1.2,.36],[.97,.73],[.54,.9],[.18,.78],[0,.48],[.02,.02]]],1.7,M.st,bk,0,0,0,.01);
-for(const z of [-.83,.83])ext([...BP.slice(0,-1),[1.36,.1],[.02,.02]],.07,M.dk,bk,0,0,z,.01);
-for(let i=0;i<5;i++)ext([[1.28,.18],[1.34,.22],[1.66,-.12]],.16,M.ch,bk,0,0,-.7+i*.35,.01);
-for(const z of [-.3,.3])ext([[-.2,-.12],[.15,-.12],[.15,.1],[-.05,.62],[-.22,.5]],.08,M.dk,bk,0,0,z,.01);
+ext([...BP,...[[1.2,.36],[.97,.73],[.54,.9],[.18,.78],[0,.48],[.02,.02]]],1.7,M.st,bkT,0,0,0,.01);
+for(const z of [-.83,.83])ext([...BP.slice(0,-1),[1.36,.1],[.02,.02]],.07,M.dk,bkT,0,0,z,.01);
+for(let i=0;i<5;i++)ext([[1.28,.18],[1.34,.22],[1.66,-.12]],.16,M.ch,bkT,0,0,-.7+i*.35,.01);
+for(const z of [-.3,.3])ext([[-.2,-.12],[.15,-.12],[.15,.1],[-.05,.62],[-.22,.5]],.08,M.dk,bkT,0,0,z,.01);
+/* Planierlöffel: breit, flach, glatte Schneide. Darüber der Tiltrotator mit Drehkranz und zwei Zylindern */
+ext([[.12,.3],[.16,.56],[.5,.74],[1,.6],[1.32,.22],[LB,0],[1.26,.16],[.95,.5],[.5,.63],[.25,.5],[.2,.3]],2.5,M.st,bkP,0,0,0,.01);for(const z of [-1.23,1.23])ext([[.12,.3],[.16,.56],[.5,.74],[1,.6],[1.32,.22],[LB,0],[.4,.12]],.06,M.dk,bkP,0,0,z,.01);
+ext([[1.22,.24],[1.28,.26],[LB+.03,-.02],[LB-.04,-.02]],2.52,M.ch,bkP,0,0,0,.01);box(.34,.2,.62,M.dk,bkP,.16,.24,0);cyl(.27,.16,M.st,bkP,.06,.16,0,'y',24);
+box(.36,.26,.36,M.y,bucket,0,.06,0).userData.tilt=true;for(const z of [-.27,.27])cyl(.06,.4,M.ch,bkP,.02,.2,z,'y',10);
 const fill=new THREE.Mesh(new THREE.IcosahedronGeometry(1,7),M.dirt.clone());{const p=fill.geometry.attributes.position;for(let i=0;i<p.count;i++){const q=.8+.16*noise(p.getX(i)*3+5,p.getY(i)*3+p.getZ(i)*4)+.2*noise(p.getX(i)*8+p.getY(i)*5+30,p.getZ(i)*8+30);p.setXYZ(i,p.getX(i)*q,p.getY(i)*q,p.getZ(i)*q)}fill.geometry.computeVertexNormals()}bk.add(fill);
 shade(ex.root);scene.add(ex.root);
 for(const z of [-.36,.6])piston(up,[1.5,.25,z],bm,[2.2,.75,z-.12],.11);
-piston(bm,[2.2,1.35,0],stick,[-.82,.22,0],.11);piston(stick,[.3,.6,0],bk,[-.12,.62,0],.09);
+piston(bm,[2.2,1.35,0],stick,[-.82,.22,0],.11);piston(stick,[.3,.6,0],bucket,[-.12,.62,0],.09);
 
 /* Raupe */
 const dz={root:new THREE.Group(),x:-9,z:-17,y:0,yaw:-.7,pitch:0,roll:0,v:0,w:0,tl:0,tr:0,blade:.7,sl:0,push:0,rad:2.6};
@@ -92,10 +96,10 @@ const wz={root:new THREE.Group(),x:12,z:-31,y:0,yaw:0,pitch:0,roll:0,v:0,w:0,tl:
 const fwd=a=>[Math.cos(a),-Math.sin(a)],BO={a:0,b:0};
 function bedOf(x,z,g=0){for(const t of [truck,kp]){if(t===truck?!t.stay:(Math.abs(t.v)>.8||t.tilt>.08))continue;const [fx,fz]=fwd(t.yaw),dx=x-t.x,dz=z-t.z,a=dx*fx+dz*fz+1.1*t.g,b=dx*-fz+dz*fx;if(Math.abs(a)<2.7*t.g+g&&Math.abs(b)<1.6*t.g+g){BO.a=a;BO.b=b;return t}}return null}
 const overTruck=(x,z)=>bedOf(x,z,.3);
-const surf=(x,z)=>{const b=bedOf(x,z,.3);return b?b.y+2.8*b.g:hAt(x,z)};
+const surf=(x,z)=>{const b=bedOf(x,z,.3);if(b)return b.y+2.8*b.g;const r=brSurf(x,z);return r!==null?Math.max(r,hAt(x,z)):hAt(x,z)}; // brSurf: Steinbrecher, aus brecher.js
 
 /* Ladungen sind keine glatten Huegel, obendrauf liegen Brocken */
 function lumps(f,n,sx,sy,sz,r){const m=f.material.clone();m.flatShading=true;m.color=f.material.color;const im=new THREE.InstancedMesh(brocken(0),m,n);
   for(let i=0;i<n;i++){const a=hash(i,n)*6.283,q=Math.sqrt(hash(i,n+1))*.86,s=r*(.6+hash(i,n+2)*.8);O.position.set(Math.cos(a)*q,Math.sqrt(1-q*q)*.9,Math.sin(a)*q);O.rotation.set(i,i*2,0);O.scale.set(s/sx,s/sy,s/sz);O.updateMatrix();im.setMatrixAt(i,O.matrix)}O.rotation.set(0,0,0);im.castShadow=im.receiveShadow=true;im.frustumCulled=false;f.add(im)}
 for(const o of [ex,dz,bi,truck,kp,wz])kanten(o.root);
-lumps(fill,16,.55,.45,.75,.17);lumps(truck.fill,42,2.65,.8,1.36,.24);lumps(kp.fill,42,2.6,.8,1.36,.24);
+bkP.visible=false;lumps(fill,16,.55,.45,.75,.17);lumps(truck.fill,42,2.65,.8,1.36,.24);lumps(kp.fill,42,2.6,.8,1.36,.24);

@@ -2,6 +2,27 @@
 
 ## 0.7 (in Arbeit)
 
+- Neuer Name: Aus Dreckspatz wird Drecksloch. Spielstände bleiben, die Maschinen-Marke heißt weiter Dreckspatz
+- Wasser fließt: Bäche, Fluss und Sumpf laufen ab, wenn du einen Graben zu einer tieferen Stelle gräbst, füllen Gruben und stauen sich an Dämmen. Wie tief das Wasser steht, wird gespeichert
+- Schwimmpumpe (Taste 8): legt Wasser hinter einem Damm trocken, 300 € Pfand. Ein trockenes Bachbett wird fest und trägt auch den Kipper
+- Planierlöffel mit Tiltrotator für den Bagger (Taste O): zieht auf einer Höhe glatt, füllt Dellen auf, lässt sich neigen (Y, X) und drehen (Shift dazu)
+- Sollhöhe (Taste Z) als blaues Gitter im Gelände, Tiefenanzeige mit Seitenansicht vom Arm, auch auf dem Bildschirm in der Kabine
+- Hebelsteuerung im Bagger mit den Tasten von Dirt Town: Shift + W A S D fährt, die Pfeiltasten bewegen Ausleger und Löffel, mit Shift neigen und drehen sie den Planierlöffel. I, K, J und L gehen weiter
+- Controller und zwei Joysticks, im Bagger belegt wie im echten
+- Neu: Dateien js/wasser.js, js/loeffel.js und js/gamepad.js, Mehrspieler-Format NV 5
+- Der Bagger zieht den Löffel jetzt in einer dünnen Schicht über den Boden: Der Löffel füllt sich langsam, der Boden wird Zug für Zug abgetragen
+- Auf allen Welten liegen Steine. Sie rollen Hänge runter, stoßen sich an und lassen sich mit Bagger und Radlader einzeln aufheben, ohne Erde mitzunehmen. Kipper und Laster transportieren sie
+- Steinbrecher KRÜMEL neben dem Bauhof: Stein oben rein, Kies vorne raus, dazu Kohle. Mit „Brecher herholen“ kommt er zu dir
+- Das Gelände ist ab der Wiese schiefer und buckliger, mit Schräglagen, Rinnen und Schlammlöchern. An Schrägen rutschen Maschinen seitlich weg. Angefangene Welten behalten ihr altes Gelände, bis du sie platt machst
+- Maschinen mit mehr Details: Zylinder, Schläuche, Bolzen, Geländer, Trittstufen, Schriftzüge, Klarlack, Staub in den Ecken. Scheinwerfer und Rücklichter leuchten wirklich, beim Bremsen heller
+- iPad: wird als Tablet erkannt, große Joysticks, schönere Grafik als am Handy. Neu für alle Touchgeräte sind zwei Hebel für den Bagger (drei Punkte, „Zwei Hebel“)
+- Der Controller rüttelt, wenn sich der Löffel füllt
+- Trasse wie auf der echten Baustelle: grünes Gitter auf Sollhöhe, rote Linien zeigen, was weg muss, blaue, wo Boden fehlt. Dazu eine Anzeige, wie weit die Straße ist (Glatt, Fest, Schotter, Teer)
+- Die Raupe hält auf einer Trasse von allein die Sollhöhe. „Gefälle glätten“ macht aus buckligen Pflöcken eine gleichmäßige Steigung
+- Teermaschine PECHVOGEL: fährt die Trasse von allein ab und legt die Teerdecke, 5 € pro Meter. Sie wartet, wenn es vor ihr zu locker, zu schief oder nicht frei ist
+- Felsen auf allen Welten, dazu Dynamit (Taste 9, 20 €): Der Fels zerfliegt in Steine für den Brecher, es bleibt ein Krater, Bäume fallen, Maschinen fliegen zur Seite
+- Anzeige aufgeräumt: Alle Knöpfe hinter den drei Punkten stehen in Gruppen. Den Schnellwechsel zwischen den Maschinen gibt es nur noch in der Sandbox und im Mehrspieler, sonst mit Tab in die Maschine daneben, zu Fuß oder im Pausenmenü
+- Neu: Dateien js/brecher.js, js/details.js, js/sprengen.js und js/teerer.js, Mehrspieler-Format NV 7
 - Straßen sehen besser aus: Teer, Schotter und Feldweg sind jetzt scharf abgegrenzt, mit Körnung und Steinen. Die Mittellinie ohne Treppen kommt mit der Trasse
 - Die Walze drückt den Rand neben der Straße zu einer Böschung
 - Auf und neben Teer wächst kein Gras und liegen keine Brocken
@@ -92,6 +113,8 @@
 
 ## Noch nicht getestet
 
+- Controller und Joysticks mit echten Geräten
+- Wasser und Planierlöffel im Mehrspieler übers Internet
 - Ton
 - Touch-Bedienung auf einem echten Handy
 - Rundenzeiten
