@@ -24,22 +24,23 @@ const BA_GRUEN=[baMk(0x1a6a2c),baMk(0x3c9e36),baMk(0x78cc4a)],BA_SCHNEE=[baMk(0x
 /* ---- Tanne ----
    Gestufte Röcke wie auf Zeichnungen: jede Etage hat Spitze, Wulst und einen unregelmäßig gezackten Rand, darunter eine dunkle Unterseite.
    Stufe 0 bis 3 haben 10, 8, 7 und 6 Segmente je Etage */
-function baTanne(stufe,schnee){const F=new BaForm(),pal=schnee?BA_SCHNEE:BA_GRUEN,unten=schnee?BA_UNTENS:BA_UNTEN,S=[7,7,6,5][stufe],T=[5,5,4,4][stufe],voll=stufe<2;
-  F.stamm([[0,.34,0],[1.5,.2,0],[10.4,.04,0]],6,baMk(0x5b3a22),baMk(0x73492b));
-  const H=10.2,y00=1.9;
-  for(let t=0;t<T;t++){const u=t/(T-1),yr=y00+u*(H-y00-2.4),R=Math.max(.9,3.2*Math.pow(1-u,.75)+.45),th=(H-y00-2.4)/(T-1)*1.3+.5*(1-u),apexY=yr+th,out=[0,yr+th*.35,0],sd=t*31+7,
-      rim=[],mid=[];
-    for(let k=0;k<S;k++){const ang=(k+(hash(sd+k,1.3)-.5)*.5)/S*BA_T,rr=R*(.8+.4*hash(sd+k,2.7)),dy=(hash(sd+k,4.1)-.5)*.35*(1+u);rim.push([Math.cos(ang)*rr,yr+dy-(k&1?.18:0),Math.sin(ang)*rr]);
-      const rm=rr*(.68+.1*hash(sd+k,5.9));mid.push([Math.cos(ang)*rm,yr+th*(.3+.1*hash(sd+k,6.3)),Math.sin(ang)*rm])}
-    for(let k=0;k<S;k++){const k2=(k+1)%S,r0=rim[k],r1=rim[k2],m0=mid[k],m1=mid[k2],ap=[0,apexY,0],j=n=>hash(sd+k*3+n,8.8);
-      const f=(A,B,C,n)=>{const nn=F.fl(A,B,C,baMk(0),out);return nn};
-      // Oberseite: Spitze zur Mitte, Mitte zum Rand
-      if(voll){let c=baFarbe(pal,.45+(t&1)*.18,j(1));F.fl(ap,m0,m1,c,out);c=baFarbe(pal,.9-(t&1)*.15,j(2));F.fl(m0,r0,r1,c,out);c=baFarbe(pal,.35,j(3));F.fl(m0,r1,m1,c,out)}
-      else{F.fl(ap,r0,r1,baFarbe(pal,.5,j(1)),out)}
-      // Unterseite
-      F.fl([0,yr+.55,0],r1,r0,unten.clone().multiplyScalar(.85+.3*j(4)),[0,yr+2,0])}}
+function baTanne(stufe,schnee){const F=new BaForm(),pal=schnee?BA_SCHNEE:BA_GRUEN,
+    S=[14,10,8,6][stufe],T=[6,5,5,4][stufe],mitte=stufe<2,H=10.4,y00=1.7,sp=(H-1.5-y00)/T;
+  F.stamm([[0,.34,0],[1.5,.2,0],[9.6,.04,0]],stufe<2?7:5,baMk(0x5b3a22),baMk(0x73492b));
+  /* Eine geschlossene Form: Profil aus Ringen von unten nach oben, Rand der Etage, Kehle zur nächsten Etage, usw. Jeder Ring hat je Seite eine Abweichung, damit es nicht wie gedreht aussieht */
+  const prof=[]; // [Radius, Höhe, Streuung, Zeilenart]
+  for(let t=0;t<T;t++){const u=t/(T-1),R=3.15*Math.pow(1-u,.78)+.75,yr=y00+t*sp;
+    prof.push([R,yr,.2,1]);                              // Rand der Etage, hängt etwas
+    if(mitte)prof.push([R*.74,yr+sp*.55,.16,0]);          // Wölbung der Oberseite
+    prof.push([R*.42,yr+sp*.95,.08,2])}                   // Kehle, hier setzt die nächste Etage an
+  const ring=prof.map((p,i)=>{const pts=[];for(let k=0;k<S;k++){const a=(k+(hash(i*17+k,1.3)-.5)*.45)/S*BA_T,r=p[0]*(1+(hash(i*13+k,2.7)-.5)*2*p[2]),y=p[1]+(hash(i*11+k,4.1)-.5)*.3*(p[3]===1?1:.4)-(p[3]===1&&k&1?.15:0);pts.push([Math.cos(a)*r,y,Math.sin(a)*r])}return pts});
+  const flaeche=(A,B2,C2,tint)=>{const out=[0,(A[1]+B2[1]+C2[1])/3,0],n=F.fl(A,B2,C2,baMk(0),out),c=baFarbe(pal,n[1],hash(A[0]*7+B2[2]*5+C2[1]*3,6.1)).multiplyScalar(tint);F.p.length-=9;F.c.length-=9;F.n.length-=9;F.tri(A,B2,C2,c,c,c,n,n,n)};
+  // Boden: Fächer von unten
+  const unten=ring[0],c0=[0,prof[0][1]+.55,0];for(let k=0;k<S;k++)flaeche(c0,unten[(k+1)%S],unten[k],.5);
+  for(let i=0;i<ring.length-1;i++){const A=ring[i],B=ring[i+1],ob=prof[i+1][3]===1; // ob: von der Kehle zum nächsten Rand = Unterseite der Etage
+    for(let k=0;k<S;k++){const k2=(k+1)%S,ti=ob?.55:1;flaeche(A[k],A[k2],B[k],ti);flaeche(A[k2],B[k2],B[k],ti)}}
   // Spitze
-  {const top=[0,10.9,0],ring=[];for(let k=0;k<5;k++){const a=k/5*BA_T;ring.push([Math.cos(a)*.28,9.6,Math.sin(a)*.28])}for(let k=0;k<5;k++)F.fl(top,ring[k],ring[(k+1)%5],baFarbe(pal,.6,hash(k,9.1)),[0,9,0])}
+  {const L=ring[ring.length-1],top=[0,H,0];for(let k=0;k<S;k++)flaeche(L[k],L[(k+1)%S],top,1.05)}
   return F.geo()}
 
 /* ---- Laubbaum (Eiche, Birke) ----
