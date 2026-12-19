@@ -27,26 +27,22 @@ function fotos(i){buehne();if(lad.tot)return;lad.r.setPixelRatio(1);for(const m 
 function bildchen(){buehne();if(lad.tot)return;document.querySelectorAll('#cars button').forEach((b,i)=>{const m=V[i].m,k='k'+i+m.id;if(b.dataset.bild===k)return;
   if(!lad.fotos[k]){lad.r.setPixelRatio(1);lad.r.setSize(168,108,false);aufTeller(i,m);lad.teller.visible=false;knips(i,m,168,108,-.5);lad.fotos[k]=$('lBild').toDataURL();lad.teller.visible=true;lad.b=0}
   b.dataset.bild=k;b.innerHTML=`<img alt="" src="${lad.fotos[k]}">`})}
-function ladenBild(dt){if(!lad.auf||!lad.r||lad.art>=PLATZ.length)return;const c=$('lBild'),w=c.clientWidth,hh=c.clientHeight;if(!w)return;if(lad.b!==w||lad.hh!==hh){lad.b=w;lad.hh=hh;lad.r.setPixelRatio(Math.min(devicePixelRatio,2));lad.r.setSize(w,hh,false)}
+function ladenBild(dt){if(!lad.auf||!lad.r)return;const c=$('lBild'),w=c.clientWidth,hh=c.clientHeight;if(!w)return;if(lad.b!==w||lad.hh!==hh){lad.b=w;lad.hh=hh;lad.r.setPixelRatio(Math.min(devicePixelRatio,2));lad.r.setSize(w,hh,false)}
   if(lad.zug===null&&!calm)lad.dreh+=dt*.45;knips(lad.art,lad.wahl,w,hh,lad.dreh)}
 
 function waehl(m){lad.wahl=m;lad.sicher=false;if(lad.r)aufTeller(lad.art,m);ladenMalen()}
 function ladenMalen(){const i=lad.art,m=lad.wahl,da=V[i].m===m,mein=hat(m),fehlt=preis(m.preis)-S.cash,x=$('lListe').scrollLeft;$('lCash').textContent=kasse();
-  $("lArt").innerHTML=[...PLATZ,"Anlagen"].map((p,n)=>`<button data-a="${n}" aria-pressed="${n===i}">${p}</button>`).join('');
+  $('lArt').innerHTML=PLATZ.map((p,n)=>`<button data-a="${n}" aria-pressed="${n===i}">${p}</button>`).join('');
   $('lInfo').innerHTML=`<h3>${m.marke} <span>${m.name}</span></h3><p>${m.text}</p>`+wertung(m,i).map(([a,b,c])=>`<div class="lw"><span>${a}</span><i><u style="width:${clamp(c,.06,1)*100}%"></u></i><b>${b}</b></div>`).join('')+
     `<div class="lk">${da?'<button disabled>Steht auf der Baustelle</button>':mein?'<button class="go" data-tu="nimm">Hinstellen</button>':`<button class="go" data-tu="kauf" ${fehlt>0?'disabled':''}>${fehlt>0?'Dir fehlen '+eur(Math.ceil(fehlt)):'Kaufen für '+eur(preis(m.preis))}</button>`}${mein&&m.id&&!frei()?`<button data-tu="weg">${lad.sicher?'Echt jetzt?':'Verkaufen, '+eur(preis(m.preis)/2)}</button>`:''}</div>`;
   $('lListe').innerHTML=MODELLE[i].map((q,n)=>`<button data-m="${n}" aria-pressed="${q===m}">${lad.fotos[i+q.id]?`<img alt="" src="${lad.fotos[i+q.id]}">`:''}<b>${q.marke}</b><small>${V[i].m===q?'Im Einsatz':hat(q)?'Gehört dir':eur(preis(q.preis))}</small></button>`).join('');$('lListe').scrollLeft=x}
-function ladenArt(i){if(i>=PLATZ.length)return anlagen();$("lBild").style.visibility="";lad.art=i;fotos(i);waehl(V[i].m);$("lListe").scrollLeft=0}
-/* Reiter Anlagen: der Steinbrecher */
-function anlagen(){lad.art=PLATZ.length;$("lBild").style.visibility="hidden";const mein=S.brecher||frei(),c=preis(3500),fehlt=c-S.cash,zu=!frei()&&map<1,zeile=(a,b,w)=>`<div class="lw"><span>${a}</span><i><u style="width:${w*100}%"></u></i><b>${b}</b></div>`;
-  $("lCash").textContent=kasse();$("lArt").innerHTML=[...PLATZ,"Anlagen"].map((p,n)=>`<button data-a="${n}" aria-pressed="${n===lad.art}">${p}</button>`).join("");
-  $("lInfo").innerHTML=`<h3>Kleefrau <span>MR 110 Krümel</span></h3><p>Rote Brechanlage auf zwei Achsen. Fels, Erde oder Sand in den Trichter kippen, hinten kommt Schotter vom Band.</p>`+zeile("Trichter","8 m³",.6)+zeile("Leistung","0,5 m³/s",.5)+zeile("Umzug",eur(preis(150)),.2)+`<div class="lk">${mein?`<button class="go" data-an="holen">${W.brPos?"Herholen für "+eur(frei()?0:preis(150)):"Aufstellen"}</button>`:zu?`<button disabled>Erst ab dem Sumpftal</button>`:`<button class="go" data-an="kauf" ${fehlt>0?"disabled":""}>${fehlt>0?"Dir fehlen "+eur(Math.ceil(fehlt)):"Kaufen für "+eur(c)}</button>`}</div>`;$("lListe").innerHTML=""}
+function ladenArt(i){lad.art=i;fotos(i);waehl(V[i].m);$('lListe').scrollLeft=0}
 function ladenAuf(an){if(an&&!lad.auf){lad.auf=true;ladenArt(cur)}else if(!an)lad.auf=false}
 function hinstellen(m){nimm(lad.art,m.id);ex.load=Math.min(ex.load,cap());go(lad.art)}
 $('bLaden').onclick=()=>panel($('laden').hidden?'laden':null);$('ladenX').onclick=()=>panel(null);
 $('lArt').onclick=e=>{const b=e.target.closest('[data-a]');if(b)ladenArt(+b.dataset.a)};
 $('lListe').onclick=e=>{const b=e.target.closest('[data-m]');if(b)waehl(MODELLE[lad.art][+b.dataset.m])};
-$("lInfo").onclick=e=>{const an=e.target.closest("[data-an]");if(an&&!an.disabled){if(an.dataset.an==="kauf"){const c=preis(3500);if(S.cash<c||S.brecher)return;S.cash-=c;S.brecher=true;beep([440,550,660,880]);toast("Kleefrau Krümel gehört dir");hud(true);save();anlagen()}else{panel(null);$("bBr").click()}return}const b=e.target.closest("[data-tu]");if(!b||b.disabled)return;const m=lad.wahl,t=b.dataset.tu;
+$('lInfo').onclick=e=>{const b=e.target.closest('[data-tu]');if(!b||b.disabled)return;const m=lad.wahl,t=b.dataset.tu;
   if(t==='kauf'){if(hat(m)||S.cash<preis(m.preis))return;S.cash-=preis(m.preis);S.kauf.push(m.id);hinstellen(m);beep([440,550,660,880,1100]);toast(m.marke+' ist da!')}
   else if(t==='nimm'){hinstellen(m);beep([440,660])}
   else{if(!m.id||!hat(m))return;if(!lad.sicher){lad.sicher=true;return ladenMalen()}lad.sicher=false;S.kauf=S.kauf.filter(q=>q!==m.id);S.cash+=preis(m.preis)/2;if(V[lad.art].m===m)hinstellen(MODELLE[lad.art][0]);beep([660,440])}
