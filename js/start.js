@@ -16,7 +16,7 @@ function step(dt){time+=dt;
     for(const g of gates)g.o.position.set(g.x,hAt(g.x,g.z),g.z);
     if(playing){const g=GOALS[map][W.goals];if(g&&g[2]()){W.goals++;earn(g[1],'Geschafft!')}hud()}ziel(dt);if((zielT+=dt)>.2){zielT=0;zielHud();$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner()}if(map===3)LAVT.offset.set(time*.004,Math.sin(time*.1)*.02)
     $('lap').textContent=cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):''}
-  remesh();for(const p of pistons)p();drawRope();camera(dt);beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();
+  remesh();for(const p of pistons)p();drawRope();camera(dt);ladenBild(dt);beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
   if((saveT+=dt)>15){saveT=0;if(changed&&playing&&!ptr.down)save()}}
 function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -24,4 +24,4 @@ addEventListener('resize',size);size();addEventListener('pagehide',()=>{if(playi
 dress();ctl();
 let last=0,slow=0,pr=R.getPixelRatio();function frame(t){requestAnimationFrame(frame);if(playing&&pr>.8){slow=lerp(slow,t-last>25&&t-last<200?1:0,.015);if(slow>.8){pr=Math.max(.8,pr*.8);R.setPixelRatio(pr);size();slow=0}}const dt=clamp((t-last)/1000,.001,.034);last=t;step(dt);R.render(scene,cam)}requestAnimationFrame(frame);
 $('bStart').disabled=false;weltListe();hud(true);
-window.game={V,cp,finds,winde,PORTAL,HOME,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},ST,ex,dz,bi,kp,wz,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};
+window.game={V,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},ST,ex,dz,bi,kp,wz,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};

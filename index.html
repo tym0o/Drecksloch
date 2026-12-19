@@ -16,7 +16,7 @@
   <div id="cash" class="num">0 €</div>
   <div id="goal"></div>
   <div id="ziel"></div>
-  <div id="menuBtns"><button id="bShop">Werkstatt</button><button id="bSnd" aria-pressed="true">Ton an</button><button id="bMenu">Menü</button></div>
+  <div id="menuBtns"><button id="bLaden">Händler</button><button id="bShop">Werkstatt</button><button id="bSnd" aria-pressed="true">Ton an</button><button id="bMenu">Menü</button></div>
 </div>
 <div class="hud num" id="lap"></div>
 <div class="hud" id="toast" role="status"></div>
@@ -29,6 +29,13 @@
 <div class="hud" id="act"><button id="bAct">Kippen</button></div>
 
 <div class="panel" id="shop" hidden><h2>Werkstatt</h2><div id="shopList"></div><button id="shopX" style="margin-top:14px;background:#eee4d6">Zurück zum Dreck</button></div>
+<div class="panel" id="laden" hidden>
+  <div id="lKopf"><h2>Händler</h2><b id="lCash" class="num"></b><button id="ladenX">Zurück</button></div>
+  <div id="lArt" role="group" aria-label="Fahrzeugart"></div>
+  <div id="lBuehne"><canvas id="lBild" aria-label="Fahrzeug in 3D, ziehen zum Drehen"></canvas><div id="lInfo"></div></div>
+  <div id="lListe"></div>
+</div>
+
 <div class="panel" id="menu" hidden><h2>Menü</h2>
   <dl id="keys2"></dl>
   <div class="row"><span>Straße bauen<small>Kipper unterm Silo mit Schotter füllen, rückwärts an den Sumpf fahren und abkippen. Raupe auf festem Boden davor stellen, Leertaste (oder Knopf) halten und losfahren: Sie hält die Höhe und zieht den Schotter eben. Mit der Walze festfahren, dann mit der Walze teeren. Auf der Wiese reicht Walzen, im Sumpf tragen etwa 40 cm Schotter. Oder du baggerst den Schlamm ganz raus und füllst neu auf.</small></span></div>
@@ -58,10 +65,12 @@
 <script src="js/objekte.js"></script>
 <script src="js/ton.js"></script>
 <script src="js/steuerung.js"></script>
+<script src="js/modelle.js"></script>
 <script src="js/hud.js"></script>
 <script src="js/simulation.js"></script>
 <script src="js/winde.js"></script>
 <script src="js/ziel.js"></script>
+<script src="js/haendler.js"></script>
 <script src="js/start.js"></script>
 </body>
 </html>

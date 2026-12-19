@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4 (19.12.2026)
+
+- Händler: 19 neue Fahrzeuge zum Kaufen, vom Kuhbota Kälbchen bis zum Skandalia V8 Skandal. Jedes hat ein eigenes Modell und eigene Werte
+- Fahrzeuge vorher in 3D ansehen, drehen und vergleichen
+- Gekaufte Fahrzeuge jederzeit tauschen oder für die Hälfte wieder verkaufen
+- Elektrobagger und Elektrobike sind leise, dicke Diesel brummen tiefer
+
 ## 0.3.1 (19.12.2026)
 
 - Klumpen rollen nicht mehr durch die Gegend, sie plumpsen hin und bleiben liegen

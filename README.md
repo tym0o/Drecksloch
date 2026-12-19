@@ -1,6 +1,6 @@
 # Dreckspatz
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen und mit dem Crossbike drüberballern. Bring alle fünf Maschinen ans Tor und arbeite dich durch vier Welten.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen und mit dem Crossbike drüberballern. Beim Händler gibt es 19 weitere Fahrzeuge von garantiert erfundenen Marken. Bring alle fünf Maschinen ans Tor und arbeite dich durch vier Welten.
 
 ![Straße durch den Sumpf](screenshots/05-strasse-durch-den-sumpf.jpg)
 

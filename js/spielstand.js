@@ -3,10 +3,11 @@ const KEY=['dreckspatz-1','dreckspatz-1-sumpf','dreckspatz-1-wueste','dreckspatz
 const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0});
 // frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, zug (mit der Winde befreit)
-let S={cash:0,lv:[0,0,0],goals:0,found:[],gates:[],best:0,loads:0,dug:0,map:0,pro:false,sumpf:leer(),wueste:leer(),vulkan:leer()};
+let S={cash:0,lv:[0,0,0],goals:0,found:[],gates:[],best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','',''],sumpf:leer(),wueste:leer(),vulkan:leer()};
 const old1=rd(KEY[0]),known=rd('dreckspatz-s')||(old1&&old1.S);
 if(known)S=Object.assign(S,known);
 if(S.frei===undefined)S.frei=known&&known.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
+if(!Array.isArray(S.kauf))S.kauf=[];if(!Array.isArray(S.wahl)||S.wahl.length!==5)S.wahl=['','','','','']; // gekaufte Fahrzeuge (Kuerzel) und was je Platz gerade dasteht
 S.frei=clamp(S.frei|0,0,WELT.length-1);S.map=clamp(S.map|0,0,S.frei);
 const weltOf=m=>[S,S.sumpf,S.wueste,S.vulkan][m];
 let map=S.map,W=weltOf(map);showKeys();
