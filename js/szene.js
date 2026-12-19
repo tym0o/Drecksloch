@@ -184,7 +184,7 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
   else{let n=0;do{x=(hash(t,n+.3)*2-1)*(H+62);z=Z0-55+hash(t,n+.7)*(2*H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,5.5))&&n<40);s=.9+hash(t,5)*1.1}
   bm.push({x,z,a:map0Art(t)});im.push(s);const q=hash(t,11)*4|0,u=(hash(t,12)*2-1)*(H+4),w=H+1+hash(t,13)*5;bo.push({x:q<2?(q?w:-w):u,z:q<2?Z0+H+u:Z0+H+(q>2?w:-w)})}
  const tr=ENV.baum=new BaumK([BAUM_ART,BAUM_EICHE,BAUM_BIRKE],bm,{weite:48,schatten:true,hoch:14}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
- for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setScalar(.88+hash(t,10)*.3));
+ for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setRGB(.94+hash(t,10)*.14,1+hash(t,17)*.08,.82+hash(t,18)*.3));
   O.position.set(bo[t].x,.15,bo[t].z);O.scale.setScalar(Math.abs(O.position.z+29)<8?0:.5+hash(t,14)*1.1);O.scale.y*=.75;O.updateMatrix();bu.ort(t,O.matrix);bu.farbe(t,tmp.setHSL(.27+hash(t,15)*.07,.5,.13+hash(t,16)*.1))}
  O.rotation.set(0,0,0);
  // Kakteen fuer die Wueste, Berg fuer den Vulkan

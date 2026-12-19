@@ -13,43 +13,51 @@ class BaForm{constructor(){this.p=[];this.c=[];this.n=[]}
       u=(k+i)&1?c0:c1,v=(k+i+1)&1?c0:c1,f=fleck&&hash(k*7+i,3.3)<fleck?baMk(0x2a2622):null,cu=f||u,cv=f||v,
       A=[ca*r0+x0,y0,sa*r0],B=[cb*r0+x0,y0,sb*r0],C=[ca*r1+x1,y1,sa*r1],D=[cb*r1+x1,y1,sb*r1],na=[ca,0,sa],nb=[cb,0,sb];this.tri(A,B,C,cu,cu,cv,na,nb,na);this.tri(B,D,C,cu,cv,cv,nb,nb,na)}}}
 
+/* Flache Fläche: eine Farbe und eine Normale pro Dreieck, so entsteht der kantige Kristall-Look. out ist ein Punkt innerhalb des Körpers, die Normale zeigt von ihm weg */
+BaForm.prototype.fl=function(A,B,C,col,out){let ux=B[0]-A[0],uy=B[1]-A[1],uz=B[2]-A[2],vx=C[0]-A[0],vy=C[1]-A[1],vz=C[2]-A[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;
+  const mx=(A[0]+B[0]+C[0])/3-out[0],my=(A[1]+B[1]+C[1])/3-out[1],mz=(A[2]+B[2]+C[2])/3-out[2];if(nx*mx+ny*my+nz*mz<0){nx=-nx;ny=-ny;nz=-nz}
+  const n=[nx,ny,nz];this.tri(A,B,C,col,col,col,n,n,n);return n};
+/* Farbe einer Fläche: oben hell, unten dunkel, dazu etwas Zufall pro Fläche. pal = [dunkel, mittel, hell] */
+const baFarbe=(pal,ny,j)=>{const t=clamp(.52+.55*ny+.3*(j-.5),0,1);return t<.5?pal[0].clone().lerp(pal[1],t*2):pal[1].clone().lerp(pal[2],(t-.5)*2)};
+const BA_GRUEN=[baMk(0x1f7a38),baMk(0x45b043),baMk(0x7dd44e)],BA_SCHNEE=[baMk(0x6f9486),baMk(0xc3d6d0),baMk(0xf4f8fa)],BA_UNTEN=baMk(0x2f7524),BA_UNTENS=baMk(0x5a7f72);
+
 /* ---- Tanne ----
-   Stufe 0: zwölf Etagen aus einzelnen hängenden Zweigen. Stufe 1: acht Etagen, einfache Zweige. Stufe 2 und 3: gezackte Kegel */
-function baTanne(stufe,schnee){const F=new BaForm(),sd0=7;
-  const dunkel=schnee?baMk(0x5d7d6e):baMk(0x1d5628),hell=schnee?baMk(0xe4ecf0):baMk(0x5cae4c),spitze=schnee?baMk(0xf0f5f8):baMk(0x6fbf55);
-  const farbe=(t,u,sd)=>{const c=dunkel.clone().lerp(hell,t);return c.multiplyScalar(.86+.28*hash(sd,5.1)).lerp(spitze,u*.25)};
-  F.stamm(stufe<2?[[0,.36,0],[.5,.24,0],[2.8,.15,0],[6.8,.085,0],[10.6,.03,0]]:[[0,.3,0],[3,.14,0],[10.5,.03,0]],stufe<2?7:stufe===2?5:4,baMk(0x3a2416),baMk(0x57371f));
-  if(stufe<2){const TI=stufe?8:12,ringe=stufe?1:2;let sd=sd0;
-    for(let t=0;t<TI;t++){const u=t/(TI-1),y=2.0+u*7.4,R=Math.max(.6,2.3*Math.pow(1-u,.85)+.3),n=Math.round((stufe?10:13)-u*(stufe?4:6)),droop=.5+.32*(1-u);
-      for(let rg=0;rg<ringe;rg++){const m=rg?Math.max(5,n-2):n,L=R*(rg?.64:1),yy=y+(rg?.28:0),off=rg?.5:0;
-        for(let i=0;i<m;i++,sd++){const th=(i+off+(hash(sd,1.7)-.5)*.4)/m*BA_T+t*.7,Ln=L*(.82+.3*hash(sd,2.2)),w=Ln*(.2+.1*hash(sd,3.9)),ct=Math.cos(th),st=Math.sin(th),tx=-st,tz=ct,dr=droop*Ln/R*(.8+.4*hash(sd,7.7)),r0=.14,
-          P=(r,yy2,s)=>[ct*r+tx*s,yy2,st*r+tz*s],n3=[ct*.5,.88,st*.5],lift=.05+.1*hash(sd,3.3),
-          s0=P(r0,yy,0),l1=P(r0+Ln*.32,yy-dr*.18,-w*.55),r1=P(r0+Ln*.32,yy-dr*.18,w*.55),l2=P(r0+Ln*.68,yy-dr*.55+lift,-w),r2=P(r0+Ln*.68,yy-dr*.55+lift,w),tip=P(r0+Ln,yy-dr,0);
-          const c0=farbe(.05,u,sd),c1=farbe(.45,u,sd),c2=farbe(.95,u,sd);
-          if(stufe){F.tri(s0,l2,r2,c0,c1,c1,n3);F.tri(l2,tip,r2,c1,c2,c1,n3)}else{F.tri(s0,l1,r1,c0,c0,c0,n3);F.tri(l1,l2,r1,c0,c1,c0,n3);F.tri(r1,l2,r2,c0,c1,c1,n3);F.tri(l2,tip,r2,c1,c2,c1,n3)}}}}
-    const top=[0,10.9,0];for(let k=0;k<5;k++){const a=k/5*BA_T,b=(k+1)/5*BA_T,A=[Math.cos(a)*.32,9.5,Math.sin(a)*.32],B=[Math.cos(b)*.32,9.5,Math.sin(b)*.32],n=[Math.cos((a+b)/2)*.5,.85,Math.sin((a+b)/2)*.5];F.tri(A,B,top,farbe(.2,0,k),farbe(.2,0,k),spitze,n)}}
-  else{const TI=stufe===2?6:3,S=stufe===2?9:7;
-    for(let t=0;t<TI;t++){const u=t/(TI-1||1),y0=stufe===2?2+t*1.4:2.2+t*2.9,hh=stufe===2?2.5-u*.4:3.9-u*.9,R=Math.max(.7,(stufe===2?2.15:2.2)*(1-u*.85)),apex=[0,y0+hh,0];
-      for(let k=0;k<S;k++){const a=k/S*BA_T,b=(k+1)/S*BA_T,m=(a+b)/2,ra=R*(k&1?.78:1.02),rb=R*(k&1?1.02:.78),ya=y0-(k&1?.1:.3),yb=y0-(k&1?.3:.1),
-          A=[Math.cos(a)*ra,ya,Math.sin(a)*ra],B=[Math.cos(b)*rb,yb,Math.sin(b)*rb],n=[Math.cos(m)*.55,.8,Math.sin(m)*.55],sd=t*13+k;F.tri(A,B,apex,farbe(.9,u,sd),farbe(.9,u,sd+1),farbe(.1,u,sd),n)}}}
+   Gestufte Röcke wie auf Zeichnungen: jede Etage hat Spitze, Wulst und einen unregelmäßig gezackten Rand, darunter eine dunkle Unterseite.
+   Stufe 0 bis 3 haben 10, 8, 7 und 6 Segmente je Etage */
+function baTanne(stufe,schnee){const F=new BaForm(),pal=schnee?BA_SCHNEE:BA_GRUEN,unten=schnee?BA_UNTENS:BA_UNTEN,S=[10,8,7,6][stufe],T=[8,7,6,4][stufe],voll=stufe<2;
+  F.stamm([[0,.34,0],[1.5,.2,0],[10.4,.04,0]],6,baMk(0x5b3a22),baMk(0x73492b));
+  const H=10.2,y00=1.9;
+  for(let t=0;t<T;t++){const u=t/(T-1),yr=y00+u*(H-y00-2.4),R=Math.max(.7,2.75*Math.pow(1-u,.82)+.35),th=(H-y00)/T*1.75+.5*(1-u),apexY=yr+th,out=[0,yr+th*.35,0],sd=t*31+7,
+      rim=[],mid=[];
+    for(let k=0;k<S;k++){const ang=(k+(hash(sd+k,1.3)-.5)*.5)/S*BA_T,rr=R*(.8+.4*hash(sd+k,2.7)),dy=(hash(sd+k,4.1)-.5)*.35*(1+u);rim.push([Math.cos(ang)*rr,yr+dy-(k&1?.18:0),Math.sin(ang)*rr]);
+      const rm=rr*(.52+.12*hash(sd+k,5.9));mid.push([Math.cos(ang)*rm,yr+th*(.48+.1*hash(sd+k,6.3)),Math.sin(ang)*rm])}
+    for(let k=0;k<S;k++){const k2=(k+1)%S,r0=rim[k],r1=rim[k2],m0=mid[k],m1=mid[k2],ap=[0,apexY,0],j=n=>hash(sd+k*3+n,8.8);
+      const f=(A,B,C,n)=>{const nn=F.fl(A,B,C,baMk(0),out);return nn};
+      // Oberseite: Spitze zur Mitte, Mitte zum Rand
+      if(voll){let c=baFarbe(pal,.7,j(1));F.fl(ap,m0,m1,c,out);c=baFarbe(pal,.45,j(2));F.fl(m0,r0,r1,c,out);c=baFarbe(pal,.35,j(3));F.fl(m0,r1,m1,c,out)}
+      else{F.fl(ap,r0,r1,baFarbe(pal,.5,j(1)),out)}
+      // Unterseite
+      F.fl([0,yr+.55,0],r1,r0,unten.clone().multiplyScalar(.85+.3*j(4)),[0,yr+2,0])}}
+  // Spitze
+  {const top=[0,10.9,0],ring=[];for(let k=0;k<5;k++){const a=k/5*BA_T;ring.push([Math.cos(a)*.28,9.6,Math.sin(a)*.28])}for(let k=0;k<5;k++)F.fl(top,ring[k],ring[(k+1)%5],baFarbe(pal,.6,hash(k,9.1)),[0,9,0])}
   return F.geo()}
 
-/* ---- Laubbaum (Eiche und Birke) ----
-   Krone aus verbeulten Kugeln. Die Normalen zeigen halb von der Kugel und halb von der Kronenmitte weg, so wirkt sie weich wie ein Busch.
-   p: Kronenhöhe cy, Höhe ch, Radius cr, Anzahl Kugeln je Stufe, Farben, Stamm */
-function baLaub(stufe,p){const F=new BaForm(),n=[p.n,Math.ceil(p.n*.65),4,2][stufe],det=1,cy=p.cy,ch=p.ch,cr=p.cr,mitte=[0,cy,0];
-  F.stamm(stufe<2?[[0,.34,0],[.6,.22,0],[2.5,.17,.12],[cy-.6,.1,0]]:[[0,.3,0],[cy-.5,.12,0]],stufe<2?7:5,baMk(p.rinde[0]),baMk(p.rinde[1]),p.fleck||0);
-  if(stufe<2)for(let i=0;i<3;i++){const a=hash(i,p.s)*BA_T,r0=.1;F.stamm([[2.6+i*.7,.1,0],[cy-.2+i*.3,.06,Math.cos(a)*.7]],4,baMk(p.rinde[0]),baMk(p.rinde[1]))} // grobe Äste unter der Krone
-  const dk=baMk(p.dunkel),hl=baMk(p.hell);
-  for(let b=0;b<n;b++){const top=b===0,a=hash(b,p.s+1.3)*BA_T,rr=top?0:cr*Math.sqrt(.25+.75*hash(b,p.s+2.1)),y=top?cy+ch*.38:cy+(hash(b,p.s+3.7)-.5)*ch*.9*(1-.5*rr/cr),rho=cr*(top?.5:.4+.25*hash(b,p.s+4.9))*(stufe>1?1.35:1),bx=Math.cos(a)*rr,bz=Math.sin(a)*rr,
-      g=new THREE.IcosahedronGeometry(1,det).toNonIndexed(),pos=g.attributes.position,seed=hash(b,p.s+5.5)*40;
-    for(let i=0;i<pos.count;i+=3){const v=[];for(let q=0;q<3;q++){let x=pos.getX(i+q),yy=pos.getY(i+q),z=pos.getZ(i+q);const m=1/Math.hypot(x,yy,z);x*=m;yy*=m;z*=m;const w=.78+.38*noise(x*1.7+seed,z*1.7+yy*1.3+seed);v.push([x,yy,z,w])}
-      const Q=[];const cols=[],nrm=[];for(const [x,yy,z,w] of v){const X=bx+x*rho*w,Y=y+yy*rho*w*.85,Z=bz+z*rho*w;Q.push([X,Y,Z]);
-        const lit=clamp((Y-(cy-ch*.55))/(ch*1.1),0,1),c=dk.clone().lerp(hl,clamp(.15+.75*lit+.22*(hash(b,p.s+7.7)-.5)+.1*(w-.9),0,1));cols.push(c);
-        const mx=X-mitte[0],my=Y-mitte[1],mz=Z-mitte[2],ml=1/Math.hypot(mx,my,mz),nx=x*.55+mx*ml*.45,ny=yy*.55+my*ml*.45+.12,nz=z*.55+mz*ml*.45,nl=1/Math.hypot(nx,ny,nz);nrm.push([nx*nl,ny*nl,nz*nl])}
-      F.tri(Q[0],Q[1],Q[2],cols[0],cols[1],cols[2],nrm[0],nrm[1],nrm[2])}}
+/* ---- Laubbaum (Eiche, Birke) ----
+   Krone aus verbeulten Eiskugeln mit klaren Flächen. Hauptkugel breit (Eiche) oder hochoval (Birke), dazu kleinere Lappen.
+   p.k: Lappen [x,y,z,Radius], p.sk: Streckung der Hauptkugel [x,y,z] */
+function baLaub(stufe,p){const F=new BaForm(),pal=p.pal,det=[2,1,1,1][stufe],cy=p.cy;
+  F.stamm(stufe<2?[[0,.3,0],[.8,.2,.03],[2.4,.14,.1],[cy-.7,.09,.05]]:[[0,.26,0],[cy-.7,.09,.05]],stufe<2?6:5,baMk(p.rinde[0]),baMk(p.rinde[1]),p.fleck||0);
+  const blob=(c,rx,ry,rz,d,sd)=>{const g=new THREE.IcosahedronGeometry(1,d).toNonIndexed(),pos=g.attributes.position,P=[];
+    for(let i=0;i<pos.count;i++){let x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);const m=1/Math.hypot(x,y,z);x*=m;y*=m;z*=m;const w=.84+.3*noise(x*1.9+sd,z*1.9+y*1.5+sd)+.12*noise(x*4.1-sd,z*4.1+y*3.3);P.push([c[0]+x*rx*w,c[1]+y*ry*w,c[2]+z*rz*w])}
+    for(let i=0;i<pos.count;i+=3){const col=(()=>{const a=P[i],b=P[i+1],d2=P[i+2],ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=d2[0]-a[0],vy=d2[1]-a[1],vz=d2[2]-a[2],ny=(uz*vx-ux*vz),nl=Math.hypot(uy*vz-uz*vy,ny,ux*vy-uy*vx)||1;
+        const my=((a[1]+b[1]+d2[1])/3-c[1])/ry;return baFarbe(pal,clamp(my*.8+ny/nl*.2,-1,1),hash(i/3+sd*7,3.1))})();
+      F.fl(P[i],P[i+1],P[i+2],col,c)}};
+  const lappen=stufe===0?p.k:stufe===1?p.k.slice(0,2):stufe===2?p.k.slice(0,1):[];
+  blob([0,cy,0],p.sk[0]*p.r,p.sk[1]*p.r,p.sk[2]*p.r,det,p.s);
+  lappen.forEach((q,i)=>blob([q[0],cy+q[1],q[2]],q[3]*p.r,q[3]*p.r*p.sk[1]/Math.max(.1,p.sk[0])*.9,q[3]*p.r,Math.max(1,det-(stufe?0:1)),p.s+3+i));
   return F.geo()}
-const BA_EICHE={n:10,cy:6.1,ch:3.6,cr:2.5,s:3.1,rinde:[0x4a3a2c,0x65503c],dunkel:0x2f7430,hell:0x86c04e},BA_BIRKE={n:8,cy:6.9,ch:4.4,cr:1.55,s:8.3,rinde:[0xe6e3d8,0xcfcabc],fleck:.28,dunkel:0x5ea03a,hell:0xb4d868};
+const BA_EICHE={cy:5.9,r:2.3,sk:[1.25,.86,1.2],k:[[1.6,.5,.4,.7],[-1.4,.25,-.9,.68],[.2,-.2,1.6,.62],[-.5,.9,.3,.6]],s:3.1,rinde:[0x6d4a30,0x84593a],pal:[baMk(0x4a9a26),baMk(0x80c52e),baMk(0xb4e046)]},
+  BA_BIRKE={cy:6.9,r:1.7,sk:[.8,1.32,.8],k:[[.55,1.1,.2,.55],[-.5,-.7,.5,.5],[.1,.2,-.7,.48]],s:8.3,rinde:[0xeceadf,0xd6d2c4],fleck:.3,pal:[baMk(0x5aa831),baMk(0x93d03a),baMk(0xc8e857)]};
 
 /* Eine Art = vier Geometrien. Material je Stufe mit eigenem Bereich zum Überblenden */
 function baMat(f){const U={value:new THREE.Vector4(...f)},m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});

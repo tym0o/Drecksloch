@@ -2,7 +2,7 @@
 
 ## 0.7 (in Arbeit)
 
-- Mischwald: Tannen, Eichen und Birken, heller und freundlicher als vorher. Je näher ein Baum kommt, desto mehr Details hat er (vier Stufen, weich überblendet), ganz weit weg bleibt er einfach
+- Mischwald aus Tannen, Eichen und Birken im kantigen Low-Poly-Stil: gestufte Tannen, Kronen aus großen Flächen, helle Farben. Je näher ein Baum kommt, desto mehr Details hat er (vier Stufen, weich überblendet), ganz weit weg bleibt er einfach
 - Kein Gras mehr im See oder auf Schotter, unter Wasser ist der Boden Erde oder Sand. Bäume stehen nicht mehr im Wasser
 - Neue Tannen: aus der Nähe mit gut 900 Dreiecken, Stamm mit Rinde und zwölf Etagen hängender Zweige. Weiter weg wechseln sie auf die einfache Form, das hält die Bildrate
 - Blumen sind echte kleine Blüten mit Stiel, Blättern und dunkler Mitte, in gedämpften Farben und in Nestern statt überall verstreut
