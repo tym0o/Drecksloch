@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (19.12.2026)
+
+- Handy quer: kleinere Knöpfe, nichts überlappt mehr
+- Vollbild: auf Android beim Start, auf dem iPhone über den Home-Bildschirm
+
 ## 0.2 (19.12.2026)
 
 - Neue Karte Sumpftal mit Sumpf, Sand und Fels

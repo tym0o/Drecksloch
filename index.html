@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <title>Dreckspatz Baggerspiel</title>
 <meta name="claude:search" content="3D-Baggerspiel im Browser: Gelände frei umgraben, Erde aufhäufen, mit Kipper, Raupe und Walze Dämme und geteerte Straßen durch einen Sumpf bauen und mit dem Crossbike über eigene Rampen springen. Zwei Karten mit Wiese, Sumpf, Sand und Fels, dazu Upgrades und Fundstücke. Excavator digging sandbox, road builder, Bagger-Simulator.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dreckspatz">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--ink:#1f1a15;--paper:#fff;--hot:#ff5a1f;--mach:#ffb700}
@@ -56,6 +57,18 @@ body:not(.play) .hud{visibility:hidden}
 #act button{width:96px;height:96px;border-radius:50%;background:var(--mach);touch-action:none}
 .touch #joy,.touch #act{display:block}
 @media(max-width:640px){#goal{order:3;flex-basis:100%}#gauge{width:100%;padding:8px 12px}#bottom{gap:8px}#cars{flex:1}#cars button{padding:0 4px;flex:1 1 auto;font-size:14px}#menuBtns button{padding:0 10px;font-size:14px}#lap{top:124px}.touch #joy{bottom:170px}}
+#top{top:max(12px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+#bottom{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right))}
+/* Handy quer: alles klein, Joystick in die Ecke */
+@media(max-height:500px) and (orientation:landscape){
+.touch .hud button{min-height:34px;padding:0 9px;font-size:12px}
+.touch #top{top:6px;gap:5px;flex-wrap:nowrap}.touch #cash{font-size:17px;padding:0 9px;min-height:34px;line-height:34px}.touch #goal{font-size:12px;padding:0 9px;min-height:34px;line-height:1.2;display:flex;align-items:center}.touch #menuBtns{gap:5px}
+.touch #joy{left:max(10px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));width:100px;height:100px;border-width:2px}.touch #joy i{left:29px;top:29px;width:38px;height:38px}
+.touch #bottom{left:calc(max(10px,env(safe-area-inset-left)) + 110px);bottom:max(6px,env(safe-area-inset-bottom));gap:6px;align-items:flex-end}
+.touch #gauge{width:128px;min-width:0;padding:5px 9px;font-size:11px}.touch #gauge b{font-size:11px}.touch #bar{height:6px;margin:3px 0}.touch #hint{display:none}
+.touch #cars{padding:3px;gap:2px}.touch #ctx{position:absolute;right:84px;bottom:48px}
+.touch #act{right:max(12px,env(safe-area-inset-right));bottom:calc(max(6px,env(safe-area-inset-bottom)) + 50px)}.touch #act button{width:66px;height:66px;padding:0;font-size:12px}
+#start{padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}#start h1{font-size:52px;margin-bottom:8px}#start p{font-size:13px;margin-bottom:8px}#start dl{font-size:12px;margin-bottom:8px}#start .go{font-size:17px;min-height:44px}#bWiese{min-height:44px!important}}
 </style>
 </head>
 <body>
@@ -482,7 +495,7 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||!playing)return;const c=
   if(/^(Arrow|Space)/.test(c))e.preventDefault();K[c]=true;if(e.repeat)return;
   if(/^(Digit|Numpad)[1-5]$/.test(c))go(+c.slice(-1)-1);if(c==='KeyR')right();if(c==='KeyG')gate();if(c==='KeyM')$('bSnd').click()});
 addEventListener('keyup',e=>{K[e.code]=false});addEventListener('blur',()=>{for(const k in K)K[k]=false;ptr.down=false});
-{const j=$('joy'),n=j.firstElementChild,mv=e=>{const r=j.getBoundingClientRect();let x=(e.clientX-r.left-62)/46,y=(e.clientY-r.top-62)/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy.x=x;joy.y=-y;n.style.transform=`translate(${x*36}px,${y*36}px)`},z=()=>{joy.x=joy.y=0;n.style.transform=''};
+{const j=$('joy'),n=j.firstElementChild,mv=e=>{const r=j.getBoundingClientRect();const c=r.width/2,q=c*.74;let x=(e.clientX-r.left-c)/q,y=(e.clientY-r.top-c)/q;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy.x=x;joy.y=-y;n.style.transform=`translate(${x*36}px,${y*36}px)`},z=()=>{joy.x=joy.y=0;n.style.transform=''};
  j.addEventListener('pointerdown',e=>{audio();j.setPointerCapture(e.pointerId);mv(e)});j.addEventListener('pointermove',e=>{if(e.pressure||e.buttons)mv(e)});j.addEventListener('pointerup',z);j.addEventListener('pointercancel',z);
  const b=$('bAct');b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);ptr.alt=true});for(const t of ['pointerup','pointercancel'])b.addEventListener(t,()=>{ptr.alt=false})}
 const right=()=>{const v=V[cur];v.v=0;if(cur===2){v.pitch=v.gp;v.vy=0;v.air=0;v.y=hAt(v.x,v.z);v.dead=0}else{if(cur>2&&(v.soft>.25||v.stuck>0)){const p=HOME()[cur];v.x=p[0];v.z=p[1];v.yaw=p[2];v.soft=v.stuck=0;toast('Abgeschleppt zum Bauhof')}v.y=hAt(v.x,v.z)+.4}};
@@ -523,7 +536,7 @@ $('bMap').onclick=()=>{loadMap(map?0:1);go(0);panel(null);toast(map?'Sumpftal':'
 const ctl=()=>{showKeys();$('bCtl').textContent=S.pro?'Auf Maus umstellen':'Auf Hebel umstellen';$('ctlNow').textContent=S.pro?'Hebel: jedes Gelenk einzeln, wie in Dirt Town':'Maus: Arm folgt dem Zeiger';hud(true)};
 $('bCtl').onclick=()=>{S.pro=!S.pro;ctl();save()};if(isTouch)$('ctlRow').hidden=true;
 $('cars').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.v);b.blur()}};$('bGate').onclick=e=>{gate();e.target.blur()};$('bNoGate').onclick=e=>{W.gates=[];W.best=0;drawGates();save();e.target.blur();go(cur)};
-const begin=m=>{audio();loadMap(m);playing=true;document.body.classList.add("play");$("start").hidden=true;go(0);document.activeElement.blur()};
+const begin=m=>{audio();if(matchMedia("(pointer:coarse)").matches)try{document.documentElement.requestFullscreen?.({navigationUI:"hide"})?.catch(()=>{})}catch{}loadMap(m);playing=true;document.body.classList.add("play");$("start").hidden=true;go(0);document.activeElement.blur()};
 $('bStart').onclick=()=>begin(1);$('bWiese').onclick=()=>begin(0);
 
 /* ---------- Simulation ---------- */

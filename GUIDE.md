@@ -12,7 +12,9 @@
 | M | Ton an oder aus |
 | Esc | Menü |
 
-Am Handy: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera.
+Am Handy: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
+
+iPhone ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“, dann über das Symbol starten. Der Spielstand dort ist ein eigener.
 
 ### Bagger mit Maus
 
