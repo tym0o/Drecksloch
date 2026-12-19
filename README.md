@@ -6,7 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Spielen
 
-**[Jetzt im Browser spielen](https://tym0o.github.io/Dreckspatz/)**
+**[Jetzt im Browser spielen](https://tym0o.github.io/Drecksloch/)**
 
 Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Die Ordner `css` und `js` müssen daneben liegen. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden. Für den Mehrspieler kommt PeerJS dazu, das die Spieler über einen öffentlichen Server zusammenbringt.
 
