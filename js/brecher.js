@@ -2,14 +2,14 @@
    Auf jeder Karte liegen Steine herum. Sie rollen, stoßen aneinander und lassen sich nur als Ganzes aufheben (Bagger, Radlader). Mit einem Stein im Löffel gräbt nichts.
    Der rote Brecher am Bauhof macht Kies daraus. Gespeichert wird nur [x, z, Größe in m³] in W.steine und der Platz des Brechers in W.brPos=[x, z, Richtung].
    Im Mehrspieler rechnet der Gastgeber alle Steine, Gäste bekommen Ort und Zustand */
-const STN=(isTouch?50:90)*(GROSS?2:1),FREI=1,DRAUF=2,DRIN=3,steine=[]; // st: 0 weg, FREI liegt oder rollt, DRAUF auf einer Maschine (von), DRIN im Brecher
+const STN=(isTouch?100:180),FREI=1,DRAUF=2,DRIN=3,steine=[]; // st: 0 weg, FREI liegt oder rollt, DRAUF auf einer Maschine (von), DRIN im Brecher
 const stIM=new THREE.InstancedMesh(gestein(isTouch?2:3,11),mat(0xffffff,{roughness:.95,map:null}),STN),stO=new THREE.Object3D(),stM=new THREE.Matrix4(),stQ=new THREE.Quaternion(),stA=new THREE.Vector3(),stL=new THREE.Vector3(),stF=new THREE.Color();
 stIM.castShadow=stIM.receiveShadow=true;stIM.frustumCulled=false;scene.add(stIM);
 for(let i=0;i<STN;i++){stIM.setColorAt(i,stF.setHex(0x888888));steine.push({i,st:0,von:0,x:0,y:0,z:0,a:0,b:0,c:0,v:0,r:0,q:new THREE.Quaternion(),lq:new THREE.Quaternion(),l:new THREE.Vector3(),ruh:0,gA:0,zu:0,v0:0,f:[.9+hash(i,4)*.35,.72+hash(i,5)*.25,.85+hash(i,6)*.3]})}
 const radVon=v=>Math.cbrt(v*.239)*1.12;
 let stW=null,felsN=0,stNetz=0,stVoll=0;
 const steinLast=o=>{let s=0;const n=V.indexOf(o);for(const q of steine)if(q.st===DRAUF&&q.von===n)s+=q.v;return s};
-function stein(x,y,z,v,a=0,b=0,c=0){let s=steine.find(q=>!q.st);if(!s&&GROSS){let bd=70;for(const q of steine)if(q.st===FREI&&!q.art){const d=Math.hypot(q.x-x,q.z-z);if(d>bd){bd=d;s=q}}}if(!s)return null;Object.assign(s,{st:FREI,art:0,x,y,z,a,b,c,v,v0:v,r:radVon(v),ruh:0,gA:-99,zu:0});s.q.setFromEuler(new THREE.Euler(hash(s.i,x)*6,hash(s.i,z)*6,0));return s}
+function stein(x,y,z,v,a=0,b=0,c=0){let s=steine.find(q=>!q.st);if(!s){let bd=70;for(const q of steine)if(q.st===FREI&&!q.art){const d=Math.hypot(q.x-x,q.z-z);if(d>bd){bd=d;s=q}}}if(!s)return null;Object.assign(s,{st:FREI,art:0,x,y,z,a,b,c,v,v0:v,r:radVon(v),ruh:0,gA:-99,zu:0});s.q.setFromEuler(new THREE.Euler(hash(s.i,x)*6,hash(s.i,z)*6,0));return s}
 const steinOben=(x,z)=>{let m=felsOben(x,z);for(const s of steine)if(s.st===FREI&&s.y+s.r*.8>m&&Math.hypot(s.x-x,s.z-z)<s.r+.5)m=s.y+s.r*.8;return m}; // damit der Löffel über Steinen schwebt
 const steineListe=()=>stW===W?steine.filter(s=>s.st===FREI||s.st===DRAUF).map(s=>s.art?[+s.x.toFixed(2),+s.z.toFixed(2),+s.v.toFixed(2),s.art]:[+s.x.toFixed(2),+s.z.toFixed(2),+s.v.toFixed(2)]):W.steine;
 
@@ -27,7 +27,7 @@ function steineNeu(){for(const s of steine)s.st=0;stW=W;felsN=0;BR.vol=BR.aus=BR
   if(Array.isArray(W.steine)){for(const q of W.steine)if(Array.isArray(q)&&q.length>2&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){const v=clamp(q[2],.08,2),s=stein(q[0],rhAt(q[0],q[1])+radVon(v)*.8,q[1],v);if(s&&ERZ[q[3]])s.art=q[3]}return}
   const mal=(x,z,v)=>{const k=cell(x,z);if(k<0||fix[k]||bio[k]===1||bio[k]===5||bio[k]===7||bio[k]===8||hAt(x,z)<wlAt(x,z)+.3||Math.hypot(hAt(x+1,z)-hAt(x-1,z),hAt(x,z+1)-hAt(x,z-1))>1.1)return false;return !!stein(x,rhAt(x,z)+radVon(v)*.8,z,v)}; // verstreuen mit hash(), damit rnd() gleich bleibt
   for(const [x,z,v] of [[-27,-15.5,.7],[-24.5,-17,.35],[-25,-13.5,1],[-29.5,-13.5,.5],[-21,-14.5,.25]])mal(x,z,v);
-  const n=Math.min(isTouch?26:52,map===6||map===3?44:30);for(let i=0,c=5;i<n*8&&c<n;i++){const x=(hash(i,7.3+map)*2-1)*(H-18),z=YARD+12+hash(i,13.1+map)*(Z1-YARD-34);if(!map&&Math.abs(z-8)<4&&Math.abs(x-4)<20)continue;if(mal(x,z,.15+hash(i,3.7)**1.6*1.35))c++}}
+  const n=Math.min(isTouch?26:52,map===6?52:34);for(let i=0,c=5;i<n*8&&c<n;i++){const x=(hash(i,7.3+map)*2-1)*(H-18),z=YARD+12+hash(i,13.1+map)*(Z1-YARD-34);if(mal(x,z,.15+hash(i,3.7)**1.6*1.35))c++}}
 
 /* ---- Modell: Trichter mit zwei Zahnwalzen, Motor, Förderband ---- */
 const brG=new THREE.Group(),brWalz=[],brBand=new THREE.InstancedMesh(new THREE.BoxGeometry(.07,.05,1.1),M.st,14);
@@ -65,7 +65,7 @@ function tragen(s,dt){const n=s.von,t=stTrag(n),o=V[n];stSitz(s,n);s.l.lerp(stL,
 /* ---- Rollen und Stoßen ---- */
 const stW3=new THREE.Vector3();
 function rollen(s,dt){const n=Math.hypot(s.a,s.b,s.c)>6?3:1;dt/=n;for(let i=0;i<n;i++){
-    s.b-=(cheat.mond?4:13)*dt;const nass=wlAt(s.x,s.z);if(s.y<nass){if(map===3){for(let j=0;j<5;j++)puff(s.x,s.y+.3,s.z,1.5,0xff7a1f,1.6);s.st=0;return}const f=Math.exp(-2.5*dt);s.a*=f;s.b*=f;s.c*=f}
+    s.b-=(cheat.mond?4:13)*dt;const nass=wlAt(s.x,s.z);if(s.y<nass){const f=Math.exp(-2.5*dt);s.a*=f;s.b*=f;s.c*=f}
     s.x+=s.a*dt;s.y+=s.b*dt;s.z+=s.c*dt;if(!inMap(s.x,s.z,-2)){s.x=clamp(s.x,-H+2,H-2);s.z=clamp(s.z,Z0+2,Z1-2);s.a*=-.3;s.c*=-.3}
     const e=.35,gy=rhAt(s.x,s.z),gx=(rhAt(s.x+e,s.z)-rhAt(s.x-e,s.z))/(2*e),gz=(rhAt(s.x,s.z+e)-rhAt(s.x,s.z-e))/(2*e),l=1/Math.sqrt(1+gx*gx+gz*gz),nx=-gx*l,nz=-gz*l,ab0=(s.y-gy)*l-s.r*.82;
     if(ab0<0){s.x-=nx*ab0;s.y-=l*ab0;s.z-=nz*ab0;const vn=s.a*nx+s.b*l+s.c*nz;if(vn<0){const re=(vn<-2?1.22:1)*vn;s.a-=re*nx;s.b-=re*l;s.c-=re*nz;
@@ -142,7 +142,7 @@ let brTipp=false;
 function brecher(dt){if(stW!==W)steineNeu();
   if(NET.gast)for(const s of steine)if((s.st===FREI||s.st===DRIN)&&s.nq){s.x=damp(s.x,s.nx,10,dt);s.y=damp(s.y,s.ny,10,dt);s.z=damp(s.z,s.nz,10,dt);s.q.slerp(s.nq,Math.min(1,dt*9))}
   mahlen(dt);bewegen(dt);if(NET.an&&!NET.gast&&NET.leute.length>1)steineNetz(dt);
-  let n=0;for(const s of steine){if(!s.st)continue;stO.position.set(s.x,s.y,s.z);stO.quaternion.copy(s.q);const r=s.r*1.12;stO.scale.set(r*s.f[0],r*s.f[1],r*s.f[2]);stO.updateMatrix();stIM.setMatrixAt(n,stO.matrix);stIM.setColorAt(n++,s.art?stF.setHex(ERZ[s.art].farbe).multiplyScalar(.85+hash(s.i,3)*.4):stF.setHSL(.07+hash(s.i,1)*.05,.04+hash(s.i,2)*.08,(map===3?.1:map===4?.2:.24)+hash(s.i,3)*.12))}stIM.count=n;stIM.instanceMatrix.needsUpdate=true;if(stIM.instanceColor)stIM.instanceColor.needsUpdate=true;
+  let n=0;for(const s of steine){if(!s.st)continue;stO.position.set(s.x,s.y,s.z);stO.quaternion.copy(s.q);const r=s.r*1.12;stO.scale.set(r*s.f[0],r*s.f[1],r*s.f[2]);stO.updateMatrix();stIM.setMatrixAt(n,stO.matrix);stIM.setColorAt(n++,s.art?stF.setHex(ERZ[s.art].farbe).multiplyScalar(.85+hash(s.i,3)*.4):stF.setHSL(.07+hash(s.i,1)*.05,.04+hash(s.i,2)*.08,(map===4?.2:.24)+hash(s.i,3)*.12))}stIM.count=n;stIM.instanceMatrix.needsUpdate=true;if(stIM.instanceColor)stIM.instanceColor.needsUpdate=true;
   if(!brTipp&&playing&&(cur===0||cur===6)&&steine.some(s=>s.st===FREI&&Math.hypot(s.x-V[cur].x,s.z-V[cur].z)<9)){brTipp=true;toast(cur?'Stein: Schaufel runter und reinfahren. Der rote Brecher macht Kies draus':'Stein anklicken hebt ihn auf. Der rote Brecher macht Kies draus',4)}}
 /* Wer festen Fels löst, bekommt ab und zu einen Stein dazu */
 function felsStein(q,x,y,z){if(NET.gast)return;felsN+=q;if(felsN>1.6){felsN=0;stein(x,y+.7,z,.12+Math.random()*.35,(Math.random()-.5)*2,2.5,(Math.random()-.5)*2)}}

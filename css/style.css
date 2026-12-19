@@ -67,7 +67,7 @@ body:not(.play) .hud{visibility:hidden}
 #modi button[aria-pressed=true]{background:var(--mach)}
 #wKarten button{min-height:108px;justify-content:flex-end;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);position:relative;border:3px solid transparent}
 #wKarten button[aria-pressed=true]{border-color:var(--mach)}#wKarten i{position:absolute;top:8px;right:8px;background:#49b13a;border-radius:5px;padding:4px 7px;font:700 12px/1 Saira,sans-serif;text-shadow:none;color:#0c2407}
-.w0{background:linear-gradient(#7fc0e8 34%,#4d8a2c 35%,#2f5f1b)}.w1{background:linear-gradient(#a9c4bb 34%,#5c6b2c 35%,#33280f)}.w2{background:linear-gradient(#f0bb72 34%,#c98f43 35%,#7d4f1c)}.w3{background:linear-gradient(#7a3a2c 34%,#3a302d 35%,#b3310a)}.w4{background:linear-gradient(#8db6d4 34%,#7f9db5 35%,#4a6a86)}.w5{background:linear-gradient(#89a897 34%,#23502a 35%,#12301a)}.w6{background:linear-gradient(#c9c4bc 34%,#8a8478 35%,#3f3a33)}.w7{background:linear-gradient(#8ec3e6 34%,#64903a 35%,#8a5634 75%,#c98a1a)}
+.w0{background:linear-gradient(#7fc0e8 34%,#4d8a2c 35%,#2f5f1b)}.w1{background:linear-gradient(#a9c4bb 34%,#5c6b2c 35%,#33280f)}.w2{background:linear-gradient(#f0bb72 34%,#c98f43 35%,#7d4f1c)}.w4{background:linear-gradient(#8db6d4 34%,#7f9db5 35%,#4a6a86)}.w5{background:linear-gradient(#89a897 34%,#23502a 35%,#12301a)}.w6{background:linear-gradient(#c9c4bc 34%,#8a8478 35%,#3f3a33)}.w7{background:linear-gradient(#8ec3e6 34%,#64903a 35%,#8a5634 75%,#c98a1a)}
 #wKarten button:disabled{filter:grayscale(1) brightness(.6);color:#fff}
 #bLos{margin-top:16px}#keys{grid-template-columns:auto 1fr}
 .karte{background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 18px 14px}.karte .row:first-child{border-top:0}
@@ -164,3 +164,9 @@ body.mehr #tiefe{right:352px}
 body.mehr #karte:not(.gross){right:352px}.touch #karte:not(.gross){width:104px;height:104px}.touch.mehr #karte:not(.gross){display:none}
 #karte:not([hidden]):not(.gross)~#tiefe{top:236px}.touch #karte:not([hidden]):not(.gross)~#tiefe{top:188px}
 .erz{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid #1f1a15;margin-right:7px;vertical-align:-2px}
+/* Konto */
+#konto{max-height:none}#konto .mann button,#konto .row button{min-height:40px;padding:0 14px;font-size:15px;background:#eee4d6}#konto .lk button:not(.go){background:#eee4d6}#konto .lk{flex-wrap:wrap}#konto .code{flex:0 1 260px!important}#konto #kName{text-transform:none;letter-spacing:0}.kn{display:flex;gap:6px;flex:0 0 auto!important}
+#kStatus{font-weight:700;margin:10px 0 0;color:#b33a08}#kStatus:empty{display:none}#kCode{display:block;font:900 34px/1 "Saira Extra Condensed",Impact,sans-serif;letter-spacing:.08em;margin:8px 0;-webkit-user-select:all;user-select:all}#kCode[hidden]{display:none}
+#kFrage{background:#ffe9b8;border-radius:10px;padding:12px 14px;margin-top:10px}#kFrage p{margin:6px 0 10px}
+/* Beim Weltwechsel */
+#laedt{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(24,14,6,.72);color:#fff;font:900 clamp(34px,6vw,60px)/1 "Saira Extra Condensed",Impact,sans-serif}body.laedt #laedt{display:grid}

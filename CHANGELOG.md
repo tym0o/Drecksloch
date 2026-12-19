@@ -1,6 +1,24 @@
 # Changelog
 
-## 0.7 (in Arbeit)
+## 0.8 Weltenupdate (19.12.2026)
+
+- Alle Welten sind jetzt so groß wie das Erztal, 416 mal 416 m, und komplett neu gebaut. Der Wechsel geht ohne Neuladen
+- Den Vulkan gibt es nicht mehr. Nach der Treibsandwüste kommt gleich der Schneepass, es sind jetzt sieben Welten
+- Wiese: Bach mit Mühlteich, Windberg mit Windrad, Crossstrecke mit Bestzeit, Bronze, Silber und Gold
+- Sumpftal: drei Moorbänder, Moorinsel, Moorsee und Unwetter mit Blitzen, die den Boden aufweichen
+- Treibsandwüste: tiefe Schlucht, Tafelberge, Palmen, drei Ölquellen zum Anbohren. Nach einem Sandsturm liegt eine Truhe frei
+- Schneepass: Passstraße zwischen zwei Gipfeln. Räumen bringt Geld, alle paar Minuten schneit es neu, und das Schneebrett über der Straße geht mit Dynamit ab
+- Tiefer Wald: viel mehr Bäume, Urwaldriesen mit sechs Stämmen und ein Sägewerk, das 140 € pro Stamm zahlt
+- Steinbruch: Kessel mit Stufen, Grubensee, Marmorberg und ein Dorf oben am Hang. Bis zu zwölf Ladungen legen und mit Shift und 9 in Reihe zünden
+- Ausgrabungen: T-Rex, Raddampfer, Tempel, Mammut, Dampflok und Ufo liegen im Boden. Freibaggern bringt 3.000 bis 10.000 €
+- Erz in jeder Welt. Neu sind Torf, Bernstein, Salz, Türkis, Bergkristall, Marmor und Ton
+- Eigene Großaufträge für jede Welt, bis 60.000 €, dazu neue Arten: Freilegen, Räumen, Lawine, Öl. Auch die Ziele oben links sind neu
+- Die Teermaschine ist immer da. Ohne Pflöcke fährt sie geradeaus los, ebnet, walzt und teert bis zu 80 m für 8 € pro Meter. Im Mehrspieler dürfen jetzt auch Gäste sie rufen
+- Konto, ganz freiwillig: mehrere Profile auf einem Gerät, Sicherung als Datei, Umzug auf ein anderes Gerät per Code. Ein Cloud-Konto ist eingebaut, braucht aber erst einen eigenen Server (cloud/ANLEITUNG.md)
+- Spielstände: Geld, Werkstatt, Fahrzeuge, Ruf, freie Welten und das Erztal bleiben. Die Löcher und Straßen in den anderen Welten passen nicht auf das neue Gelände und sind weg
+- Mehrspieler-Format NV 9, Spielstand-Format v:4. Neu: Dateien js/welten.js, js/extras.js und js/konto.js
+
+## 0.7 (19.12.2026)
 
 - Neue Welt Erztal, viermal so groß wie die anderen (416 mal 416 m) und von Anfang an offen: Tal, Klamm mit Fluss und Furt, zwei Berge (56 und 40 m), Bergsee, Speicherbecken und ein Lager am Bergfuß mit Tanke. Der Wechsel dorthin lädt die Seite neu
 - Erz: Kohle, Kupfer, Eisen, Silber, Gold und Smaragd stecken im Fels. Beim Graben oder Sprengen kullern Brocken raus, verladen und am Erzankauf auf dem Bauhof verkaufen. Je wertvoller, desto schwerer zu erreichen und desto stärker muss der Bagger sein

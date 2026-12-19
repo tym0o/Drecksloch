@@ -13,7 +13,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.grafik button')
   if(st)Object.assign(G,GSTUFE[st],{stufe:st});else{G[f]=GWAHL.find(z=>z[0]===f)[2][+i][0];if(f in GSTUFE.hoch)G.stufe=''}
   wr('dreckspatz-grafik',G);grafikAn();grafikMalen();document.querySelector(st?`.grafik:not([hidden]) [data-st="${st}"]`:`.grafik [data-f="${f}"][data-i="${i}"]`)?.focus()});
 let drossel=1; // automatisch gesenkte Aufloesung
-const GRASW=[0,60,105],SICHT=GROSS?[[60,220],[130,520]]:[[40,150],[70,300]];
+const GRASW=[0,60,105],SICHT=[[60,220],[130,520]];
 function grafikAn(){drossel=1;size();
   const s=G.schatten,m=s>1?2048:1024,c=sun.shadow.camera;sun.castShadow=s>0;R.shadowMap.enabled=s>0;R.shadowMap.type=s>1?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   if(sun.shadow.mapSize.x!==m){sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}c.left=c.bottom=-30;c.right=c.top=30;c.updateProjectionMatrix();

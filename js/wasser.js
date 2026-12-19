@@ -1,11 +1,11 @@
 /* ---------- Wasser, das fliesst ----------
    wd ist die Wassertiefe je Zelle (Meter), wu und wv das Tempo zur rechten und zur unteren Nachbarzelle.
-   Gerechnet wird nur in wachen Bloecken (wAn), stehendes Wasser kostet nichts. Lava (Welt 3) bleibt, wie sie war.
+   Gerechnet wird nur in wachen Bloecken (wAn), stehendes Wasser kostet nichts.
    Unter dem Grundwasserspiegel (gwAt) sickert Wasser nach, am Kartenrand laeuft der Bach oder Fluss nach.
    W.pumpen: [[x,z,Ufer-x,Ufer-z],...] schwimmende Pumpen. Im Mehrspieler schickt der Gastgeber den echten Stand */
 const wu=F32(),wv=F32(),wAn=new Uint8Array(CN*CN),WB=32,WBN=Math.ceil((N-1)/WB),wNeu=new Uint8Array(WBN*WBN),wKachel=[];
 const WDT=.05,P_MAX=4,P_LEISTUNG=.9,P_PFAND=300;
-const gwAt=k=>map===1?pegel(k):map===GROSSW?-99:-4,bachWelt=()=>map===5||map===6||map===GROSSW;
+const gwAt=k=>map===1?wl[k]<-1?wl[k]:-99:map===0||map===5?-4:-99,bachWelt=()=>map!==1&&map!==2&&map!==4;
 const wWach=k=>{const i=k%N,j=k/N|0,c=(j/CH|0)*CN+(i/CH|0),a=i%CH,b=j%CH;wAn[c]=1;if(!a&&i)wAn[c-1]=1;if(a===CH-1&&i<N-1)wAn[c+1]=1;if(!b&&j)wAn[c-CN]=1;if(b===CH-1&&j<N-1)wAn[c+CN]=1};
 const wZeigen=c=>{const i=c%CN*CH,j=(c/CN|0)*CH,a=Math.min(WBN-1,i/WB|0),b=Math.min(WBN-1,j/WB|0);wNeu[b*WBN+a]=1;if(a&&!(i%WB))wNeu[b*WBN+a-1]=1;if(b&&!(j%WB))wNeu[(b-1)*WBN+a]=1;if(a&&b)wNeu[(b-1)*WBN+a-1]=1};
 
@@ -30,12 +30,12 @@ function wasserSchritt(){const G=4,dt=WDT,vmax=1.9;wListe.length=0;for(let c=0;c
     if(act)wAn[c]=1;if(nass||act){wZeigen(c);if(act&&(wTakt+c)%12===0)dirty[c]=1}}}
 
 /* ---------- Trockenes Bachbett wird fest: ein Block nach dem anderen ---------- */
-let trBlock=0;const trListe=[],hatBett=c=>{const i0=c%CN*CH,j0=(c/CN|0)*CH;for(let j=j0;j<Math.min(N,j0+CH);j++)for(let i=i0;i<Math.min(N,i0+CH);i++)if(bio[j*N+i]===1)return true;return false}; // im Erztal nur Blöcke mit Bachbett
+let trBlock=0;const trListe=[],hatBett=c=>{const i0=c%CN*CH,j0=(c/CN|0)*CH;for(let j=j0;j<Math.min(N,j0+CH);j++)for(let i=i0;i<Math.min(N,i0+CH);i++)if(bio[j*N+i]===1)return true;return false}; // nur Blöcke mit Bachbett
 function trocknen(c,voll){const i0=c%CN*CH,j0=(c/CN|0)*CH;let neu=false;for(let j=Math.max(8,j0);j<Math.min(N-8,j0+CH);j++)for(let i=Math.max(8,i0);i<Math.min(N-8,i0+CH);i++){const k=j*N+i;if(bio[k]!==1)continue;
     const t=trock[k],n=Math.max(wd[k],wd[k-6],wd[k+6],wd[k-6*N],wd[k+6*N])>.12;trock[k]=voll?n?0:1:clamp(t+(n?-.25:.12),0,1);if(trock[k]>.5&&wd[k]>0&&wd[k]<.12){wd[k]=Math.max(0,wd[k]*.85-.002);wWach(k)}if(t!==trock[k])neu=true}
   if(neu)dirty[c]=1}
-function dressWasser(){if(!wdDa&&map!==3){if(map===1||map>4)for(let i=0;i<(GROSS?30:300)&&live.some(x=>x);i++)settle();wasserStart()} // erst rutscht der Boden, dann kommt das Wasser
-  waterM.visible=map===3;wu.fill(0);wv.fill(0);trock.fill(0);wAn.fill(map===3?0:1);wNeu.fill(1);trListe.length=0;if(bachWelt())for(let c=0;c<CN*CN;c++){if(GROSS&&!hatBett(c))continue;trListe.push(c);trocknen(c,true)}if(!Array.isArray(W.pumpen))W.pumpen=[];pumpenNeu()}
+function dressWasser(){if(!wdDa){for(let i=0;i<30&&live.some(x=>x);i++)settle();wasserStart()} // erst rutscht der Boden, dann kommt das Wasser
+  wu.fill(0);wv.fill(0);trock.fill(0);wAn.fill(1);wNeu.fill(1);trListe.length=0;if(bachWelt())for(let c=0;c<CN*CN;c++){if(!hatBett(c))continue;trListe.push(c);trocknen(c,true)}if(!Array.isArray(W.pumpen))W.pumpen=[];pumpenNeu();for(const t of wKachel)if(t)t.m.visible=false;wasserBild(1e9)} // gleich alle Kacheln, sonst steht kurz das Wasser der alten Welt da
 
 /* ---------- Anzeige: Kacheln mit 32 mal 32 Feldern, nur wo Wasser steht ---------- */
 const WFARBE=[[0x3f93b8,0x1d5878],[0x5c8f80,0x2c5548],[0x3f93b8,0x1d5878],[0,0],[0x62a6c4,0x2d6685],[0x5f9a92,0x27504f],[0x55a3b4,0x1f5f74],[0x4fa6bd,0x17566e]].map(l=>l.map(x=>new THREE.Color(x)));
@@ -50,7 +50,7 @@ function wKachelNeu(b){const i0=b%WBN*WB,j0=(b/WBN|0)*WB,w=Math.min(N,i0+WB+1)-i
   t.m=new THREE.Mesh(g,wasserMat);t.m.matrixAutoUpdate=false;t.m.receiveShadow=true;t.m.renderOrder=1;scene.add(t.m);return t}
 let wAb=0; // reihum, sonst kommen die hinteren Kacheln nie dran
 function wasserBild(max=4){const [hell,tief]=WFARBE[map],L=wNeu.length;for(let n=0;n<L&&max;n++){const b=wAb=(wAb+1)%L;if(!wNeu[b])continue;wNeu[b]=0;let t=wKachel[b];const i0=b%WBN*WB,j0=(b/WBN|0)*WB,i1=Math.min(N,i0+WB+1),j1=Math.min(N,j0+WB+1);
-    let da=false;if(map!==3)for(let j=j0;j<j1&&!da;j++)for(let i=i0;i<i1;i++)if(wd[j*N+i]>.004){da=true;break}
+    let da=false;for(let j=j0;j<j1&&!da;j++)for(let i=i0;i<i1;i++)if(wd[j*N+i]>.004){da=true;break}
     if(!da){if(t)t.m.visible=false;continue}if(!t)t=wKachel[b]=wKachelNeu(b);t.m.visible=true;max--;let a=0,lo=99,hi=-99;
     const s=(i,j)=>{const k=clamp(j,0,N-1)*N+clamp(i,0,N-1);if(wd[k]>.004)return h[k]+wd[k];let m=-99;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const e=i+u,f=j+v;if(e<0||f<0||e>=N||f>=N)continue;const q=f*N+e;if(wd[q]>.004)m=Math.max(m,h[q]+wd[q])}return m<-50?m:Math.min(m,h[k]+.02)};
     for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++,a++){const k=j*N+i,d=wd[k],y=s(i,j),o=a*3,f=a*4;t.p[o]=-H+i*C;t.p[o+2]=Z0+j*C;
@@ -72,7 +72,7 @@ function wasserNah(x,z,r){let b=-1,bd=.12;const q=Math.ceil(r/C);for(let j=-q;j<
 function pumpe(){if(!playing||paused)return;const o=trOrt();if(!Array.isArray(W.pumpen))W.pumpen=[];
   const i=W.pumpen.findIndex(p=>Math.min(Math.hypot(p[0]-o.x,p[1]-o.z),Math.hypot(p[2]-o.x,p[3]-o.z))<7);
   if(i>=0){W.pumpen.splice(i,1);if(!frei())S.cash+=P_PFAND;toast('Pumpe eingepackt'+(frei()?'':', '+eur(P_PFAND)+' Pfand zurück'))}
-  else{if(map===3)return toast('Lava pumpt hier keiner');if(W.pumpen.length>=P_MAX)return toast('Mehr Pumpen hab ich nicht');const k=wasserNah(o.x,o.z,10);if(k<0)return toast('Hier ist kein Wasser zum Abpumpen');
+  else{if(W.pumpen.length>=P_MAX)return toast('Mehr Pumpen hab ich nicht');const k=wasserNah(o.x,o.z,10);if(k<0)return toast('Hier ist kein Wasser zum Abpumpen');
     if(!frei()&&S.cash<P_PFAND)return toast('Pumpe kostet '+eur(P_PFAND)+' Pfand');if(!frei())S.cash-=P_PFAND;W.pumpen.push([+(-H+k%N*C).toFixed(2),+(Z0+(k/N|0)*C).toFixed(2),+o.x.toFixed(2),+o.z.toFixed(2)]);toast('Pumpe läuft!');beep([90,120,150],.08,'sawtooth')}
   changed=true;pumpenNeu();hud(true)}
 const puLies=a=>Array.isArray(a)?a.filter(p=>Array.isArray(p)&&p.length===4&&p.every(Number.isFinite)).slice(0,P_MAX):[];
@@ -80,8 +80,8 @@ function pumpen(dt,t){W.pumpen.forEach((p,n)=>{const g=pumpG.children[n],ks=[];l
     if(t&&ks.length){const m=Math.min(1,P_LEISTUNG*WDT/(C*C)/voll);for(const k of ks)wd[k]-=wd[k]*m;for(const k of ks)wWach(k)}
     if(g){const f=g.userData.f,k=cell(p[0],p[1]);f.position.y=damp(f.position.y,k>=0?wd[k]:0,5,dt)+Math.sin(time*31+n)*.004;f.rotation.y=.4*n;if(ks.length&&Math.random()<dt*5)puff(p[2],hAt(p[2],p[3])+.6,p[3],.5,0xcfe6ee,.9)}})}
 
-function wasser(dt){if(map===3)return;wZeit+=dt;let n=0;while(wZeit>=WDT){wZeit-=WDT;if(n++<2){pumpen(dt,true);wasserSchritt()}}if(!n)pumpen(dt,false);
-  if(trListe.length&&bachWelt())for(let i=0;i<(GROSS?2:4);i++){trBlock=(trBlock+1)%trListe.length;trocknen(trListe[trBlock],false)}wasserBild()}
+function wasser(dt){wZeit+=dt;let n=0;while(wZeit>=WDT){wZeit-=WDT;if(n++<2){pumpen(dt,true);wasserSchritt()}}if(!n)pumpen(dt,false);
+  if(trListe.length&&bachWelt())for(let i=0;i<2;i++){trBlock=(trBlock+1)%trListe.length;trocknen(trListe[trBlock],false)}wasserBild()}
 
 /* ---------- Netz: der Gastgeber schickt bewegte Bloecke, 1 mm genau ---------- */
 let wNetz=0;const wOffen=new Uint8Array(CN*CN);

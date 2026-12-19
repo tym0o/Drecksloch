@@ -16,18 +16,18 @@ const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   if(!paused||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.sitze[cur]===NET.nr);
     for(let i=0;i<V.length;i++)if(netzMein(V[i]))FAHRT[i](on&&i===cur,dt);else netzZeig(i,dt);
-    tanken(dt);trasse(dt);auftrag(dt);gehen(dt);wachsen(dt);lorry(dt);pullRope(dt);leben(dt);baeume(dt);staemme(dt);brecher(dt);sprengen(dt);teerer(dt);erzTakt(dt);wechselHud(dt);particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
-    if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*30,'Geliefert!');zoneV=0}stats(GROSS?9000:NN/50|0);
+    tanken(dt);trasse(dt);auftrag(dt);gehen(dt);wachsen(dt);lorry(dt);pullRope(dt);leben(dt);baeume(dt);staemme(dt);brecher(dt);sprengen(dt);teerer(dt);erzTakt(dt);extras(dt);wechselHud(dt);particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
+    if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*30,'Geliefert!');zoneV=0}stats(9000);
     if(cur!==0&&cur!==5)ring.visible=false;
     for(const f of finds)if(f.got&&f.g.visible){f.t+=dt;f.g.position.y=f.y+smooth(0,1,f.t)*5;f.g.rotation.y+=dt*5;f.g.scale.setScalar(1.4*(1-smooth(1.4,2,f.t)));if(f.t>2)f.g.visible=false}
     for(const g of gates)g.o.position.set(g.x,hAt(g.x,g.z),g.z);
     if(playing){const g=GOALS[map][W.goals];if(!frei()&&!NET.gast&&g&&g[2]()){W.goals++;earn(g[1],'Geschafft!');if(NET.an)netzSag({t:'toast',x:'Geschafft! +'+eur(g[1])})}hud()}
-    ziel(dt);if((zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}if(map===3)LAVT.offset.set(time*.004,Math.sin(time*.1)*.02);
-    const lt=cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):'';if($('lap').textContent!==lt)$('lap').textContent=lt}
-  netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);bodenStufen();karteBild(dt);if(GROSS)for(let i=0;i<V.length;i++)if(i!==cur)V[i].root.visible=Math.hypot(V[i].x-cam.position.x,V[i].z-cam.position.z)<150;loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();
+    ziel(dt);if((zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}
+    const lt=mxText()||(cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):'');if($('lap').textContent!==lt)$('lap').textContent=lt}
+  netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);bodenStufen();karteBild(dt);for(let i=0;i<V.length;i++)if(i!==cur)V[i].root.visible=Math.hypot(V[i].x-cam.position.x,V[i].z-cam.position.z)<150;loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();wetterBild(dt);
   const gw=GRASW[G.gras]*(playing?1:1.3);tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);if(waldK)waldK.sicht(G.sicht?200:120);
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
-  sparen();if((saveT+=dt)>(GROSS?30:15)&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
+  sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
 function size(){R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2)*G.aufl*drossel);R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',size);grafikAn();const weglegen=()=>{if(playing&&!NET.gast){flushClods();save()}};addEventListener('pagehide',weglegen);document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch&&!NET.an)weglegen()}); // iPads werfen Seiten im Hintergrund einfach weg
 dress();ctl();
@@ -41,6 +41,6 @@ function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(G.bild&&roh0
   if(G.auto&&playing&&roh0<200){const soll=Math.max(22,1000/(G.bild||60)*1.35);lang=lerp(lang,roh0>soll?1:0,.01);if(lang>.75&&drossel>.5){drossel=Math.max(.5,drossel-.2);lang=0;size()}}}
 requestAnimationFrame(frame);setTimeout(bildchen,400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');
-{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);let weiter='',code='';try{weiter=sessionStorage.getItem('dreckspatz-weiter')||'';code=sessionStorage.getItem('dreckspatz-code')||'';sessionStorage.removeItem('dreckspatz-weiter');sessionStorage.removeItem('dreckspatz-code')}catch(e){}
- if(code){$('nText').value=code;zeigSeite('netz');netzBeitreten(code)}else if(weiter==='los'){begin();toast(WELT[map],2.4)}else if(weiter==='spiel')zeigSeite('spiel');else if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}}
+{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);
+ if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}}
 window.game={steine,BR,get gel(){return gel},wd,wl,trock,wAn,pad,pumpe,loeffelUm,V,wald,uneb,rhAt,cam,kabineUm,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,NET,G,LG,cheat:()=>cheat,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},get modus(){return modus},ST,ex,dz,bi,kp,wz,hf,rl,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,sa,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};

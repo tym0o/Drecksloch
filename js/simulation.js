@@ -9,12 +9,12 @@ function belagMeldung(v){if(v!==V[cur]||!playing||paused)return;const b=Math.rou
   if(Math.abs(v.v)>.5&&v.bel>1.5)crunch=Math.max(crunch,(v.bel<2.5?.14:.05)*Math.min(1,Math.abs(v.v)/3))}
 function settleBody(v,hl,hw,dt,k=9){const [fx,fz]=fwd(v.yaw),rx=-fz,rz=fx;const s=(a,b)=>hAt(v.x+fx*a+rx*b,v.z+fz*a+rz*b);
   let so=0,ro=0,bs=0;for(const a of [-hl,0,hl])for(const b of [-hw,hw]){const q=cell(v.x+fx*a+rx*b,v.z+fz*a+rz*b);so+=softK(q)/6;bs+=belag(q)/6;if(q>=0&&road[q])ro+=1/6}so*=1-.6*smooth(1.5,2.5,bs);v.bel=damp(v.bel===undefined?bs:v.bel,bs,4,dt);belagMeldung(v);if(cheat.fest||v.hoch>.3)so=0;v.soft=damp(v.soft||0,so,3,dt);v.road=ro;
-  const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2,y=Math.max((f+b)/2,(f+b+ml+mr)/4)-(v.soft*v.sink+(v.sunk||0)*v.tief)*(map===3?.35:1)+(v.hoch||0);
+  const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2,y=Math.max((f+b)/2,(f+b+ml+mr)/4)-(v.soft*v.sink+(v.sunk||0)*v.tief)+(v.hoch||0);
   // gy und hang: ruhige Werte fuer Schild und Steigung. y, pitch und roll federn auf der buckligen Oberflaeche
   if(v.gy===undefined||Math.abs(y-v.gy)>1.5){v.gy=y;v.hang=0}v.gy=damp(v.gy,y,k,dt);v.hang=damp(v.hang||0,Math.atan2(f-b,2*hl),k*.8,dt);feder(v,hl,hw,dt)}
 const FED=new Map([[ex,[11,.36,.007,.003]],[dz,[11.5,.38,.007,.003]],[kp,[8.5,.27,.012,.013]],[wz,[13,.42,.006,.004]],[hf,[9,.34,.01,.008]],[rl,[10,.36,.009,.01]]]); // Haerte, Daempfung, Nicken beim Gasgeben, Neigen in Kurven
 function feder(v,hl,hw,dt){const [w,d0,nick,neig]=FED.get(v),d=calm?1:d0,[fx,fz]=fwd(v.yaw),s=(a,b)=>rhAt(v.x+fx*a-fz*b,v.z+fz*a+fx*b);
-  const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2;v.tiefe=(v.soft*v.sink+(v.sunk||0)*v.tief)*(map===3?.35:1);
+  const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2;v.tiefe=(v.soft*v.sink+(v.sunk||0)*v.tief);
   v.be=damp(v.be||0,clamp((v.v-(v.vA??v.v))/dt,-14,14),9,dt);v.vA=v.v;
   const y=Math.max((f+b)/2,(f+b+ml+mr)/4)-v.tiefe+(v.hoch||0),p=Math.atan2(f-b,2*hl)+v.be*nick+(v.lp||0),r=-Math.atan2(fr+mr+br-fl-ml-bl,6*hw)+clamp(v.v*v.w,-9,9)*neig+(v.lr||0);
   if(Math.abs(y-v.y)>2){v.y=y;v.fy=v.fp=v.fr=0}v.fy=v.fy||0;v.fp=v.fp||0;v.fr=v.fr||0;const q=dt/3,w2=w*w,c=2*w*d;
@@ -24,7 +24,7 @@ function feder(v,hl,hw,dt){const [w,d0,nick,neig]=FED.get(v),d=calm?1:d0,[fx,fz]
 /* Alles, was sich nebenbei bewegt: Raeder einzeln, Auspuff, Dreck am Lack */
 const PUFF=[[-1.5,3.5,.8],[.95,3,.45],null,[1.75,3.9,1.1],[-.75,3.2,0],[-1.4,3.6,.65],[-1.2,3.4,.8]];
 function leben(dt){WIND.value=time;for(let i=0;i<V.length;i++){const v=V[i],an=i===cur&&playing,q=cell(v.x,v.z),f=FAHR.value[i],tempo=Math.abs(v.v)+Math.abs(v.w||0);
-    if(v.mud===undefined)v.mud=.3;if(q>=0&&!v.air){if(v.y<wlAt(v.x,v.z)&&map<3&&!(v.soft>.3))v.mud=Math.max(.1,v.mud-dt*.25);else if(!road[q]&&!fix[q])v.mud=Math.min(1,v.mud+tempo*dt*(.003+.02*(v.soft||0)+.012*Math.min(1,loose[q]*4)))}f.set(v.x,v.y,v.z,v.mud);
+    if(v.mud===undefined)v.mud=.3;if(q>=0&&!v.air){if(v.y<wlAt(v.x,v.z)&&!(v.soft>.3))v.mud=Math.max(.1,v.mud-dt*.25);else if(!road[q]&&!fix[q])v.mud=Math.min(1,v.mud+tempo*dt*(.003+.02*(v.soft||0)+.012*Math.min(1,loose[q]*4)))}f.set(v.x,v.y,v.z,v.mud);
     if(an&&PUFF[i]&&v.m.ton<2){const last=clamp(Math.abs(v.be||0)/5+(i===0?hydV:0)+(i===1?dz.push*2:0)+(v.dreh?.8:0),0,1);if(Math.random()<dt*(1.5+last*16)){lv.set(...PUFF[i]).applyMatrix4((i?v.root:up).matrixWorld);puff(lv.x,lv.y,lv.z,.35+last*.5,last>.4?0x3b3735:0x8b8681,1.6)}}}
   const r0=kp.m.id==='elch'?.763:.7;for(const w of kp.wh){if(w.rotation.order!=='YXZ')w.rotation.order='YXZ';if(w.position.x>2)w.rotation.y=kp.lenk||0;lv.set(w.position.x,0,w.position.z).applyMatrix4(kp.root.matrixWorld);const d=clamp((rhAt(lv.x,lv.z)-(kp.tiefe||0)-lv.y)/kp.g,-.3,.3);w.position.y=damp(w.position.y,r0+d,24,dt)}
   const [fx,fz]=fwd(bi.yaw),e=(x,z)=>inMap(x,z,-1)?rhAt(x,z)-hAt(x,z):0,a=bi.air?-.05:e(bi.x+fx*.72,bi.z+fz*.72),b=bi.air?-.05:e(bi.x-fx*.72,bi.z-fz*.72);bb.position.y=damp(bb.position.y,(a+b)/2,28,dt);bb.rotation.z=damp(bb.rotation.z,clamp((a-b)/1.44,-.2,.2),24,dt)}
@@ -168,7 +168,7 @@ function bike(on,dt){const G=cheat.mond?4.5:14.5,n=3;dt/=n;for(let q=0;q<n;q++){
     bi.yaw+=bi.st*2.5*clamp(bi.v/4,-1,1)*(1-bi.v/38)*dt}else bi.yaw+=bi.st*.7*dt;
   bi.x+=fx*bi.v*dt;bi.z+=fz*bi.v*dt;const lx=clamp(bi.x,-H+2,H-2),lz=clamp(bi.z,Z0+2,Z1-2);if(lx!==bi.x||lz!==bi.z){bi.x=lx;bi.z=lz;bi.v*=.9}
   if(Math.abs(bi.x-truck.x)<4.6&&Math.abs(bi.z-truck.z)<2.1&&bi.y<2.6){bi.z=truck.z+(bi.z>truck.z?2.1:-2.1);bi.v*=.9}
-  const f=gr(.72),b=gr(-.72),g=(f+b)/2-((bi.soft||0)*.22+(bi.sunk||0)*bi.tief)*(map===3?.5:1);bi.gp=damp(bi.gp,Math.atan2(f-b,1.44),22,dt);
+  const f=gr(.72),b=gr(-.72),g=(f+b)/2-((bi.soft||0)*.22+(bi.sunk||0)*bi.tief);bi.gp=damp(bi.gp,Math.atan2(f-b,1.44),22,dt);
   if(cheat.flug&&on&&K.ShiftLeft){if(!bi.air){bi.air=dt;bi.rot=0;bi.arm=0}bi.vy=Math.min(9,bi.vy+32*dt)}if(bi.air){bi.air+=dt;bi.vy-=G*dt;bi.y+=bi.vy*dt;if(t<=0)bi.arm=1;const dp=t&&(t<0||bi.arm)?-t*7.4*bi.m.flip*dt:wrap(Math.atan2(bi.vy,Math.max(4,bi.v))*.8-bi.pitch)*1.8*dt;bi.pitch+=dp;bi.rot+=dp;
     if(bi.y<=g){const diff=Math.abs(wrap(bi.pitch-bi.gp)),im=bi.vy;bi.y=g;for(let i=0;i<5;i++)puff(bi.x,g+.2,bi.z,1.2);shake=Math.max(shake,clamp(-im/12,0,1));
       if(diff>1.15){bi.dead=1;bi.v*=.15;if(on){toast('Gemault!');beep([180,120,80],.12,'sawtooth')}}

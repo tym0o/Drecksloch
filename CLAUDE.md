@@ -9,8 +9,9 @@
 | Datei | Inhalt |
 |---|---|
 | `js/basis.js` | Hilfsfunktionen, Tastenhilfe, Zufall und Rauschen |
-| `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt die Welten, `GROSS` und Rastergröße |
-| `js/erztal.js` | Welt 7 (Erztal, nur wenn `GROSS`): `genesisGross()`, Erzsorten `ERZ`, Vorkommen `ADERN`, Gewässer `SEEN`, `seeMessen()` |
+| `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt die Welten, Rastergröße |
+| `js/erztal.js` | Erzsorten `ERZ`, Daten und Gelände vom Erztal (Karte 7), `ADERN`, `SEEN`, `LAGER` der aktuellen Welt |
+| `js/welten.js` | Daten und Gelände der anderen Welten (`WD`): Wege, Seen, Adern, Ausgrabung, Ölfelder, Lawine |
 | `js/spielstand.js` | `S` (alles), `W` (aktuelle Karte), `modus`, `cheat`, `restore()`, `save()`, `saveSanft()` (in Häppchen) |
 | `js/erde.js` | Erdphysik: graben, schütten, rutschen. Lädt beim Start die Karte |
 | `js/grafik.js` | Grafikeinstellungen `G`, Stufen, `drossel` (automatische Auflösung) |
@@ -47,9 +48,11 @@
 | `js/sprengen.js` | Felsen (`felsen`, gesprengte Nummern in `W.felsweg`), Dynamit, Druckwelle (`v.kx`, `v.kz`) |
 | `js/teerer.js` | Teermaschine, fährt allein die Trasse ab (`W.teer`) |
 | `js/erz.js` | Erz: Brocken (`s.art`), Erzankauf, Lager, Tieflader, Liste im Menü, Übersichtskarte (`karte`) |
+| `js/extras.js` | Was jede Welt besonders macht: Ausgrabungen, Crossstrecke, Wetter, Räumen, Lawine, Öl, Sägewerk, Dorf |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
+| `js/konto.js` | Freiwilliges Konto: Profile, Sicherungsdatei, Umzug per Code, Cloud (`CLOUD`, leer heißt aus, siehe `cloud/`) |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -59,11 +62,12 @@
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
 - Das Spiel hieß früher Dreckspatz. Schlüssel, Repository und die Maschinen-Marke heißen weiter so.
-- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-vulkan`, `-schnee`, `-wald`, `-steinbruch` und `-erztal` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert.
-- Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:3`). Wer die Formeln dort ändert, verschiebt gespeichertes Gelände. Ältere Formate werden ignoriert. Ändert sich `N` (`S.raster`), bleiben nur Kohle, Upgrades, Fahrzeuge und freie Welten.
-- Zwei Geländestände: `gel` 0 ist das alte, 1 das schiefere. Es steht im Spielstand jeder Welt, fehlt es, gilt 0. `genesis(0)` muss bitgleich bleiben, sonst zerreißt es alte Welten.
-- Erztal (`GROSSW`, Karte 7): `N` ist dort 1041 statt 521 und steht beim Laden der Seite fest, darum lädt der Wechsel neu (`weltWechsel()`). `S.raster` bleibt immer `RASTER` (521). Höhen werden dort mit `HFEIN` 400 statt 1000 gespeichert. `genesisGross()`, `WEGE()`, `ADERN`, `SEEN` und `BROCKEN()` nicht ändern, sonst verschiebt sich gespeichertes Gelände. Die Reihenfolge von `ERZ` auch nicht.
-- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen acht Einträge. Die Zieltor-Kette endet bei `KETTE`, ob eine Welt offen ist, sagt `offen(i)`.
+- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch` und `-erztal` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
+- Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:4`). Wer die Formeln in `karte.js`, `erztal.js` oder `welten.js` ändert, verschiebt gespeichertes Gelände. `v:3` gilt nur noch fürs Erztal, andere alte Stände werden ignoriert, Kohle, Upgrades, Fahrzeuge, Ruf und freie Welten bleiben.
+- Alle Welten haben dasselbe Raster (`N` 1041, 416 mal 416 m). Wege, Adern, Seen und Brocken in den Weltdaten nicht ändern. Neue Erzsorten in `ERZ` nur hinten anhängen.
+- Karte 3 war der Vulkan und bleibt ein leerer Platz (`WELT[3]` ist leer), damit die Nummern stimmen. Reihenfolge der Welten: `REIHE`, die nächste sagt `naechsteWelt()`.
+- Eigene Felder der Extras im Weltstand: `W.grab`, `W.mx`, `W.mxM`, `W.oel`, `W.feg`.
+- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen acht Einträge, auch für die leere 3. Ob eine Welt offen ist, sagt `offen(i)`.
 - Aufträge nur hinten anhängen, die `id` nie ändern. Preise stehen in `MODELLE` als alter Preis, den neuen rechnet die Zeile darunter aus.
 - Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
 - Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr`. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.
@@ -73,11 +77,11 @@
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
 - Fahrzeuge vom Händler: `id` nie ändern, sie steht im Spielstand (`S.kauf`, `S.wahl`). Nur Parodie-Marken, keine echten Namen oder Logos.
 - Maschinen können größer oder kleiner sein (`v.g`). Feste Maße in der Simulation immer mit `v.g` malnehmen.
-- `wl` ist nur der Wasserstand beim Start. Wie hoch das Wasser gerade steht, sagen `wd[k]` und `wlAt(x,z)` (-99 heißt trocken). Lava auf dem Vulkan fließt nicht. Wer `h` ändert, muss `wake(k)` rufen, sonst schläft das Wasser weiter.
+- `wl` ist nur der Wasserstand beim Start. Wie hoch das Wasser gerade steht, sagen `wd[k]` und `wlAt(x,z)` (-99 heißt trocken). Wer `h` ändert, muss `wake(k)` rufen, sonst schläft das Wasser weiter.
 - Auf dem Schneepass (Karte 4) ist Sand (`sa`) Schnee.
 - Reihenfolge und Anzahl der Bäume im Tiefen Wald nicht ändern: `W.weg` speichert Nummern.
 - Neue bewegliche Teile an Maschinen in `BEWEGT` eintragen, sonst werden sie mit dem Rest verschmolzen. Teile erst nach `entbuendeln()` umbauen.
-- Mehrspieler: Der Gastgeber hat recht. Wer eine Maschine fährt, rechnet sie (`netzMein(v)`). Wirkt etwas auf eine fremde Maschine, muss es als Nachricht raus. Gäste speichern nie. Ändert sich ein Nachrichtenformat, `NV` hochzählen.
+- Mehrspieler: Der Gastgeber hat recht. Wer eine Maschine fährt, rechnet sie (`netzMein(v)`). Wirkt etwas auf eine fremde Maschine, muss es als Nachricht raus. Gäste speichern nie. Ändert sich ein Nachrichtenformat, `NV` hochzählen. Neue Nachrichten von Gästen auch in `netzVonGast()` eintragen, sonst kommen sie nicht an.
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
@@ -92,4 +96,4 @@
 
 `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
 
-GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Dreckspatz/.
+GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Drecksloch/.

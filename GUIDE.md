@@ -17,6 +17,8 @@
 | N / H / V | Motor, Handbremse, Licht |
 | O / Z | Bagger: Planierlöffel dran oder ab / Sollhöhe stecken |
 | Y / X | Planierlöffel neigen, mit Shift drehen |
+| 9 | Dynamit. Im Steinbruch zündet Shift mit 9 alle gelegten Ladungen |
+| 0 | Karte klein, groß, aus |
 | 8 | Pumpe ins Wasser stellen oder einpacken |
 | M | Ton an oder aus |
 | Enter | Chat im Mehrspieler |
@@ -117,6 +119,15 @@ Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mon
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
 
+## Konto und Sicherung
+
+Alles freiwillig, zu finden im Hauptmenü. Ohne liegt dein Spielstand wie immer nur in diesem Browser.
+
+- **Profile:** Jeder am selben Gerät bekommt eigene Welten und eigenes Geld.
+- **Umzug:** Auf dem alten Gerät „Code holen“, auf dem neuen eingeben. Beide Fenster offen lassen, bis alles drüben ist. Das ersetzt den Stand auf dem neuen Gerät, vorher fragt das Spiel.
+- **Sicherung:** Speichert das ganze Profil in eine Datei, „Laden“ holt es zurück.
+- **Cloud:** Erscheint nur, wenn der Betreiber der Seite sie eingerichtet hat ([Anleitung](cloud/ANLEITUNG.md)).
+
 ## Grafik
 
 Ruckelt es, nimm im Hauptmenü oder im Menü unter „Grafik“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung.
@@ -127,24 +138,46 @@ Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle Maschinen 
 
 | Welt | Was im Weg ist |
 |---|---|
-| Wiese | Zwei Erdwälle. Durchgraben oder eine Rampe bauen |
-| Sumpftal | Drei Sümpfe, da braucht es Dämme |
-| Treibsandwüste | Dreimal Treibsand und zwei Schluchten |
-| Vulkan | Drei Lavaflüsse und zwei Felswände |
-| Schneepass | Schneewehen, zugefrorene Seen und zwei Lawinen |
-| Tiefer Wald | Dichte Stämme und zwei Bäche |
+| Wiese | Der Bach und der Hang dahinter |
+| Sumpftal | Drei Moorbänder, da braucht es Dämme |
+| Treibsandwüste | Treibsand und die tiefe Schlucht |
+| Schneepass | Schneewehen und die Lawine über der Passstraße |
+| Tiefer Wald | Dichte Stämme und der Fluss |
+| Steinbruch | Der Fluss und der steile Hang zum Dorf |
 
-Ab dem Sumpftal gibt es einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
+Jede Welt hat einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
 
-## Erztal
+## Welten
 
-Welt 8, von Anfang an offen und viermal so groß wie die anderen. Ein Zieltor gibt es hier nicht, dafür Erz und Großaufträge. Beim Wechsel dorthin und zurück lädt die Seite neu.
+Alle sind 416 mal 416 m groß. Das Erztal ist von Anfang an offen.
+
+| Welt | Besonderheit | Erz | Im Boden liegt |
+|---|---|---|---|
+| Wiese | Crossstrecke: durch den Startbogen fahren, die Uhr läuft von allein. Gold zahlt am meisten | Ton, Kohle, Kupfer | T-Rex |
+| Sumpftal | Unwetter weichen den Boden auf, alle sieben Minuten etwa | Torf, Kohle, Bernstein | Raddampfer |
+| Treibsandwüste | Auf einem Ölfeld 4 m tief graben, dann sprudelt es und die Pumpe zahlt regelmäßig. Nach dem Sandsturm liegt irgendwo eine Truhe | Salz, Türkis, Gold | Tempel |
+| Schneepass | Räumen auf den Wegen bringt Geld, Neuschnee kommt nach. Die Lawine geht mit Dynamit ab | Kohle, Silber, Bergkristall | Mammut |
+| Tiefer Wald | Sägewerk: 140 € pro Stamm. Urwaldriesen geben sechs Stämme | Kupfer, Silber, Kohle | Dampflok |
+| Steinbruch | Bis zu zwölf Ladungen legen und in Reihe zünden | Marmor, Eisen, Kohle | Ufo |
+| Erztal | Klamm, zwei Berge, Bergsee | Kohle bis Smaragd | |
+
+**Ausgrabungen:** Auf der Karte zeigt das lila Fragezeichen, wo. Erde wegbaggern, bis fast alles frei ist. Das gibt einmal 3.000 bis 10.000 €.
+
+## Erz und Erztal
+
+Erz gibt es in jeder Welt, im Erztal am meisten. Ein Zieltor hat das Erztal nicht.
 
 | Erz | Preis je m³ | Wo | Bagger |
 |---|---|---|---|
+| Ton, Torf | 60 und 70 € | Wiese, Sumpftal | jeder |
+| Salz | 110 € | Treibsandwüste | jeder |
 | Kohle | 90 € | Alter Tagebau, Westhügel | jeder |
 | Kupfer | 260 € | Flanke vom Zinken | ab Hatschi |
 | Eisen | 380 € | Rotwand, Eisenspitz | ab Katz |
+| Marmor | 420 € | Steinbruch | ab Hatschi |
+| Bernstein | 1.500 € | Sumpftal | ab Hatschi |
+| Türkis | 2.000 € | Treibsandwüste | ab Katz mit größerem Löffel |
+| Bergkristall | 2.800 € | Schneepass, weit oben | Liebfrau |
 | Silber | 900 € | Grund vom Talsee, erst leerpumpen | ab Katz |
 | Gold | 2.200 € | Gipfel vom Eisenspitz | Liebfrau |
 | Smaragd | 4.500 € | Grund vom Bergsee | Liebfrau mit größerem Löffel |
@@ -159,13 +192,13 @@ Welt 8, von Anfang an offen und viermal so groß wie die anderen. Ein Zieltor gi
 
 ## Schnee
 
-Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und schiebt den Schnee beim Vorwärtsfahren nach rechts weg. Für die Lawine nimm Raupe und Bagger. Auf Eis rutscht alles.
+Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und schiebt den Schnee beim Vorwärtsfahren nach rechts weg. Auf den Wegen gibt es dafür Geld, auf Teer bleibt kein Schnee liegen. Das Schneebrett über der Passstraße sprengst du mit Dynamit ab, den Rest räumen Raupe und Bagger. Auf Eis rutscht alles.
 
 
 **Radlader (Taste 7):** Knicklenker, 3 m³ Schaufel. Halten senkt die Schaufel, dann vorwärts in einen Haufen fahren füllt sie (fester Boden nur dünn, Fels gar nicht). Loslassen bringt sie in Fahrhöhe. „Auskippen“ (Leertaste) hebt den Arm und kippt, am besten über einen Kipper. Leer, Schaufel unten und rückwärts fahren zieht die Fläche glatt.
 
 
-**Steinbruch (Welt 7):** Unten die Grube mit Felsstufen zum Graben, dann ein Fluss (Damm bauen oder rüber springen) und dahinter ein steiler Hügel mit dem Dorf. Mit der Trasse eine Serpentine abstecken.
+**Steinbruch:** Unten der Kessel mit Felsstufen zum Graben, dann ein Fluss und dahinter der steile Hang mit dem Dorf. Mit der Trasse eine Serpentine abstecken.
 
 **Aufträge:** Im Pausenmenü unter „Aufträge“ liegen drei Karten (nur Karriere und Knallhart). Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber. Die Großaufträge kommen zum Schluss, dafür zahlen sie 5.000 bis 60.000 €.
 
@@ -178,7 +211,7 @@ Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 
 1. Mit dem Holzfäller nah an einen Baum fahren und draufklicken. Er sägt ihn ab und macht zwei bis drei Stämme draus.
 2. Stämme anklicken, er greift bis zu drei.
 3. Auf den Kipper klicken, dann liegen sie auf der Ladefläche.
-4. Am Abladeplatz abkippen: 60 € pro Stamm.
+4. Am Abladeplatz abkippen: 60 € pro Stamm. Das Sägewerk im Tiefen Wald zahlt 140 €.
 
 ## Boden und Bäume
 
@@ -191,9 +224,11 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 3. Mit der Walze festfahren, bis „Fest“ links voll ist. Im Sumpf vorher Schotter drunter.
 4. Am Anfang der Trasse „Teermaschine“ holen. Sie fährt allein bis zum letzten Pflock und kostet 5 € pro Meter. Bleibt sie stehen, sagt sie warum.
 
+**Ohne Pflöcke:** Stell dich dahin, wo die Straße anfangen soll, schau in die Richtung und drück „Teermaschine“. Sie ebnet, walzt und teert bis zu 80 m geradeaus, für 8 € pro Meter. Vor Wasser, Sumpf und steilen Hängen hört sie auf. Nochmal drücken schickt sie zum Bauhof.
+
 ## Felsen sprengen
 
-Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber, er holt auch die Teermaschine.
+Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber.
 
 ## Steine und Brecher
 
@@ -246,7 +281,9 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 
 ## Geld
 
-- Erz aus dem Erztal: 90 bis 4.500 € pro m³
+- Erz: 60 bis 4.500 € pro m³
+- Ausgrabungen: 3.000 bis 10.000 €
+- Ölquellen: zahlen von allein weiter
 - Laster voll machen: 300 €
 - Abladeplatz beliefern: 30 € pro m³
 - Bäume fällen: 25 €, Stämme verkaufen: 60 €

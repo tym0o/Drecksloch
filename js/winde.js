@@ -4,15 +4,15 @@ const FEST=.55,REICH=32; // ab wann nichts mehr geht, Seillaenge in Metern
 let rope=null,ropeMsg=0;
 function sink(v,rate,dt){ // rate 0 bis 1: wie heftig gerade gewuehlt wird
   if(cheat.fest||v.hoch>.3){v.sunk=0;v.fest=false;return}const so=v.soft||0,was=v.fest;
-  if(so>.4&&!seilAn(v))v.sunk=Math.min(1,(v.sunk||0)+dt*(so-.25)*v.wuehl*rate*HART[map]*(hart()?2:1)*(map===3?2.2:1));
+  if(so>.4&&!seilAn(v))v.sunk=Math.min(1,(v.sunk||0)+dt*(so-.25)*v.wuehl*rate*HART[map]*(hart()?2:1)*(map===1?1+wetter.st*.8:1));
   else if(so<.25)v.sunk=Math.max(0,(v.sunk||0)-dt*.5); // fester Boden drunter: sie kommt von allein wieder hoch
   v.fest=v.sunk>FEST||!!(was&&v.sunk>.08);
-  if(v.fest&&!was&&playing){if(V[cur]===v){toast(map===3?'Steckt in der Lava!':'Festgefahren!',2.2);beep([160,110,75],.15,'sawtooth')}hud(true)}}
+  if(v.fest&&!was&&playing){if(V[cur]===v){toast('Festgefahren!',2.2);beep([160,110,75],.15,'sawtooth')}hud(true)}}
 function wuehl(v,t,hl,gap,dt){ // Raeder drehen durch, Matsch fliegt
   const [fx,fz]=fwd(v.yaw),g=Math.sign(t)||1;if(V[cur]===v){shake=Math.max(shake,.3);crunch=Math.max(crunch,.35)}
   if(Math.random()<dt*34){const s=(Math.random()<.5?-1:1)*gap/2,x=v.x-fx*hl*g-fz*s,z=v.z-fz*hl*g+fx*s,y=hAt(x,z)+.25;
     clump(x,y,z,-fx*g*(2+Math.random()*4)+(Math.random()-.5)*2,3+Math.random()*3.5,-fz*g*(2+Math.random()*4)+(Math.random()-.5)*2,0,.07+Math.random()*.13,0,map===1||map===5?1:0,map===2||map===4?1:0);
-    if(map===3)puff(x,y,z,1.4,Math.random()<.5?0xff7a1f:0x4a4441,1.8);else if(Math.random()<.3)puff(v.x-fx*hl*g,v.y+1.6,v.z-fz*hl*g,1.3,0x6b6560,1.4)}}
+    if(Math.random()<.3)puff(v.x-fx*hl*g,v.y+1.6,v.z-fz*hl*g,1.3,0x6b6560,1.4)}}
 const seilAn=v=>!!(rope&&rope.b===v||NET.an&&NET.seil&&NET.seil[1]===V.indexOf(v));
 const seilPartner=()=>{ // steckst du fest, hilft die naechste freie Maschine. Sonst ziehst du
   const v=V[cur],hilf=v.fest||cur===2;let best=null,bd=1e9;

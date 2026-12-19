@@ -5,7 +5,7 @@ const TR_MAX=8,TR_PFL=24,TR_DS=2,TR_B=5;
 const trG=new THREE.Group();scene.add(trG);
 const trLies=a=>Array.isArray(a)?a.slice(0,TR_MAX).map((t,i)=>({id:Number.isFinite(t&&t.id)?t.id:i,b:TR_B,
   p:(Array.isArray(t&&t.p)?t.p:[]).slice(0,TR_PFL).filter(q=>Array.isArray(q)&&q.length>=3&&q.slice(0,3).every(Number.isFinite)).map(q=>[+q[0],+q[1],+q[2]]),
-  bez:Number.isFinite(t&&t.bez)?t.bez:0,bz:typeof(t&&t.bz)==='string'?t.bz:''})):[];
+  bez:Number.isFinite(t&&t.bez)?t.bez:0,bz:typeof(t&&t.bz)==='string'?t.bz:'',...(t&&t.auto?{auto:1}:{})})):[];
 const trCache=new WeakMap(),trVis=new Map();
 const trCR=(p0,p1,p2,p3,u)=>.5*(2*p1+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u);
 /* Weiche Kurve durch die Pflöcke, alle 2 m ein Stützpunkt */
@@ -77,7 +77,7 @@ function trRechnen(v){const t=v.t,s=trKurve(t),n=s.length;v.q.length=v.teer.leng
     if(col){const r=eb/c>.85?[.45,1,.4]:[.1,.62,.25];for(let j=0;j<12;j+=3)col.array.set(r,i*12+j)}}
   v.st=[eS/n,fe/n,gS/n,tS/n];
   if(col)col.needsUpdate=true;v.score=sum/n*(1-clamp((steil-.12)*5,0,.5));trLinien(v)}
-function trZahlen(v){if(NET.gast)return;const t=v.t,L=v.q.length;let bz=t.bz||'';if(bz.length<L)bz=bz.padEnd(L,'0');const a=bz.split('');let geld=0,neu=0;
+function trZahlen(v){if(NET.gast||v.t.auto)return;const t=v.t,L=v.q.length;let bz=t.bz||'';if(bz.length<L)bz=bz.padEnd(L,'0');const a=bz.split('');let geld=0,neu=0;
   for(let i=0;i<L;i++){const w=v.bel[i];if(w<1||v.q[i]<.8)continue;const b=+a[i]||0;if(w>b){geld+=(w===2?20:8)*TR_DS-(b===1?8*TR_DS:0);if(!b)neu+=TR_DS;a[i]=String(w)}}
   if(geld>0){t.bz=a.join('');t.bez=(t.bez||0)+neu;changed=true;earn(geld,v.gemeldet?'Straße weitergebaut':'Straße steht!');v.gemeldet=true}}
 let trZ=0,trKT=0;const strNAME=['Glatt','Fest','Schotter','Teer'];
