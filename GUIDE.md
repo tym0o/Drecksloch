@@ -126,7 +126,7 @@ Alles freiwillig, zu finden im Hauptmenü. Ohne liegt dein Spielstand wie immer 
 - **Profile:** Jeder am selben Gerät bekommt eigene Welten und eigenes Geld.
 - **Umzug:** Auf dem alten Gerät „Code holen“, auf dem neuen eingeben. Beide Fenster offen lassen, bis alles drüben ist. Das ersetzt den Stand auf dem neuen Gerät, vorher fragt das Spiel.
 - **Sicherung:** Speichert das ganze Profil in eine Datei, „Laden“ holt es zurück.
-- **Cloud:** Erscheint nur, wenn der Betreiber der Seite sie eingerichtet hat ([Anleitung](cloud/ANLEITUNG.md)).
+- **Cloud:** Name und Passwort ausdenken, „Konto anlegen“, fertig. Beim Spielen sichert sie alle drei Minuten. Am anderen Gerät anmelden und den Stand übernehmen. Merk dir das Passwort, ein „Passwort vergessen“ gibt es nicht.
 
 ## Grafik
 

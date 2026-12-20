@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1 (20.12.2026)
+
+- Cloud-Konten sind an: im Hauptmenü unter „Konto und Sicherung“ Name und Passwort ausdenken, dann liegt der Spielstand auch im Netz und geht an jedem Gerät. Bleibt freiwillig
+
 ## 0.8 Weltenupdate (19.12.2026)
 
 - Alle Welten sind jetzt so groß wie das Erztal, 416 mal 416 m, und komplett neu gebaut. Der Wechsel geht ohne Neuladen

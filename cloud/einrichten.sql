@@ -5,7 +5,7 @@ create extension if not exists pgcrypto with schema extensions;
 create table if not exists public.konten (
   name text primary key,                       -- klein geschrieben, so gibt es jeden Namen nur einmal
   pw text not null,
-  schluessel text not null,                    -- Zufallsschlüssel vom letzten Anmelden, gehasht
+  schluessel text[] not null,                  -- Zufallsschlüssel der letzten fünf Anmeldungen, gehasht. So bleiben mehrere Geräte angemeldet
   daten text,                                  -- gepackter Spielstand (gzip, base64)
   zeit bigint not null default 0,              -- wann gesichert, in Millisekunden
   fehl int not null default 0,                 -- falsche Passwörter hintereinander
@@ -21,7 +21,8 @@ declare n text := lower(trim(p_name)); s text := encode(gen_random_bytes(24), 'h
 begin
   if n !~ '^[a-z0-9_äöüß-]{3,16}$' then raise exception 'Der Name braucht 3 bis 16 Buchstaben oder Zahlen'; end if;
   if length(p_pw) < 8 or length(p_pw) > 72 then raise exception 'Das Passwort braucht 8 bis 72 Zeichen'; end if;
-  insert into konten(name, pw, schluessel) values (n, crypt(p_pw, gen_salt('bf', 9)), encode(digest(s, 'sha256'), 'hex')) on conflict do nothing;
+  if pg_database_size(current_database()) > 420000000 then raise exception 'Die Cloud ist voll'; end if; -- kostenlos sind 500 MB
+  insert into konten(name, pw, schluessel) values (n, crypt(p_pw, gen_salt('bf', 9)), array[encode(digest(s, 'sha256'), 'hex')]) on conflict do nothing;
   if not found then raise exception 'Den Namen gibt es schon'; end if;
   return json_build_object('schluessel', s, 'zeit', 0);
 end $$;
@@ -38,7 +39,7 @@ begin
     update konten set fehl = case when k.fehl >= 4 then 0 else k.fehl + 1 end, sperre = case when k.fehl >= 4 then now() + interval '5 minutes' else sperre end where name = k.name;
     return json_build_object('fehler', 'Name oder Passwort stimmt nicht');
   end if;
-  update konten set schluessel = encode(digest(s, 'sha256'), 'hex'), fehl = 0 where name = k.name;
+  update konten set schluessel = (array_prepend(encode(digest(s, 'sha256'), 'hex'), k.schluessel))[1:5], fehl = 0 where name = k.name;
   return json_build_object('schluessel', s, 'zeit', k.zeit);
 end $$;
 
@@ -46,7 +47,7 @@ create or replace function public.konto_laden(p_name text, p_schluessel text) re
 language plpgsql security definer set search_path = public, extensions as $$
 declare k konten;
 begin
-  select * into k from konten where name = lower(trim(p_name)) and schluessel = encode(digest(p_schluessel, 'sha256'), 'hex');
+  select * into k from konten where name = lower(trim(p_name)) and encode(digest(p_schluessel, 'sha256'), 'hex') = any(schluessel);
   if not found then raise exception 'Bitte neu anmelden'; end if;
   return json_build_object('daten', k.daten, 'zeit', k.zeit);
 end $$;
@@ -55,8 +56,9 @@ create or replace function public.konto_sichern(p_name text, p_schluessel text, 
 language plpgsql security definer set search_path = public, extensions as $$
 declare k konten; z bigint := (extract(epoch from clock_timestamp()) * 1000)::bigint;
 begin
-  if p_daten is null or length(p_daten) > 12000000 then raise exception 'Der Spielstand ist zu groß'; end if;
-  select * into k from konten where name = lower(trim(p_name)) and schluessel = encode(digest(p_schluessel, 'sha256'), 'hex') for update;
+  if p_daten is null or length(p_daten) > 5000000 then raise exception 'Der Spielstand ist zu groß'; end if;
+  if pg_database_size(current_database()) > 420000000 then raise exception 'Die Cloud ist voll'; end if; -- kostenlos sind 500 MB
+  select * into k from konten where name = lower(trim(p_name)) and encode(digest(p_schluessel, 'sha256'), 'hex') = any(schluessel) for update;
   if not found then raise exception 'Bitte neu anmelden'; end if;
   if not p_trotzdem and k.zeit > p_kenne then return json_build_object('neuer', true, 'zeit', k.zeit); end if;
   update konten set daten = p_daten, zeit = z where name = k.name;
@@ -66,7 +68,7 @@ end $$;
 create or replace function public.konto_loeschen(p_name text, p_schluessel text) returns json
 language plpgsql security definer set search_path = public, extensions as $$
 begin
-  delete from konten where name = lower(trim(p_name)) and schluessel = encode(digest(p_schluessel, 'sha256'), 'hex');
+  delete from konten where name = lower(trim(p_name)) and encode(digest(p_schluessel, 'sha256'), 'hex') = any(schluessel);
   if not found then raise exception 'Bitte neu anmelden'; end if;
   return json_build_object('weg', true);
 end $$;
