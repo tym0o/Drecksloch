@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11 Deine Firma (20.12.2026)
+
+- Eigene Firma gründen: Name, acht Logos und 13 Farben. Zu finden im Pausenmenü unter „Firma“ oder im neuen Kreis vor dem Büro
+- Dein Schild klebt auf allen sieben Maschinen, auch auf gekauften, hängt am Tor und am Büro, weht als Fahne und steckt vorn am Helm. Der Bauhof bekommt Streifen in deiner Farbe
+- Auf Wunsch tragen auch die Maschinen die Firmenfarbe. Lack vom Händler bleibt
+- Alles freiwillig und jederzeit änderbar. Ohne Firma sieht alles aus wie vorher
+
 ## 0.10 Staudamm (20.12.2026)
 
 - Erstes großes Bauprojekt auf der Wiese: der Staudamm am Bach, westlich vom Start. Zum Bauschild fahren oder im Menü unter „Firma“ auf „Wo ist das?“ tippen, dann Enter

@@ -58,7 +58,7 @@ const hat=m=>!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c
 const schilder=[];
 function schrift(p,t,w,hh,x,y,z,ry=0,fg='#1f1a15',bg='',rz=0){const c=document.createElement('canvas');c.height=96;c.width=Math.round(96*w/hh);const g=c.getContext('2d'),tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
   let rand=0;const malen=n=>{if(n!==undefined)rand=n;g.clearRect(0,0,c.width,96);if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,96)}g.fillStyle=fg;g.font='900 88px "Saira Extra Condensed",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';if(rand&&!bg){g.lineWidth=13;g.lineJoin='round';g.strokeStyle=tmp.set(fg).getHSL({}).l>.4?'#1b1a19':'#f4f0e6';g.strokeText(t,c.width/2,52,c.width-22)}g.fillText(t,c.width/2,52,c.width-14);tx.needsUpdate=true};malen();schilder.push(malen);
-  const o=new THREE.Mesh(new THREE.PlaneGeometry(w,hh,12,1),new THREE.MeshStandardMaterial({map:tx,transparent:!bg,roughness:.6,polygonOffset:true,polygonOffsetFactor:-2}));o.schild=[w,hh];o.malen=malen;o.position.set(x,y,z);o.rotation.set(0,ry,rz);p.add(o);return o}
+  const o=new THREE.Mesh(new THREE.PlaneGeometry(w,hh,12,1),new THREE.MeshStandardMaterial({map:tx,transparent:!bg,roughness:.6,polygonOffset:true,polygonOffsetFactor:-2}));o.schild=[w,hh];o.malen=malen;o.neu=(x,f)=>{t=x;fg=f||fg;malen()};o.position.set(x,y,z);o.rotation.set(0,ry,rz);p.add(o);return o}
 const beide=(p,t,w,hh,x,y,z,fg,bg,rz=0)=>{schrift(p,t,w,hh,x,y,z,0,fg,bg,rz);schrift(p,t,w,hh,x,y,-z,Math.PI,fg,bg,-rz)};
 /* Schilder auf ihre Fläche setzen: Strahlen von vorn messen, wie weit das Blech rausschaut, dann knapp davor. Auf runden Hecks biegt sich das Schild mit */
 const schR=new THREE.Raycaster(),schP=new THREE.Vector3(),schN=new THREE.Vector3(),schK=new THREE.Vector3();
@@ -193,7 +193,7 @@ const LACK=V.map((v,i)=>{const l=[];v.root.traverse(o=>{if(o.isMesh&&o.material=
 const kpRad=kp.wh.slice(),gebaut={};
 /* Lackieren beim Händler. S.lack={Kürzel oder s0 bis s6 für die Serie: Nummer}. 0 ist ab Werk, neue Farben nur hinten anhängen */
 const LACKE=[null,0xd8291b,0xff7a00,0xffc414,0x7ac142,0x146b45,0x27b5c4,0x1f5fc2,0x7a3fc0,0xe85a9c,0xf1eee6,0x8d949b,0x3a3f45,0xd9a520],LACK_PREIS=400;
-const lackKey=(i,m)=>m.id||'s'+i,lackNr=(i,m)=>{const n=S.lack&&S.lack[lackKey(i,m)];return LACKE[n]?n:0},lackGeht=(i,m)=>i!==2||!!m.id;
+const lackKey=(i,m)=>m.id||'s'+i,lackNr=(i,m)=>{const n=S.lack&&S.lack[lackKey(i,m)];return LACKE[n]?n:S.firma&&S.firma.lack&&LACKE[S.firma.farbe]?S.firma.farbe:0},lackGeht=(i,m)=>i!==2||!!m.id;
 const lackLies=o=>{const n={};if(o&&typeof o==='object')for(const k in o)if(/^[a-z0-9-]{1,20}$/.test(k)&&Number.isInteger(o[k])&&LACKE[o[k]])n[k]=o[k];return n},SERIENLACK=[];
 function lackAn(i,m,j=lackNr(i,m)){if(!m.id){if(j&&!SERIENLACK[i])SERIENLACK[i]=mat(LACKE[j],{roughness:.4,lack:true});m.mat=j&&lackGeht(i,m)?SERIENLACK[i]:null}if(!m.mat)return;m.mat.color.setHex(LACKE[j]||m.lack);m.mat.metalness=j===13?.6:.05;m.mat.roughness=j===13?.3:.4;
   for(const g of m.id?gebaut[m.id]:[])g.traverse(o=>{if(!o.schild||!!o.rand===!!j)return;o.rand=!!j;o.malen(j)})}
@@ -202,7 +202,7 @@ function zeig(i,m){ // nur das Aussehen
   lackAn(i,m);
   for(const q of MODELLE[i])if(gebaut[q.id])for(const g of gebaut[q.id])g.visible=q===m;
   for(const o of SERIENTEILE[i])o.visible=!m.id;const c=i===2?m.stoff||M.bl:m.mat||M.y;for(const o of LACK[i])o.material=c;
-  schilderRaus(V[i].root);V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;
+  schilderRaus(V[i].root);if(typeof firmaKleben==='function')firmaKleben(i,m);V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;
   if(i===2)for(const w of wheels)w.scale.z=m.id==='harald'?2.4:1;
   if(i===3){const q=m.id==='elch'?1.09:1;for(const w of kpRad){w.scale.set(q,q,q>1?1.25:1);w.position.y=.7*q}for(const w of kpRad)w.visible=!m.boden;kp.wh=m.boden?m.achse:m.achse?kpRad.concat(m.achse):kpRad}
   if(i===4)drums[1].visible=m.id!=='bommel'}

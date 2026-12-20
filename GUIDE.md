@@ -122,6 +122,7 @@ Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück Enter 
 | Werkstatt | Upgrades |
 | Händler | Fahrzeuge kaufen, tauschen, lackieren |
 | Aufträge | Das Brett vor dem Büro |
+| Firma | Name, Logo und Farbe deiner Firma, Bauprojekte |
 | Umkleide | Deine Figur anziehen |
 | Weltenbus | Welt wechseln |
 | Currywurst | 4 €, danach rennst du 90 Sekunden schneller |
@@ -129,6 +130,22 @@ Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück Enter 
 Jede Maschine hat ein eigenes Feld mit ihrem Namen auf dem Beton. Dort steht sie in neuen Welten, nach „Platt machen“ und nach dem Abschleppen.
 
 Auf dem blauen Waschplatz wird die Maschine sauber. Tanke, Schottersilo und Erzankauf stehen, wo sie immer standen.
+
+## Firma und Bauprojekte
+
+Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
+
+**Firma gründen:** Name, Logo und Farbe aussuchen. Das Schild klebt dann auf Maschinen, Tor, Büro, Fahnen und Helm. Ändern geht jederzeit.
+
+**Bauprojekte:** Zum Bauschild fahren (auf der Karte ein P, „Wo ist das?“ zeigt einen grünen Strahl), in den Kreis und Enter drücken.
+
+1. Oben links steht die Aufgabe mit Prozent. Ab 95 % geht es weiter.
+2. Farben auf dem Boden: Rot ist zu hoch, Blau zu tief, Orange ist noch zu tun, Grün passt. Der gelbe Rahmen zeigt die Sollhöhe. Raupe (Leertaste) und Planierlöffel halten sie von allein.
+3. Nach dem letzten Schritt wächst das Bauwerk in einer Minute hoch.
+4. Beim Staudamm läuft danach der See voll. Läuft er über, die blauen Stellen aufschütten.
+5. Es gibt je Schritt etwas Geld, den Rest und Ruf am Ende. Abbrechen geht jederzeit, der Boden bleibt.
+
+In der Sandbox stellt „Sofort fertig“ alles auf einmal hin. Im Mehrspieler bauen alle mit, gezählt wird beim Gastgeber.
 
 ## Deine Figur
 

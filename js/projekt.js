@@ -162,5 +162,8 @@ function projektDress(){for(const r of pjL){pjWeg(r);hubWeg(r.ring);scene.remove
     const g=r.tafel=new THREE.Group();g.position.set(x,hAt(x,z),z);g.rotation.y=dr;for(const q of [-1.6,1.6])cyl(.09,3.6,M.wood,g,q,1.6,-.1,'y',8);g.add(sign(d.name,0,2.9,0,1.05),sign('Baustelle',0,1.75,0,.8));klotz(g,4.4,.12,.3,M.rd,0,3.5,-.05);shade(g);fest(g);scene.add(g);
     r.ring=hubNeu({n:d.name,k:d.name+' ansehen',x:x+Math.sin(dr)*4.2,z:z+Math.cos(dr)*4.2,r:3,an:true,frei:1,tu:()=>pjAuf(r)});
     if(s){if(s.s>=d.schritte.length){pjFest(r);pjBauen(r);pjHarte(r,true);pjWachsen(r,r.q=s.f||s.s>d.schritte.length?1:clamp(s.b/(d.zeit||PJ_ZEIT),0,1),0)}r.alt=s.f?1:0}}}
+/* Alle Projekte auf der Seite „Firma“ */
+FI_TEILE.push(()=>'<h3>Bauprojekte</h3>'+PROJ.filter(d=>d.map===map||!NET.gast).sort((a,b)=>(b.map===map)-(a.map===map)).map(d=>{const r=pjL.find(q=>q.d===d),s=r?pjSt(r):weltOf(d.map).proj?.[d.id],f=s&&s.f;return`<div class="row"><span><b>${d.name}${f?' ✓':''}</b><small>${WELT[d.map]}, ${f?'steht für immer':eur(d.lohn)+(s&&!s.weg?', Baustelle läuft':'')}</small></span>${r?`<button data-tu="projekt" data-id="${d.id}">Ansehen</button>`:''}</div>`}).join(''));
+FI_TU.projekt=b=>pjAuf(pjL.find(r=>r.d.id===b.dataset.id));
 /* P auf der Übersichtskarte */
 function karteProjekt(punkt,g,X,Y,f){for(const r of pjL){const s=pjSt(r),[x,,z]=r.d.mitte;punkt(x,z,pjZeigId===r.d.id&&time%.6<.3?9:6.5,s&&s.f?'#8fd16a':s?'#9cff7a':'#ff9a3c');g.font=`900 ${Math.round(10*f)}px Saira,sans-serif`;g.textAlign='center';g.fillStyle='#1f1a15';g.fillText(s&&s.f?'✓':'P',X(x),Y(z)+3.6*f)}}

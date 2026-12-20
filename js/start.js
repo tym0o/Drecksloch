@@ -35,7 +35,7 @@ function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
 function size(){R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2)*G.aufl*drossel);R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
 addEventListener('resize',size);grafikAn();const weglegen=()=>{if(playing&&!NET.gast){flushClods();save()}};addEventListener('pagehide',weglegen);document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch&&!NET.an)weglegen()}); // iPads werfen Seiten im Hintergrund einfach weg
-dress();ctl();
+firmaAn();dress();ctl();
 /* Hauptschleife. Die Zeit pro Bild wird leicht geglaettet, sonst ruckeln Bewegungen bei schwankender Bildrate doppelt */
 R.shadowMap.autoUpdate=false;let schTakt=false; // einfache Schatten nur jedes zweite Bild neu, das spart rund ein Viertel der Zeichenzeit
 let last=0,letztesBild=0,dtS=.016,lang=0,bilder=0,fpsT=0;

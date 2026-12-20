@@ -47,7 +47,7 @@
 
 <div class="panel" id="menu" hidden>
   <div class="kopf"><h2>Pause</h2><span id="modusName"></span><button id="menuX" class="go">Weiterbaggern</button></div>
-  <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="grafik" aria-pressed="false">Grafik</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="erz" aria-pressed="false">Erz</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
+  <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="grafik" aria-pressed="false">Grafik</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="firma" aria-pressed="false">Firma</button><button data-tab="erz" aria-pressed="false">Erz</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
   <div data-blatt="spiel"><div id="schnell"><button id="bLaden">Händler</button><button id="bShop">Werkstatt</button><button id="bFigur">Figur</button><button id="bSnd" aria-pressed="true">Ton an</button><button id="bLeute" hidden></button></div><div id="cheats" hidden></div>
     <div class="row"><span><b>Maschine wechseln</b><small>In Karriere und Knallhart geht es draußen nur zu Fuß oder daneben, hier immer</small></span><div id="mListe" class="welten"></div></div>
     <div class="row"><span><b>Welten</b><small>Jede wird extra gespeichert</small></span><div id="welten" class="welten"></div></div>
@@ -55,6 +55,7 @@
     <div class="row"><span><b>Neues Gelände</b><small>Nur diese Karte wird zurückgesetzt, Kohle und Upgrades bleiben</small></span><button id="bReset">Platt machen</button></div>
     <div class="row"><span><b>Hauptmenü</b><small>Modus wechseln. Gespeichert wird von allein</small></span><button id="bHaupt">Zum Hauptmenü</button></div></div>
   <div data-blatt="auf" id="aufListe" hidden></div>
+  <div data-blatt="firma" id="firmaSeite" hidden></div>
   <div data-blatt="erz" id="erzListe" hidden></div>
   <div data-blatt="grafik" class="grafik" hidden></div>
   <div data-blatt="netz" id="netzMenue" hidden></div>
@@ -157,6 +158,7 @@
 <script src="js/extras.js"></script>
 <script src="js/stoss.js"></script>
 <script src="js/bauhof.js"></script>
+<script src="js/firma.js"></script>
 <script src="js/projekt.js"></script>
 <script src="js/projekte.js"></script>
 <script src="js/kabine.js"></script>
