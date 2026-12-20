@@ -214,12 +214,12 @@
         }
         await new Promise(resolve=>setTimeout(resolve,500));
       }while(Date.now()<end);
-      if(!three){
-        say('Offline nicht bereit: 3D-Bibliothek fehlt. Bleib online und lade die Seite neu.');
-        return;
-      }
       if(!core){
         say('Offline-Kopie unvollständig. Bleib online und lade die Seite neu.');
+        return;
+      }
+      if(!three){
+        say('Offline nicht bereit: 3D-Bibliothek fehlt. Bleib online und lade die Seite neu.');
         return;
       }
       if(!window.THREE){
