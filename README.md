@@ -14,6 +14,10 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 **[Jetzt im Browser spielen](https://tym0o.github.io/Drecksloch/)**
 
+**[Drecksloch als App öffnen](https://tym0o.github.io/Drecksloch/app/)**
+
+Auf **Windows** installierst du die App im Menü von Chrome oder Edge. Auf **iPhone und iPad** öffnest du den Link in Safari, tippst auf „Teilen“ und wählst „Zum Home-Bildschirm“. Safari zeigt keinen eigenen Download-Bildschirm: Beim ersten Online-Aufruf lädt das Spiel ganz normal und speichert die nötigen Dateien nebenbei für später. Starte es danach über das neue Symbol. Mehrspieler und Cloud brauchen weiterhin Internet.
+
 Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Alles andere aus der ZIP muss daneben liegen bleiben. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden. Für den Mehrspieler kommt PeerJS dazu, das die Spieler über einen öffentlichen Server zusammenbringt.
 
 Der Spielstand liegt im Browser, getrennt nach Ort: Die Version hier und die auf claude.ai haben jeweils ihren eigenen. Unter „Konto und Sicherung“ nimmst du ihn mit.
