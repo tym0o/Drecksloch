@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v1';
+const CACHE='drecksloch-app-v2';
 const CORE=[
   './',
   './index.html',

@@ -9,7 +9,9 @@ Die App muss über HTTPS geöffnet werden, nicht direkt als Datei:
 - **Windows:** `app/index.html` auf der veröffentlichten HTTPS-Seite in Chrome oder Edge öffnen und im Browsermenü „Drecksloch installieren“ wählen.
 - **iPhone/iPad:** `app/index.html` auf der HTTPS-Seite in Safari öffnen, „Teilen“ und „Zum Home-Bildschirm“ wählen.
 
-Beim ersten Online-Öffnen speichert der Service Worker die App und den Spielcode zwischen und versucht auch three.js, PeerJS und die Schrift vorzuhalten. Öffne die App dafür online und warte, bis sie geladen ist. Danach kann das Spiel offline starten, sofern three.js erfolgreich zwischengespeichert wurde; die Schrift kann offline durch eine Ersatzschrift ersetzt werden. Mehrspieler und Cloud-Sicherung brauchen weiterhin Internet.
+Beim ersten Online-Öffnen speichert der Service Worker die App und den Spielcode zwischen und versucht auch three.js, PeerJS und die Schrift vorzuhalten. Der Hinweis unter dem Spielnamen zeigt „Offline bereit“, sobald die 3D-Bibliothek und der Spielcode gespeichert sind. Wenn nicht, bleib online und lade die Seite später neu. Safari zeigt dafür keinen eigenen Download-Fortschritt. Mehrspieler und Cloud-Sicherung brauchen weiterhin Internet.
+
+Nach einem neuen App-Icon musst du das alte Symbol vom Home-Bildschirm entfernen und die App erneut über Safari hinzufügen, damit iOS das neue Bild übernimmt.
 
 ## Updates und Entfernen
 

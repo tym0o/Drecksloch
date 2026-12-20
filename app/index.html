@@ -90,6 +90,7 @@
 <div id="laedt" role="status">Welt wird gebaut …</div>
 <div id="start"><div class="blatt">
   <h1>Drecksloch</h1>
+  <p id="appOffline" class="klein" role="status">Offline-Kopie wird geprüft …</p>
   <section data-s="haupt">
     <p id="standText"></p>
     <nav><button class="go" id="bStart" disabled>Lädt …</button></nav>
@@ -188,7 +189,50 @@
 <script src="../js/aktionsrad.js"></script>
 <script src="../js/start.js"></script>
 <script>
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(e=>console.warn('App-Cache konnte nicht starten:',e)));
+(()=>{
+  const status=document.getElementById('appOffline');
+  const cacheName='drecksloch-app-v2';
+  const threeUrl='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
+  const say=text=>{status.textContent=text};
+  window.addEventListener('load',async()=>{
+    if(!('serviceWorker'in navigator)||!('caches'in window)){
+      say('Offline-Speichern wird von diesem Browser nicht unterstützt.');
+      return;
+    }
+    try{
+      await navigator.serviceWorker.register('./service-worker.js');
+      const end=Date.now()+15000;
+      let cache,three,core;
+      do{
+        if((await caches.keys()).includes(cacheName)){
+          cache=await caches.open(cacheName);
+          [three,core]=await Promise.all([
+            cache.match(threeUrl),
+            cache.match(new URL('../js/basis.js',location.href).href)
+          ]);
+          if(three&&core)break;
+        }
+        await new Promise(resolve=>setTimeout(resolve,500));
+      }while(Date.now()<end);
+      if(!three){
+        say('Offline nicht bereit: 3D-Bibliothek fehlt. Bleib online und lade die Seite neu.');
+        return;
+      }
+      if(!core){
+        say('Offline-Kopie unvollständig. Bleib online und lade die Seite neu.');
+        return;
+      }
+      if(!window.THREE){
+        say('3D-Bibliothek ist gespeichert. Lade die Seite neu, um sie zu starten.');
+        return;
+      }
+      say(`Offline bereit · ${(await cache.keys()).length} Dateien gespeichert.`);
+    }catch(error){
+      console.warn('Offline-Status konnte nicht geprüft werden:',error);
+      say('Offline-Status nicht verfügbar. Prüfe deine Internetverbindung.');
+    }
+  });
+})();
 </script>
 </body>
 </html>
