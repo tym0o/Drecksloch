@@ -13,7 +13,7 @@ $('wKarten').onclick=e=>{const b=e.target.closest('[data-w]');if(!b||b.disabled)
 $('bStart').onclick=$('bLos').onclick=()=>begin();
 $('start').addEventListener('click',e=>{const b=e.target.closest('[data-zu]');if(!b)return;if(b.dataset.zu==='spiel'){wahlM=modus;wahlW=map}zeigSeite(b.dataset.zu)});
 /* Dieselben Bausteine (Grafik, Mehrspieler) gibt es im Pausenmenue. Der Mehrspielerteil wird dafuer umgehaengt */
-function menueAuf(){fiEnt=null;firmaMalen();weltListe();cheatsMalen();grafikMalen();$('netzMenue').append($('netzBox'));netzMalen();$('bReset').disabled=NET.gast;$('modusName').textContent=MODI[modus].name}
+function menueAuf(){fiEnt=null;firmaMalen();weltListe();cheatsMalen();grafikMalen();$('netzMenue').append($('netzBox'));netzMalen();$('bReset').disabled=$('bAlles').disabled=NET.gast;$('modusName').textContent=MODI[modus].name}
 $('bHaupt').onclick=()=>{if(NET.an){if(NET.gast)return netzEnde('');netzEnde('')}flushClods();save();playing=false;if(cab)kabineUm();panel(null);pinselUm(false);document.body.classList.remove('play');$('start').hidden=false;known=true;$('netzStart').append($('netzBox'));zeigSeite('haupt')};
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{for(const q of document.querySelectorAll('[data-tab]'))q.setAttribute('aria-pressed',q===b);for(const d of document.querySelectorAll('[data-blatt]'))d.hidden=d.dataset.blatt!==b.dataset.tab;fiEnt=null;if(b.dataset.tab==='firma')firmaMalen()};
 /* Hilfe zum Aufklappen statt einer langen Textwand */

@@ -213,8 +213,9 @@ tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.fragmentShader=s.fragmen
 /* Umgebung */
 /* Himmel, Nebel und Umland je Welt */
 let STAUB=0xc99a68;
-function dressWorld(){ENV.nr=(ENV.nr||0)+1;scene.fog.color.setHex([0xcfe2ee,0xc6d8d4,0xf2cd92,0x6b4038,0xdbe6ee,0xb4c9bd,0xd6d9dc,0xc9dceb,0xdcdcd4][map]);sky.material.uniforms.f.value.set(...[[1,1,1],[.95,.97,.9],[1.25,.97,.68],[.7,.36,.28],[1.02,1,.98],[.86,.95,.88],[1,1,1.02],[.96,1,1.03],[1.06,1,.94]][map]);spiegelung();ENV.hemi.intensity=[.6,.6,.7,.7,.75,.55,.65,.62,.64][map];sun.intensity=[3.3,3,3.6,2.5,2.6,2.8,3.1,3.4,3.4][map];sun.color.setHex([0xfff0d4,0xfff0d4,0xffdfae,0xffb48a,0xffe6cc,0xffe9c0,0xfff2e0,0xfff0d4,0xfff0d0][map]);
-  ENV.gm.color.setHex([0x6f9f3c,0x6c8c40,0xd9b26a,0x47403d,0xe4ebf2,0x4d7433,0x7d8a55,0x64903a,0x7f8c48][map]);for(const m of ENV.mt)m.color.setHex([0x5f8a74,0x64886f,0xb98a5c,0x4b3f3c,0xc8d6e2,0x4c7258,0x8f9288,0x7f93a6,0x9a8f7c][map]);const gruen=map!==2;ENV.baum.zeig(gruen);ENV.baum.form(map===4?[BAUM_ARTS]:[BAUM_ART]);ENV.busch.zeig(gruen&&map!==4);ENV.kaktus.visible=map===2;
+function dressWorld(){ENV.nr=(ENV.nr||0)+1;scene.fog.color.setHex([0xcfe2ee,0xc6d8d4,0xf2cd92,0x6b4038,0xdbe6ee,0xb4c9bd,0xd6d9dc,0xc9dceb,0xdcdcd4][map]);if([0,1,5,7].includes(map))scene.fog.color.multiplyScalar(.8); // grüne Welten: dunklerer Dunst, die fernen Hügel sollen nicht ausbleichen
+ sky.material.uniforms.f.value.set(...[[1,1,1],[.95,.97,.9],[1.25,.97,.68],[.7,.36,.28],[1.02,1,.98],[.86,.95,.88],[1,1,1.02],[.96,1,1.03],[1.06,1,.94]][map]);spiegelung();ENV.hemi.intensity=[.6,.6,.7,.7,.75,.55,.65,.62,.64][map];sun.intensity=[3.3,3,3.6,2.5,2.6,2.8,3.1,3.4,3.4][map];sun.color.setHex([0xfff0d4,0xfff0d4,0xffdfae,0xffb48a,0xffe6cc,0xffe9c0,0xfff2e0,0xfff0d4,0xfff0d0][map]);
+  for(const f of ENV.fw)f.visible=map!==2;ENV.gm.color.setHex([0x6f9f3c,0x6c8c40,0xd9b26a,0x47403d,0xe4ebf2,0x4d7433,0x7d8a55,0x64903a,0x7f8c48][map]);for(const m of ENV.mt)m.color.setHex([0x8a9ba6,0x8a9b9c,0xb98a5c,0x4b3f3c,0xc8d6e2,0x7c8f88,0x8f9288,0x7f93a6,0x9a8f7c][map]);const gruen=map!==2;ENV.baum.zeig(gruen);ENV.baum.form(map===4?[BAUM_ARTS]:[BAUM_ART]);ENV.busch.zeig(gruen&&map!==4);ENV.kaktus.visible=map===2;
   SAND.setHex(map===4?0xf1f5fa:0xe0b970);G1.setHex(map===5?0x3f7a2c:0x5c9a34);G2.setHex(map===5?0x6f9a3a:0x93b94a);STAUB=[0xc99a68,0xa8845c,0xdcb878,0x6f6763,0xf2f6fa,0x9a7650,0xb3aa9c,0xb59a74,0xb8976a][map];
   LO.setHex([0xa0502c,0x965030,0xb98a50,0x5d524c,0x7a5e4c,0x74462a,0x8a847a,0x8a5634,0x94602e][map]);LEHM.value.setHex([0x82402a,0x52321f,0xa87c48,0x3a322f,0xdde5ec,0x4a3020,0x6b6558,0x6a4028,0x5e3f24][map])}
 function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='#ffb700';g.fillRect(0,0,512,128);g.strokeStyle='#1f1a15';g.lineWidth=10;g.strokeRect(9,9,494,110);g.fillStyle='#1f1a15';g.font='900 76px "Saira Extra Condensed",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,68);const m=new THREE.Mesh(new THREE.BoxGeometry(4*s,1*s,.1),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:.6}));m.material.map.colorSpace=THREE.SRGBColorSpace;m.position.set(x,y,z);return m}
@@ -223,8 +224,9 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(250,9),mat(0xb5a48c,{roughness:1,map:tex}));m.rotation.x=-Math.PI/2;m.position.set(s*(H+125),.01,-29);m.receiveShadow=true;scene.add(m)}
  // Baeume und Buesche rundherum
  const aufPlatte=p=>Math.abs(p.x)<92&&p.z>-64&&p.z<-24;
- const T0=230,T=isTouch?560:1500,bm=[],bo=[],im=[];
+ const T0=230,EX=isTouch?260:1000,T=(isTouch?560:1500)+EX,bm=[],bo=[],im=[];
  for(let t=0;t<T;t++){let x,z,s;if(t<T0){do{const a=rnd()*6.283,r=(112+rnd()**1.5*80)*WEIT;x=Math.cos(a)*r;z=Z0+H+Math.sin(a)*r}while(Math.abs(z+29)<9||inMap(x,z,4));s=1+rnd()*1.3;for(let q=0;q<13;q++)rnd()} // rnd() bleibt in Reihe, Berge und Wolken haengen daran
+  else if(t>=T-EX){let n=0;do{x=(hash(t,n+31.3)*2-1)*(H+120);z=Z0+H+(hash(t,n+37.7)*2-1)*(H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,6))&&n<40);s=1.5+hash(t,5)*1.5} // Waldgürtel rund um die Karte, damit der Rand nicht nur Wiese ist
   else{let n=0;do{x=(hash(t,n+.3)*2-1)*(H+62);z=Z0-55+hash(t,n+.7)*(2*H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,5.5))&&n<40);s=.9+hash(t,5)*1.1}
   bm.push({x,z});im.push(s);const q=hash(t,11)*4|0,u=(hash(t,12)*2-1)*(H+4),w=H+1+hash(t,13)*5;bo.push({x:q<2?(q?w:-w):u,z:q<2?Z0+H+u:Z0+H+(q>2?w:-w)})}
  const tr=ENV.baum=new BaumK([BAUM_ART],bm,{weite:48,schatten:true,hoch:14}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
@@ -237,7 +239,15 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  // Kakteen fuer die Wueste
  {const g=ENV.kaktus=new THREE.Group(),n=90,im=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.4,2.6,4,8),mat(0x5f8a45,{roughness:1}),n*3);let q=0;for(let i=0;q<n*3;i++){const x=(hash(i,1)*2-1)*190*WEIT,z=Z0-40+hash(i,2)*300*WEIT;if(inMap(x,z,4)||Math.abs(z+29)<9)continue;const s=1+hash(i,3)*1.2;O.rotation.set(0,0,0);for(const [a,b,c] of [[0,1.5,1],[.75,2,.5],[-.75,1.6,.45]]){O.position.set(x+a*s,b*s,z);O.scale.set(s*Math.sqrt(c),s*c,s*Math.sqrt(c));O.updateMatrix();im.setMatrixAt(q++,O.matrix)}}im.castShadow=true;im.frustumCulled=false;g.add(im);scene.add(g)}
  // Berge
- for(let i=0;i<26;i++){const a=i/26*6.283,r=(285+rnd()*50)*1.75,hh=(25+rnd()*42)*2.6,m=new THREE.Mesh(new THREE.ConeGeometry((45+rnd()*35)*1.8,hh,9),new THREE.MeshStandardMaterial({color:0x7d9a86,roughness:1,flatShading:true}));m.position.set(Math.cos(a)*r,hh/2-3,Z0+H+Math.sin(a)*r);m.rotation.y=rnd()*6;scene.add(m);ENV.mt.push(m.material)}
+ // Berge: drei Bergketten hintereinander. Je weiter weg, desto flacher, heller und näher an der Dunstfarbe (wie die Luft in echt). Unten laufen sie weich in den Dunst aus.
+ for(let i=0;i<130;i++)rnd(); // früher 26 Kegel, die Zufallsfolge bleibt gleich
+ {const ridge=x=>{const s=Math.abs(Math.sin(x));return 1-s*s*(3-2*s)*.9},S=[[470,13,.16,5.7],[560,32,.22,1.1],[690,44,.34,2.3],[840,56,.48,4.1]];ENV.fw=[];
+  for(const [R,A,k,ph] of S){const n=480,pos=[],idx=[],hs=[];for(let i=0;i<=n;i++){const w=i/n*6.2832;let h=.45*ridge(w*3+ph)+.3*ridge(w*7+ph*2.1)+.18*ridge(w*17+ph*3.3)+.07*ridge(w*41+ph);h=6+A*(Math.pow(h,1.7)*1.7+.08);const x=Math.cos(w)*R,z=Z0+H+Math.sin(w)*R;pos.push(x,-25,z,x,h,z);hs.push(h);if(i<n){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
+   const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,fog:false,uniforms:{cB:{value:new THREE.Color(0x7d9a86)},cF:{value:scene.fog.color},k:{value:k},hh:{value:A}},
+    vertexShader:'varying float y;void main(){y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying float y;uniform vec3 cB,cF;uniform float k,hh;void main(){float l=clamp(dot(cF,vec3(.3,.6,.1))*1.25,.12,1.);vec3 c=cB*.8*l;c*=1.+.06*smoothstep(.3,1.,y/hh);c=mix(c,cF,k);c=mix(cF,c,smoothstep(0.,hh*1.1,y+8.));gl_FragColor=linearToOutputTexel(vec4(c,1.));}'});
+   m.color=m.uniforms.cB.value;const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;scene.add(me);ENV.mt.push(m);}}
  // Wolken
  const cm=new THREE.MeshBasicMaterial({color:0xffffff,fog:false});for(let i=0;i<13;i++){const g=new THREE.Group();for(let q=0;q<4;q++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),cm);m.position.set(q*9-14,rnd()*3,rnd()*6);m.scale.set(9+rnd()*6,3+rnd()*2.5,6);g.add(m)}const a=rnd()*6.283;g.position.set(Math.cos(a)*300*WEIT,(75+rnd()*70)*1.5,Math.sin(a)*300*WEIT+Z0+H);g.rotation.y=-a+1.57;scene.add(g)}
  // Bauhof: nur Kran und Silo, der Rest steht in bauhof.js
