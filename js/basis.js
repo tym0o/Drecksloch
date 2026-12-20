@@ -20,3 +20,4 @@ let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
 const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=smooth(0,1,x-i),v=smooth(0,1,y-j);return lerp(lerp(hash(i,j),hash(i+1,j),u),lerp(hash(i,j+1),hash(i+1,j+1),u),v)};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const SM=[];let smIch=null; // Sondermaschinen (kran.js, schaufelrad.js) und auf welcher man gerade sitzt

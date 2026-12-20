@@ -1,19 +1,19 @@
 /* ---------- Fahrer: aussteigen, Motor, Handbremse, Licht, dazu Tageszeit und nachwachsendes Gras ---------- */
 const tot=v=>v.aus||leer0(v);
-const schalter=()=>{const v=V[cur];for(const [id,f] of [['bMotor',!v.aus],['bHand',!!v.hand],['bLicht',!!v.licht]]){$(id).setAttribute('aria-pressed',f);$(id).hidden=fuss.an}$('bRaus').textContent=fuss.auf?'Absteigen':fuss.an?'Einsteigen':'Aussteigen';if(fuss.an)$('bAct').textContent=fuss.auf?'Teer':'Springen';$('bCab').hidden=fuss.an;document.body.classList.toggle('zufuss',fuss.an)};
+const schalter=()=>{const v=V[cur];for(const [id,f] of [['bMotor',!v.aus],['bHand',!!v.hand],['bLicht',!!v.licht]]){$(id).setAttribute('aria-pressed',f);$(id).hidden=fuss.an}$('bRaus').textContent=fuss.auf?'Absteigen':fuss.an?'Einsteigen':'Aussteigen';if(fuss.an)$('bAct').textContent=smIch?smIch.knopf:fuss.auf?'Teer':'Springen';$('bHand').textContent=smIch&&smIch.hand2?smIch.handK:'Handbremse';if(smIch&&smIch.hand2){$('bHand').hidden=false;$('bHand').setAttribute('aria-pressed',!!smIch.an)}$('bCab').hidden=fuss.an;document.body.classList.toggle('zufuss',fuss.an)};
 function motor(){const v=V[cur];if(fuss.an)return;v.aus=!v.aus;beep(v.aus?[120,80,50]:[60,90,70,110],.09,'sawtooth');schalter();hud(true)}
-function handbremse(){const v=V[cur];if(fuss.an)return;v.hand=!v.hand;beep(v.hand?[300,220]:[220,300],.04);schalter();hud(true)}
+function handbremse(){const v=V[cur];if(smIch&&smIch.hand2)return smIch.hand2();if(fuss.an)return;v.hand=!v.hand;beep(v.hand?[300,220]:[220,300],.04);schalter();hud(true)}
 function licht(){if(fuss.an)return;V[cur].licht=!V[cur].licht;beep([500],.03);schalter()}
 
 /* Zu Fuss. Wie die Figur aussieht, steht in figur.js. y ist die sichtbare Höhe, luft die Sprunghöhe */
 const fuss={an:false,x:0,z:0,y:0,yaw:0,v:0,gy:0,t:0,luft:0,vy:0,wink:0,auf:false}; // auf: fährt die Teermaschine
 let ich=null;const ichNeu=()=>{if(ich)figurWeg(ich);ich=figurBauen(meinAus);ich.visible=fuss.an;scene.add(ich)};ichNeu();
 const naechste=()=>{let b=-1,bd=99;V.forEach((v,i)=>{const d=Math.hypot(v.x-fuss.x,v.z-fuss.z)-v.rad;if(d<2.2&&d<bd){bd=d;b=i}});return b};
-function ausEin(){if(!playing||paused)return;if(fuss.auf)return teAb();if(fuss.an){const i=naechste();if(i<0&&teFern(fuss)<4.4)return teAuf();if(i<0&&hubTaste())return;if(i<0)return toast('Geh näher an eine Maschine ran');return go(i)}
+function ausEin(){if(!playing||paused)return;if(smIch)return smAb();if(fuss.auf)return teAb();if(fuss.an){const i=naechste();if(i<0&&teFern(fuss)<4.4)return teAuf();if(i<0&&smFern(fuss))return smAuf(smFern(fuss));if(i<0&&hubTaste())return;if(i<0)return toast('Geh näher an eine Maschine ran');return go(i)}
   const v=V[cur];if(v.air||Math.abs(v.v)>1.5)return toast('Erst anhalten');if(v.hoch>1)return toast('Erst landen');if(cab)kabineUm();pinselUm(false);const [fx,fz]=fwd(v.yaw),r=v.rad*.8+.8;
   Object.assign(fuss,{an:true,x:clamp(v.x+fz*r,-H+2,H-2),z:clamp(v.z-fx*r,Z0+2,Z1-2),yaw:v.yaw,v:0,luft:0,vy:0,wink:0});fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);ich.visible=true;ptr.down=false;orb.d=6;orb.pitch=.28;schalter();hud(true)}
 /* go() ruft das auf: wer eine Maschine nimmt, sitzt wieder drin */
-function einsteigen(){if(fuss.auf)teAb(true);fuss.an=false;ich.visible=false;schalter()}
+function einsteigen(){if(smIch)smAb(true);else if(fuss.auf)teAb(true);fuss.an=false;ich.visible=false;schalter()}
 function winken(){if(!fuss.an||fuss.auf)return;fuss.wink=1.8;beep([620,780],.03)}
 function gehen(dt){if(!fuss.an||fuss.auf||!playing||paused)return;const f=fuss,t=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y,s=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,nass=wlAt(f.x,f.z)>hAt(f.x,f.z)+.5;
   /* Laufen aus Sicht der Kamera: W weg von ihr, S auf sie zu, A und D zur Seite. Der Körper dreht sich von allein in die Laufrichtung */

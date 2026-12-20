@@ -62,7 +62,7 @@ function fuhren(dt){const r=fuProj(),w=W.fuhre;if(w&&!r&&!NET.gast)W.fuhre=null;
 /* Was geliefert, aber noch nicht verbaut ist, liegt da. Der Stapel schrumpft, während gebaut wird */
 function fuStapel(r){const s=pjSt(r),F=FUHREN[r.d.id],n=F.length,an=s&&!s.f&&s.s===r.d.schritte.length&&s.l!==undefined,q=an?(s.b/fuZeit(r.d))*n:0,i=Math.floor(q+1e-4),da=an&&s.l>i,key=da?i+'/'+s.l:'';
   if(key!==(r.stK||'')){r.stK=key;if(r.stG)pjG.remove(r.stG);r.stG=null;if(da){const g=r.stG=new THREE.Group(),[x,z]=fuOrt(r.d);for(let k=i;k<s.l;k++){const o=fuBau(F[k][0]);o.position.set(0,0,(k-i)*2.8);g.add(o)}g.position.set(x,hAt(x,z)+.04,z);pjG.add(g)}}
-  if(r.stG){const l=r.stG.children[0].children,k=Math.ceil(l.length*(1-clamp((q-i)*1.15,0,1)));for(let a=0;a<l.length;a++)l[a].visible=a<k}}
+  if(r.stG){r.stG.children[0].visible=!(kran.last&&kran.last.r===r);const l=r.stG.children[0].children,k=Math.ceil(l.length*(1-clamp((q-i)*1.15,0,1)));for(let a=0;a<l.length;a++)l[a].visible=a<k}}
 
 /* ---- Aus vielen kleinen Stücken zusammensetzen: Das Teil wird zerlegt, von unten nach oben sortiert, und der Kran lässt Stück für Stück runter ---- */
 function pjStuecke(t){const q=new THREE.Group(),l=[],B=new THREE.Box3(),c=new THREE.Vector3(),e=new THREE.Vector3();t.f(q);shade(q);q.updateMatrixWorld(true);q.traverse(o=>{BEWEGT.delete(o);if(o.isMesh)l.push(o)});
