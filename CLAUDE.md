@@ -144,10 +144,35 @@ Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäume
 - In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie. Nie direkt auf `V` anhängen.
 - `id` in `SRM` nie ändern (`S.kauf`, `S.srad`).
 
+## Farming DLC (Version 1.2, Beta 0.1)
+
+Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel `#bald` im Hauptmenü. Das Hauptspiel weiß sonst nichts davon.
+
+| Datei | Inhalt |
+|---|---|
+| `farming/karte.js` | Raster (`N` 1217, `C` 0.6), Kartendaten in `KARTEN`, `FELDER`, Gelände. Ersetzt `js/karte.js` |
+| `farming/stand.js` | Spielstand `FS` unter `dreckspatz-hof` (`HOFKEY`), `save()`. Ersetzt `js/spielstand.js` |
+| `farming/bau.js` | Bauhelfer für Modelle: `klotz`, `box`, `ext`, `stab`, `bew`, `toast` |
+| `farming/feld.js` | Feldzellen (`fz` Zustand, `ff` Frucht, `fw` Wuchs, `fd` Dünger, `lm`/`lt` Liegendes), Wachstum, Halme auf der Grafikkarte |
+| `farming/maschinen.js`, `geraete.js` | Werte und Modelle (`FAHRZEUGE`, `GERAETE`), `fahrzeugNeu()`, `geraetNeu()` |
+| `farming/fahren.js` | Eingaben, Fahrphysik, Federung, Anhänger, Zusammenstöße, Figur, Kamera |
+| `farming/hofbau.js` | Gebäude, Stationen `STAT`, Bäume, Güterzug |
+| `farming/arbeit.js` | Feldarbeit, Abladen, Befüllen, Tanken, Preise, Ballen |
+| `farming/tiere.js`, `helfer.js` | Ställe (`TIERE`), Helfer mit Wegplanung (`dubins`) |
+| `farming/anzeige.js`, `menue.js` | Anzeige, Karte, Ziele, Tasten, Menü, Landhandel |
+| `farming/start.js` | Aufbau, Hauptschleife, `window.hof` zum Testen |
+
+- Die Seite lädt `basis`, `erde`, `grafik`, `kacheln`, `baeume`, `szene`, `ton` und `figur` aus `js/` unverändert mit. Wer dort etwas ändert, muss auch `farming.html` starten. Namen auf oberster Ebene dürfen sich mit diesen Dateien nicht doppeln.
+- Gespeichert werden Nummern und Kürzel: `id` in `FAHRZEUGE` und `GERAETE`, Reihenfolge von `FELDER`, `FRUCHT`, `ZIELE` und die Werte `Z_*` nie ändern, Neues hinten anhängen. Neue Felder in `FS` brauchen einen Wert in `FSTART`.
+- Was E, R, Q, G, H und F gerade tun, steht nur in `aktionen()` (anzeige.js). Daraus entstehen Tastenleiste und Knöpfe.
+- Nach jeder Änderung an einer Feldzelle `merk(k)` rufen, sonst sieht man sie nicht.
+- Offen: `dreckspatz-hof` fehlt noch in `KMUSTER` (konto.js), Sicherungsdatei und Umzug nehmen den Hof also nicht mit.
+- Felder sind fest (`fix`), gegraben wird im DLC nicht. Wege geben unter Reifen nach, aber nur begrenzt.
+
 ## Ideen für später
 
 - Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
-- Landwirtschaft (im Menü schon als „Coming soon“): eigener Spielmodus mit eigener, deutlich größerer Karte wie im Landwirtschafts-Simulator, Felder kaufen, grubbern, säen, ernten. Das Skript des Nutzers dafür liegt in `ideen/farming.md`: erst planen und bestätigen lassen, vorher nichts bauen.
+- Farming DLC ausbauen: Reparieren und Waschen, Mehrspieler, weitere Karten, Aufträge, Wetter. Das Skript des Nutzers liegt in `ideen/farming.md`.
 
 ## Testen
 

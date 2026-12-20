@@ -427,6 +427,37 @@ Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: i
 
 Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 
+## Landwirtschaft (DLC, Beta 0.1)
+
+Im Hauptmenü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Der Hof ist ein eigenes Spiel mit eigener Kasse, die Karriere bleibt unberührt. Zurück geht es im Pausenmenü unter „Hof“.
+
+| Taste | Was |
+|---|---|
+| W A S D | fahren, zu Fuß laufen (Shift rennt) |
+| F | ein- und aussteigen |
+| Q | Gerät an- und abhängen |
+| E | Gerät absenken und einschalten, zu Fuß Stall oder Landhandel öffnen |
+| R | abladen, befüllen, tanken, Rohr vom Drescher, festgefahren rausziehen |
+| G | Saatgut oder Ware wählen |
+| H | Helfer anstellen oder heimschicken |
+| Tab | nächste Maschine |
+| X | Tempomat |
+| Leertaste | Bremse |
+| C, L, M | Kabine, Licht, große Karte |
+| P | Landhandel |
+| Esc | Menü |
+
+Am Handy und iPad: links der Stick, rechts die Knöpfe für das, was gerade geht.
+
+- **Acker:** grubbern oder pflügen, säen, warten, dreschen. Pflügen zählt wie einmal düngen. Reif wird es in ungefähr sechs Minuten, unter Einstellungen geht es auch schneller
+- **Düngen:** jede Runde Dünger oder Gülle bringt 25 % mehr Ernte, höchstens zwei Runden
+- **Dreschen:** Weizen und Raps mit dem Schnittchen, Mais und Sonnenblumen mit dem Kolbenfresser. Ist der Korntank voll, Rohr raus und den Anhänger links daneben
+- **Heu:** mähen, wenden, schwaden, dann Ladewagen oder Presse
+- **Tiere:** Futter und Stroh an den gelben Rahmen vor dem Stall fahren. Ausmisten füllt die Güllegrube
+- **Biogas:** zahlt für Gras, Heu, Stroh und Mais und gibt Gärrest zurück
+- **Helfer:** mit dem Gerät aufs eigene Feld fahren und H drücken. Er kauft Saatgut und Dünger nach. Mit vollem Korntank wartet er auf deinen Anhänger
+- **Verkaufen:** Preise und dringende Angebote stehen im Menü unter „Lager und Preise“
+
 ## Werkstatt
 
 Für deine Kohle gibt es hier einen größeren Löffel, schnellere Hydraulik und mehr Motor, jeweils drei Stufen.

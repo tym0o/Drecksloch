@@ -19,7 +19,7 @@ const FED=new Map([[ex,[11,.36,.007,.003]],[dz,[11.5,.38,.007,.003]],[kp,[8.5,.2
 const STUETZ=[-1,-.5,0,.5,1];
 function steckt(v,hl,hw,y,p,r){const [fx,fz]=fwd(v.yaw),tp=Math.tan(p),tr=Math.tan(r);let m=-9;for(const u of STUETZ)for(const w of [-hw,hw]){const a=u*hl;m=Math.max(m,rhAt(v.x+fx*a-fz*w,v.z+fz*a+fx*w)-(y+a*tp-w*tr))}return m}
 /* Nase oder Heck vor einer Wand aus Erde? Raupe und Radlader dürfen rein, die schieben ja */
-function erdwand(v,hl){if(v===dz||v===rl||v.hoch>.3||!v.v)return false;const s=Math.sign(v.v),L=STOSS[V.indexOf(v)][s>0?1:0]*v.g,[fx,fz]=fwd(v.yaw),y=hAt(v.x+fx*hl*s,v.z+fz*hl*s);let m=-99;for(const b of [-.9,0,.9])m=Math.max(m,hAt(v.x+(fx*(L+.15))*s-fz*b*v.g,v.z+(fz*(L+.15))*s+fx*b*v.g));return m-y>Math.max(.9*v.g,(L-hl)*.95)}
+function erdwand(v,hl){if(v===dz||v===rl||v.hoch>.3||!v.v)return false;const s=Math.sign(v.v),L=STOSS[V.indexOf(v)][s>0?1:0]*v.g,[fx,fz]=fwd(v.yaw),y=hAt(v.x+fx*hl*s,v.z+fz*hl*s);let m=-99,j=0;for(const b of [-.9,0,.9]){const p=d=>hAt(v.x+fx*d*s-fz*b*v.g,v.z+fz*d*s+fx*b*v.g),a=p(L+.15);m=Math.max(m,a);j=Math.max(j,a-p(L-.85))}return j>1.4&&m-y>Math.max(.9*v.g,(L-hl)*.95)} // j: nur echte Wände (über 54 Grad) halten auf, Hänge fährt man hoch
 function feder(v,hl,hw,dt){const [w,d0,nick,neig]=FED.get(v),d=calm?1:d0,[fx,fz]=fwd(v.yaw),s=(a,b)=>rhAt(v.x+fx*a-fz*b,v.z+fz*a+fx*b);
   const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2;v.tiefe=(v.soft*v.sink+(v.sunk||0)*v.tief);
   v.be=damp(v.be||0,clamp((v.v-(v.vA??v.v))/dt,-14,14),9,dt);v.vA=v.v;

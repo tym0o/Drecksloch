@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Drecksloch-Farming (Beta 0.1)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Drecksloch">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="farming/farming.css">
+</head>
+<body class="hofseite">
+<canvas id="view" aria-label="3D-Hof"></canvas>
+
+<div class="hud" id="top">
+  <div id="stand"><div id="cash" class="num">0 €</div><div id="uhr"></div><div id="goal"></div></div>
+  <button id="bMenu" aria-label="Menü" title="Menü (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="hud" id="fps" hidden></div>
+<canvas class="hud" id="karte" aria-label="Übersichtskarte"></canvas>
+<div class="hud" id="feldinfo" hidden></div>
+<div class="hud" id="toast" role="status"></div>
+<div class="hud" id="hint" role="status"></div>
+<div class="hud" id="bottom">
+  <div id="gauge"><b><span id="gName">Traktor</span><span id="gVal"></span></b><div id="bar"><i></i></div><div id="tank"><b><span>Tank</span><span id="tVal"></span></b><div><i id="tBar"></i></div></div></div>
+  <div id="tacho" hidden><div id="kmh" class="num">0</div><small id="gang"></small></div>
+  <div id="ctx"></div>
+</div>
+<div class="hud" id="joy"><i></i></div>
+<div class="hud" id="act"><button id="bAct">Gerät</button></div>
+
+<div class="panel" id="laden" hidden>
+  <div id="lKopf"><h2>Landhandel</h2><b id="lCash" class="num"></b><button id="ladenX">Zurück</button></div>
+  <div id="lArt" role="group" aria-label="Art"></div>
+  <div id="lBuehne"><canvas id="lBild" aria-label="Maschine in 3D, ziehen zum Drehen"></canvas><div id="lInfo"></div></div>
+  <div id="lListe"></div>
+</div>
+<div class="panel" id="stall" hidden></div>
+<div class="panel" id="menu" hidden>
+  <div class="kopf"><h2>Pause</h2><span id="modusName">Farming, Beta 0.1</span><button id="menuX" class="go">Weiterackern</button></div>
+  <div class="tabs"><button data-tab="hof" aria-pressed="true">Hof</button><button data-tab="land" aria-pressed="false">Land</button><button data-tab="preise" aria-pressed="false">Lager und Preise</button><button data-tab="maschinen" aria-pressed="false">Maschinen</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
+  <div data-blatt="hof"></div><div data-blatt="land" hidden></div><div data-blatt="preise" hidden></div><div data-blatt="maschinen" hidden></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd">Ton an</button></div><div class="row"><span><b>Wachstum</b><small>Wie schnell die Felder reif werden</small></span><div class="wahl" id="tempoWahl"></div></div><div class="row"><span><b>Neuer Hof</b><small>Alles auf Anfang. Deine Karriere auf dem Bau bleibt, wie sie ist</small></span><button id="bNeu">Neu anfangen</button></div><h3>Grafik</h3><div class="grafik"></div></div>
+  <div data-blatt="hilfe" hidden></div>
+</div>
+<div id="start"><div class="blatt"><h1>Drecks&shy;loch</h1><div id="dlcZeile"><b>Farming</b><i>DLC · Beta 0.1</i></div><p>Vom Bau aufs Feld: pflügen, säen, düngen, dreschen, Heu machen, Viecher füttern. Das hier ist die allererste Version vom DLC, es kommt noch mehr.</p><nav><button id="bStart" class="go" disabled>Lädt</button><button id="bHilfe">So geht's</button><button id="bBau">Zurück zum Baggern</button></nav><dl id="keys" hidden></dl><p class="klein" id="standText"></p></div></div>
+<div id="laedt">Moment</div>
+<div hidden><dl id="keys2"></dl><div id="figReihen"></div><button id="figZufall"></button><canvas id="figBild"></canvas></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="js/basis.js"></script>
+<script src="farming/karte.js"></script>
+<script src="farming/stand.js"></script>
+<script src="js/erde.js"></script>
+<script src="js/grafik.js"></script>
+<script src="js/kacheln.js"></script>
+<script src="js/baeume.js"></script>
+<script src="js/szene.js"></script>
+<script src="farming/bau.js"></script>
+<script src="js/ton.js"></script>
+<script src="js/figur.js"></script>
+<script src="farming/feld.js"></script>
+<script src="farming/maschinen.js"></script>
+<script src="farming/geraete.js"></script>
+<script src="farming/fahren.js"></script>
+<script src="farming/hofbau.js"></script>
+<script src="farming/arbeit.js"></script>
+<script src="farming/tiere.js"></script>
+<script src="farming/helfer.js"></script>
+<script src="farming/anzeige.js"></script>
+<script src="farming/menue.js"></script>
+<script src="farming/start.js"></script>
+</body>
+</html>
