@@ -258,3 +258,15 @@ body:not(.tablet) #arad.eng{gap:6px}body:not(.tablet) #arad.eng button{min-heigh
 #menu details{border-top:2px solid var(--knopf)}#menu summary{padding:13px 2px;font-weight:700;cursor:pointer}#menu details small{display:block;padding:0 2px 14px;font-size:15px;line-height:1.45;color:var(--leise)}
 @media(max-width:560px){#mListe{grid-template-columns:repeat(4,1fr)}#welten{grid-template-columns:repeat(2,1fr)}}
 @media(max-height:500px){#menu{padding:12px 16px}#menu .kopf{margin-bottom:8px}#schnell button{min-height:46px;font-size:16px}#schnell{margin-top:6px}#menu h3{margin:12px 0 6px;font-size:20px}#mListe button{min-height:60px}#mListe img{height:34px}#welten button{min-height:40px}}
+/* Immer gleich groß: Kopf und Reiter stehen fest, nur der Inhalt scrollt */
+body.pause .hud:not(#toast){visibility:hidden!important}
+#menu{width:min(860px,calc(100% - 24px));height:min(600px,calc(100% - 24px));max-height:none;padding:0;overflow:hidden;box-shadow:0 0 0 200vmax rgba(16,11,8,.5)}
+#menu:not([hidden]){display:grid;grid-template:auto minmax(0,1fr)/176px minmax(0,1fr)}
+#menu .kopf{grid-column:1/-1;margin:0;padding:16px 20px;border-bottom:2px solid var(--knopf)}
+#menu .tabs{flex-flow:column;gap:4px;margin:0;padding:12px;overflow:hidden auto;border-right:2px solid var(--knopf)}#menu .tabs button{flex:none;min-height:46px;text-align:left;padding:0 14px;background:none;font-size:16px}#menu .tabs button:hover{background:var(--knopf)}#menu .tabs button[aria-pressed=true]{background:var(--mach);color:var(--tinte)}
+#menu [data-blatt]{grid-column:2;grid-row:2;min-width:0;overflow:hidden auto;scrollbar-gutter:stable;padding:16px 12px 20px 20px;overscroll-behavior:contain}
+#menu [data-blatt]>:first-child,#menu [data-blatt]>:first-child>:first-child{margin-top:0}#menu [data-blatt]>.row:first-child,#cheats .row:first-child{padding-top:0}
+#mListe{grid-template-columns:repeat(4,1fr)}#schnell button{min-height:56px}
+@media(max-height:500px){#menu{height:calc(100% - 16px);width:calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))}#menu:not([hidden]){grid-template-columns:138px minmax(0,1fr)}#menu .kopf{padding:8px 14px;margin:0}#menu .kopf .go{min-height:38px}#menu .tabs{padding:8px;gap:2px}#menu .tabs button{min-height:38px;padding:0 10px;font-size:14px}#menu [data-blatt]{padding:10px 8px 12px 14px}#mListe{grid-template-columns:repeat(7,1fr);gap:5px}#mListe button{font-size:11px}#schnell button{min-height:42px}}
+@media(max-width:560px) and (orientation:portrait){#menu:not([hidden]){grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}#menu .tabs{flex-flow:row;overflow:auto hidden;border-right:0;border-bottom:2px solid var(--knopf);padding:8px 12px}#menu [data-blatt]{grid-column:1;grid-row:3}}
+@media(max-height:500px){#menu .tabs{padding:6px 8px;gap:1px}#menu .tabs button{flex:1 1 0;min-height:30px}}
