@@ -3,7 +3,7 @@
 const teilen=n=>{const l=Array.from({length:n},()=>.12+Math.random()**3);let s=0;for(const q of l)s+=q;return l.map(q=>q/s)};
 /* Belag unter der Maschine: 0 Acker, 1 Feldweg, 2 Schotterpiste, 3 Teer. BPLUS ist das Tempo-Plus (ersetzt den alten Teer-Bonus) */
 const BNAME=["Acker","Feldweg","Schotterpiste","Teer"],BPLUS=[0,.1,.25,.5];
-const belag=k=>k<0?0:road[k]?3:comp[k]>.7?(gr[k]>.4?2:1):0;
+const belag=k=>k<0?0:road[k]||dkN&&dk[k]>-50?3:comp[k]>.7?(gr[k]>.4?2:1):0;
 const BT=b=>{const i=Math.min(2,b|0);return 1+BPLUS[i]+(BPLUS[i+1]-BPLUS[i])*(b-i)};
 /* Kurz anzeigen, wenn der Belag unter der eigenen Maschine wechselt. Schotter knirscht, Teer summt leise (ueber crunch) */
 function belagMeldung(v){if(v!==V[cur]||!playing||paused)return;const b=Math.round(v.bel);if(v.belZ===undefined){v.belZ=b;return}
@@ -42,7 +42,7 @@ function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro(),
   v.x=clamp(v.x,-H+4,H-4);v.z=clamp(v.z,Z0+4,Z1-4);
   v.tl+=(v.v-v.w*gap/2)*dt;v.tr+=(v.v+v.w*gap/2)*dt;
   settleBody(v,hl,gap/2,dt);
-  if(Math.abs(v.v)+Math.abs(v.w)>.15&&!(v.hoch>.3)){const rx=-fz,rz=fx;for(const sd of [-1,1])for(let q=-hl;q<=hl;q+=.4)for(const w of [-.2,.2]){const k=cell(v.x+fx*q+rx*(sd*gap/2+w),v.z+fz*q+rz*(sd*gap/2+w));if(k<0||road[k])continue;
+  if(Math.abs(v.v)+Math.abs(v.w)>.15&&!(v.hoch>.3)){const rx=-fz,rz=fx;for(const sd of [-1,1])for(let q=-hl;q<=hl;q+=.4)for(const w of [-.2,.2]){const k=cell(v.x+fx*q+rx*(sd*gap/2+w),v.z+fz*q+rz*(sd*gap/2+w));if(k<0||road[k]||dkN&&dk[k]>-50)continue;
       tint[k]=Math.min(1,tint[k]+dt*1.4);wild[k]=Math.max(0,wild[k]-dt*.9);if(map!==4&&!fix[k]&&comp[k]<.6)comp[k]=Math.min(.6,comp[k]+dt*.3*v.g); // Gewicht verdichtet den Boden
       if(!fix[k]&&loose[k]<.13&&comp[k]<.3&&tint[k]>.25&&(bio[k]===0||bio[k]===6)){if(loose[k]<.02){base(k);gr[k]=CM[0];mu[k]=CM[1];sa[k]=CM[2]}loose[k]+=dt*.22} // fester Boden wird aufgewuehlt
       const cm=map===4?.34:.6;if(loose[k]>.03&&comp[k]<cm&&!fix[k]){ // Spurrillen: Material wird zur Seite gedrueckt

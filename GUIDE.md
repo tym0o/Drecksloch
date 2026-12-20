@@ -145,6 +145,18 @@ Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
 4. Beim Staudamm läuft danach der See voll. Läuft er über, die blauen Stellen aufschütten.
 5. Es gibt je Schritt etwas Geld, den Rest und Ruf am Ende. Abbrechen geht jederzeit, der Boden bleibt.
 
+| Welt | Projekt |
+|---|---|
+| Wiese | Staudamm |
+| Sumpftal | Moorbrücke |
+| Treibsandwüste | Ölraffinerie |
+| Schneepass | Passstraße |
+| Tiefer Wald | Großes Sägewerk |
+| Steinbruch | Zementwerk |
+| Erztal | Tiefe Mine |
+
+Soll Kies angeliefert werden, zeigt ein grüner Strahl, wohin. Dort im Stand abkippen.
+
 In der Sandbox stellt „Sofort fertig“ alles auf einmal hin. Im Mehrspieler bauen alle mit, gezählt wird beim Gastgeber.
 
 ## Bauhof ausbauen

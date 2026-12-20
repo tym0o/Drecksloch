@@ -23,12 +23,14 @@ const naechsteWelt=m=>REIHE[REIHE.indexOf(m)+1];
 const HART=[1,1,1.3,1,1,1.1,1.1,1.1];     // wie schnell man versinkt
 /* Wasserstand beim Start der Welt. Danach fliesst das Wasser, wlAt ist der Stand jetzt (-99: trocken) */
 const wl0At=(x,z)=>wl[clamp(Math.round((z-Z0)/C),0,N-1)*N+clamp(Math.round((x+H)/C),0,N-1)];
-const wlAt=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C),k=j*N+i;return i<0||j<0||i>=N||j>=N||wd[k]<.02?-99:h[k]+wd[k]};
+/* Fahrbahnen in der Luft (Brücken): dk Höhe je Feld, -99 heißt keine. Darunter bleiben Boden und Wasser, wie sie sind */
+const dk=F32().fill(-99);let dkN=0;const deckY=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C);return i<0||j<0||i>=N||j>=N?-99:dk[j*N+i]};
+const wlAt=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C),k=j*N+i;if(dkN&&dk[k]>-50)return -99;return i<0||j<0||i>=N||j>=N||wd[k]<.02?-99:h[k]+wd[k]};
 const PEGEL=[-1.1,-1.05,-99,-99,-99,-.75,-.9,-1.9],pegel=k=>wl[k]; // PEGEL: Flüsse laufen am Kartenrand auf diese Höhe nach
 let wdDa=false; // Wasserstand kam aus dem Spielstand
 function wasserStart(){wdDa=false;for(let k=0;k<NN;k++)wd[k]=Math.max(0,wl[k]-h[k])}
 /* Geländestand `gel`: wird gespeichert, damit spätere Änderungen an den Formeln alte Löcher nicht verschieben. Bisher gibt es nur 1 */
 let gel=1;
 function genesis(){gel=1;weltDaten(map);
-  for(const a of [loose,tint,gr,mu,sa,comp,bio,road,fix,mob,pfad])a.fill(0);mb.fill(999);grT.fill(-99);
+  for(const a of [loose,tint,gr,mu,sa,comp,bio,road,fix,mob,pfad])a.fill(0);mb.fill(999);grT.fill(-99);if(dkN){dk.fill(-99);dkN=0}
   if(map===GROSSW)genesisGross();else genesisWelt(WD[map]);kiesLegen()}

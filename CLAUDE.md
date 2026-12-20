@@ -57,6 +57,7 @@
 | `js/firma.js` | Eigene Firma (`S.firma`): Logos, gemeinsame Schildbilder (`fiBild`), Aufkleber (`firmaKleben`), Seite „Firma“ im Pausenmenü (`FI_TEILE`, `FI_TU`) |
 | `js/projekt.js` | Bauprojekte, die Technik: Flächen (`pjZone`), Messen (`PJ_ART`, `PJ_ZAHL`), Markierung, wachsendes Bauwerk, Stausee, Kran, Kamerafahrt (`kino`), Stand in `W.proj` |
 | `js/projekte.js` | Bauprojekte, die Daten (`PROJ`): Schritte, Orte und Bauwerk je Welt |
+| `js/projekte2.js` | Bauprojekte der anderen Welten, Bauteile dafür (`pbTank`, `pbBand`, `pbHalle`) |
 | `js/mitarbeiter.js` | Mitarbeiter (`TL`): `teamFahr()` steuert die echten Maschinen über `TM`, Wegsuche `teamWeg()`, Stand in `S.leute` und `W.team` |
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
@@ -112,7 +113,7 @@ Versionen 0.10, 0.11 und so weiter, erst nach Etappe 6 heißt es 1.0. Nichts ver
 2. Firma mit Name, Logo, Farbe: fertig (0.11)
 3. Mitarbeiter: fertig (0.12)
 4. Bauhof zum Ausbauen: fertig (0.13)
-5. Projekte in den anderen Welten: offen
+5. Projekte in den anderen Welten: fertig (0.14)
 6. Finale und Abspann: offen
 
 Regeln dazu:
@@ -121,6 +122,7 @@ Regeln dazu:
 - `S.firma` ist `null` oder `{name, logo, farbe, lack}`. Logos in `FI_LOGO` nur hinten anhängen. `BH.gelb` trägt die Firmenfarbe, was immer gelb bleiben soll, nimmt `M.y`. Nach jeder Änderung `firmaAn()` rufen.
 - Solange `TM.an` gilt, kommen Gas, Lenken, Kippen und Schild aus `TM` statt von Tasten. Neue Eingaben in Kipper, Walze oder Raupe müssen das beachten. Vor dem Silo (x 30, z bis -10) muss frei bleiben.
 - `S.hof` nennt die gebauten Gebäude. Gebaut wird weiter in bauhof.js, `HOFT` sortiert danach der Lage nach in Gruppen. Neues zu einem Gebäude gehört in seinen Kasten oder direkt in `HOFT[id].g`, Wände bekommen `hof:id`. Nach jeder Änderung `hofZeigen()`.
+- Fahrbahnen in der Luft: `deck` im Projekt füllt `dk[k]`. `hAt()` und `rhAt()` liefern dort die Brücke, `h[k]` den Boden darunter. Mit Wänden (`waende`) absperren, sonst springt von unten jemand hoch.
 - `grT[k]` ist der Boden, unter den keiner gräbt. Beton aus Projekten setzt `fix` und `grT` nach jedem Laden neu (`pjFest`).
 - Stationen im Gelände legt `hubNeu({..., frei:1, an:true})` an.
 

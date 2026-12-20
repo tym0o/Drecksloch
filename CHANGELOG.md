@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14 Überall wird gebaut (20.12.2026)
+
+- Sechs neue Bauprojekte, eins in jeder Welt: Moorbrücke im Sumpftal, Ölraffinerie in der Wüste, Passstraße mit Lawinengalerie am Schneepass, großes Sägewerk im Tiefen Wald, Zementwerk im Steinbruch und die Tiefe Mine im Erztal
+- Über die Moorbrücke fährt man wirklich drüber, das Wasser läuft drunter durch
+- Neue Aufgaben: Bauplatz roden und Kies anliefern
+- Fertige Bauwerke leben: Fackel, Drehofen, Sägeblatt, Förderturm und Grubenbahn bewegen sich
+
 ## 0.13 Der Bauhof wächst (20.12.2026)
 
 - Wer neu anfängt, startet mit Baucontainer, Silo und Tanke. Currywurstbude, Umkleide, Waschplatz, Büro, Werkstatt und Händler baust du einzeln dazu, am abgesteckten Bauplatz oder unter „Firma“

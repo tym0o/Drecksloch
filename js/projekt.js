@@ -23,14 +23,15 @@ const pjYv=(q,x,z)=>typeof q.y==='function'?q.y(...pjUV(q,x,z)):q.y;
 /* Sollhöhe für Raupe, Planierlöffel und Teermaschine, null außerhalb */
 function projHoehe(x,z){for(const r of pjL){const s=pjSt(r);if(!s||s.f)continue;const q=r.zonen[s.s];if(q&&r.d.schritte[s.s].art!=='tief'&&pjIn(q,x,z,.6))return pjYv(q,x,z)}return null}
 /* Hier stehen keine Bäume (wald.js), außer das Roden gehört zum Projekt */
-const projFrei=(x,z)=>pjL.some(({d,zonen})=>!d.baeume&&zonen.some(q=>q&&pjIn(q,x,z,3))||Math.hypot(x-d.schild[0],z-d.schild[1])<7||d.kran&&Math.hypot(x-d.kran[0],z-d.kran[1])<5||(d.ohneBaum||[]).some(([a,b,q])=>Math.hypot(x-a,z-b)<q));
+const pjGerodet=(r,x,z)=>(r.d.rodet||[]).some(([a,b,q])=>Math.hypot(x-a,z-b)<q);
+const projFrei=(x,z)=>pjL.some(r=>r.d.rodet&&pjSt(r)?.s>=r.d.schritte.length&&pjGerodet(r,x,z))||pjL.some(({d,zonen})=>!d.baeume&&zonen.some(q=>q&&pjIn(q,x,z,3))||Math.hypot(x-d.schild[0],z-d.schild[1])<7||d.kran&&Math.hypot(x-d.kran[0],z-d.kran[1])<5||(d.ohneBaum||[]).some(([a,b,q])=>Math.hypot(x-a,z-b)<q));
 
 /* ---- Messen: je Feld 0 passt, 1 zu hoch, -1 zu tief, 2 noch zu tun ---- */
 const PJ_ART={
   tief:(k,y)=>h[k]>y+.35?1:h[k]<y-2.4?-1:0,hoch:(k,y)=>h[k]>y+.36?1:h[k]<y-.26?-1:0,platt:(k,y)=>h[k]>y+.22?1:h[k]<y-.22?-1:0,
   fest:k=>comp[k]>=.9||road[k]?0:2,kies:k=>road[k]||gr[k]>.4&&loose[k]>.07?0:2,teer:k=>road[k]?0:2};
 /* Schritte, die zählen, statt den Boden zu messen: liefert [Stand, Ziel] */
-const PJ_ZAHL={liefern:(r,a,s)=>[s.v||0,a.menge]};
+const PJ_ZAHL={liefern:(r,a,s)=>[s.v||0,a.menge],roden:(r,a,s)=>{const q=r.zonen[s.s];let da=0,weg=0;for(const t of wald)if(pjIn(q,t.x,t.z)){if(t.st===2&&t.stumpf||t.st===1)weg++;else if(t.st===0||t.st===3)da++}return da+weg?[weg,da+weg]:[1,1]}};
 function pjMessen(r,s=pjSt(r)){const a=r.d.schritte[s.s];if(!a)return 0;if(PJ_ZAHL[a.art]){const z=r.zahl=PJ_ZAHL[a.art](r,a,s);return r.pro=clamp(z[0]/z[1]*100,0,100)}
   const q=r.zonen[s.s],f=PJ_ART[a.art];let ok=0,hi=0,lo=0;for(let i=0;i<q.k.length;i++){const w=f(q.k[i],q.soll[i]);if(!w)ok++;else if(w===1)hi++;else if(w===-1)lo++}r.hi=hi;r.lo=lo;return r.pro=q.k.length?ok/q.k.length*100:100}
 
@@ -77,6 +78,7 @@ function pjWachsen(r,q,dt,nah=true){let staub=null;for(const t of r.teile){const
   if(staub&&dt&&Math.random()<dt*16){const c=staub.c||(staub.c=(b=>[b.min.x,b.max.x,b.min.z,b.max.z])(new THREE.Box3().setFromObject(staub.g))),x=lerp(c[0],c[1],Math.random()),z=lerp(c[2],c[3],Math.random());puff(x,Math.max(hAt(x,z),wlAt(x,z))+.5,z,2.2,0xd8d0c2,1)}}
 /* Boden unter Beton bleibt, wie er ist. Läuft nach dem Laden und wenn ein Bauwerk anfängt */
 function pjFest(r){const s=pjSt(r);if(!s||s.s<r.d.schritte.length)return;for(const q of r.sperren)q.k.forEach((k,i)=>{fix[k]=1;loose[k]=wild[k]=0;if(h[k]<q.soll[i]-.01&&!NET.gast){h[k]=q.soll[i];wd[k]=0;wake(k)}grT[k]=Math.max(grT[k],q.soll[i])});
+  if(r.d.deck)for(const z of r.d.deck){const q=pjZone(z);q.k.forEach((k,i)=>{dk[k]=q.soll[i]});dkN=1}if(r.d.rodet&&waldK)wald.forEach((t,i)=>{if(t.st!==2&&pjGerodet(r,t.x,t.z)){t.st=2;stell(i)}});
   if(s.f){for(const q of r.zonen)if(q)for(const k of q.k)grT[k]=Math.max(grT[k],h[k]-.02)}}
 /* Die Betonbauer ziehen die Böschungen unter ihrem Beton glatt */
 function pjTrimmen(r){if(NET.gast)return;for(const z of r.d.trimm||[]){const q=pjZone(z);q.k.forEach((k,i)=>{if(h[k]>q.soll[i]){const d=h[k]-q.soll[i];h[k]=q.soll[i];loose[k]=Math.max(0,loose[k]-d);comp[k]=1;wild[k]=road[k]=0;wake(k)}})}}
@@ -105,7 +107,7 @@ function pjFertigMachen(r){const s=pjSt(r),d=r.d;s.f=1;s.b=d.zeit||PJ_ZEIT;s.s=M
 function pjSofort(r){if(!frei()||NET.gast)return;flushClods();if(!pjSt(r))W.proj[r.d.id]={s:0,b:0,v:0,f:0};const s=pjSt(r),n=r.d.schritte.length;if(s.f)return;pjTrasseWeg(s);for(let a=s.s;a<n;a++)pjBoden(r,a);s.s=n;pjTrimmen(r);pjFest(r);
   if(r.d.stau){const t=r.d.stau,q=[cell(...t.mess)],da=new Set(q);while(q.length&&da.size<30000){const k=q.pop();wd[k]=Math.max(0,t.y-h[k]);wWach(k);for(const e of [1,-1,N,-N]){const b=k+e;if(!da.has(b)&&h[b]<t.y-.01&&!fix[b]&&b%N>3&&b%N<N-4){da.add(b);q.push(b)}}}s.s++}
   pjFertigMachen(r)}
-function pjBoden(r,nr){const a=r.d.schritte[nr],q=r.zonen[nr],art=a.art;if(a.sofort)a.sofort(r);if(!q||!PJ_ART[art])return;
+function pjBoden(r,nr){const a=r.d.schritte[nr],q=r.zonen[nr],art=a.art;if(a.sofort)a.sofort(r);if(art==='roden'&&waldK)wald.forEach((t,i)=>{if(t.st!==2&&pjIn(q,t.x,t.z))baumWeg(i)});if(!q||!PJ_ART[art])return;
   if(art!=='fest'&&art!=='kies'&&art!=='teer'){const R=9,Q=pjZone([q.x,q.z,q.l+R,q.b+R,q.yaw,0]);for(const k of Q.k){if(fix[k])continue;const [u,v]=pjUV(q,-H+k%N*C,Z0+(k/N|0)*C),cu=clamp(u,-q.l,q.l),cv=clamp(v,-q.b,q.b),e=Math.hypot(u-cu,v-cv),y0=typeof q.y==='function'?q.y(cu,cv):q.y,y=y0-Math.max(0,e-.3)*.8,o=y0+Math.max(0,e-.3)*.9;
       if(h[k]<y&&art!=='tief'){wd[k]=Math.max(0,wd[k]-(y-h[k]));loose[k]+=y-h[k];h[k]=y;comp[k]=.6;wild[k]=gr[k]=mu[k]=sa[k]=0;wake(k)}else if(h[k]>o){loose[k]=Math.max(0,loose[k]-h[k]+o);h[k]=o;wild[k]=0;wake(k)}}}
   q.k.forEach((k,i)=>{if(fix[k])return;const y=q.soll[i];if(art==='tief'){if(h[k]>y-.1){h[k]=y-.1;loose[k]=0;comp[k]=.6}}else if(art==='hoch'||art==='platt'){wd[k]=0;loose[k]=Math.max(0,loose[k]+y-h[k]);h[k]=y;comp[k]=.6}else if(art==='fest')comp[k]=1;else if(art==='kies'){gr[k]=1;mu[k]=sa[k]=0;loose[k]=Math.max(loose[k],.15);comp[k]=1}else{road[k]=1;comp[k]=1;h[k]=y}wild[k]=mob[k]=0;wake(k)})}
@@ -137,7 +139,7 @@ function projekt(dt){pjT-=dt;pjM-=dt;const mess=pjT<0,malen=pjM<0,lauf=playing&&
     if(r.alt===0&&s.f&&playing){pjFest(r);kinoLos(d,d.kinoT,d.danach)}r.alt=s.f?1:0}
   const akt=pjAktiv();if(malen){let da=false;pjRand.visible=false;if(akt&&lauf&&Math.hypot(o.x-akt.d.mitte[0],o.z-akt.d.mitte[2])<120){const s=pjSt(akt),a=akt.d.schritte[s.s];
       if(a&&PJ_ART[a.art]){da=true;pjMalen(akt.zonen[s.s],PJ_ART[a.art]);pjRahmen(akt.d.id+s.s,akt.zonen[s.s]);pjRand.visible=a.art!=='fest'&&a.art!=='kies'}
-      else if(a&&a.malen)da=a.malen(akt,s)!==false;
+      else if(a&&a.malen)da=a.malen(akt,s)!==false;else if(a&&a.art==='roden'){da=true;const q=akt.zonen[s.s],l=wald.filter(t=>t.st===0&&pjIn(q,t.x,t.z));pjMalen(q,k=>{const x=-H+k%N*C,z=Z0+(k/N|0)*C;return l.some(t=>Math.abs(t.x-x)<1.3&&Math.abs(t.z-z)<1.3)?2:null})}
       else if(s.s>akt.d.schritte.length&&akt.leck&&akt.leck.size){da=true;pjMalen(akt.zonen[akt.d.stau.zone],k=>akt.leck.has(k/N|0)?-1:null)}}pjFeld.visible=da}
   if(pjFeld.visible)pjFeld.material.opacity=.82+.18*Math.sin(time*3);if(kino.T)pjFeld.visible=pjRand.visible=false;
   const z=pjL.find(r=>r.d.id===pjZeigId),a=akt&&akt.d.schritte[pjSt(akt).s],ort=z?z.d.schild:a&&a.ort||null;pjStrahl.visible=playing&&!!ort&&!kino.T&&(Math.hypot(o.x-ort[0],o.z-ort[1])>(z?12:3));if(pjStrahl.visible)pjStrahl.position.set(ort[0],hAt(ort[0],ort[1])+45,ort[1]);else if(z&&!kino.T)pjZeigId='';
