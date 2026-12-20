@@ -75,6 +75,16 @@ const WD=[
   adern:[{art:12,x:118,z:120,r:7,c:.4,d:4,wo:'Oben am Marmorberg'},{art:12,x:56,z:138,r:6.5,c:.7,d:4,wo:'Unterer Bruch'},{art:3,x:-112,z:122,r:6,c:.5,d:3.2,wo:'Kessel, Westseite'},{art:1,x:150,z:254,r:7,c:.7,d:4,wo:'Flusskohle'}],
   grab:{x:70,z:248,y:-2,hoch:3.6,l:7,b:7,yaw:0,name:'Ufo',was:'ein Ufo'}}];
 
+/* Tagebau: der Dicke Brocken mit drei Abbaustufen im Westen, davor eine ebene Sohle fürs Schaufelrad, dazu zwei Berge und ein Restloch */
+const SOHLE={x:17,z:190,l:19,b:48,y:2.4},BROCKENB={x:112,z:190,r:104,h:54,p:.75,s:71};
+WD[8]={s:240,rand:10,y:(x,z,n1,n2)=>1+n1*2.4+n2,berge:[BROCKENB,{x:-118,z:262,r:84,h:42,p:.9,s:33},{x:-136,z:66,r:50,h:21,p:1,s:12}],
+  form(){const s=SOHLE;feld(60,s.z,110,(k,x,z)=>{const q=Math.abs(z-s.z)+(nz(x*.07,z*.07+4)-.5)*9;if(x<s.x-s.l-9||x>112||q>s.b+14)return;
+      if(x<s.x+s.l){h0[k]=lerp(s.y,h0[k],Math.max(smooth(0,9,s.x-s.l-x),smooth(s.b-2,s.b+14,q)));return}
+      const w=x+(nz(z*.06+8,2.5)-.5)*6,st=[[s.x+s.l+2,10],[s.x+s.l+18,19],[s.x+s.l+35,29]];let y=s.y;for(const [a,b] of st)y=lerp(y,b,smooth(a-1.6,a+1.6,w));if(x<88)h0[k]=lerp(Math.min(h0[k],y+(h0[k]-y)*smooth(84,90,x)),h0[k],smooth(s.b,s.b+12,q))})},
+  seen:{restloch:{x:-62,z:170,rx:21,rz:15,lv:.6,bett:-3.4,v0:0}},lager:{x:-26,z:112,y:2.2,name:'Tagesanlagen'},
+  wege:()=>[[[0,-23,0],[3,8,1.2],[8,50,1.8],[6,100,2.2],[4,146,2.4],[4,236,2.4],[2,276,2],[0,322,1.2]],[[6,104,2.2],[-12,110,2.2]]],
+  brocken:()=>[[-90,110,2.3],[-60,230,2.4],[70,60,2.5]],
+  adern:[{art:1,x:47,z:176,r:8,c:.5,d:5,wo:'Erste Sohle'},{art:1,x:64,z:206,r:8,c:.5,d:5,wo:'Zweite Sohle'},{art:1,x:-118,z:244,r:8,c:.6,d:4,wo:'Alter Schacht'}]};
 /* Globale Orte der Welt setzen. Läuft vor jedem genesis() */
 function weltDaten(m){const d=m===GROSSW?ERZTAL:WD[m];ADERN=d.adern;SEEN=d.seen;LAGER=d.lager;GIPFEL=d.gipfel||null;GRAB=d.grab||null;OEL=d.oel||[];SAEGE=d.saege||null;Object.assign(PORTAL,d.portal||{x:0,z:-900,y:1});mxBahn=null}
 const brockenListe=()=>map===GROSSW?BROCKEN():WD[map].brocken();

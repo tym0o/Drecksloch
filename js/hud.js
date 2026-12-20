@@ -20,6 +20,7 @@ let sN=0,sA=[0,0,0,0];
 function stats(teil=NN){const e=Math.min(NN,sN+teil);for(let k=sN;k<e;k++){if(road[k])sA[2]++;if(gr[k]>.4&&loose[k]>.1){if(comp[k]>.7)sA[1]++;if((bio[k]===1||bio[k]===5)&&softK(k)<.25)sA[0]++}if(map===4&&loose[k]<.09&&snap.l[k]>64)sA[3]++}
   sN=e;if(e===NN){[ST.dam,ST.flat,ST.tar,ST.raum]=sA;sA=[0,0,0,0];sN=0;if(map===4&&playing&&!NET.gast&&!frei()){const d=ST.raum-(W.raum||0);if(d>250){W.raum=ST.raum;earn(Math.round(d*.16),'Schnee geräumt!')}}}}
 const de=n=>n.toFixed(1).replace('.',',');
+GOALS[8]=[['Steig in den Schaufelradbagger (hinlaufen, U)',200,()=>!!smIch&&smIch.id==='rad'],['Bagger 300 m³ Berg mit dem Schaufelrad weg',1500,()=>(W.radM||0)>=300],['Mach mit dem Schaufelrad einen Kipper voll',1000,()=>(W.radK||0)>0],['Schick 1.000 m³ aufs Förderband',2500,()=>(W.radB||0)>=1000],['Trag 5.000 m³ Berg ab',8000,()=>(W.radM||0)>=5000],['Trag 20.000 m³ Berg ab',20000,()=>(W.radM||0)>=20000]];
 /* Tipps kommen kurz und hoechstens zweimal, Wichtiges bleibt stehen */
 const tippN={};let tippT=0,tippAlt='';
 function hinweis(t){if(t===tippAlt)return;tippAlt=t;const w=/ ist aus| ist fest|leer!|Fest!|holt dich|Winde|löst das Seil|vollgetankt|Einsteigen|sinkst|Noch zu/.test(t),o=$('hint');clearTimeout(tippT);tippN[t]=(tippN[t]||0)+1;

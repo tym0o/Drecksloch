@@ -1,8 +1,8 @@
 /* ---------- Spielstand: S gilt fuer alles, W nur fuer die aktuelle Karte ----------
    Drei Modi, jeder mit eigenen Schluesseln. Die Karriere behaelt die alten, damit fruehere Spielstaende laden */
 const MODI={karriere:{name:'Karriere',text:'Aufgaben schaffen, Kohle verdienen, in jede Welt, auf die du Bock hast'},frei:{name:'Sandbox',text:'Alles offen, alles umsonst, Cheats und Pinsel dabei'},hart:{name:'Knallhart',text:'Karriere, aber Welten musst du dir freischalten, du versinkst doppelt so schnell, alles ist teurer und Abschleppen kostet 500 €'}};
-const KEY=['dreckspatz-1','dreckspatz-1-sumpf','dreckspatz-1-wueste','','dreckspatz-1-schnee','dreckspatz-1-wald','dreckspatz-1-steinbruch','dreckspatz-1-erztal'];
-const WKEY=['','sumpf','wueste','','schnee','wald','steinbruch','erztal'];
+const KEY=['dreckspatz-1','dreckspatz-1-sumpf','dreckspatz-1-wueste','','dreckspatz-1-schnee','dreckspatz-1-wald','dreckspatz-1-steinbruch','dreckspatz-1-erztal','dreckspatz-1-tagebau'];
+const WKEY=['','sumpf','wueste','','schnee','wald','steinbruch','erztal','tagebau'];
 const sKey=(o=modus)=>o==='karriere'?'dreckspatz-s':'dreckspatz-'+o+'-s',wKey=(m,o=modus)=>o==='karriere'?KEY[m]:'dreckspatz-'+o+'-'+m;
 /* Profile: jeder Spieler auf diesem Gerät hat eigene Schlüssel. Das erste Profil (leer) behält die alten ohne Zusatz. Alles andere steht in konto.js */
 let profilId='';try{profilId=(localStorage.getItem('dreckspatz-profil')||'').replace(/[^a-z0-9]/g,'')}catch(e){}
@@ -21,8 +21,8 @@ const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S,offen=m=>!!WELT[m]&&(!hart()||m>=GROSSW||m<=S.frei); // nur in Knallhart muss man sich die Welten freischalten, Erztal und Tagebau sind immer offen
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, oel (Quellen als Bits), grab (1, wenn ausgegraben), mx und mxM (Bestzeit und Medaille), zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
 function ladeStand(m){modus=MODI[m]?m:'karriere';
-  S={raster:RASTER,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer()};
-  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','erztal','firma','leute','hof'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k; // nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
+  S={raster:RASTER,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer(),tagebau:leer()};
+  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','erztal','tagebau','firma','leute','hof'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k; // nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
   if(k)S=Object.assign(S,k);
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
   if(!S.lack||typeof S.lack!=='object')S.lack={};
