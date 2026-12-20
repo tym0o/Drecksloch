@@ -141,7 +141,9 @@ Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
 
 1. Oben links steht die Aufgabe mit Prozent. Ab 95 % geht es weiter.
 2. Farben auf dem Boden: Rot ist zu hoch, Blau zu tief, Orange ist noch zu tun, Grün passt. Der gelbe Rahmen zeigt die Sollhöhe. Raupe (Leertaste) und Planierlöffel halten sie von allein.
-3. Nach dem letzten Schritt wächst das Bauwerk in einer Minute hoch.
+3. Ist der Boden fertig, braucht es Material. Mit dem Kipper zum Baustofflager links auf dem Bauhof, in den Kreis, Enter (oder der Knopf). Die Mulde muss leer sein.
+4. Zum grünen Strahl an der Baustelle fahren und im Stand abkippen. Kran und Bauarbeiter machen daraus das nächste Stück, du kannst derweil schon die nächste Fuhre holen. Oben links steht, was gebraucht wird.
+5. Große Kipper schaffen zwei oder drei Fuhren auf einmal. Kalle fährt das Material auch, wenn sein Abladepunkt an der Baustelle liegt und er dort hinkommt. Im Sumpf braucht er erst einen Damm durchs Moor.
 4. Beim Staudamm läuft danach der See voll. Läuft er über, die blauen Stellen aufschütten.
 5. Es gibt je Schritt etwas Geld, den Rest und Ruf am Ende. Abbrechen geht jederzeit, der Boden bleibt.
 

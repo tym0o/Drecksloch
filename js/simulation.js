@@ -37,7 +37,7 @@ function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro(),
   if(v.fest){top=0;s*=.06}if(t&&(v.fest||steil>.6)){v.dreh=t*6;v.tl+=t*4*dt;v.tr+=t*4*dt;if(v.fest)wuehl(v,t,hl,gap,dt);else if(Math.random()<dt*8)puff(v.x,v.y+.3,v.z,1.2)}
   v.lenk=damp(v.lenk||0,s*.5,6,dt);
   if(wheel)s*=clamp(v.v/3.5,-1,1);if(tot(v)||v.hand)s=0;
-  const eis=glatt(v)?.22:1;const schwer=v.g*(v===kp?1+.7*kp.load/kp.cap+kp.holz.length*.02:1),zieh=v.hand?7:t*v.v<-.02?2.2:wheel?(t?.75:.6):(t?1.5:2.4); // Masse: zaeh anfahren, lang ausrollen
+  const eis=glatt(v)?.22:1;const schwer=v.g*(v===kp?1+.7*(W.fuhre?.6:kp.load/kp.cap)+kp.holz.length*.02:1),zieh=v.hand?7:t*v.v<-.02?2.2:wheel?(t?.75:.6):(t?1.5:2.4); // Masse: zaeh anfahren, lang ausrollen
   v.v=damp(v.v,t*top,(zieh/schwer+(so>.4?4:0)+(wheel?steil*10:steil*4))*eis,dt);if(!t&&Math.abs(v.v)<.04)v.v=0;v.w=damp(v.w,s*(wheel?.85:.72),2.6/v.g*(eis<1?.35:1),dt);v.quer=eis<1?clamp(damp(v.quer||0,-v.w*v.v*.9,1.2,dt),-4,4):damp(v.quer||0,Math.abs(v.v)>.3&&!(v.hoch>.3)?-Math.sign(v.roll)*clamp((Math.abs(v.roll)-.2)*(2.2+3*so),0,1.3):0,4,dt);v.yaw+=v.w*dt;const [fx,fz]=fwd(v.yaw);v.x+=(fx*v.v+fz*v.quer)*dt;v.z+=(fz*v.v-fx*v.quer)*dt;
   v.x=clamp(v.x,-H+4,H-4);v.z=clamp(v.z,Z0+4,Z1-4);
   v.tl+=(v.v-v.w*gap/2)*dt;v.tr+=(v.v+v.w*gap/2)*dt;
@@ -155,7 +155,7 @@ function tipper(on,dt){const low=TM.an?TM.low:on&&(ptr.down&&!pinsel.an||K.Space
   if(low&&kp.tilt>.35&&kp.load>0&&kp.v>.5)streuen(dt);
   else if(low&&kp.tilt>.35&&kp.load>0){if(Math.abs(kp.v)<.3&&!streuTipp&&!TM.an){streuTipp=1;hinweis("Beim Kippen losfahren streut gleichmäßig")}const out=Math.min(kp.load,kp.cap*.417*dt),nk=clamp(Math.round(kp.cap/7),3,9),tl=teilen(nk);kp.load-=out;bed.updateMatrixWorld(true);for(let i=0;i<nk;i++){lv.set(-.3+Math.random()*.4,.35+Math.random()*.4,(Math.random()-.5)*2.4).applyMatrix4(bed.matrixWorld);clump(lv.x,lv.y,lv.z,-fx*1.4+kp.v*fx,-.8,-fz*1.4+kp.v*fz,out*tl[i],.1+Math.random()*.12,...kp.mx)}if(kp.load<.02)kp.load=0;crunch=Math.max(crunch,.4)}
   else if(on)crunch=damp(crunch,0,6,dt);
-  if(Math.hypot(kp.x-fx*1.1*kp.g-SILO.x,kp.z-fz*1.1*kp.g-SILO.z)<(kp.g>1.4?18:3.4)&&kp.load<kp.cap&&!low&&!kp.holz.length){fillUp(kp,Math.min(kp.cap*.75*dt,kp.cap-kp.load),1,0,0);crunch=.5;const dick=kp.g>1.4,sx=dick?kp.x-fx*1.1*kp.g:SILO.x,sz=dick?kp.z-fz*1.1*kp.g:SILO.z; /* Riesen passen nicht drunter, denen reicht es, davor zu stehen */for(let i=0;i<2;i++)clump(sx+(Math.random()-.5)*.8,dick?kp.y+4.6*kp.g:4,sz+(Math.random()-.5)*.8,0,-3,0,0,.08+Math.random()*.1,1,0,0);if(kp.load>=kp.cap-.01&&on&&!TM.an){beep([520,780],.07);toast('Voll mit Schotter')}}
+  if(Math.hypot(kp.x-fx*1.1*kp.g-SILO.x,kp.z-fz*1.1*kp.g-SILO.z)<(kp.g>1.4?18:3.4)&&kp.load<kp.cap&&!low&&!kp.holz.length&&!W.fuhre){fillUp(kp,Math.min(kp.cap*.75*dt,kp.cap-kp.load),1,0,0);crunch=.5;const dick=kp.g>1.4,sx=dick?kp.x-fx*1.1*kp.g:SILO.x,sz=dick?kp.z-fz*1.1*kp.g:SILO.z; /* Riesen passen nicht drunter, denen reicht es, davor zu stehen */for(let i=0;i<2;i++)clump(sx+(Math.random()-.5)*.8,dick?kp.y+4.6*kp.g:4,sz+(Math.random()-.5)*.8,0,-3,0,0,.08+Math.random()*.1,1,0,0);if(kp.load>=kp.cap-.01&&on&&!TM.an){beep([520,780],.07);toast('Voll mit Schotter')}}
   zeigMulde();if(on)hydV=damp(hydV,low?.7:0,6,dt)}
 
 /* Boeschung: neben der Walze wird der Rand zu einer Schraege von hoechstens 1:1,5 gedrueckt, Material wird nur verschoben */

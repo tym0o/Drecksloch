@@ -1,6 +1,16 @@
 # Changelog
 
-## 1.0.1 iPad und Joysticks (20.12.2026)
+## 1.0 Die eigene Baufirma (20.12.2026)
+
+### Material holen und Stück für Stück bauen
+
+- Bauwerke kommen nicht mehr von allein: Nach den Erdarbeiten holst du mit dem Kipper Betonteile, Stahlträger, Holz, Rohre, Ziegel, Glas und Technik vom neuen Baustofflager links auf dem Bauhof
+- Die Ladung liegt sichtbar auf dem Kipper und danach als Stapel auf der Baustelle. Nach jeder Fuhre setzt der Kran daraus Stück für Stück das nächste Teil zusammen, der Stapel wird dabei kleiner
+- Drei Bauarbeiter laufen auf der Baustelle herum, hämmern und schweißen
+- Jede Fuhre bringt Geld. Große Kipper nehmen zwei oder drei Fuhren auf einmal mit
+- Kalle holt das Material auch allein, wenn sein Abladepunkt an der Baustelle liegt
+
+### iPad und Joysticks
 
 - Joystick bleibt nicht mehr hängen, ein neuer Finger übernimmt immer
 - Knöpfe reagieren auch, während ein Finger auf dem Joystick liegt
@@ -8,27 +18,27 @@
 - Einmal kurz auf den Boden tippen reicht für eine volle Schaufel
 - Der Streifen unten auf dem iPad ist weg, und die Karte liegt nicht mehr auf dem Menüknopf
 
-## 1.0 Die eigene Baufirma (20.12.2026)
+### Das Finale
 
 - Das Finale: die Firmenzentrale im Tiefen Wald. Elf Stockwerke mit deinem Schild auf dem Dach und einem goldenen Bagger vor der Tür. Geht erst, wenn alle sieben anderen Bauprojekte stehen
 - Jede der sieben Maschinen muss einmal ran: roden, graben, anliefern, Mischer füllen, ebnen, walzen und eine Einweihungsrunde mit dem Bike
 - Danach läuft der Abspann mit deinen Zahlen, dann geht es frei weiter. Nochmal anschauen unter „Firma“
 
-## 0.14 Überall wird gebaut (20.12.2026)
+### Überall wird gebaut
 
 - Sechs neue Bauprojekte, eins in jeder Welt: Moorbrücke im Sumpftal, Ölraffinerie in der Wüste, Passstraße mit Lawinengalerie am Schneepass, großes Sägewerk im Tiefen Wald, Zementwerk im Steinbruch und die Tiefe Mine im Erztal
 - Über die Moorbrücke fährt man wirklich drüber, das Wasser läuft drunter durch
 - Neue Aufgaben: Bauplatz roden und Kies anliefern
 - Fertige Bauwerke leben: Fackel, Drehofen, Sägeblatt, Förderturm und Grubenbahn bewegen sich
 
-## 0.13 Der Bauhof wächst (20.12.2026)
+### Der Bauhof wächst
 
 - Wer neu anfängt, startet mit Baucontainer, Silo und Tanke. Currywurstbude, Umkleide, Waschplatz, Büro, Werkstatt und Händler baust du einzeln dazu, am abgesteckten Bauplatz oder unter „Firma“
 - Die Gebäude wachsen mit Gerüst, Staub und Gehämmer aus dem Boden. Jedes bringt ein bisschen Ruf
 - Ganz am Ende: die Riesenhalle mit Stellplätzen für drei Riesenmaschinen, auch für alle, die schon länger spielen
 - Bestehende Spielstände und die Sandbox behalten den ganzen Bauhof. Händler und Werkstatt gehen immer übers Menü
 
-## 0.12 Mitarbeiter (20.12.2026)
+### Mitarbeiter
 
 - Drei Leute zum Einstellen, unter „Firma“ im Pausenmenü: Kalle fährt Kipper, Gerda Walze, Mehmet Raupe. Bezahlt wird nur, was sie schaffen
 - Kalle pendelt allein vom Silo (oder von deiner Baustelle) zu deinem Abladepunkt, sucht sich den Weg selbst und fährt rückwärts an den Haufen
@@ -36,18 +46,18 @@
 - Steckt jemand fest, versucht er es dreimal selbst. Erst dann meldet er sich
 - Die Laterne vor dem Schottersilo steht nicht mehr im Weg
 
-## 0.11 Deine Firma (20.12.2026)
+### Deine Firma
 
 - Eigene Firma gründen: Name, acht Logos und 13 Farben. Zu finden im Pausenmenü unter „Firma“ oder im neuen Kreis vor dem Büro
 - Dein Schild klebt auf allen sieben Maschinen, auch auf gekauften, hängt am Tor und am Büro, weht als Fahne und steckt vorn am Helm. Der Bauhof bekommt Streifen in deiner Farbe
 - Auf Wunsch tragen auch die Maschinen die Firmenfarbe. Lack vom Händler bleibt
 - Alles freiwillig und jederzeit änderbar. Ohne Firma sieht alles aus wie vorher
 
-## 0.10 Staudamm (20.12.2026)
+### Staudamm
 
 - Erstes großes Bauprojekt auf der Wiese: der Staudamm am Bach, westlich vom Start. Zum Bauschild fahren oder im Menü unter „Firma“ auf „Wo ist das?“ tippen, dann Enter
 - Fünf Schritte: Baugrube ausheben, Damm aufschütten, walzen, Kies drauf, teeren. Farben auf dem Boden zeigen, was noch fehlt: Rot muss weg, Blau braucht Erde, Grün passt. Oben links steht, wie viel Prozent geschafft sind
-- Danach wächst die Mauer in einer Minute hoch, mit Kran und Gerüst. Dann läuft der Stausee mit echtem Wasser voll. Wo die Krone zu niedrig ist, läuft er über, bis du nachschüttest
+- Danach kommt die Mauer, Fuhre für Fuhre, mit Kran und Gerüst. Dann läuft der Stausee mit echtem Wasser voll. Wo die Krone zu niedrig ist, läuft er über, bis du nachschüttest
 - Zum Schluss gibt es Lohn, Ruf und eine Kamerafahrt. Der Damm bleibt für immer stehen
 - Alles freiwillig: Abbrechen geht jederzeit. In der Sandbox gibt es „Sofort fertig“
 - Mehrspieler: Alle brauchen die neue Version, einmal neu laden

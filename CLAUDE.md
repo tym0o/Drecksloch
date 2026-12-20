@@ -59,6 +59,7 @@
 | `js/projekte.js` | Bauprojekte, die Daten (`PROJ`): Schritte, Orte und Bauwerk je Welt |
 | `js/projekte2.js` | Bauprojekte der anderen Welten, Bauteile dafür (`pbTank`, `pbBand`, `pbHalle`) |
 | `js/finale.js` | Finale: Firmenzentrale (`zentrale`), Einweihungsrunde, Abspann (`abspann()`) |
+| `js/bauteile.js` | Baumaterial: Baustofflager, Fuhren je Projekt (`FUHREN`, `W.fuhre`), Aussehen (`MATBAU`), Zusammensetzen am Kran (`pjStuecke`), Bautrupp |
 | `js/mitarbeiter.js` | Mitarbeiter (`TL`): `teamFahr()` steuert die echten Maschinen über `TM`, Wegsuche `teamWeg()`, Stand in `S.leute` und `W.team` |
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
@@ -109,7 +110,7 @@
 
 ## Stand von 1.0 „Die eigene Baufirma“ (Branch `v1`)
 
-Versionen 0.10, 0.11 und so weiter, erst nach Etappe 6 heißt es 1.0. Nichts veröffentlichen, bis der Nutzer Ja sagt.
+Alles zusammen ist die Version 1.0, im Changelog steht es unter einer Überschrift. Nichts veröffentlichen, bis der Nutzer Ja sagt.
 
 1. Staudamm: fertig (0.10)
 2. Firma mit Name, Logo, Farbe: fertig (0.11)
@@ -121,6 +122,8 @@ Versionen 0.10, 0.11 und so weiter, erst nach Etappe 6 heißt es 1.0. Nichts ver
 Regeln dazu:
 
 - Bauprojekte: Kürzel (`id`), Orte und Reihenfolge der Schritte in `PROJ` nie ändern, `W.proj` speichert sie. Teile eines Bauwerks immer über `r.teil()`, feste Wände in `waende`, runde in `runde`.
+- Nach den Schritten kommen die Fuhren: `FUHREN[id]` nennt Material, Name und wie viele `r.teil()` dazugehören. Die Summe muss zur Zahl der Teile in `bau()` passen, Reihenfolge nie ändern (`W.proj[id].l` zählt). Fehlt `l`, ist es eine alte Baustelle und baut allein fertig. `bau()` läuft für das Zerlegen mehrfach, darf also nichts außerhalb von `g` anlegen.
+- `W.fuhre` liegt auf dem Kipper: Solange nimmt er keine Erde, keinen Schotter und kein Holz an.
 - `S.firma` ist `null` oder `{name, logo, farbe, lack}`. Logos in `FI_LOGO` nur hinten anhängen. `BH.gelb` trägt die Firmenfarbe, was immer gelb bleiben soll, nimmt `M.y`. Nach jeder Änderung `firmaAn()` rufen.
 - Solange `TM.an` gilt, kommen Gas, Lenken, Kippen und Schild aus `TM` statt von Tasten. Neue Eingaben in Kipper, Walze oder Raupe müssen das beachten. Vor dem Silo (x 30, z bis -10) muss frei bleiben.
 - `S.hof` nennt die gebauten Gebäude. Gebaut wird weiter in bauhof.js, `HOFT` sortiert danach der Lage nach in Gruppen. Neues zu einem Gebäude gehört in seinen Kasten oder direkt in `HOFT[id].g`, Wände bekommen `hof:id`. Nach jeder Änderung `hofZeigen()`.
@@ -131,7 +134,7 @@ Regeln dazu:
 ## Ideen für später
 
 - Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
-- Landwirtschaft (im Menü schon als „Coming soon“): eigener Spielmodus mit eigener, deutlich größerer Karte wie im Landwirtschafts-Simulator, Felder kaufen, grubbern, säen, ernten.
+- Landwirtschaft (im Menü schon als „Coming soon“): eigener Spielmodus mit eigener, deutlich größerer Karte wie im Landwirtschafts-Simulator, Felder kaufen, grubbern, säen, ernten. Das Skript des Nutzers dafür liegt in `ideen/farming.md`: erst planen und bestätigen lassen, vorher nichts bauen.
 
 ## Testen
 

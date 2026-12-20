@@ -17,7 +17,7 @@ PROJ.push({id:'damm',map:0,name:'Staudamm',titel:'Der Staudamm',giver:'Stadtwerk
     {art:'fest',t:'Krone walzen',kurz:'auf 90 %',tipp:'Mit der Walze drüber, bis alles zu 90 % fest ist',z:[-98,167,2.2,8.4,0,2.2]},
     {art:'kies',t:'Kies auf die Krone',kurz:'im Fahren abkippen',tipp:'Im Fahren abkippen streut gleichmäßig, 10 cm reichen',z:[-98,167,2.2,8.4,0,2.2]},
     {art:'teer',t:'Straße teeren',kurz:'glattziehen, walzen, Teermaschine rufen',tipp:'Kies mit der Raupe glattziehen, festwalzen, dann die Teermaschine rufen. Abgesteckt ist schon',z:[-98,167,2,8,0,2.2],bahn:[[-98,158.8,2.2],[-98,167,2.2],[-98,175.2,2.2]]}],
-  sperren:[[-150.4,169,.8,11.4,0,2.1]],waende:[[-100.95,167,0,.12,9.6,3.3],[-95.05,167,0,.12,9.6,3.3],[-150.4,169,0,1.1,11.6,3.4],[-153.5,180.5,0,2.4,2.2,7],[-84.5,180,0,4.2,3,7]],ohneBaum:[[-84,180,7],[-72,186,5],[-153,180,7]],
+  sperren:[[-150.4,169,.8,11.4,0,2.1]],waende:[[-100.95,167,0,.12,9.6,3.3],[-95.05,167,0,.12,9.6,3.3],[-150.4,169,0,1.1,11.6,3.4],[-153.5,180.5,0,2.4,2.2,7],[-84.5,180,0,4.2,3,7]],ohneBaum:[[-79,160,8],[-84,180,7],[-72,186,5],[-153,180,7]],
   trimm:[[-91.8,167,3.6,8.2,0,u=>1.95-(u+3.6)*.846],[-104.3,167,3.6,8.8,0,u=>1.95-(3.6-u)*.8]],
   stau:{y:1.5,boden:-1.1,mess:[-112,166],zone:1,breit:15,menge:48,quelle:[-144,168.5,4,4.5],strahl:[-149,1.6,168.5]},
   bau(r){const b=PB.beton,b2=PB.beton2,X=-98,Z=167;

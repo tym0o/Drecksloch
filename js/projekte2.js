@@ -26,8 +26,8 @@ PROJ.push({id:'bruecke',map:1,name:'Moorbrücke',titel:'Die Moorbrücke',giver:'
     {art:'fest',t:'Rampe walzen',kurz:'auf 90 %',tipp:'Mit der Walze drüber, bis alles fest ist',z:[12,129,2.8,4.5,0,ra]},
     {art:'liefern',t:'Kies für den Beton',kurz:'am grünen Strahl abkippen',tipp:'24 m³ Kies am Strahl abkippen, am besten im Stand. Kalle kann das auch',ort:[4,121,4.5],menge:24,einheit:' m³',mag:pbKies},
     {art:'kies',t:'Kies auf die Rampe',kurz:'im Fahren abkippen',tipp:'Im Fahren abkippen streut gleichmäßig, 10 cm reichen',z:[12,129,2.4,4.5,0,ra]}],
-  sperren:[[12,136.4,3.6,3,0,2.38],[12,179.4,3.4,4,0,(u,v)=>lerp(2.38,1.65,clamp((v+4)/8,0,1))]],trimm:[[12,160,4.6,8,0,1.3],[12,136.4,3.6,3,0,2.39]],deck:[[12,157,3.5,19.6,0,2.42]],
-  waende:[[8.3,157,0,.15,18.6,4.4],[15.7,157,0,.15,18.6,4.4]],ohneBaum:[[12,136,9],[12,178,9]],
+  sperren:[[12,136.4,3.6,3,0,2.38],[12,179.4,3.4,4,0,(u,v)=>lerp(2.38,1.65,clamp((v+4)/8,0,1))]],trimm:[[12,160,4.6,8,0,1.3],[12,136.4,3.6,3,0,2.39]],deck:[[12,157,3.5,19.6,0,2.42]],deckAb:3,
+  waende:[[8.3,157,0,.15,18.6,4.4],[15.7,157,0,.15,18.6,4.4],[12,136.6,0,3.2,.25,4.4,3],[12,177.6,0,3.2,.25,4.4,3]],ohneBaum:[[12,136,9],[12,178,9]],
   bau(r){const b=PB.beton,b2=PB.beton2,X=12,Z=157,Y=2.4;
     r.teil(0,.25,6,g=>{for(const z of [138.6,175.6]){klotz(g,8.4,5,2.2,b,X,-.35,z);for(const s of [-1,1]){klotz(g,.7,4.2,5,b2,X+s*4.1,.9,z+(z<Z?-2.4:2.4));klotz(g,.9,.25,5.2,b,X+s*4.1,3.05,z+(z<Z?-2.4:2.4))}}});
     for(const [i,z] of [150.5,163.5].entries())r.teil(.12+i*.1,.42+i*.1,9,g=>{klotz(g,8.6,.9,3,b2,X,-.6,z);for(const s of [-1,1])cyl(.62,5,b,g,X+s*2.7,-.4,z,'y',20);klotz(g,7.6,.8,1.7,b,X,1.5,z)});
@@ -35,7 +35,8 @@ PROJ.push({id:'bruecke',map:1,name:'Moorbrücke',titel:'Die Moorbrücke',giver:'
     r.teil(.6,.95,16,g=>{const n=22,L=18.4,hh=9.5,P=t=>[Z-L+2*L*t,Y+hh*4*t*(1-t)];for(const s of [-1,1]){for(let i=0;i<n;i++){const [z0,y0]=P(i/n),[z1,y1]=P((i+1)/n),o=klotz(g,.55,.75,Math.hypot(z1-z0,y1-y0)+.12,M.rd,X+s*3.75,(y0+y1)/2,(z0+z1)/2);o.rotation.x=-Math.atan2(y1-y0,z1-z0)}for(let i=1;i<12;i++){const [z,y]=P(i/12);cyl(.05,y-Y,M.st,g,X+s*3.75,(y+Y)/2,z,'y',8)}}
       for(const t of [.36,.5,.64]){const [z,y]=P(t);klotz(g,7.5,.4,.4,M.rd,X,y,z)}for(const [a,e] of [[.36,.5],[.5,.64]]){const [z0,y0]=P(a),[z1,y1]=P(e);for(const s of [-1,1])klotz(g,Math.hypot(7.4,z1-z0),.18,.18,M.rd,X,(y0+y1)/2,(z0+z1)/2,s*Math.atan2(z1-z0,7.4))}});
     r.teil(.85,1,4,g=>{for(const z of [Z-19.6,Z+19.6])for(const s of [-1,1])pbLampe(g,X+s*4.4,Y-.2,z,-s*1.5708);klotz(g,.14,3.6,.14,M.st,17.4,2.4,132);klotz(g,3.4,1,.12,BH.gruen,17.4,4.4,132);schrift(g,'MOORBRÜCKE',3,.6,17.4,4.4,131.9,Math.PI,'#ffffff')});
-    r.geruest(g=>{for(const s of [-1,1]){pjGeruest(g,X+s*5,-1,150.5,6,4.6,1.5708);pjGeruest(g,X+s*5,-1,163.5,6,4.6,1.5708)}pjGeruest(g,X,-.4,138,8,3)})}})}
+    r.geruest(g=>{for(const s of [-1,1]){pjGeruest(g,X+s*5,-1,150.5,6,4.6,1.5708);pjGeruest(g,X+s*5,-1,163.5,6,4.6,1.5708)}pjGeruest(g,X,-.4,138,8,3)});
+    r.geruest(g=>{for(const z of [136.6,177.6]){for(const y of [.7,1.15])for(let i=0;i<8;i++)klotz(g,.8,.26,.08,i%2?M.rd:BH.weiss,X-2.8+i*.8,Y+y,z);for(const s of [-2.6,0,2.6]){klotz(g,.1,1.4,.1,M.dk,X+s,Y+.65,z);klotz(g,.3,.2,.3,BH.licht,X+s,Y+1.45,z)}}},0,3)}})}
 
 /* Wüste: Ölraffinerie mit Kolonnen, Tanks und Fackel */
 PROJ.push({id:'raffinerie',map:2,name:'Ölraffinerie',titel:'Die Raffinerie',giver:'Wüstenöl & Co.',lohn:85000,ruf:7,schild:[92,12],dreh:1.2,mitte:[114,6,14],r:38,kran:[95,24],weit:420,

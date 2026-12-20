@@ -50,21 +50,21 @@ function teamHakt(n,r,v,dt){if(v.fest&&!(r.frei>0)){r.matsch=(r.matsch||0)+dt;TM
 const teamLohn=(n,o)=>{const c=preis(TL[n].lohn);if(S.cash<c){teamMelden(n,'Kein Geld, keine Arbeit. Füll erst mal die Kasse');return false}S.cash-=c;o.n++;changed=true;hud(true);return true};
 
 /* ---- Kipper: laden, hinfahren, wenden, rückwärts ran, abkippen ---- */
-function teamKipper(n,o,r,v,dt){const g=v.g,silo=o.lade==='silo',dick=g>1.35,LP=silo?dick?[SILO.x,-17]:[SILO.x,-32.4]:o.lade,[fx,fz]=fwd(v.yaw),zu=p=>Math.hypot(p[0]-v.x,p[1]-v.z),gehe=(st,x,z,nahe)=>{const w=teamWeg(v,x,z,r.sperr,nahe);if(!w){if(r.sperr&&r.sperr.length){r.sperr=[];return}teamMelden(n,st==='hin'?'Ich find keinen Weg zum Laden':'Ich find keinen Weg zum Abladen');return}r.weg=w;r.k=0;r.st=st;r.sperr=[]};
+function teamKipper(n,o0,r,v,dt){const mat=o0.ab&&fuTeam(o0),o=mat?{get n(){return o0.n},set n(x){o0.n=x},lade:LAGERP,ab:fuOrt(mat.d),set m(x){o0.m=x},get m(){return o0.m},set an(x){o0.an=x},get an(){return o0.an}}:o0,g=v.g,silo=o.lade==='silo',dick=g>1.35,LP=silo?dick?[SILO.x,-17]:[SILO.x,-32.4]:o.lade,[fx,fz]=fwd(v.yaw),zu=p=>Math.hypot(p[0]-v.x,p[1]-v.z),gehe=(st,x,z,nahe)=>{const w=teamWeg(v,x,z,r.sperr,nahe);if(!w){if(r.sperr&&r.sperr.length){r.sperr=[];return}teamMelden(n,st==='hin'?'Ich find keinen Weg zum Laden':'Ich find keinen Weg zum Abladen');return}r.weg=w;r.k=0;r.st=st;r.sperr=[]};
   if(!o.ab)return teamMelden(n,'Wo soll ich abladen? Stell dich hin und drück „Hier abladen“');
   switch(r.st){
-   case'neu':r.vers=0;if(v.holz.length)return teamMelden(n,'Da liegt Holz drauf. Räum erst die Mulde leer');if(v.load>v.cap*.5)gehe('ab',o.ab[0],o.ab[1],14);else if(silo)gehe('hin',SILO.x,dick?-14:-27.5,9);else gehe('hin',LP[0],LP[1],12);return;
+   case'neu':r.vers=0;if(v.holz.length)return teamMelden(n,'Da liegt Holz drauf. Räum erst die Mulde leer');if(W.fuhre||v.load>(mat?.01:v.cap*.5))gehe('ab',o.ab[0],o.ab[1],14);else if(silo)gehe('hin',SILO.x,dick?-14:-27.5,9);else gehe('hin',LP[0],LP[1],12);return;
    case'hin':if(teamHakt(n,r,v,dt))return;if(!r.weg){r.st='neu';return}if(teamFolgen(r,v,dt,silo?3:3.4))r.st=silo&&!dick?'rein':'lad',r.t=0;return;
    case'rein':{if(teamHakt(n,r,v,dt))return;const e=Math.abs(wrap(Math.PI/2-v.yaw));if(v.z<LP[1]+.4||v.load>v.cap*.9){r.st='lad';r.t=0;return}
      /* auf der Mittellinie rein. Steht er schief davor, rückwärts raus und nochmal */const dx=Math.abs(v.x-SILO.x);if(r.weit){teamLenk(r,v,SILO.x,v.z+9,.6,dt,true);if(v.z>-15&&e<.25&&dx<1.2||v.z>-7)r.weit=false}else{teamLenk(r,v,SILO.x,v.z-6,.5,dt);r.zur=0;if(e>1.2||v.z<-25.5&&(dx>.9||e>.3))r.weit=true}if(!teamFrei(v,!r.weit)&&truck.v)TM.t=0;return}
-   case'lad':r.weit=false;r.t+=dt;TM.t=0;if(Math.abs(v.v)>.1)r.t0=0;if(v.load>(r.l0||0)+.02){r.l0=v.load;r.t=0}if(v.load>=v.cap*.94||v.load>v.cap*.15&&r.t>25){r.l0=0;r.vers=0;r.st=silo&&!dick?'raus':'ab0';r.t=0}else if(silo&&r.t>6){r.l0=0;r.st='neu'}return;
+   case'lad':r.weit=false;r.t+=dt;TM.t=0;if(mat){if(W.fuhre){r.vers=0;r.st='ab0';r.t=0}else if(r.t>1.5){if(fuWill(mat))fuLaden(mat);if(!W.fuhre)r.st='neu'}return}if(Math.abs(v.v)>.1)r.t0=0;if(v.load>(r.l0||0)+.02){r.l0=v.load;r.t=0}if(v.load>=v.cap*.94||v.load>v.cap*.15&&r.t>25){r.l0=0;r.vers=0;r.st=silo&&!dick?'raus':'ab0';r.t=0}else if(silo&&r.t>6){r.l0=0;r.st='neu'}return;
    case'raus':TM.t=-.6;TM.s=clamp(wrap(v.yaw-Math.PI/2)*2,-1,1);if(!teamFrei(v,false)){TM.t=0;return}if(v.z>-24.5||(r.t+=dt)>9)r.st='ab0';return;
    case'ab0':return gehe('ab',o.ab[0],o.ab[1],14);
    case'ab':{if(teamHakt(n,r,v,dt))return;if(!r.weg){r.st='ab0';return}const a=r.weg[Math.max(0,r.weg.length-1-Math.ceil(13*g/TQ))];if(teamFolgen(r,v,dt,4)||zu(a)<3.5*g&&zu(o.ab)<17*g){r.st='dreh';r.t=0;r.y=Math.atan2(-(v.z-o.ab[1]),v.x-o.ab[0]);r.vor=true;r.s=0}return}
    case'dreh':{if(teamHakt(n,r,v,dt))return;r.y=Math.atan2(-(v.z-o.ab[1]),v.x-o.ab[0]);const e=wrap(r.y-v.yaw);r.t+=dt;if(Math.abs(e)<.3||r.t>40){r.st='ran';r.t=0;return}
      /* abwechselnd vor und zurück, bis das Heck zum Haufen zeigt */const k=cell(v.x+fx*(r.vor?6:-6)*g,v.z+fz*(r.vor?6:-6)*g),gut=k>=0&&Math.abs(h[k]-v.y)<1.5&&softK(k)<.3&&wd[k]<.3&&teamFrei(v,r.vor);r.s+=Math.abs(v.v)*dt;if(r.s>5.5*g||!gut&&r.s>.6){r.vor=!r.vor;r.s=0}TM.t=r.vor?.5:-.5;TM.s=Math.sign(e)*(r.vor?1:-1);return}
    case'ran':{r.t+=dt;const d=zu(o.ab),k=cell(v.x-fx*(5.8*g),v.z-fz*(5.8*g)),y=k<0?v.y:h[k],rand=k<0||y-v.y>.75||v.y-y>.8||softK(k)>.3||wd[k]>.2;teamLenk(r,v,o.ab[0],o.ab[1],.42,dt,true);if(!teamFrei(v,false))TM.t=0;if(d<4.7*g||rand||r.t>14||v.fest){r.st='kipp';r.t=0;TM.t=0}return}
-   case'kipp':r.t+=dt;TM.low=true;TM.t=r.t>5&&v.load>0&&r.t%3<1?.25:0;if(v.load<=.01||r.t>16){if(!teamLohn(n,o))return;r.st='weg';r.t=0}return;
+   case'kipp':r.t+=dt;TM.low=true;TM.t=r.t>5&&v.load>0&&r.t%3<1?.25:0;if(v.load<=.01&&!W.fuhre||r.t>16){if(!teamLohn(n,o))return;r.st='weg';r.t=0}return;
    case'weg':r.t+=dt;TM.t=.55;TM.s=0;if(!teamFrei(v,true)&&r.t<6)TM.t=0;if(r.t>2.6||teamHakt(n,r,v,dt)){r.st='neu';r.sperr=[]}return}}
 
 /* ---- Walze und Raupe: eine Fläche in Bahnen ---- */
