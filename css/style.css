@@ -224,3 +224,26 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .tablet #act{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 206px)}.tablet.hebel #joy,.tablet.hebel #joy2{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 206px)}
 @media(max-height:500px) and (orientation:landscape){.touch.hebel #tasten{right:128px}}
 @media(max-height:500px){.touch #fahr{transform:translateY(-34px)}}.tablet #fahr{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 206px)}
+
+/* ---------- Handy quer und iPad: ein Aufbau, nur andere Maße ---------- */
+.touch{--a:88px;--j:112px;--r:12px;--k:40px;--re:max(var(--r),env(safe-area-inset-right));--li:max(var(--r),env(safe-area-inset-left));--un:max(var(--r),env(safe-area-inset-bottom))}
+.touch.tablet{--a:132px;--j:172px;--r:24px;--k:54px}
+.touch.play #bottom{inset:0;display:block}
+.touch #cars,.touch #ctx>button:not(#bMehr),.touch #mehr button:not(#bKipL):not(#bKipR){display:none!important}.touch #ctx #tasten button{display:block!important}
+.touch.play #joy,.touch.play #joy2{width:var(--j);height:var(--j);bottom:var(--un)}.touch.play #joy{left:var(--li)}.touch.play #joy2{right:var(--re)}.touch.play #joy i,.touch.play #joy2 i{width:38%;height:38%;left:31%;top:31%}
+.touch.play #act{right:var(--re);bottom:var(--un)}.touch.play #act button{width:var(--a);height:var(--a);padding:0;font-size:15px}.tablet.play #act button{font-size:19px}
+.touch.play #ctx{position:absolute;right:var(--re);bottom:calc(var(--un) + var(--a) + 10px);left:auto;width:auto;display:flex;flex-flow:column;align-items:flex-end;gap:8px}.touch.hebel.play #ctx{bottom:calc(var(--un) + var(--j) + 10px)}
+.touch.play #tasten{position:static;order:5;flex-flow:row nowrap;gap:8px}.touch #ctx #tasten button{min-height:var(--k);padding:0 14px;font-size:14px;white-space:nowrap}.tablet #ctx #tasten button{font-size:17px;padding:0 20px}
+.touch.play #bMehr{position:fixed;right:calc(var(--re) + var(--a) + 10px);bottom:var(--un);width:calc(var(--k) + 6px);height:calc(var(--k) + 6px);margin:0}.touch.hebel.play #bMehr{right:calc(var(--re) + var(--j) + 10px)}
+.touch.play #gauge{position:absolute;left:50%;bottom:var(--un);transform:translateX(-50%);width:190px;padding:7px 12px 9px;box-sizing:border-box}.tablet.play #gauge{width:270px;padding:11px 16px 13px}
+.touch #gauge>b{flex-direction:row;align-items:baseline;font-size:12px}.touch #gVal{font-size:21px}.tablet #gauge>b{font-size:15px}.tablet #gVal{font-size:30px}.touch #bar{height:8px;margin-top:4px}.touch #tank{margin-top:6px}.touch #tank b{display:none}.touch #tank.knapp b{display:flex;font-size:11px}.touch #tank div{height:4px}
+.touch #hint{left:0;right:0;bottom:calc(var(--un) + 74px);font-size:13px;padding:6px 12px;max-width:min(38vw,460px)}.tablet #hint{bottom:calc(var(--un) + 98px);font-size:16px}
+.touch #fahr{left:calc(var(--li) + var(--j) + 10px);bottom:var(--un);transform:none}
+.touch:not(.tablet) #goal,.touch:not(.tablet) #auftrag,.touch:not(.tablet) #ziel,.touch:not(.tablet) #projekt span{display:block;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;margin-top:4px}.touch:not(.tablet) #auftrag[hidden],.touch:not(.tablet) #ziel[hidden]{display:none}.touch:not(.tablet) #projekt div{height:4px;width:110px}
+.touch:not(.tablet) #cash{font-size:22px;padding:2px 10px 3px}.touch:not(.tablet) #bMenu{width:42px;height:42px}.touch:not(.tablet) #karte:not(.gross){width:78px;height:78px;top:max(14px,env(safe-area-inset-top));right:calc(max(14px,env(safe-area-inset-right)) + 50px)}.tablet #karte:not(.gross){width:132px;height:132px;top:calc(max(14px,env(safe-area-inset-top)) + 68px)}
+.touch:not(.tablet) #tiefe{top:max(14px,env(safe-area-inset-top))!important;right:calc(max(14px,env(safe-area-inset-right)) + 138px);width:125px;height:78px}.touch:not(.tablet) #toast{font-size:24px;top:30%}
+#arad.eng i{flex:1 0 100%;height:2px}#arad.eng .wagen{padding:0;width:84px;height:54px;overflow:hidden}#arad.eng .wagen img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);display:block;pointer-events:none}#arad.eng .wagen.ist{background:var(--mach)}
+body:not(.tablet) #arad.eng{gap:6px}body:not(.tablet) #arad.eng button{min-height:40px;font-size:14px;padding:0 12px}body:not(.tablet) #arad.eng .wagen{width:68px;height:44px;padding:0}body:not(.tablet) #arad.eng #aradM{display:none}
+.tablet #arad.eng{padding-inline:12vw;gap:10px}.tablet #arad.eng button{min-height:58px;font-size:18px;padding:0 20px}.tablet #arad.eng .wagen{width:100px;height:68px;padding:0}
+#dreh{display:none}@media(orientation:portrait){.touch.play:not(.tablet) #dreh{display:flex;position:fixed;inset:0;z-index:40;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#1f1a15;color:#fff;font-size:17px}}
+#dreh b{font:900 38px/1 "Saira Extra Condensed",Impact,sans-serif;color:var(--mach)}#dreh svg{width:84px;height:84px;fill:none;stroke:var(--mach);stroke-width:1.6;animation:drehen 2.4s ease-in-out infinite}@keyframes drehen{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}@media(prefers-reduced-motion:reduce){#dreh svg{animation:none;transform:rotate(-90deg)}}

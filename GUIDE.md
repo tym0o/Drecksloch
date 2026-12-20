@@ -21,7 +21,7 @@ Im Aktionsrad steckt alles Seltene: Licht, Handbremse, Sollhöhe, Dynamit, Pumpe
 
 Wer Tasten mag, kann weiter direkt drücken: R befreien (Abschleppdienst 150 €, in Knallhart 500 €), N Motor, H Handbremse, V Licht, L langsam graben, O Planierlöffel, Z Sollhöhe, Y und X Löffel neigen, 8 Pumpe, 9 Dynamit (mit Shift zünden), P Pflock, G Tor oder winken, Tab Maschine daneben, 1 bis 7 direkt wechseln (Sandbox und Mehrspieler), Enter Chat. B und T gibt es nur in der Sandbox.
 
-Am Handy und iPad: Unten rechts stehen Einsteigen und das Besondere der Maschine als Knöpfe, die drei Punkte öffnen das Aktionsrad zum Antippen. Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
+Am Handy und iPad: Unten rechts stehen Einsteigen und das Besondere der Maschine als Knöpfe, die drei Punkte öffnen alles andere, in der Sandbox auch die Maschinenauswahl. Am Handy wird quer gespielt, hochkant hält das Spiel an. Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera.
 
 Zu Fuß läuft die Figur dahin, wohin du den Joystick schiebst. Ganz außen rennt sie, der große Knopf springt. Ein Finger auf dem Bild dreht die Kamera.
 
