@@ -37,10 +37,24 @@ const fuBau=m=>{const g=new THREE.Group();MATBAU[m](g);shade(g);return g};
 
 /* ---- Baustofflager links auf dem Bauhof: Dach auf Stützen, darunter von allem ein Stapel ---- */
 const lagerHub=hubNeu({n:'Baustoffe',k:'Baustoffe laden',x:LAGERP[0],z:LAGERP[1],r:3.4,an:false,tu:()=>fuLaden()});
+/* Lagerhalle: Rückwand aus Wellblech, Streben, Pfetten, Trennwände, Lampen, Schilder je Fach, Hubwagen */
+function lagerDetail(g,X,Z){const wb=blechMat(0x7c878c,17),wb2=blechMat(0x5e6a70,3),zb=Z-2.15,dk=M.dk;
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(27,4.3,.14),wb);wall.position.set(X,2.25,zb);g.add(wall);
+  box(27,.12,5,BH.boden,g,X,.04,Z);for(let i=0;i<6;i++)box(.1,.02,4.8,BH.gelb,g,X-13+i*5.2,.12,Z);
+  for(let i=0;i<5;i++){const c=X-10.4+i*5.2;box(.2,1.7,3.6,BH.boden,g,c-2.6,.9,Z-.2);box(.3,.12,3.7,M.st,g,c-2.6,1.8,Z-.2)}box(.2,1.7,3.6,BH.boden,g,X+13,.9,Z-.2);
+  // Querstreben (Kreuz) zwischen den hinteren Pfosten und Dachbinder
+  for(let i=0;i<3;i++){const x0=X-12.9+i*8.6,L=Math.hypot(8.6,3.9),w=Math.atan2(3.9,8.6);for(const sg of [-1,1]){const d=box(.14,.14,.14,BH.gelb,g,x0+4.3,2.1,Z-1.75);d.scale.set(L/.14,1,1);d.rotation.z=sg*w}}
+  for(let i=0;i<4;i++){const x=X-12.9+i*8.6;box(.16,.22,4.2,M.st,g,x,4.3,Z).rotation.x=-.14;for(const s of [-1,1])box(.2,.5,.2,dk,g,x,4.0,Z+s*1.75)}
+  for(let i=0;i<7;i++)box(27,.12,.12,M.dk,g,X,4.08+i*.05,Z-1.6+i*.55).rotation.x=-.14;
+  // Lampen, Schilder, Kabelrinne, Feuerlöscher, Hubwagen
+  for(let i=0;i<6;i++){const x=X-12+i*4.8;cyl(.04,.8,M.dk,g,x,3.95,Z,'y',6);cyl(.35,.1,M.dk,g,x,3.5,Z,'y',14);cyl(.3,.03,BH.licht,g,x,3.44,Z,'y',14)}
+  ['HOLZ','ROHRE','STAHL','BETON','ZIEGEL'].forEach((t,i)=>{const x=X-10.4+i*5.2;box(1.6,.5,.06,BH.blau,g,x,3.4,zb+.12);schrift(g,t,1.4,.38,x,3.4,zb+.17,0,'#ffffff')});
+  box(26.5,.1,.3,M.dk,g,X,3.9,zb+.25);cyl(.1,.5,M.rd,g,X+12.7,.9,zb+.3,'y',10);box(.2,.04,.3,dk,g,X+12.7,.62,zb+.3);
+  {const h=new THREE.Group();h.position.set(X+8.5,0,Z+2.9);g.add(h);box(.55,.1,1.5,M.rd,h,0,.12,.0);for(const s of [-1,1])box(.12,.1,1.1,M.rd,h,s*.2,.12,.5);box(.6,.1,.1,dk,h,0,.15,-.7);cyl(.07,1.1,M.st,h,0,.7,-.7,'y',6);box(.3,.08,.08,dk,h,0,1.25,-.7);for(const s of [-1,1])cyl(.07,.05,BH.reifen,h,s*.2,.07,-.7,'x',10)}}
 {const g=new THREE.Group(),X=-73.6,Z=-36.4;['holz','rohre','stahl','beton','ziegel'].forEach((m,i)=>{const q=fuBau(m);q.position.set(X-10.4+i*5.2,.02,Z);g.add(q)});
   for(let i=0;i<4;i++)for(const s of [-1,1]){const x=X-12.9+i*8.6;klotz(g,.26,s>0?4.4:3.9,.26,BH.gelb,x,s>0?2.2:1.95,Z+s*1.75);klotz(g,.6,.2,.6,BH.boden,x,.1,Z+s*1.75)}
   const d=klotz(g,27,.14,4.7,BH.dach,0,0,0);d.position.set(X,4.36,Z);d.rotation.x=-.14;for(const s of [-1,1]){const o=klotz(g,27,.2,.2,BH.gelb,X,s>0?4.48:3.95,Z+s*1.75)}for(let i=0;i<13;i++){const o=klotz(g,.1,.08,4.7,M.dk,X-12.9+i*2.15,4.46,Z);o.rotation.x=-.14}
-  klotz(g,9.4,1.15,.16,M.dk,X,5.1,Z+2.1);schrift(g,'BAUSTOFFE',8.4,.92,X,5.1,Z+2.2,0,'#ffb700');shade(g);fest(g);scene.add(g);BAUTEN.push({x:X,z:Z,yaw:0,l:13.1,b:1.9,h:5})}
+  klotz(g,9.4,1.15,.16,M.dk,X,5.1,Z+2.1);schrift(g,'BAUSTOFFE',8.4,.92,X,5.1,Z+2.2,0,'#ffb700');lagerDetail(g,X,Z);kanten(g);shade(g);fest(g);scene.add(g);BAUTEN.push({x:X,z:Z,yaw:0,l:13.1,b:1.9,h:5})}
 
 /* ---- Laden und Abliefern ---- */
 function fuLaden(r){if(!r&&(cur!==3||fuss.an))return toast('Komm mit dem Kipper wieder, der muss das tragen',2.4);

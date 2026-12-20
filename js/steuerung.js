@@ -17,7 +17,8 @@ function finger(el,hin,weg){let an=null;const los=()=>{if(an===null)return;an=nu
   for(const n of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,e=>{if(an==='maus'&&e.pointerType==='mouse')los()});
   haltend.push(f);return f}
 const alleLos=()=>{for(const f of haltend)f.los();pts.clear();gest=null;orb.drag=false;ptr.down=ptr.alt=false};
-addEventListener('blur',alleLos);document.addEventListener('visibilitychange',()=>{if(document.hidden)alleLos()});
+addEventListener('blur',alleLos);{const frei=()=>{alleLos();for(const k in K)K[k]=false};addEventListener('mousedown',e=>{if(e.button===2)frei()},true);addEventListener('contextmenu',frei,true)} // Rechtsklick (auch mit Shift, da öffnet der Browser sein Menü): keine Taste bleibt hängen
+document.addEventListener('visibilitychange',()=>{if(document.hidden)alleLos()});
 /* Nach jeder Berührung aufräumen: Was keinen echten Finger mehr hat, loslassen */
 {const tipp=new Map(),ordnen=e=>{const ids=new Set();let v=0;for(const t of e.touches){ids.add(t.identifier);if(t.target===cv)v++}for(const f of haltend)if(typeof f.da()==='number'&&!ids.has(f.da()))f.los();
     if(pts.size>v){for(const k of [...pts.keys()].slice(0,pts.size-v))pts.delete(k);gest=null;if(!v)ptr.down=orb.drag=false}};
@@ -43,7 +44,7 @@ addEventListener('keydown',()=>{if(AC&&AC.state==='suspended')AC.resume()});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||!playing||/INPUT|TEXTAREA/.test(e.target.tagName))return;const c=e.code;
   if(c==='Escape'){if(paused)panel(null);else panel('menu');return}if(paused)return;
   if(/^(Arrow|Space)/.test(c))e.preventDefault();if(AR.an&&c!=='KeyW'&&c!=='KeyS'&&c!=='KeyA'&&c!=='KeyD')return;K[c]=true;if(e.repeat)return;radTaste(c);if(AR.an)return;
-  if(/^(Digit|Numpad)[1-7]$/.test(c))wechsel(+c.slice(-1)-1);if(c==='Digit9'||c==='Numpad9')shiftAn()?zuenden():dynamit();if(c==='Digit0'||c==='Numpad0')karteUm();if(c==='Tab'&&playing&&!paused){e.preventDefault();flott()?go((cur+1)%V.length):umsteigen()}if(c==='KeyR')right();if(c==='KeyG')fuss.an?winken():gate();if(c==='KeyC')kabineUm();if(c==='KeyB'&&frei())pinselUm();if(c==='KeyT'&&frei())hierher();if(c==='Enter'&&playing&&!paused&&hubDa){e.preventDefault();return hubTaste()}if(c==='Enter'&&NET.an){e.preventDefault();return chatAuf()}if(c==='KeyN')motor();if(c==='KeyH')handbremse();if(c==='KeyV')licht();if(c==='KeyU')ausEin();if(c==="KeyP")pflock();if(c==="Period")pflockHoch(.25);if(c==="Comma")pflockHoch(-.25);if(c==='KeyM')karteUm()});
+  if(/^(Digit|Numpad)[1-7]$/.test(c))wechsel(+c.slice(-1)-1);if(c==='Digit9'||c==='Numpad9')shiftAn()?zuenden():dynamit();if(c==='Digit0'||c==='Numpad0')karteUm();if(c==='Tab'&&playing&&!paused){e.preventDefault();flott()?go((cur+1)%V.length):umsteigen()}if(c==='KeyR')right();if(c==='KeyG')fuss.an?winken():gate();if(c==='KeyC')kabineUm();if(c==='KeyB'&&frei())pinselUm();if(c==='KeyT'&&frei())hierher();if(c==='Enter'&&playing&&!paused&&hubDa){e.preventDefault();return hubTaste()}if(c==='Enter'&&NET.an){e.preventDefault();return chatAuf()}if(c==='KeyN')motor();if(c==='KeyH')handbremse();if(c==='KeyV')licht();if(c==='KeyU')winde();if(c==="KeyP")pflock();if(c==="Period")pflockHoch(.25);if(c==="Comma")pflockHoch(-.25);if(c==='KeyM')karteUm()});
 addEventListener('keyup',e=>{K[e.code]=false});addEventListener('blur',()=>{for(const k in K)K[k]=false;ptr.down=false});
 /* Zwei Joysticks für den Finger. griffe.l und griffe.r gehen nur in der Hebelsteuerung an den Bagger, sonst fährt der linke */
 const griffe={l:{x:0,y:0},r:{x:0,y:0},fahr:false};
@@ -55,6 +56,6 @@ function hebelLesen(dt){const an=touchHebel();document.body.classList.toggle('he
   pad.sl=-k(griffe.l.x);pad.st=k(griffe.l.y);pad.au=-k(griffe.r.y)*q[1];pad.lo=k(griffe.r.x)*q[0];
   if(!cab&&!orb.drag&&orb.hold<0)orb.yaw+=wrap(ex.yaw+ex.slew-orb.yaw)*(1-Math.exp(-1.6*dt))}
 $('bFahr').onclick=e=>{griffe.fahr=!griffe.fahr;joy.x=joy.y=griffe.l.x=griffe.l.y=0;e.currentTarget.setAttribute('aria-pressed',griffe.fahr);document.body.classList.toggle('fahrt',griffe.fahr)};
-$('bAct').classList.add('halten');finger($('bAct'),()=>{ptr.alt=true},()=>{ptr.alt=false});
+$('bRunter').classList.add('halten');finger($('bRunter'),()=>{ptr.runter=true},()=>{ptr.runter=false});$('bAct').classList.add('halten');finger($('bAct'),()=>{ptr.alt=true},()=>{ptr.alt=false});
 const right=()=>{const v=V[cur];if(leer0(v)&&!v.fest)return tankwagen();v.v=0;if(v.fest||cur>2&&v.soft>.25){const p=HOME()[cur],c=frei()?0:Math.min(S.cash,hart()?500:150);v.x=p[0];v.z=p[1];v.yaw=p[2];v.soft=v.sunk=0;v.fest=false;v.y=hAt(v.x,v.z)+.4;if(cur===2){v.air=v.vy=v.pitch=0}if(rope&&(rope.a===v||rope.b===v))rope=null;S.cash-=c;toast('Abgeschleppt zum Bauhof'+(c?', '+eur(c)+' weg':''),2.2);return hud(true)}if(cur===2){v.pitch=v.gp;v.vy=0;v.air=0;v.y=hAt(v.x,v.z);v.dead=0}else v.y=hAt(v.x,v.z)+.4};
 const gate=()=>{const v=V[cur];if(W.gates.length>=12)return toast('Mehr Tore hab ich nicht');W.gates.push([+v.x.toFixed(2),+v.z.toFixed(2),+v.yaw.toFixed(3)]);drawGates();$('bGate').hidden=$('bNoGate').hidden=false;W.best=0;toast(W.gates.length===1?'Startlinie steht':'Tor '+W.gates.length);save()};

@@ -6,6 +6,7 @@ const smNeu=o=>{SM.push(Object.assign(o,{sm:1,g:1,x:-999,z:0,yaw:0,y:0,v:0,w:0,k
 const smFern=f=>{let b=null,bd=99;for(const m of SM)if(m.da){const k=kasten(m,m.stoss),u=(f.x-k.x)*k.fx+(f.z-k.z)*k.fz,w=(f.z-k.z)*k.fx-(f.x-k.x)*k.fz,d=Math.hypot(Math.max(0,Math.abs(u)-k.l),Math.max(0,Math.abs(w)-k.b));if(d<2.2&&d<bd){bd=d;b=m}}return b};
 const smMerk=m=>{if(!W.sm||typeof W.sm!=='object')W.sm={};W.sm[m.id]=[+m.x.toFixed(2),+m.z.toFixed(2),+m.yaw.toFixed(3)];changed=true};
 const smSichern=()=>{if(NET.gast||smMap!==map)return;const c=changed;for(const m of SM)if(m.da)smMerk(m);changed=c}; // ruft merke() beim Speichern
+const smRunter=()=>K.ShiftLeft||K.ShiftRight||ptr.runter; // Ausleger oder Haken runter: nur Shift oder der Knopf, nie ein Klick ins Bild
 function smAuf(m){smIch=m;m.v=0;fuss.auf=true;fuss.v=0;ich.visible=false;orb.d=m.weit;orb.pitch=.4;beep([60,90,70,110],.09,'sawtooth');if(m.auf)m.auf();schalter();hud(true);toast(m.name+': '+m.hint(),4)}
 function smAb(still){const m=smIch;if(!m)return;if(m.ab&&!still&&m.ab()===false)return;smIch=null;m.v=0;fuss.auf=false;smMerk(m);const [fx,fz]=fwd(m.yaw),s=m.stoss[2]*m.g+1;fuss.x=clamp(m.x-fz*s,-H+2,H-2);fuss.z=clamp(m.z+fx*s,Z0+2,Z1-2);fuss.yaw=m.yaw;fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);fuss.luft=fuss.vy=0;ich.visible=fuss.an;orb.d=6;orb.pitch=.28;if(!still){schalter();hud(true)}}
 /* Herholen: stellt die Maschine vor einen hin */
@@ -61,7 +62,7 @@ const krO=smGruppe(krG,-1.5,1.72,0),krA=smGruppe(krO,-1.7,1.5,0),krS=[1,2,3].map
  const f=krHaken;for(const z of [-.17,.17]){ext([[-.3,-.35],[.3,-.35],[.36,.2],[.16,.42],[-.16,.42],[-.36,.2]],.06,c,f,0,.5,z,.01);for(let i=0;i<3;i++)box(.5,.07,.02,d,f,0,.32+i*.17,z*1.2).rotation.z=.5}cyl(.25,.2,M.st,f,0,.6,0,'z',18);cyl(.07,.34,M.st,f,0,.06,0,'y',12);const b=new THREE.Mesh(new THREE.TorusGeometry(.2,.065,10,22,4.4),M.st);b.position.set(0,-.26,0);b.rotation.z=-2.6;f.add(b);
  shade(t);kanten(t);schilderRaus(t);buendeln(t);shade(f);buendeln(f);f.visible=false;scene.add(f);for(let i=0;i<2;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,1,6),d);s.visible=false;s.frustumCulled=false;scene.add(s);krSeile.push(s)}}
 function limb3(p,a,b,r){const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,1,8),M.dk),A=new THREE.Vector3(...a),B=new THREE.Vector3(...b);o.position.copy(A).lerp(B,.5);o.scale.y=A.distanceTo(B);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.sub(A).normalize());p.add(o);return o}
-Object.assign(kran,{hand2:()=>krStuetzen(),handK:"Stützen",knopf:"Haken hoch"});smNeu(kran);
+Object.assign(kran,{hand2:()=>krStuetzen(),handK:"Stützen",knopf:"Hoch"});smNeu(kran);
 /* Zielkreis unterm Haken und leuchtender Rahmen, wo die Last hin soll */
 const krRing=new THREE.Mesh(new THREE.RingGeometry(.5,.66,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.8,depthTest:false,side:THREE.DoubleSide}));krRing.rotation.x=-1.5708;krRing.renderOrder=9;krRing.visible=false;scene.add(krRing);
 const krZiel=new THREE.Group();{const m=new THREE.MeshBasicMaterial({color:0x5dff7a,transparent:true,opacity:.22,depthWrite:false}),a=new THREE.Mesh(new THREE.BoxGeometry(4.6,1.6,2.4),m);a.position.y=.8;krZiel.add(a);const l=new THREE.LineSegments(new THREE.EdgesGeometry(a.geometry),new THREE.LineBasicMaterial({color:0x8dffa0}));l.position.y=.8;krZiel.add(l);const s=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,30,8),m);s.position.y=16;krZiel.add(s);krZiel.visible=false;scene.add(krZiel)}
@@ -75,14 +76,14 @@ const krBau=()=>pjL.find(r=>{if(!r.stG)return false;const [x,z]=fuOrt(r.d);retur
 /* Für projekt.js: wie schnell baut die Baustelle gerade? 0 heißt: Sie wartet auf den Kran */
 const krTempo=r=>{const s=pjSt(r);if(r.hand>(s.b||0)+1e-3)return 4;return smIch===kran&&kran.an&&krBau()===r?0:1};
 const krOrt=r=>{const [x,y,z]=r.d.mitte,b=hAt(x,z);return[x,clamp(y,b,b+8),z]};
-kran.hint=()=>{const g=isTouch;if(!kran.an)return(g?'Joystick fährt, Stützen fährt sie aus':'W A S D fahren, E fährt die Stützen aus');if(kran.last)return'Zum grünen Rahmen schwenken und ruhig halten';return(g?'Joystick schwenkt, Knöpfe: Haken runter und hoch':'A D schwenken, W S weiter raus oder rein, Maustaste Haken runter, Leertaste hoch')+(krBau()?'. Haken ans Material':'')};
+kran.hint=()=>{const g=isTouch;if(!kran.an)return(g?'Joystick fährt, Stützen fährt sie aus':'W A S D fahren, E fährt die Stützen aus');if(kran.last)return'Zum grünen Rahmen schwenken und ruhig halten';return(g?'Joystick schwenkt, Knöpfe: Haken runter und hoch':'A D schwenken, W S weiter raus oder rein, Leertaste Haken hoch, Shift runter')+(krBau()?'. Haken ans Material':'')};
 function krStuetzen(){const k=kran;if(k.last)return toast('Erst die Last absetzen');if(!k.an){if(Math.abs(k.v)>.4)return toast('Erst anhalten');if(Math.abs(k.p)>.3||Math.abs(k.r)>.3)return toast('Hier ist es zu schief für den Kran')}k.an=!k.an;k.rad=7;k.sl=wrap(k.sl);orb.d=k.an?26:17;beep(k.an?[200,260,330]:[330,260,200],.08);rausch(700,200,.6,.2);schalter();hud(true)}
 kran.takt=function(dt,ich2){const k=kran,[t,s]=ich2?smTasten():[0,0];k.st=clamp(k.st+(k.an?1:-1)*dt/1.6,0,1);const steht=k.st>=1;
   smFahr(k,k.st>0?0:t,k.st>0?0:s,dt,7.5,.62);if(k.st>0){k.v=0;k.kx=k.kz=0}smStellen(k,dt,4,1.1,k.st);krG.position.y+=k.st*.16;
   for(const w of k.wh){w.rotation.z-=k.v*dt/w.r0;if(w.position.x>2)w.rotation.y=k.lenk;else if(w.position.x<-3)w.rotation.y=-k.lenk*.5;lv.set(w.position.x,0,w.position.z).applyMatrix4(krG.matrixWorld);w.position.y=damp(w.position.y,w.r0+clamp(rhAt(lv.x,lv.z)-lv.y,-.2,.12),20,dt)}
   const aus=smooth(0,.55,k.st),ab=smooth(.5,1,k.st);for(const [a,f,q] of krF){a.position.z=q*aus*1.5;f.position.y=-ab*.28}
   // Schwenken, Ausladung, Seil. Alles läuft weich an
-  const run=ich2&&(K.Space||ptr.alt)?-1:ich2&&ptr.down?1:0;k.sv=damp(k.sv,steht?s*.55*(k.last?.7:1):0,2.2,dt);k.rv=damp(k.rv,steht?t*4:0,2.5,dt);k.hv=damp(k.hv,steht?run*4.5:0,5,dt);
+  const run=ich2&&(K.Space||ptr.alt)?-1:ich2&&smRunter()?1:0;k.sv=damp(k.sv,steht?s*.55*(k.last?.7:1):0,2.2,dt);k.rv=damp(k.rv,steht?t*4:0,2.5,dt);k.hv=damp(k.hv,steht?run*4.5:0,5,dt);
   if(k.an){k.sl+=k.sv*dt;k.rad=clamp(k.rad+k.rv*dt,5,27)}else k.sl=damp(wrap(k.sl),0,2.5,dt);const L=13+18*clamp((k.rad-5)/22,0,1),a2=smooth(.35,1,k.st);k.lu=damp(k.lu,lerp(.035,Math.acos(clamp(k.rad/L,.05,.98)),a2),3,dt);k.ext=damp(k.ext,a2*(L-KR_L0)/(KR_L1-KR_L0),3,dt);
   krO.rotation.y=k.sl;krA.rotation.z=k.lu;krS.forEach((g,i)=>{g.position.x=.18*(i+1)+(i+1)*k.ext*7});krG.updateMatrixWorld(true);k.heb();
   krSpitze.set(9.75,-.7,0).applyMatrix4(krS[2].matrixWorld);const bo=k.last?1.75:.35;k.seil=k.an?clamp(k.seil+k.hv*dt,1.2,60):damp(k.seil,1.2,3,dt);

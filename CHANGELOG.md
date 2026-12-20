@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1 Tagebau (in Arbeit)
+## 1.1 Tagebau (20.12.2026)
 
 - Neue Steuerung: F steigt ein und aus und benutzt alles, E macht das Besondere der Maschine, Q halten öffnet ein Aktionsrad mit allem anderen. Am Handy und iPad öffnen es die drei Punkte. Unten rechts steht, was gerade geht. Losfahren startet den Motor und löst die Handbremse
 - Handy und iPad aufgeräumt: Joystick links, Arbeiten rechts, Ladung in der Mitte, alles andere hinter den drei Punkten. Das Handy wird quer gehalten
@@ -16,6 +16,17 @@
 - In der Karriere sind alle Welten von Anfang an offen, nur in Knallhart schaltest du sie frei
 - Räder und Ketten stecken nicht mehr im Boden, und vor einer Erdwand ist Schluss
 - Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
+- Bäume behalten ihre volle Auflösung viel länger (erst ab ca. 45, 100 und 175 m wird gröber), deutlich sichtbare helle und dunkle Bäume
+- Der Laster blendet am Kartenrand langsam aus und ein. Neues Modell: Frontscheibe, Seitenscheiben, Spiegel, Grill, Scheinwerfer, Reling, Leiter, Rücklichter
+- Ketten rückwärts: A heißt jetzt hinten links, wie bei einem Auto
+- Schotter laden klingt nicht mehr nach hohem Klingeln, sondern nach Kies
+- Aussteigen und einsteigen liegt jetzt auf F, die Seilwinde auf U
+- Alle Gebäude auf dem Bauhof haben schwarze Kanten wie die Maschinen; das Büro hat verschiedene Fenster, Balkon, Solarmodule und Leiter, die Werkstatt Motorkran, Reifenmaschine, Werkstattwagen und Ampel; der Boden hinten sieht aus wie der Hof
+- Bauhof umgebaut: Die Gebäude stehen weiter hinten und weiter auseinander, vorn ist mehr Platz zum Durchfahren. Der Hof reicht jetzt bis zum Zaun ganz hinten
+- Container sehen aus wie echte Seecontainer: Wellblech mit Rost und Kratzern, Eckbeschläge, Tür mit Riegelstangen, Seitentür mit Klinke, Fenster (Umkleide, Lagerplatz, Erzankauf). Umkleide ist größer, mit Galerie und Treppe
+- Currywurstbude, Händler (Plakate mit Bildern, Theke mit Rechner, zwei Mini-Autos, Helme, Reifen, Sitzecke), Hebebühne mit echtem Auto, Baustofflager mit Rückwand, Streben und Schildern, Schottersilo mit Wellblech, Streben, Leiter und Geländer
+- Tanke, Waschplatz und Werkstatt sind viel detailreicher: Zapfsäulen mit Schläuchen und Pistolen, Preismast, Poller, Bürsten und Düsen in der Waschanlage, in der Werkstatt Kran, Rohre, Werkbank, Regale, Fässer und Schweißwagen. Mit Kanten wie bei den Maschinen
+- Rechtsklick (auch mit Shift) lässt keine Taste mehr hängen
 - Wasser: weiche Wellen statt gerader Streifen, keine Naht mehr zwischen den Wasserkacheln
 - Spuren, Grasränder und Ufer gehen weicher ineinander über (breiterer Filter), Erde zu Gras ohne Ecken am Wasser
 

@@ -40,7 +40,7 @@ function tonBau(){const c=AC,r=c.sampleRate,gain=(v,z)=>{const g=c.createGain();
   const ib=c.createBuffer(1,r*1.5|0,r),id=ib.getChannelData(0);let l=0;for(let i=0;i<id.length;i++){l+=((Math.random()*2-1)-l)*.28;id[i]=l*Math.exp(-i/r*3.6)*(i<r*.045?0:1)}const co=c.createConvolver();co.buffer=ib;co.connect(dumpf);halle=gain(.55,co);
   const nb=c.createBuffer(1,r*2,r),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   // Erde: dumpfes Schaben mit vielen kleinen Steinchen darin
-  const eb=c.createBuffer(1,r*3,r),ed=eb.getChannelData(0);l=0;for(let i=0;i<ed.length;i++){l=l*.9+(Math.random()*2-1)*.2;ed[i]=l*.8}for(let j=0;j<420;j++){const o=Math.random()*ed.length|0,f=700+Math.random()*2600,a=Math.random()**2*.8,z=90+Math.random()*260;for(let i=0;i<r*.03;i++)ed[(o+i)%ed.length]+=a*Math.sin(i/r*6.283*f)*Math.exp(-i/r*z)}
+  const eb=c.createBuffer(1,r*3,r),ed=eb.getChannelData(0);l=0;for(let i=0;i<ed.length;i++){l=l*.9+(Math.random()*2-1)*.2;ed[i]=l*.8}for(let j=0;j<420;j++){const o=Math.random()*ed.length|0,a=Math.random()**2*.7,z=160+Math.random()*300;for(let i=0;i<r*.02;i++)ed[(o+i)%ed.length]+=a*(Math.random()*2-1)*Math.exp(-i/r*z)}
   // Motorschleifen entstehen nacheinander, damit der Start nicht hängt (siehe mix)
   const arbeit=[];tn_q={};for(const a of ['diesel','schwer','bike']){tn_q[a]=[null,null,null];for(const i of [1,0,2])arbeit.push([a,i])}
   tn={t:c.currentTime,nb,dumpf,dr:.3,last:0,hv:0,l:0,ll:0,cur:-1,weg:0,an:true,piep:0,vogel:2,quietsch:0};
@@ -91,7 +91,7 @@ function mix(){if(!AC||!tn)return;const t=AC.currentTime,dt=clamp(t-tn.t,0,.1),s
   // Pumpe singt, Öl rauscht. Beim Loslassen zischt das Ventil
   const hg=on&&!bk2&&!el?hy:on?hy*.6:0;set(tn.pu.frequency,230+hy*190+tn.dr*60,.05);set(tn.pG.gain,hg*.028,.05);set(tn.hF.frequency,1000+hy*1300);set(tn.hG.gain,hg*.05,.05);if(on&&tn.hv>.45&&hy<.15&&t>(tn.pf||0)){tn.pf=t+.8;rausch(3800,1800,.16,.06,{an:.01})}tn.hv=damp(tn.hv,hy,9,dt);
   // Erde: Graben, Schieben, Schütten. Was im Löffel mehr oder weniger wird, hört man
-  const l=v.load||0,dl=dt>0?(l-tn.ll)/dt:0;tn.ll=l;tn.l=damp(tn.l,clamp(Math.abs(dl)*.16,0,.7),dl?12:6,dt);const er=Math.min(1,Math.max(crunch,tn.l));set(tn.kG.gain,on?er*1.1:0,.04);set(tn.kF.frequency,dl<-.2?1100:1500+er*2600);
+  const l=v.load||0,dl=dt>0?(l-tn.ll)/dt:0;tn.ll=l;tn.l=damp(tn.l,clamp(Math.abs(dl)*.16,0,.7),dl?12:6,dt);const er=Math.min(1,Math.max(crunch,tn.l));set(tn.kG.gain,on?er*1.1:0,.04);set(tn.kF.frequency,dl<-.2?800:900+er*1000);
   if(dl<-1&&on&&t>(tn.pl||0)){tn.pl=t+.16;klang(95,45,.16,.22);rausch(500,160,.18,.2,{typ:'lowpass'})}
   // Ketten klappern, Rückwärtsgang piept
   if(on&&!bk2&&!fuss.an){tn.weg+=(sp+Math.abs(v.w||0)*1.2)*dt;

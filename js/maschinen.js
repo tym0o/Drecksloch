@@ -73,12 +73,36 @@ const limb=(a,b,r,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b)
 for(const s of [-1,1]){limb([.08,1.6,s*.2],[.18,1.32,s*.36],.06,M.bl);limb([.18,1.32,s*.36],[.45,1.2,s*.32],.055,M.wh);limb([-.2,1.12,s*.14],[.22,.95,s*.24],.085,M.wh);limb([.22,.95,s*.24],[-.02,.5,s*.2],.07,M.dk)}
 shade(bi.root);scene.add(bi.root);
 
+/* Laster: Fahrerhaus mit Frontscheibe, Seitenscheiben, Spiegeln, Kühlergrill, Scheinwerfern; Ladefläche mit Reling, Leiter, Rücklichtern */
+function lasterDetail(t){const gl=mat(0x15232d,{roughness:.08,metalness:.65,envMapIntensity:1.2}),lampe=mat(0xfff3c4,{roughness:.3,emissive:0xffe9a0,emissiveIntensity:.5}),rueck=mat(0xc2201a,{roughness:.4,emissive:0x601010,emissiveIntensity:.5}),orange=mat(0xff9a1a,{roughness:.4,emissive:0x8a4a00,emissiveIntensity:.4}),dk=M.dk,ch=M.ch;
+  // Frontscheibe (geneigt wie das Fahrerhaus), Wischer, Sonnenblende
+  const ws=box(.06,.92,2.2,gl,t,4.13,2.68,0);ws.rotation.z=.31;for(const z of [-.55,.55]){const w=box(.03,.7,.04,dk,t,4.18,2.5,z);w.rotation.z=.31+.9}box(.08,.9,.08,dk,t,4.1,2.68,-1.14).rotation.z=.31;box(.08,.9,.08,dk,t,4.1,2.68,1.14).rotation.z=.31;box(.5,.07,2.5,M.rd,t,3.92,3.3,0).rotation.z=.1;
+  // Seitenscheiben, Türnähte, Griffe, Trittbretter
+  for(const s of [-1,1]){box(1.15,.78,.06,gl,t,3.22,2.65,s*1.36);box(1.25,.06,.08,dk,t,3.22,2.2,s*1.36);box(.04,2.0,.08,dk,t,2.4,2.1,s*1.36);box(.04,2.0,.08,dk,t,4.0,2.1,s*1.36);box(.04,.04,.08,dk,t,3.2,2.25,s*1.36);box(.22,.06,.1,ch,t,2.75,2.05,s*1.38);box(.9,.1,.35,dk,t,3.1,.95,s*1.42);box(.9,.1,.35,ch,t,3.1,1.45,s*1.4).visible=false;
+    // Spiegel an Armen, dazu ein kleiner Weitwinkel
+    cyl(.025,.45,dk,t,3.92,3.0,s*1.45,'z',6);cyl(.025,.4,dk,t,3.92,2.45,s*1.4,'z',6);box(.1,.55,.28,dk,t,3.95,2.95,s*1.72);box(.03,.48,.24,mat(0xaec4cf,{roughness:.05,metalness:.9}),t,4.0,2.95,s*1.72);box(.08,.22,.18,dk,t,3.95,2.35,s*1.62);
+    // Scheinwerfer, Blinker, Nebellampen
+    box(.1,.28,.45,lampe,t,4.25,1.55,s*.95);box(.06,.14,.2,orange,t,4.24,1.55,s*1.17);box(.08,.14,.22,lampe,t,4.3,.95,s*.9);
+    // Rücklichter, Reflektoren, Schmutzfänger
+    box(.1,.3,.22,rueck,t,-3.97,1.6,s*1.36);box(.08,.08,.22,orange,t,-3.97,1.95,s*1.36);box(.05,.5,.7,dk,t,-3.35,.62,s*1.1);box(.05,.5,.7,dk,t,1.9,.62,s*1.1)}
+  // Kühlergrill mit Streben, Stoßstange, Kennzeichen, Emblem, Dachlampen, Hörner
+  box(.07,.55,1.55,dk,t,4.23,1.5,0);for(let i=0;i<7;i++)box(.04,.5,.05,ch,t,4.27,1.5,-.6+i*.2);box(.07,.1,1.6,ch,t,4.27,1.8,0);box(.3,.36,2.7,dk,t,4.3,1.0,0);box(.04,.2,.55,M.wh,t,4.47,.95,0);box(.04,.16,.4,M.y,t,4.26,1.82,0);
+  for(let i=0;i<4;i++)box(.18,.14,.22,orange,t,3.75,3.38,-.6+i*.4);cyl(.05,.45,ch,t,3.4,3.45,-.8,'y',8);cyl(.05,.45,ch,t,3.4,3.45,.8,'y',8);
+  // Auspuff und Lufteinlass hinter dem Fahrerhaus, Tank und Werkzeugkasten
+  for(const z of [-1.0,1.0])cyl(.07,1.5,ch,t,1.8,2.9,z,'y',8);cyl(.1,.16,dk,t,1.8,3.7,1.0,'y',8);cyl(.1,.16,dk,t,1.8,3.7,-1.0,'y',8);box(.3,.3,.3,dk,t,1.8,2.3,0).visible=false;
+  cyl(.32,1.3,mat(0x9aa3a8,{roughness:.4,metalness:.5}),t,.7,.9,1.2,'x',14);box(1.0,.42,.42,dk,t,.6,.85,-1.15);cyl(.2,.8,dk,t,-.6,.8,1.15,'x',10);
+  // Ladefläche: Reling, Verriegelungen, Reflexstreifen, Leiter, Heckklappe
+  for(const s of [-1,1]){box(5.6,.1,.22,ch,t,-1.1,2.68,s*1.5);for(let i=0;i<5;i++)box(.14,.16,.1,dk,t,-3.2+i*1.3,2.2,s*1.58);for(let i=0;i<14;i++)box(.28,.12,.02,i%2?M.rd:M.wh,t,-3.6+i*.4,1.5,s*1.6)}
+  box(.1,1.2,2.9,M.wh,t,-3.95,2.0,0).visible=false;for(const z of [-.6,.6])box(.12,.12,.4,ch,t,-3.97,2.1,z);box(.06,.2,.6,M.wh,t,-4.0,1.0,0);
+  for(const z of [-.3,.3])box(.06,1.9,.06,ch,t,-3.3,2.0,1.62).position.z=1.62+z*.0;
+  box(.06,2.0,.06,ch,t,-3.0,2.0,1.68);box(.06,2.0,.06,ch,t,-2.55,2.0,1.68);for(let i=0;i<6;i++)box(.5,.04,.04,ch,t,-2.77,1.2+i*.3,1.68);
+  box(.06,1.1,3.1,dk,t,1.78,2.2,0).visible=false;for(const z of [-1.2,-.4,.4,1.2])box(.06,.1,.06,ch,t,1.8,3.0,z)}
 /* Laster */
 const truck={g:1,root:new THREE.Group(),mx:[0,0,0],y:0,yaw:0,x:3.5,z:-27.6,v:0,load:0,cap:10,stay:true,wh:[]};
 {const t=truck.root;box(8,.3,1.1,M.dk,t,0,.95,0);for(const x of [2.8,-1.3,-2.7])for(const z of [-1.1,1.1]){const g=new THREE.Group();g.position.set(x,.58,z);t.add(g);stollen(g,.58,.5);cyl(.58,.5,M.dk,g,0,0,0);cyl(.3,.54,M.wh,g,0,0,0,'z',6);truck.wh.push(g)}
- ext([[1.95,0],[4.15,0],[4.2,1.1],[3.85,2.2],[1.95,2.2]],2.5,M.rd,t,0,1,0,.08);ext([[3.95,1.15],[4.24,1.15],[3.92,2],[3.7,2]],2.1,M.gl,t,0,1,0,.02);ext([[2.6,1.1],[3.9,1.1],[3.6,1.95],[2.6,1.95]],2.54,M.gl,t,0,1,0,.02);box(.15,.4,2.4,M.ch,t,4.22,1.25,0);for(const z of [-.9,.9])box(.1,.22,.4,M.wh,t,4.27,1.6,z);
- box(5.6,.2,2.9,M.wh,t,-1.1,1.3,0);for(const z of [-1.5,1.5]){box(5.6,1.3,.14,M.wh,t,-1.1,2,z);for(let i=0;i<6;i++)box(.12,1.3,.24,M.wh,t,-3.6+i,2,z)}box(.14,1.5,3,M.wh,t,1.7,2.1,0);box(.14,1.2,3,M.wh,t,-3.85,1.95,0)}
-truck.fill=fill.clone();truck.fill.material=fill.material.clone();truck.root.add(truck.fill);shade(truck.root);scene.add(truck.root);
+ ext([[1.95,0],[4.15,0],[4.2,1.1],[3.85,2.2],[1.95,2.2]],2.5,M.rd,t,0,1,0,.08);ext([[3.95,1.15],[4.24,1.15],[3.92,2],[3.7,2]],2.1,M.gl,t,0,1,0,.02);ext([[2.6,1.1],[3.9,1.1],[3.6,1.95],[2.6,1.95]],2.54,M.gl,t,0,1,0,.02);
+ box(5.6,.2,2.9,M.wh,t,-1.1,1.3,0);for(const z of [-1.5,1.5]){box(5.6,1.3,.14,M.wh,t,-1.1,2,z);for(let i=0;i<6;i++)box(.12,1.3,.24,M.wh,t,-3.6+i,2,z)}box(.14,1.5,3,M.wh,t,1.7,2.1,0);box(.14,1.2,3,M.wh,t,-3.85,1.95,0);lasterDetail(t)}
+truck.fill=fill.clone();truck.fill.material=fill.material.clone();truck.root.add(truck.fill);kanten(truck.root);shade(truck.root);scene.add(truck.root);
 
 /* Kipper */
 const kp={root:new THREE.Group(),x:16,z:-34.5,y:0,yaw:0,pitch:0,roll:0,v:0,w:0,tl:0,tr:0,rad:2.9,load:0,cap:12,mx:[1,0,0],tilt:0,stuck:0,wh:[],sink:.8,bog:.97,yard:true},bed=new THREE.Group();

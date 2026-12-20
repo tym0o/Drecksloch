@@ -410,7 +410,7 @@ Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in an
 | E | Rad an und aus |
 | W S | Vor und zurück |
 | A D | Ausleger schwenken |
-| Maustaste / Leertaste | Rad runter / hoch |
+| Leertaste / Shift | Ausleger hoch / runter, am Handy „Hoch“ und „Runter“ |
 
 Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: in einen Kipper, wenn einer passend steht, im Tagebau sonst aufs Förderband, das verkauft es gleich. Ohne beides gibt es einen Haufen.
 
@@ -423,7 +423,7 @@ Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: i
 | W A S D | Fahren |
 | E | Stützen raus und rein. Nur mit Stützen kann er heben |
 | A D, W S (mit Stützen) | Schwenken, Ausladung |
-| Maustaste / Leertaste | Haken runter / hoch |
+| Leertaste / Shift | Haken hoch / runter, am Handy „Hoch“ und „Runter“ |
 
 Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 

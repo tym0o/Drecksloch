@@ -30,7 +30,8 @@ for(const o of HOF){const g=HOFT[o.id].leer=new THREE.Group();scene.add(g);const
     HOFT.buero.wl=[{x:3.6,z:-42.2,yaw:0,l:3.5,b:1.5,h:3,leer:'buero'},{x:9,z:-42.4,yaw:0,l:.65,b:.65,h:2.3,leer:'buero'}]}
   else{feldMalen(g,x,z,w,d,BH.gelb);for(const a of [-1,1])for(const b of [-1,1]){klotz(g,.1,.9,.1,M.or,x+a*w/2,.45,z+b*d/2)}const sz=z+d/2-(o.id==='wasch'?.4:.2),sx=x-w/2+1.5;for(const a of [-.9,.9])klotz(g,.1,1.9,.1,BH.holz,sx+a,.95,sz);klotz(g,2.5,1,.08,M.y,sx,1.6,sz+.05);schrift(g,'BAUPLATZ',2.2,.42,sx,1.82,sz+.1);schrift(g,o.n.toUpperCase(),2.2,.36,sx,1.38,sz+.1);
     if(w>7.5&&o.id!=='wasch'){const k=new THREE.Mesh(new THREE.ConeGeometry(1.5,1.2,14),BH.holz);k.position.set(x+w*.28,.55,z-d*.2);g.add(k);palette(g,x-w*.1,z-d*.25);palette(g,x-w*.1,z-d*.25,.13)}}}
-for(const o of HOF){const t=HOFT[o.id];for(const g of [t.g,t.sn,t.leer]){shade(g);g.traverse(q=>{if(q.material===BH.schein||q.material===BH.glas||q.schild){q.castShadow=false;q.receiveShadow=q.material!==BH.schein}});fest(g);g.matrixAutoUpdate=true}}
+for(const o of HOF){const v=HOFV[o.id];if(!v)continue;HOFT[o.id].leer.position.set(v[0],0,v[1]);o.x+=v[0];o.z+=v[1];for(const w of HOFT[o.id].wl||[]){w.x+=v[0];w.z+=v[1]}}
+for(const o of HOF){const t=HOFT[o.id];for(const g of [t.g,t.sn,t.leer]){if(g===t.leer)kanten(g);shade(g);g.traverse(q=>{if(q.material===BH.schein||q.material===BH.glas||q.schild){q.castShadow=false;q.receiveShadow=q.material!==BH.schein}});fest(g);g.matrixAutoUpdate=true}}
 /* Was steht, was nicht: Gruppen, Wände, Stationen, Leute */
 function hofDress(){hofBau&&hofGeruest(false);hofBau=null;hofZeigen()}
 function hofZeigen(){hofK=S.hof.join();for(let i=BAUTEN.length-1;i>=0;i--)if(BAUTEN[i].hof||BAUTEN[i].leer){const b=BAUTEN.splice(i,1)[0],t=HOFT[b.hof||b.leer];if(b.hof&&!(t.wd=t.wd||[]).includes(b))t.wd.push(b)}

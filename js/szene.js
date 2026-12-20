@@ -32,10 +32,20 @@ function dreckig(s){s.uniforms.fahr=FAHR;s.uniforms.lehm=LEHM;
 const mat=(c,o={})=>{const {lack,...q}=o,w=Object.assign({color:c,roughness:.6,metalness:.05,envMapIntensity:.7},q),m=lack&&!schwach?new THREE.MeshPhysicalMaterial({...w,clearcoat:.55,clearcoatRoughness:.18}):new THREE.MeshStandardMaterial(w); // Klarlack nur auf starken Geräten
   m.onBeforeCompile=dreckig;return m};
 /* Dunkle Kanten wie getuscht */
-const KANTE=new THREE.LineBasicMaterial({color:0x120d09,transparent:true,opacity:.6});
-function kanten(o){const l=[];o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&/Extrude|Cylinder/.test(m.geometry.type))l.push(m)});for(const m of l){m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius>.3)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,40),KANTE))}}
+const KANTE=new THREE.LineBasicMaterial({color:0x120d09,transparent:true,opacity:.6}),KANTE2=new THREE.LineBasicMaterial({color:0x080504,transparent:true,opacity:.95});
+function kanten(o){const l=[];o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&/Extrude|Cylinder|Box/.test(m.geometry.type)&&!m.children.some(c=>c.isLineSegments))l.push(m)});for(const m of l){m.geometry.computeBoundingSphere();const r=m.geometry.boundingSphere.radius,p=m.geometry.parameters;if(r>.3&&r<40&&!(p&&p.width&&Math.min(p.width,p.height,p.depth)<.09))m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,40),p&&p.width?KANTE2:KANTE))}}
 const M={y:mat(0xffa800,{roughness:.42,lack:true}),dk:mat(0x2a2825,{roughness:.8}),st:mat(0x6d6a66,{roughness:.45,metalness:.5}),ch:mat(0xdcdcdc,{roughness:.2,metalness:.8}),gl:mat(0x2c4653,{roughness:.08,metalness:.4}),rd:mat(0xd8391b,{lack:true}),wh:mat(0xf4f0e8),or:mat(0xff5a1f),bl:mat(0x2767a8),dirt:mat(0x96492a,{roughness:1,envMapIntensity:.3}),wood:mat(0x6b4427,{roughness:1}),gold:mat(0xffc83a,{metalness:.7,roughness:.25}),bone:mat(0xefe3c4)};
 const shade=o=>{o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});return o};
+/* Wellblech per Code: Streifen, Kratzer, Rost. art 'v' = senkrechte Wellen (Container), 'h' = waagerechte Ringe (Silo) */
+const BLECH={};
+function blechMat(farbe,rep,art='v',rost=1){const k=farbe+'_'+rep+art+rost;if(BLECH[k])return BLECH[k];const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),h=art==='h';g.fillStyle='#fff';g.fillRect(0,0,128,128);
+  for(let i=0;i<8;i++){const p=i*16,gr=h?g.createLinearGradient(0,p,0,p+16):g.createLinearGradient(p,0,p+16,0);gr.addColorStop(0,'rgba(0,0,0,.3)');gr.addColorStop(.45,'rgba(255,255,255,0)');gr.addColorStop(.75,'rgba(255,255,255,.2)');gr.addColorStop(1,'rgba(0,0,0,.3)');g.fillStyle=gr;h?g.fillRect(0,p,128,16):g.fillRect(p,0,16,128)}
+  let s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<70;i++){g.fillStyle='rgba('+(110+r()*40|0)+','+(55+r()*20|0)+',25,'+(.03+r()*.09*rost)+')';const a=2+r()*9,b=4+r()*26;g.fillRect(r()*128,r()*128,h?b:a,h?a:b)}
+  for(let i=0;i<16;i++){g.strokeStyle='rgba(255,255,255,'+(.06+r()*.1)+')';g.beginPath();const x=r()*128,y=r()*128;g.moveTo(x,y);g.lineTo(x+(r()-.5)*40,y+(r()-.5)*12);g.stroke()}
+  const gr=g.createLinearGradient(0,h?0:96,0,128);gr.addColorStop(0,'rgba(100,50,20,0)');gr.addColorStop(1,'rgba(100,50,20,'+.3*rost+')');g.fillStyle=gr;if(!h)g.fillRect(0,96,128,32);
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;t.repeat.set(h?1:rep,h?rep:1);
+  return BLECH[k]=mat(farbe,{map:t,roughness:.5,metalness:.55})}
 function ext(pts,d,m,p,x=0,y=0,z=0,bev=.04){const s=new THREE.Shape(pts.map(a=>new THREE.Vector2(a[0],a[1])));const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bev,bevelEnabled:bev>0,bevelSize:bev,bevelThickness:bev,bevelSegments:2,curveSegments:8});g.translate(0,0,-d/2+bev);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
 const box=(w,hh,d,m,p,x,y,z)=>ext([[-w/2,-hh/2],[w/2,-hh/2],[w/2,hh/2],[-w/2,hh/2]],d,m,p,x,y,z,Math.min(.05,w/5,hh/5,d/5));
 const cyl=(r,l,m,p,x,y,z,ax='z',n=18)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,n),m);if(ax==='z')o.rotation.x=Math.PI/2;if(ax==='x')o.rotation.z=Math.PI/2;o.position.set(x,y,z);p.add(o);return o};
@@ -218,7 +228,7 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
   else{let n=0;do{x=(hash(t,n+.3)*2-1)*(H+62);z=Z0-55+hash(t,n+.7)*(2*H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,5.5))&&n<40);s=.9+hash(t,5)*1.1}
   bm.push({x,z});im.push(s);const q=hash(t,11)*4|0,u=(hash(t,12)*2-1)*(H+4),w=H+1+hash(t,13)*5;bo.push({x:q<2?(q?w:-w):u,z:q<2?Z0+H+u:Z0+H+(q>2?w:-w)})}
  const tr=ENV.baum=new BaumK([BAUM_ART],bm,{weite:48,schatten:true,hoch:14}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
- for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);if(aufPlatte(bm[t]))O.scale.setScalar(0);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setRGB(.78+hash(t,10)*.3,.85+hash(t,17)*.3,.7+hash(t,18)*.45));
+ for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);if(aufPlatte(bm[t]))O.scale.setScalar(0);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setRGB((.68+hash(t,10)*.62)*(.92+hash(t,17)*.2),(.68+hash(t,10)*.62)*(.96+hash(t,17)*.1),(.68+hash(t,10)*.62)*(.88+hash(t,18)*.28)));
   O.position.set(bo[t].x,.15,bo[t].z);O.scale.setScalar(Math.abs(O.position.z+29)<8||aufPlatte(bo[t])?0:.5+hash(t,14)*1.1);O.scale.y*=.75;O.updateMatrix();bu.ort(t,O.matrix);bu.farbe(t,tmp.setHSL(.27+hash(t,15)*.07,.5,.13+hash(t,16)*.1))}
  {const g=new Map(); // Bäume stehen nicht ineinander: zu nahe Nachbarn werden ganz klein
  for(let t=0;t<T;t++){const gx=Math.floor(bm[t].x/6),gz=Math.floor(bm[t].z/6);let ok=!aufPlatte(bm[t]);for(let a=-1;a<=1&&ok;a++)for(let b=-1;b<=1&&ok;b++)for(const q of g.get((gx+a)+','+(gz+b))||[])if(Math.hypot(bm[q].x-bm[t].x,bm[q].z-bm[t].z)<3.6*(im[q]+im[t])*.5+.8)ok=false;
@@ -235,7 +245,27 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  // Kran
  const k=new THREE.Group();k.position.set(32,0,-56);scene.add(k);for(let i=0;i<14;i++){box(1.5,.12,1.5,M.y,k,0,i*2.2,0)}for(const a of [-.7,.7])for(const b of [-.7,.7])box(.16,31,.16,M.y,k,a,15,b);const jib=new THREE.Group();jib.position.y=31;jib.rotation.y=-2.4;k.add(jib);for(const b of [-.5,.5])box(34,.16,.16,M.y,jib,10,0,b);box(34,.16,.16,M.y,jib,10,1.1,0);for(let i=0;i<22;i++){const s=box(.1,1.5,.1,M.y,jib,-6+i*1.5,.55,0);s.rotation.z=i%2?.75:-.75}box(3,1.8,1.6,M.st,jib,-6,-.6,0);box(1.6,1.8,1.5,M.wh,jib,.5,-1.2,1.3);box(.05,14,.05,M.dk,jib,19,-7,0);
  // Schottersilo: Kipper drunterstellen
- {const s=new THREE.Group();s.position.set(SILO.x,0,SILO.z-6);y.add(s);box(1.1,.5,5.2,M.st,s,0,5,4.2);cyl(.4,1,M.dk,s,0,4.4,6.2,'y');for(const x of [-3,3])for(const z of [-2.5,2.5]){box(.35,5.2,.35,M.st,s,x,2.6,z);box(.9,.25,.9,M.dk,s,x,.12,z)}box(6.5,.35,5.5,M.st,s,0,5.1,0);cyl(2.5,3.6,M.wh,s,0,7.6,0,'y',20);const c=new THREE.Mesh(new THREE.CylinderGeometry(2.5,.7,1.3,20),M.st);c.position.y=5.2;s.add(c);const r=new THREE.Mesh(new THREE.ConeGeometry(2.65,1,20),M.rd);r.position.y=9.9;s.add(r);s.add(sign('Schotter',0,7.2,2.6,1.1));}
+ {const s=new THREE.Group();s.position.set(SILO.x,0,SILO.z-6);y.add(s);const zink=blechMat(0xb7bec2,2.4,'h',.3),zink2=blechMat(0x8c969b,1.2,'h',.3),dach=blechMat(0x6c8676,2,'h',.4),beton=mat(0xa9a59d,{roughness:1}),gelb=mat(0xffb700,{roughness:.6});
+  box(1.1,.5,5.2,M.st,s,0,5,4.2);cyl(.4,1,M.dk,s,0,4.4,6.2,'y');
+  // Beine als Doppel-T mit Betonfuß und Ankerschrauben
+  for(const x of [-3,3])for(const z of [-2.5,2.5]){box(.5,5.2,.1,M.st,s,x,2.6,z-.2);box(.5,5.2,.1,M.st,s,x,2.6,z+.2);box(.1,5.2,.3,M.st,s,x,2.6,z);box(.9,.4,.9,beton,s,x,.2,z);box(.7,.1,.7,M.dk,s,x,.45,z);for(const a of [-.28,.28])for(const b of [-.28,.28])cyl(.04,.14,M.ch,s,x+a,.55,z+b,'y',6)}
+  // Streben: X zwischen den Beinen an den Längsseiten, Querträger oben
+  for(const x of [-3,3]){const L=Math.hypot(5,3.9),w=Math.atan2(3.9,5);for(const sg of [-1,1]){const d=box(.14,.14,L,M.st,s,x+(x<0?-.28:.28),2.7,0);d.rotation.x=sg*w}box(.14,.14,5,M.st,s,x+(x<0?-.28:.28),2.6,0);box(.14,.14,5,M.st,s,x+(x<0?-.28:.28),4.5,0)}
+  for(const z of [-2.5,2.5])box(6.6,.22,.22,M.st,s,0,4.75,z);
+  // Plattform mit Geländer
+  box(6.5,.35,5.5,M.st,s,0,5.1,0);for(let i=0;i<9;i++)box(.1,.04,5.4,M.dk,s,-3+i*.75,5.3,0);
+  {const P=[[-3.2,-2.7],[3.2,-2.7],[3.2,2.7],[-3.2,2.7]];for(let i=0;i<4;i++){const [x0,z0]=P[i],[x1,z1]=P[(i+1)%4],n=Math.round(Math.hypot(x1-x0,z1-z0)/1.4);for(let k=0;k<n;k++){const u=k/n;box(.07,1.05,.07,gelb,s,x0+(x1-x0)*u,5.85,z0+(z1-z0)*u)}const l=Math.hypot(x1-x0,z1-z0),ang=Math.atan2(x1-x0,z1-z0);for(const yy of [6.35,5.95]){const r=box(.06,.06,l,gelb,s,(x0+x1)/2,yy,(z0+z1)/2);r.rotation.y=ang}const f=box(.03,.18,l,M.dk,s,(x0+x1)/2,5.4,(z0+z1)/2);f.rotation.y=ang}}
+  // Trichter, Ringflansche, Behälter mit Wellblech und Schweißbändern
+  {const c=new THREE.Mesh(new THREE.CylinderGeometry(2.5,.7,1.3,28),zink2);c.position.y=5.2;s.add(c);for(const [yy,r] of [[5.55,1.9],[5.0,1.35]])cyl(r+.07,.1,M.dk,s,0,yy,0,'y',24);cyl(.55,.5,M.dk,s,0,4.55,0,'y',16);box(.9,.5,.5,M.dk,s,0,4.4,.5);const rad=new THREE.Mesh(new THREE.TorusGeometry(.2,.03,6,14),M.rd);rad.position.set(0,4.4,.8);s.add(rad)}
+  cyl(2.5,3.6,zink,s,0,7.6,0,'y',28);for(const yy of [6.4,7.6,8.8])cyl(2.56,.14,zink2,s,0,yy,0,'y',28);for(const yy of [5.85,9.4])cyl(2.64,.16,M.dk,s,0,yy,0,'y',28);
+  for(let i=0;i<16;i++){const a=i/16*6.283;cyl(.03,.14,M.ch,s,Math.sin(a)*2.67,9.4,Math.cos(a)*2.67,'y',6)}
+  // Dach: Kegel, Kranz, Lüfter, Luke, Blitzableiter
+  {const r=new THREE.Mesh(new THREE.ConeGeometry(2.65,1,28),dach);r.position.y=9.9;s.add(r);cyl(.42,.4,M.st,s,0,10.55,0,'y',14);const k=new THREE.Mesh(new THREE.ConeGeometry(.55,.25,14),M.dk);k.position.y=10.88;s.add(k);cyl(.02,1.4,M.ch,s,0,11.5,0,'y',5);box(.8,.12,.8,M.dk,s,1.2,10.12,.2).rotation.z=-.4;for(let i=0;i<14;i++){const a=i/14*6.283,rr=new THREE.Mesh(new THREE.BoxGeometry(.06,.04,1.1),M.dk);rr.position.set(Math.sin(a)*1.3,9.9,Math.cos(a)*1.3);rr.rotation.set(0,a,-.44)}}
+  // Leiter mit Rückenschutz, Mannloch, Füllstandsrohr, Schaltkasten
+  for(const z of [-.28,.28])box(.06,9.2,.06,M.st,s,2.78,4.9,z);for(let i=0;i<31;i++)box(.04,.04,.6,M.st,s,2.78,.4+i*.3,0);for(let i=0;i<7;i++){const t=new THREE.Mesh(new THREE.TorusGeometry(.48,.022,6,14),M.st);t.rotation.x=Math.PI/2;t.position.set(2.78,2.7+i*.9,0);s.add(t)}
+  box(.1,.9,.9,M.dk,s,0,6.2,2.55);for(let i=0;i<10;i++){const a=i/10*6.283;cyl(.04,.05,M.ch,s,0+Math.cos(a)*.36,6.2+Math.sin(a)*.36,2.62,'z',6)}box(.04,.1,.5,M.rd,s,0,6.2,2.6);
+  cyl(.07,3.4,M.ch,s,-2.7,7.5,1,'y',8);for(const yy of [6,7,8.4])box(.18,.1,.18,M.dk,s,-2.6,yy,1);box(.5,.6,.3,M.wh,s,-3.4,1.5,-2.5);box(.4,.1,.31,M.rd,s,-3.4,1.7,-2.5);
+  s.add(sign('Schotter',0,7.2,2.6,1.1));kanten(s)}
  shade(y);shade(k);ENV.still=[y,k]}
 const padG=new THREE.Group();scene.add(padG);
 {for(const s of [-1,1]){box(7.8,.14,.3,M.gold,padG,0,.07,s*3.8);box(.3,.14,7.8,M.gold,padG,s*3.8,.07,0);cyl(.08,3.2,M.dk,padG,s*1.7,1.6,4.6,'y')}const g=sign('Abladeplatz',0,2.8,4.6);g.rotation.y=Math.PI;padG.add(g);shade(padG);padG.position.set(ZONE.x,1,ZONE.z)}

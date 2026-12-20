@@ -138,7 +138,7 @@ Regeln dazu:
 
 ## Stand von 1.1 „Tagebau“ (Branch `v1.1`)
 
-Fertig gebaut, noch nicht veröffentlicht. Nichts veröffentlichen, bis der Nutzer Ja sagt. LW Ventures arbeitet an Texturen der Gebäude und an den Bäumen: nicht anfassen, vorher `origin/main` holen.
+Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäumen: nicht anfassen, vorher `origin/main` holen.
 
 - Sondermaschinen stehen nicht in `V`, sondern in `SM`. Wer drin sitzt, ist zu Fuß (`fuss.auf`), `smIch` sagt in welcher. Gibt es nur beim Gastgeber.
 - In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie. Nie direkt auf `V` anhängen.

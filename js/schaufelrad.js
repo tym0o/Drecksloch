@@ -7,7 +7,7 @@ const SRM=[
   {id:'sr-nimm',marke:'Kniffel & Sohn',name:'SRS 290 Nimmersatt',preis:75000,text:'Der Klassiker aus dem Tagebau. Zwölf Schaufeln und nie satt',lack:0xf0b41c,haus:0x2f6f9f,cap:30,g:1,b:1},
   {id:'sr-berg',marke:'Krauts',name:'SRS 1400 Bergfresser',preis:180000,text:'Morgens Berg, abends Parkplatz',lack:0xd23a22,haus:0xe9e4d8,cap:75,g:1.32,b:1.3},
   {id:'sr-ende',marke:'Krauts',name:'SRS 9999 Weltuntergang',preis:380000,text:'Das größte Ding, das je gefahren ist. Der Mond hat schon Angst',lack:0x2b2f36,haus:0xff5a1f,cap:170,g:1.7,b:1.6}];
-const RA_R=3.5,RA_B=1.15,RA_A=17,raG=new THREE.Group(),srb={id:'rad',name:'Schaufelradbagger',root:raG,stoss:[7.2,7.2,4.7,900],get heim(){const m=srHab();if(!m)return null;srAn(m);return srb.g>1.1?[RBAND.x+11*srb.g,160,-1.57]:[RBAND.x+10.8*Math.max(.9,srb.g),186,0]},darf:()=>!!srHab(),nur:8,weit:34,auge:7,knopf:'Ausleger hoch',handK:'Rad an',an:false,sl:0,hb:-.2,sv:0,hv:0,bf:0,mx:[0,0,0],dw:0,druck:0,aw:Math.PI,al:13,voll:0,tl:0,zeigT:0,f:0};
+const RA_R=3.5,RA_B=1.15,RA_A=17,raG=new THREE.Group(),srb={id:'rad',name:'Schaufelradbagger',root:raG,stoss:[7.2,7.2,4.7,900],get heim(){const m=srHab();if(!m)return null;srAn(m);return srb.g>1.1?[RBAND.x+11*srb.g,160,-1.57]:[RBAND.x+10.8*Math.max(.9,srb.g),186,0]},darf:()=>!!srHab(),nur:8,weit:34,auge:7,knopf:'Hoch',handK:'Rad an',an:false,sl:0,hb:-.2,sv:0,hv:0,bf:0,mx:[0,0,0],dw:0,druck:0,aw:Math.PI,al:13,voll:0,tl:0,zeigT:0,f:0};
 const raO=smGruppe(raG,0,2.9,0),raA=smGruppe(raO,3.2,5.2,0),raR=smGruppe(raA,RA_A-3.2,0,0),raB=smGruppe(raO,0,4.6,0),raT=smGruppe(raB,0,0,0),raSeil=[],raNam=[],raF={};let raX=null;
 /* Stab zwischen zwei Punkten und Fachwerk daraus */
 const raStab=(p,a,b,r,m)=>{const o=limb3(p,a,b,r);o.material=m;return o};
@@ -51,7 +51,7 @@ const RBAND={x:3.2,z0:150,z1:232},RB_LOHN=5,rbG=new THREE.Group(),rbKl=new THREE
  klotz(g,4,4.6,4.4,BH.gelb,0,2.1,RBAND.z1+2.6);klotz(g,4.3,.3,4.8,M.dk,0,4.5,RBAND.z1+2.6);klotz(g,2,1.3,.1,BH.fenster,0,3,RBAND.z1+4.85);klotz(g,3.4,2.2,.2,M.dk,0,1.6,RBAND.z0-.5);schrift(g,'ABRAUM',3.2,.8,0,3.7,RBAND.z1+.36,Math.PI,'#1f1a15');shade(g);fest(g);rbKl.frustumCulled=false;g.add(rbKl);g.visible=false;scene.add(g);
  BAUTEN.push({x:RBAND.x,z:-999,yaw:0,l:1.1,b:L/2+1,h:4,band:1},{x:RBAND.x,z:-999,yaw:0,l:2.2,b:2.4,h:8.4,band:2})}
 srb.m=SRM[1];const raDa=()=>map===8;
-srb.hint=()=>!srb.an?(isTouch?'Rad an startet das Schaufelrad':isTouch?'Rad an startet das Schaufelrad':'E startet das Schaufelrad'):isTouch?'Joystick: fahren und schwenken. Knöpfe: Ausleger runter und hoch':'W S fahren, A D schwenken, Maustaste Ausleger runter, Leertaste hoch';
+srb.hint=()=>!srb.an?(isTouch?'Rad an startet das Schaufelrad':'E startet das Schaufelrad'):isTouch?'Joystick: fahren und schwenken. Hoch und Runter bewegen den Ausleger':'W S fahren, A D schwenken, Leertaste Ausleger hoch, Shift runter';
 srb.hand2=()=>{srb.an=!srb.an;beep(srb.an?[90,120,160,220]:[200,140,90],.14,'sawtooth');toast(srb.an?'Schaufelrad läuft an':'Schaufelrad aus');schalter();hud(true)};
 srb.stand=()=>{Object.assign(srb,{an:false,sl:0,hb:-.2,v:0,bf:0,aw:Math.PI,druck:0,f:0});const m=srHab();if(m)srAn(m)};
 /* Modell anziehen: Größe, Farben, Schrift */
@@ -81,7 +81,7 @@ function raSchnitt(dt){const r=srb,[fx,fz]=fwd(r.yaw+r.sl),P=raP,R=RA_R*r.g,B=RA
 srb.takt=function(dt,ich2){const r=srb,[t,s]=ich2?smTasten():[0,0];r.dw=damp(r.dw,r.an?1.15*(1-.35*r.druck):0,r.an?.8:1.2,dt);
   // Fahren: das Fahrwerk dreht sich langsam dahin, wo der Ausleger zeigt
   const br=1-r.druck;const dy=clamp(r.sl,-.22,.22)*clamp(Math.abs(r.v)/1.2,0,1)*(r.v<0?-.4:1);smFahr(r,t>0?t*br:t,0,dt,1.5,0,true);r.yaw+=dy*dt;r.sl-=dy*dt;r.tl+=r.v*dt;
-  r.sv=damp(r.sv,s*.3*Math.max(.12,br),2,dt);r.sl=clamp(r.sl+r.sv*dt,-1.9,1.9);const run=ich2?(K.Space||ptr.alt?1:ptr.down?-1:0):0;r.hv=damp(r.hv,run*.14*(run<0?Math.max(.1,br):1),3,dt);r.hb=clamp(r.hb+r.hv*dt,-.44,.42);
+  r.sv=damp(r.sv,s*.3*Math.max(.12,br),2,dt);r.sl=clamp(r.sl+r.sv*dt,-1.9,1.9);const run=ich2?(K.Space||ptr.alt?1:smRunter()?-1:0):0;r.hv=damp(r.hv,run*.22*(run<0?Math.max(.1,br):1),3,dt);r.hb=clamp(r.hb+r.hv*dt,-.44,.42);
   smStellen(r,dt,5.4*r.g,3.6*r.g);raO.rotation.y=r.sl;raA.rotation.z=r.hb;raR.rotation.z-=r.dw*dt*1.5;raG.updateMatrixWorld(true);raR.getWorldPosition(raP);const b=rhAt(raP.x,raP.z);
   const got=r.dw>.5&&netzMein(kp)?raSchnitt(dt*clamp(r.dw,0,1)):(r.druck=damp(r.druck,0,3,dt),0);
   if(r.dw<=.5||!r.an){let m=-99;const [fx,fz]=fwd(r.yaw+r.sl);for(const u of [-2,0,2])m=Math.max(m,hAt(raP.x+fx*u*r.g,raP.z+fz*u*r.g)+Math.sqrt(RA_R*RA_R-u*u)*r.g);if(raP.y<m)r.hb=Math.min(.42,r.hb+Math.min(.4*dt,(m-raP.y)/RA_A/r.g))} // steht das Rad, drückt der Boden den Ausleger hoch
