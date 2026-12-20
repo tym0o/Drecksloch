@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 (20.12.2026)
+
+- Keine unsichtbare Wand mehr an Hängen, zum Beispiel mitten im Steinbruch
+
 ## 1.1 Tagebau (20.12.2026)
 
 - Neue Steuerung: F steigt ein und aus und benutzt alles, E macht das Besondere der Maschine, Q halten öffnet ein Aktionsrad mit allem anderen. Am Handy und iPad öffnen es die drei Punkte. Unten rechts steht, was gerade geht. Losfahren startet den Motor und löst die Handbremse
