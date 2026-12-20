@@ -29,7 +29,7 @@ cv.addEventListener('contextmenu',e=>e.preventDefault());
 for(const id of ['view'])document.getElementById(id).addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 for(const t of ['contextmenu','selectstart'])document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest('input')))e.preventDefault()});
 cv.addEventListener('pointerdown',e=>{audio();if(AC&&AC.state==='suspended')AC.resume();try{cv.setPointerCapture(e.pointerId)}catch(_){}
-  pts.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerType==='mouse'&&cur===0&&isPro()&&e.button!==1){K[e.button?'KeyL':'KeyJ']=true;return}if(e.pointerType==='mouse'&&e.button||touchHebel()&&pts.size===1){orb.drag=true;return}
+  pts.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerType==='mouse'&&cur===0&&isPro()&&e.button!==1){K[e.button?'KeyL':'KeyJ']=true;return}if(e.pointerType==='mouse'&&e.button||pts.size===1&&(touchHebel()||fuss.an&&!fuss.auf&&!pinsel.an)){orb.drag=true;return}
   if(pts.size>=2){ptr.down=ptr.fresh=orb.drag=false;ex.merk=0;gest=null;return}setPtr(e);ptr.down=ptr.fresh=true});
 cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);
   if(pts.size>=2&&o){pts.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;if(gest){orb.yaw-=(x-gest[1])*.007;orb.pitch=clamp(orb.pitch+(y-gest[2])*.005,.12,1.35);orb.d=clamp(orb.d*gest[0]/d,fuss.an?2.6:6,fern());orb.hold=3}gest=[d,x,y];return}

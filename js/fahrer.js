@@ -15,12 +15,17 @@ function ausEin(){if(!playing||paused)return;if(fuss.auf)return teAb();if(fuss.a
 /* go() ruft das auf: wer eine Maschine nimmt, sitzt wieder drin */
 function einsteigen(){if(fuss.auf)teAb(true);fuss.an=false;ich.visible=false;schalter()}
 function winken(){if(!fuss.an||fuss.auf)return;fuss.wink=1.8;beep([620,780],.03)}
-function gehen(dt){if(!fuss.an||fuss.auf||!playing||paused)return;const f=fuss,t=clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y,-1,1),s=clamp((K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-joy.x,-1,1),nass=wlAt(f.x,f.z)>hAt(f.x,f.z)+.5;
-  f.yaw+=s*2.6*dt;f.v=damp(f.v,t*(t<0?1.6:K.ShiftLeft||K.ShiftRight||joy.y>.92?5.6:2.8)*(satt>0?1.25:1)*(nass?.45:1),f.luft>0?2:9,dt);const [fx,fz]=fwd(f.yaw),x=f.x+fx*f.v*dt,z=f.z+fz*f.v*dt,g=Math.sign(f.v)*.45;
-  if(inMap(x,z,-2)&&hAt(x+fx*g,z+fz*g)-hAt(f.x,f.z)<.75+f.luft){f.x=x;f.z=z}else f.v=0;
+function gehen(dt){if(!fuss.an||fuss.auf||!playing||paused)return;const f=fuss,t=(K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y,s=(K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+joy.x,nass=wlAt(f.x,f.z)>hAt(f.x,f.z)+.5;
+  /* Laufen aus Sicht der Kamera: W weg von ihr, S auf sie zu, A und D zur Seite. Der Körper dreht sich von allein in die Laufrichtung */
+  if(!f.v)f.vx=f.vz=0;const m=Math.min(1,Math.hypot(t,s)),[cx,cz]=fwd(orb.yaw),q=m>.08?m/Math.hypot(t,s):0,wx=(cx*t-cz*s)*q,wz=(cz*t+cx*s)*q,tempo=(K.ShiftLeft||K.ShiftRight||Math.hypot(joy.x,joy.y)>.92?5.6:2.8)*(satt>0?1.25:1)*(nass?.45:1);
+  f.vx=damp(f.vx,wx*tempo,f.luft>0?2:9,dt);f.vz=damp(f.vz,wz*tempo,f.luft>0?2:9,dt);f.v=Math.hypot(f.vx,f.vz);if(f.v<.02&&!q)f.v=f.vx=f.vz=0;
+  if(q)f.yaw+=wrap(Math.atan2(-wz,wx)-f.yaw)*(1-Math.exp(-11*dt));
+  const frei2=(dx,dz)=>{const l=Math.hypot(dx,dz);if(l<1e-6)return false;const x=f.x+dx,z=f.z+dz;if(!inMap(x,z,-2)||hAt(x+dx/l*.45,z+dz/l*.45)-hAt(f.x,f.z)>=.75+f.luft)return false;f.x=x;f.z=z;return true};
+  if(f.v&&!frei2(f.vx*dt,f.vz*dt)){if(frei2(f.vx*dt,0))f.vz=0;else if(frei2(0,f.vz*dt))f.vx=0;else f.vx=f.vz=0;f.v=Math.hypot(f.vx,f.vz)} // an Kanten entlangrutschen statt kleben
   const weg=(x,z,r)=>{const dx=f.x-x,dz2=f.z-z,d=Math.hypot(dx,dz2)||1;if(d<r){f.x=x+dx/d*r;f.z=z+dz2/d*r}};stossFuss(f);for(const t of wald)if(!t.st)weg(t.x,t.z,.5);
   if((K.Space||ptr.alt)&&f.luft<=0&&!nass){f.vy=cheat.mond?4.2:4.6;f.luft=.01;rausch(500,260,.1,.1)}if(f.luft>0){f.vy-=(cheat.mond?4:13)*dt;f.luft+=f.vy*dt;if(f.luft<=0){f.luft=f.vy=0;puff(f.x,f.gy+.1,f.z,.5)}}
-  f.gy=rhAt(f.x,f.z);f.y=damp(f.y,f.gy,14,dt);f.t+=f.v*dt*(Math.abs(f.v)>3.4?1.75:2.5);f.wink=Math.max(0,f.wink-dt);if(!orb.drag&&orb.hold<0)orb.yaw+=wrap(f.yaw-orb.yaw)*(1-Math.exp(-5*dt));
+  const t0=f.t;f.gy=rhAt(f.x,f.z);f.y=damp(f.y,f.gy,14,dt);f.t+=f.v*dt*(f.v>3.4?1.75:2.5);f.wink=Math.max(0,f.wink-dt);
+  if(f.luft<=0&&f.v>.6&&Math.floor(f.t/Math.PI+.5)!==Math.floor(t0/Math.PI+.5)){const r=f.v>3.4;rausch(nass?1400:420,nass?600:180,.08,r?.1:.05);if(r||nass)puff(f.x,f.gy+.08,f.z,nass?.4:.3,nass?0xdcefff:undefined,.4)} // ein Schritt
   ich.position.set(f.x,f.y+f.luft+.02,f.z);ich.rotation.set(0,f.yaw,0);figurLauf(ich,f.v,f.t,f.luft,f.wink,dt)}
 
 /* Scheinwerfer und Tageszeit. G.zeit: 0 Tag, 1 Abend, 2 Nacht, 3 Wechsel (ein Tag dauert 12 Minuten) */

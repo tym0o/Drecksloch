@@ -14,6 +14,7 @@
 | F | Seilwinde an oder ab |
 | R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €, in Knallhart 500 €) |
 | U | Aussteigen. Neben einer Maschine wieder einsteigen |
+| W A S D zu Fuß | Vor, links, zurück, rechts laufen, so wie du gerade schaust. Maus ziehen oder Q / E dreht die Kamera |
 | Shift, Leertaste, G | Zu Fuß: rennen, springen, winken |
 | N / H / V | Motor, Handbremse, Licht |
 | O / Z | Bagger: Planierlöffel dran oder ab / Sollhöhe stecken |
@@ -29,7 +30,7 @@
 
 Am Handy und iPad: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
 
-Zu Fuß rennt der Joystick, wenn du ihn ganz nach oben schiebst, der große Knopf springt.
+Zu Fuß läuft die Figur dahin, wohin du den Joystick schiebst. Ganz außen rennt sie, der große Knopf springt. Ein Finger auf dem Bild dreht die Kamera.
 
 Den Bagger gibt es auch mit zwei Hebeln: drei Punkte, „Zwei Hebel“. Links schwenken und Stiel, rechts Ausleger und Löffel, ein Finger aufs Bild dreht die Kamera. „Fahren“ legt den linken Hebel auf die Ketten, nochmal antippen schaltet zurück.
 

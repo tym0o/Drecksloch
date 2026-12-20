@@ -10,6 +10,12 @@
 - Jede Fuhre bringt Geld. Große Kipper nehmen zwei oder drei Fuhren auf einmal mit
 - Kalle holt das Material auch allein, wenn sein Abladepunkt an der Baustelle liegt
 
+### Zu Fuß
+
+- W A S D läuft direkt nach vorn, links, hinten und rechts, aus Sicht der Kamera. Die Figur dreht sich von allein in die Laufrichtung, auch mit dem Joystick
+- Schönere Bewegungen: Sie legt sich in die Kurve, lehnt sich beim Losrennen vor, bremst ab, geht nach dem Springen in die Knie. Schritte hört man, beim Rennen staubt es
+- Maus oder Finger auf dem Bild ziehen dreht die Kamera
+
 ### iPad und Joysticks
 
 - Joystick bleibt nicht mehr hängen, ein neuer Finger übernimmt immer
