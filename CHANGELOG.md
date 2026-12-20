@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3 (20.12.2026)
+
+- Leistung: Schatten werden nur noch in jedem zweiten Bild neu berechnet, weit entfernte Maschinen sparen sich die Kantenlinien
+
 ## 0.9.2 (20.12.2026)
 
 - Baggern mit richtigem Hub: einmal drücken, und der Löffel sticht tief rein, reißt einen vollen Löffel raus und kommt hoch. Langsam Schicht für Schicht geht weiter: L, der Knopf „Langsam graben“ oder Shift halten

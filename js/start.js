@@ -1,4 +1,5 @@
 let shake=0,time=0,saveT=0,zielT=0,camHoch=0,camNah=1;
+let schattenNr=0;R.shadowMap.autoUpdate=false; // Schatten nur in jedem zweiten Bild neu, das spart fast die halbe Schattenarbeit
 /* Steht ein Gebäude zwischen Kamera und Maschine, rückt die Kamera bis vor die Wand und schaut dafür steiler von oben. Liefert Neigung und Abstand */
 function freieSicht(fx,fz,d,pi){const l=BAUTEN.filter(o=>o.h>2.5&&Math.min(o.l,o.b)>.9&&Math.hypot(o.x-look.x,o.z-look.z)<d+o.l+o.b);if(!l.length)return[pi,d];
   const k=l.map(bauKasten),weit=p=>{const c=Math.cos(p),s=Math.sin(p);for(let t=2;t<d+.5;t+=.5){const x=look.x-fx*c*t,z=look.z-fz*c*t,y=look.y+s*t;for(const o of k)if(y<o.h+6&&drinK(o,x,z,.9))return Math.max(2,t-.5)}return d};
@@ -28,7 +29,7 @@ function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
     if(playing){const g=GOALS[map][W.goals];if(!frei()&&!NET.gast&&g&&g[2]()){W.goals++;earn(g[1],'Geschafft!');if(NET.an)netzSag({t:'toast',x:'Geschafft! +'+eur(g[1])})}hud()}
     ziel(dt);if((zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}
     const lt=mxText()||(cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):'');if($('lap').textContent!==lt)$('lap').textContent=lt}
-  netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);bodenStufen();karteBild(dt);for(let i=0;i<V.length;i++)V[i].root.visible=i===cur||Math.hypot(V[i].x-cam.position.x,V[i].z-cam.position.z)<150;loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);umkBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();wetterBild(dt);
+  netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);bodenStufen();karteBild(dt);for(let i=0;i<V.length;i++){const d=i===cur?0:Math.hypot(V[i].x-cam.position.x,V[i].z-cam.position.z);V[i].root.visible=d<150;if((i!==cur||!cab)&&BUND[i])for(const o of BUND[i].neu)if(o.isLineSegments)o.visible=d<45}R.shadowMap.needsUpdate=(schattenNr=1-schattenNr)>0;loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);umkBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();wetterBild(dt);
   const gw=GRASW[G.gras]*(playing?1:1.3);tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);if(waldK)waldK.sicht(G.sicht?200:120);
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
   sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
