@@ -17,10 +17,10 @@ function erzVerkauft(s,q){const l=erzListe();l[s.art]+=s.v0;erzGeld+=erzWert(s,q
 const erzG=new THREE.Group(),lagerG=new THREE.Group();let lagerS=null;
 {const g=new THREE.Group(),r=M.rd,d=M.dk,s=M.st;g.position.set(ANKAUF.x,0,ANKAUF.z);
   for(const q of [-1,1]){box(13,.16,.35,M.gold,g,0,.08,q*4);box(.35,.16,8.3,M.gold,g,q*6.4,.08,0);box(.4,4.4,.4,s,g,q*6,2.2,-5);cyl(.12,2.4,d,g,q*6.4,1.2,4.2,'y')}
-  box(13,.6,.6,M.y,g,0,4.4,-5);box(11,3.4,4,M.bl,g,0,1.7,-8.2);for(let i=0;i<12;i++)box(.14,3.1,4.12,M.bl,g,-5.2+i*.95,1.7,-8.2);box(11.4,.25,4.5,M.wh,g,0,3.5,-8.2);box(3,2.6,.15,d,g,-2.5,1.4,-6.15);box(1.5,1.1,.1,M.gl,g,2.8,2,-6.15);
+  box(13,.6,.6,M.y,g,0,4.4,-5);seebox(g,{w:11,h:3.4,d:4,farbe:0x2a5d92,x:0,y:0,z:-8.2,nr:'ERZ 4411 0'});for(const x of [-4.8,4.8])box(.22,3.6,.22,M.dk,g,x,1.8,-6.1);box(11.2,.24,.3,M.y,g,0,3.45,-6.05);box(11.4,.25,4.5,M.wh,g,0,3.5,-8.2);box(3,2.6,.15,d,g,-2.5,1.4,-6.15);box(1.5,1.1,.1,M.gl,g,2.8,2,-6.15);
   cyl(.8,5.2,M.wh,g,7.4,2.6,-8.4,'y',18);cyl(.45,1.4,r,g,7.4,5.8,-8.4,'y',14);const t=sign('Erzankauf',0,5.6,-4.9,1.9);g.add(t);const t2=sign('Erzankauf',0,5.6,-5.1,1.9);t2.rotation.y=Math.PI;g.add(t2);shade(g);erzG.add(g);
   const l=lagerG;
-  box(6,2.6,2.5,M.or,l,-9,1.35,7.4);for(let q=0;q<10;q++)box(.12,2.3,2.62,M.or,l,-11.6+q*.56,1.35,7.4);box(1.2,.9,.1,M.gl,l,-8,1.6,6.1);cyl(1,3.6,M.wh,l,-2,1.25,7.4,'x',20);for(const x of [-3.2,-.8])box(.3,.6,1.6,d,l,x,.3,7.4);box(.9,1.9,.7,r,l,1,1.1,6.6);box(.92,.45,.74,M.wh,l,1,1.9,6.6);
+  seebox(l,{w:6,h:2.6,d:2.5,farbe:0xb4601f,x:-9,y:.05,z:7.4,ry:Math.PI,tuer:1.9,nr:'LAG 8120 3'});box(1.2,.9,.1,M.gl,l,-8,1.6,6.1);cyl(1,3.6,M.wh,l,-2,1.25,7.4,'x',20);for(const x of [-3.2,-.8])box(.3,.6,1.6,d,l,x,.3,7.4);box(.9,1.9,.7,r,l,1,1.1,6.6);box(.92,.45,.74,M.wh,l,1,1.9,6.6);
   const b=sign('Tanke',-.5,3.1,6.2,.7);b.rotation.y=Math.PI;l.add(b);shade(l);erzG.add(l);
   scene.add(erzG);fest(g);buendeln(l)}
 /* Beim Weltwechsel: Lager hinstellen, Schilder an die Adern */

@@ -4,6 +4,9 @@
 
 - Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
 - Bäume behalten ihre volle Auflösung viel länger (erst ab ca. 45, 100 und 175 m wird gröber), deutlich sichtbare helle und dunkle Bäume
+- Bauhof umgebaut: Die Gebäude stehen weiter hinten und weiter auseinander, vorn ist mehr Platz zum Durchfahren. Der Hof reicht jetzt bis zum Zaun ganz hinten
+- Container sehen aus wie echte Seecontainer: Wellblech mit Rost und Kratzern, Eckbeschläge, Tür mit Riegelstangen, Seitentür mit Klinke, Fenster (Umkleide, Lagerplatz, Erzankauf). Umkleide ist größer, mit Galerie und Treppe
+- Currywurstbude, Händler (Plakate mit Bildern, Theke mit Rechner, zwei Mini-Autos, Helme, Reifen, Sitzecke), Hebebühne mit echtem Auto, Baustofflager mit Rückwand, Streben und Schildern, Schottersilo mit Wellblech, Streben, Leiter und Geländer
 - Tanke, Waschplatz und Werkstatt sind viel detailreicher: Zapfsäulen mit Schläuchen und Pistolen, Preismast, Poller, Bürsten und Düsen in der Waschanlage, in der Werkstatt Kran, Rohre, Werkbank, Regale, Fässer und Schweißwagen. Mit Kanten wie bei den Maschinen
 - Rechtsklick (auch mit Shift) lässt keine Taste mehr hängen
 - Wasser: weiche Wellen statt gerader Streifen, keine Naht mehr zwischen den Wasserkacheln
