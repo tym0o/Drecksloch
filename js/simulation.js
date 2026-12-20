@@ -62,13 +62,13 @@ function digger(on,dt){
   // Ziel in Maschinenkoordinaten
   lv.copy(aim);ex.root.worldToLocal(lv);let want=ex.slew,ra=(V[cur]===ex&&!fuss.an?5:3.9)*g,ay=aim.y; // geparkt: Arm eingezogen
   if(on){want=kab?ex.slew:Math.atan2(-lv.z,lv.x);ra=clamp(Math.hypot(lv.x,lv.z),3.6,9)*g}
-  const sL=steinLast(ex);if(ex.hz&&(pro||ex.loe||!on||K.Space||ptr.alt||sL))ex.hz=null;if(los&&ptr.fresh&&!ex.hz){ptr.fresh=false;ex.stein=pro||sL||ex.load>cap()*.45||ex.loe?null:steinZiel();ex.act=ex.stein?'stein':(sL||(ex.loe?ex.load>cap()*.15&&overTruck(aim.x,aim.z):ex.load>cap()*.75))?'dump':'dig';ex.p=-1;ex.wait=0}
-  if(!los||!ptr.down&&ex.act!=='stein')ex.act='';if(on&&(K.Space||ptr.alt))ex.act='dump';
+  const sL=steinLast(ex),plan0=ex.loe||langsam();if(ex.hz&&(pro||ex.loe||!on||K.Space||ptr.alt||sL))ex.hz=null;if(los&&ptr.fresh&&!ex.hz){ptr.fresh=false;ex.merk=time+2.5;ex.stein=pro||sL||ex.load>cap()*.45||ex.loe?null:steinZiel();ex.act=ex.stein?'stein':(sL||(ex.loe?ex.load>cap()*.15&&overTruck(aim.x,aim.z):ex.load>cap()*.75))?'dump':'dig';ex.p=-1;ex.wait=0}
+  if(!los||!ptr.down&&ex.act!=='stein'&&!(ex.act==='dig'&&!plan0&&time<ex.merk))ex.act='';if(on&&(K.Space||ptr.alt))ex.act='dump';
   if(pro){want=ex.slew;ex.act='';ex.p=-1}if(ex.act==='stein'&&ex.stein){lv.set(ex.stein.x,ex.stein.y,ex.stein.z);ex.root.worldToLocal(lv);want=Math.atan2(-lv.z,lv.x);ra=Math.hypot(lv.x,lv.z)*g}if(ex.hz)want=ex.slew;const e=wrap(want-ex.slew),was=[ex.slew,ex.a1,ex.a2,ex.a3];ex.sv=pro?damp(ex.sv,on?clamp((arm&&K.KeyA?1:0)-(arm&&K.KeyD?1:0)+pad.sl,-1,1)*1.15*sp:0,4,dt):kab?damp(ex.sv,ex.p>=0||ex.hz?0:rate*sp,7,dt):damp(ex.sv,clamp(e*2.8,-1.35*sp,1.35*sp),6,dt);ex.slew+=ex.sv*dt;
   const plan=ex.loe===1,bs=(1+Math.min(3,S.lv[0])*.09)*(1+(cheat.loeffel-1)*.14);const ws=ex.yaw+ex.slew,[cx,cz]=fwd(ws),at=r=>[ex.x+cx*r,ex.z+cz*r];
   let phi=-3.05,tr=ra+.65*g,ty,dig=false;const lined=Math.abs(e)<.3;
   const hov=(r,q)=>{let m=-99;for(const d of [-.8,0,.8]){const [x,z]=at(r+d*g);m=Math.max(m,surf(x,z),steinOben(x,z))}return m+q*g};
-  if(!ex.hz&&!pro&&!plan&&!langsam()&&ex.act==='dig'&&!sL&&ex.load<cap()*.8&&lined&&(ex.wait-=dt)<=0){ex.p=-1;zugStart(ra,at)}
+  if(!ex.hz&&!pro&&!plan&&!langsam()&&ex.act==='dig'&&!sL&&ex.load<cap()*.8&&lined&&(ex.wait-=dt)<=0){ex.p=-1;ex.merk=0;zugStart(ra,at)}
   if(ex.hz){dig=ex.hz.da>0;[tr,ty,phi]=zugBahn(dt,sp,bs)}
   else if(ex.act==='dig'&&!sL&&(plan||langsam()&&ex.load<cap()*.98)&&(lined||ex.p>=0)){
     if(ex.p<0){ex.wait-=dt;if(ex.wait<=0){ex.p=0;ex.r0=ra;ex.tw=0;const [x,z]=at(ra);ex.planY=hAt(x,z)-.05*g;ex.tR=ra+.3*g;ex.zug=ex.vM=ex.kor=0;ex.rM=ra;ex.prof=Array.from({length:40},(_,i)=>{const [x,z]=at((2+i*.25)*g);return hAt(x,z)});ex.pS=ws}}
@@ -95,23 +95,30 @@ function digger(on,dt){
   up.rotation.y=ex.slew;const a1=Math.atan2(y,r)+Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1)),a2=-(Math.PI-Math.acos(clamp((L1*L1+L2*L2-d*d)/(2*L1*L2),-1,1)));
   if(!pro||ex.a1===undefined){ex.a1=a1;ex.a2=a2;ex.a3=ex.phi-a1-a2}bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;
   bk.scale.set(bs,bs,1+S.lv[0]*.2);tiltrotator(on,dt);ex.root.updateMatrixWorld(true);
-  if(pro){const deep=()=>{let m=-9;for(const p of plan?[[LB,0],[1,.6],[.5,.7]]:[[1.6,0],[1.1,.7],[.5,1],[-.1,.5]]){lv.set(p[0],p[1],0).applyMatrix4(bk.matrixWorld);m=Math.max(m,surf(lv.x,lv.z)-lv.y)}return m},d=deep();
-    if(d>((plan||ex.load<cap()*.98)&&ex.phi<-.8?plan?.55:.85*g:.1)&&d>(ex.pen||0)+.0005){[ex.slew,ex.a1,ex.a2,ex.a3]=was;ex.sv=ex.j1=ex.j2=ex.j3=0;up.rotation.y=ex.slew;bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;ex.root.updateMatrixWorld(true)}
-    ex.pen=deep();dig=ex.pen>(plan?-.15:.02)&&ex.phi<-.8&&ex.phi>-3.05;ex.vr=(ex.j2||0)*4;ex.vy2=(ex.j1||0)*6;ex.vp=(ex.j3||0)*2}
+  if(pro){const deep=()=>{let m=-9;for(const p of plan?[[LB,0],[1,.6],[.5,.7]]:[[1.6,0],[1.1,.7],[.5,1],[-.1,.5]]){lv.set(p[0],p[1],0).applyMatrix4(bk.matrixWorld);m=Math.max(m,surf(lv.x,lv.z)-lv.y)}return m};let d=deep();
+    const stell=w=>{[ex.slew,ex.a1,ex.a2,ex.a3]=w;up.rotation.y=ex.slew;bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;ex.root.updateMatrixWorld(true)},voll=ex.load>=cap()*.98;
+    /* Setzt der Löffel zu flach oder ganz zugedreht auf, drückt ihn der Boden in den Grabwinkel. Sonst klemmt er nur und nichts geht kaputt */
+    let hilf=false;if(!plan&&!voll&&d>.03&&on){const zu=(K.KeyL||pfa&&K.ArrowRight?1:0)-(K.KeyJ||pfa&&K.ArrowLeft?1:0)+pad.lo,runter=(K.KeyI||pfa&&K.ArrowUp)||pad.au<-.05||arm&&K.KeyS||pad.st<-.05,w=ex.phi>-1&&ex.phi<1.6&&zu<.15?-1:ex.phi<-2.8&&ex.load<cap()*.4&&runter&&zu>-.15?1:0;
+      if(w&&(runter||w<0&&zu<-.05)){stell([ex.slew,ex.a1,ex.a2,clamp(ex.a3+w*2.4*sp*dt,-2.6,1.5)]);ex.j3=0;was[3]=ex.a3;d=deep();hilf=true}}
+    /* Zu tief: nur das Gelenk anhalten, das weiter reindrückt. Der Rest bewegt sich weiter und gräbt sich frei */
+    const grenz=Math.max((plan||!voll)&&(ex.phi<-.8||hilf)?plan?.55:.85*g:.1,(ex.pen||0)+.0005);
+    if(d>grenz){const neu=[ex.slew,ex.a1,ex.a2,ex.a3];let ok=false;for(const s of [[1],[2],[0],[1,2],[3],[0,1,2],[1,2,3]]){stell(neu.map((v,i)=>s.includes(i)?was[i]:v));if(deep()<=grenz){for(const i of s)ex[['sv','j1','j2','j3'][i]]=0;ok=true;break}}
+      if(!ok){stell(was);ex.sv=ex.j1=ex.j2=ex.j3=0}}
+    ex.pen=deep();dig=ex.pen>(plan?-.15:.02)&&(hilf||ex.phi<-.8&&ex.phi>-3.05);ex.hilf=hilf;ex.vr=(ex.j2||0)*4;ex.vy2=(ex.j1||0)*6;ex.vp=(ex.j3||0)*2}
   hydV=damp(hydV,clamp(Math.abs(ex.vr)/6+Math.abs(ex.vy2)/6+Math.abs(ex.vp)/5+Math.abs(ex.sv)/3,0,1),10,dt);
   // Arm und Ladung druecken den Bagger auf den Ketten hin und her
   {const c=Math.cos(ex.slew),s=Math.sin(ex.slew),l=.004+.022*Math.min(1,ex.load/cap())*clamp(ex.r/6,.4,1.2);ex.lp=-l*c;ex.lr=-l*s;const q=clamp(((ex.vy2||0)-(ex.vyA||0))*.035+((ex.vr||0)-(ex.vrA||0))*.02,-.12,.12);ex.vyA=ex.vy2;ex.vrA=ex.vr;ex.fp-=q*c;ex.fr-=q*s}
   // Schneiden
   let got=0;ex.tip=null;if(dig){lv.set(1.2,.3,0).applyMatrix4(bk.matrixWorld);ex.tip=[lv.x,lv.y,lv.z]}if(plan&&dig){got=planSchnitt(!pro);if(got>0){S.dug+=got;if(Math.random()<.2)puff(ex.tip[0],ex.tip[1]+.5,ex.tip[2],.9);shake=Math.max(shake,.15)}}
-    else if(dig&&(ex.hz||!sL&&ex.load<cap())){if(ex.hz)got=zugSchnitt(cx,cz);else{const n=Math.ceil((8+S.lv[0]*2)*Math.max(1,g)),w=.8;let rest=pro?99:cap()*.42*sp*dt/(C*C);for(const bp of pro?[[1.6,0],[1.35,.32],[1.1,.7],[.8,.88],[.5,.9]]:[[1.6,0],[1.35,.25]])for(let i=0;i<=n;i++){lv.set(bp[0],bp[1],-w+2*w*i/n).applyMatrix4(bk.matrixWorld);const k=cell(lv.x,lv.z);if(k<0)continue;const oz=erzHier(k,h[k]),hard=oz?erzHart(oz):bio[k]===3&&loose[k]<.02?3.2:1+Math.max(0,h0[k]-h[k])*.12;
-      const room=Math.min(rest,(cap()-ex.load)/(C*C));if(room<=0)break;const q=cut(k,pro?lv.y:Math.max(lv.y,ex.zT??-99),Math.min((pro?.06:.02)*sp*Math.max(1,Math.sqrt(mc))/hard,room));if(q>0){got+=q;rest-=q/(C*C);if(bio[k]===3){W.rock=(W.rock||0)+q;if(hard>3&&!oz)felsStein(q,lv.x,lv.y,lv.z)}fillUp(ex,oz?q*.5:q,CM[0],CM[1],CM[2])}depth=Math.max(depth,h0[k]-h[k]);if(bio[k]!==1&&h[k]<wl[k]-.2)hitW=true}}
+    else if(dig&&(ex.hz||!sL&&ex.load<cap())){if(ex.hz)got=zugSchnitt(cx,cz);else{const n=Math.ceil((8+S.lv[0]*2)*Math.max(1,g)),w=.8;let rest=pro?99:cap()*.42*sp*dt/(C*C);for(const bp of pro?[[1.6,0],[1.35,.32],[1.1,.7],[.8,.88],[.5,1],[.2,.8],[-.1,.5]]:[[1.6,0],[1.35,.25]])for(let i=0;i<=n;i++){lv.set(bp[0],bp[1],-w+2*w*i/n).applyMatrix4(bk.matrixWorld);const k=cell(lv.x,lv.z);if(k<0)continue;const oz=erzHier(k,h[k]),hard=oz?erzHart(oz):bio[k]===3&&loose[k]<.02?3.2:1+Math.max(0,h0[k]-h[k])*.12;
+      const room=Math.min(rest,(cap()-ex.load)/(C*C));if(room<=0)break;const q=cut(k,pro?lv.y:Math.max(lv.y,ex.zT??-99),Math.min((pro?.06*clamp(dt*60,.5,2.5):.02)*sp*Math.max(1,Math.sqrt(mc))/hard,room));if(q>0){got+=q;rest-=q/(C*C);if(bio[k]===3){W.rock=(W.rock||0)+q;if(hard>3&&!oz)felsStein(q,lv.x,lv.y,lv.z)}fillUp(ex,oz?q*.5:q,CM[0],CM[1],CM[2])}depth=Math.max(depth,h0[k]-h[k]);if(bio[k]!==1&&h[k]<wl[k]-.2)hitW=true}}
     if(got>0){const q=(Math.random()*1.6-.1)*dt*4;ex.fp-=q*Math.cos(ex.slew);ex.fr-=q*Math.sin(ex.slew);S.dug+=got;lv.set(1.5,0,0).applyMatrix4(bk.matrixWorld);for(let i=0;i<2;i++)if(Math.random()<.2)clump(lv.x+(Math.random()-.5),lv.y+.5,lv.z+(Math.random()-.5),(Math.random()-.5)*2.5,1.5+Math.random()*2,(Math.random()-.5)*2.5,0,.05+Math.random()*.09,...ex.mx);if(Math.random()<.2)puff(lv.x,lv.y+.6,lv.z,1);shake=Math.max(shake,.35)}
     if(ex.load>=cap()*.98&&!plan)ex.p=-1;if(ex.load>=cap()*.98&&!ex.full){ex.full=true;beep([520,780],.07)}}
   if(ex.load<cap()*.7)ex.full=false;
   crunch=damp(crunch,got>0?.55:0,got>0?20:7,dt);
   // Auskippen
   if(ex.load>cap()*.8&&Math.abs(ex.sv)>.9&&Math.random()<dt*16){lv.set(.6+Math.random()*.6,-.1,(Math.random()-.5)*1.7).applyMatrix4(bk.matrixWorld);clump(lv.x,lv.y,lv.z,0,0,0,0,.04+Math.random()*.06,...ex.mx)}
-  if(ex.load>0&&(pro?ex.phi>-.75:ex.act==='dump'&&ex.phi>-1.45&&Math.abs(e)<.5)){const out=Math.min(ex.load,cap()*dt*1.7*sp);ex.load-=out;const n=Math.min(8,Math.ceil((2+(Math.random()*2|0))*Math.max(1,mc))),tl=teilen(n);for(let i=0;i<n;i++){lv.set(.35+Math.random()*1,.1+Math.random()*.3,(Math.random()-.5)*1.5).applyMatrix4(bk.matrixWorld);clump(lv.x,lv.y,lv.z,cx*.6+(Math.random()-.5)*.6,-1,cz*.6+(Math.random()-.5)*.6,out*tl[i],.1+Math.random()*.13,...ex.mx)}if(ex.load<.01)ex.load=0;crunch=Math.max(crunch,.3)}
+  if(ex.load>0&&(pro?ex.phi>-.75&&!ex.hilf:ex.act==='dump'&&ex.phi>-1.45&&Math.abs(e)<.5)){const out=Math.min(ex.load,cap()*dt*1.7*sp);ex.load-=out;const n=Math.min(8,Math.ceil((2+(Math.random()*2|0))*Math.max(1,mc))),tl=teilen(n);for(let i=0;i<n;i++){lv.set(.35+Math.random()*1,.1+Math.random()*.3,(Math.random()-.5)*1.5).applyMatrix4(bk.matrixWorld);clump(lv.x,lv.y,lv.z,cx*.6+(Math.random()-.5)*.6,-1,cz*.6+(Math.random()-.5)*.6,out*tl[i],.1+Math.random()*.13,...ex.mx)}if(ex.load<.01)ex.load=0;crunch=Math.max(crunch,.3)}
   zeigLoeffel();
   // Fundstuecke
   if(got>0||ex.act==='dig'||pro){lv.set(1.2,.3,0).applyMatrix4(bk.matrixWorld);for(const q of finds)if(!q.got&&Math.hypot(q.x-lv.x,q.y-lv.y,q.z-lv.z)<1.35*Math.max(1,g)&&hAt(q.x,q.z)<q.y+.45){q.got=true;W.found.push(q.i);earn(q.k[1],q.k[0]+' gefunden!')}}

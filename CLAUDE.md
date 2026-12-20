@@ -83,6 +83,7 @@
 - Aufträge nur hinten anhängen, die `id` nie ändern. Preise stehen in `MODELLE` als alter Preis, den neuen rechnet die Zeile darunter aus.
 - Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
 - Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr`. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.
+- Touch: Halteknöpfe und Joysticks immer über `finger(el,hin,weg)` (steuerung.js), nie über eigene Pointer-Events, Safari verschluckt dort das Loslassen. Halteknöpfe tragen die Klasse `halten`. Bildhöhe ist `bild.h`, nicht `innerHeight`.
 - Touch: `isTouch` gilt auch für iPads (die sich als Mac ausgeben), `istTablet` nur für große. `touchHebel()` heißt zwei Joysticks, Werte in `griffe`.
 - `x` geht von `-H` bis `H`, `z` von `Z0` bis `Z1`. Nicht verwechseln.
 - `h` ist das Höhenfeld zum Graben, `rh()`/`rhAt()` die sichtbare Oberfläche mit Buckeln (`uneb`, nicht gespeichert). Fahrwerke und Deko stehen auf `rhAt()`. `v.y`, `v.pitch`, `v.roll` federn, ruhige Werte sind `v.gy` und `v.hang`.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 iPad und Joysticks (20.12.2026)
+
+- Joystick bleibt nicht mehr hängen, ein neuer Finger übernimmt immer
+- Knöpfe reagieren auch, während ein Finger auf dem Joystick liegt
+- Graben mit zwei Joysticks: Setzt der Löffel zu flach auf, drückt ihn der Boden in den Grabwinkel. Steckt er zu tief, hält nur das eine Gelenk an, der Rest gräbt weiter
+- Einmal kurz auf den Boden tippen reicht für eine volle Schaufel
+- Der Streifen unten auf dem iPad ist weg, und die Karte liegt nicht mehr auf dem Menüknopf
+
 ## 1.0 Die eigene Baufirma (20.12.2026)
 
 - Das Finale: die Firmenzentrale im Tiefen Wald. Elf Stockwerke mit deinem Schild auf dem Dach und einem goldenen Bagger vor der Tür. Geht erst, wenn alle sieben anderen Bauprojekte stehen

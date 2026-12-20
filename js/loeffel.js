@@ -57,7 +57,7 @@ const trKnopf=['bPflHoch','bPflTief','bTrGl','bTeer','bTrWeg'].map($); // erst z
 function knoepfe(){const b=cur===0&&!fuss.an;$('bLoeffel').hidden=$('bSoll').hidden=!b;$('bLoeffel').setAttribute('aria-pressed',!!ex.loe);$('bSoll').setAttribute('aria-pressed',ex.soll!==null);$('bKipL').hidden=$('bKipR').hidden=!b||!ex.loe;$('bLangsam').hidden=!b||isPro()||!!ex.loe;$('bLangsam').setAttribute('aria-pressed',!!ex.langsam);$('bHebel').hidden=!b;$('bHebel').textContent=S.pro?(isTouch?'Finger statt Hebel':'Maus statt Hebel'):'Zwei Hebel';$('bBr').hidden=fuss.an}
 
 for(const [id,f] of [['bLoeffel',loeffelTaste],['bSoll',sollTaste],['bPumpe',pumpe]])$(id).onclick=e=>{f();e.target.blur()};
-for(const [id,k] of [['bKipL','kipL'],['bKipR','kipR']]){const b=$(id);b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);K[k]=true});for(const t of ['pointerup','pointercancel'])b.addEventListener(t,()=>{K[k]=false;b.blur()})}
+for(const [id,k] of [['bKipL','kipL'],['bKipR','kipR']]){const b=$(id);b.classList.add('halten');finger(b,()=>{K[k]=true},()=>{K[k]=false;b.blur()})}
 /* Nach Buchstabe, nicht nach Taste, damit Z, Y und X auf jeder Tastatur stimmen */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||!playing||paused||/INPUT|TEXTAREA/.test(e.target.tagName))return;const c=e.key.toLowerCase();
   if(c==='y')K.kipL=true;if(c==='x'&&!cheat.flug)K.kipR=true;if(e.repeat)return;if(c==='o')loeffelTaste();if(c==='z')sollTaste();if(e.code==='Digit8'||e.code==='Numpad8')pumpe()});

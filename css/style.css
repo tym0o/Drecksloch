@@ -137,7 +137,7 @@ body.mehr #ctx button:not(#bMehr):not([hidden]),#ctx #bSeil.jetzt:not([hidden]),
  .touch #bottom{left:calc(max(12px,env(safe-area-inset-left)) + 118px);bottom:8px;gap:8px}.touch #gauge{width:112px;padding:6px 8px}.touch #gauge b{font-size:11px}.touch #tank{margin-top:5px}
  .touch #cars button{width:40px;height:38px}.touch #ctx{position:absolute;right:0;bottom:0;width:290px;flex-flow:row wrap;justify-content:flex-end;align-items:flex-end}.touch #act{right:calc(max(14px,env(safe-area-inset-right)) + 2px);bottom:66px}.touch #act button{width:72px;height:72px;padding:0;font-size:13px}.touch.mehr #act{display:none}.touch #hint{bottom:66px;font-size:14px;left:140px;right:110px}}
 #hint{width:fit-content}
-#tiefe{right:max(14px,env(safe-area-inset-right));top:74px;width:216px;height:135px;border-radius:10px}
+#tiefe{right:max(14px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 60px);width:216px;height:135px;border-radius:10px}
 body.mehr #tiefe{right:190px}.touch #tiefe{width:152px;height:95px}.touch.mehr #tiefe{display:none}
 /* iPad und andere Tablets: große Hebel dort, wo die Daumen liegen */
 .tablet #joy,.tablet #joy2{width:168px;height:168px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 116px)}.tablet #joy{left:max(26px,env(safe-area-inset-left))}.tablet #joy2{right:max(26px,env(safe-area-inset-right))}
@@ -162,7 +162,8 @@ body.mehr #tiefe{right:352px}
 @media(max-width:640px){#ctx{grid-column:2}}
 @media(max-height:500px){body.mehr #mehr{width:100%;max-height:calc(100vh - 180px);gap:6px;padding:8px}body.mehr #mehr button{min-height:34px}#strasse{top:74px}.touch.mehr #ctx{width:330px}}
 /* Übersichtskarte und Erzfarben */
-#karte{right:max(14px,env(safe-area-inset-right));top:74px;width:150px;height:150px;border-radius:10px;border:3px solid #1f1a15;pointer-events:none;background:#1f1a15}
+#start,#abspann,#laedt{bottom:calc(var(--luft,0px)*-1)}
+#karte{right:max(14px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 60px);width:150px;height:150px;border-radius:10px;border:3px solid #1f1a15;pointer-events:none;background:#1f1a15}
 #karte.gross{width:min(72vh,64vw);height:min(72vh,64vw);left:0;right:0;top:calc(50% - min(36vh,32vw) - 24px);margin:auto;z-index:3}
 body.mehr #karte:not(.gross){right:352px}.touch #karte:not(.gross){width:104px;height:104px}.touch.mehr #karte:not(.gross){display:none}
 #karte:not([hidden]):not(.gross)~#tiefe{top:236px}.touch #karte:not([hidden]):not(.gross)~#tiefe{top:188px}
