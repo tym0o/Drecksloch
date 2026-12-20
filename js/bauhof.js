@@ -24,6 +24,51 @@ function bhLaterne(x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.r
 function bhHalle(x,z,w,d,hh,m,m2,f){const g=new THREE.Group();g.position.set(x,0,z);bhG.add(g);klotz(g,w,.06,d,BH.innen,0,.0,0);klotz(g,w,hh,.25,m,0,hh/2,-d/2+.12);for(const s of [-1,1]){klotz(g,.25,hh,d,m,s*(w/2-.12),hh/2,0);rippenZ(g,-d/2+.2,d/2-.2,hh/2,hh-.2,s*(w/2+.02),m2)}
   const dach=ext([[-w/2-.5,0],[w/2+.5,0],[w/2+.5,.22],[0,1.75],[-w/2-.5,.22]],d+1,BH.dach,g,0,hh,0,.03);for(let i=0;i<9;i++)for(const s of [-1,1]){const r=klotz(g,w/2+.5,.07,.1,M.dk,s*(w/4+.25),hh+1.02,-d/2+i*d/8);r.rotation.z=-s*Math.atan2(1.53,w/2+.5)}
   const sn=ext([[-w/2-.5,.22],[0,1.77],[w/2+.5,.22],[w/2+.5,.5],[0,2.1],[-w/2-.5,.5]],d+1,BH.schnee,bhSchnee,x,hh,z,.06);f(g);wand(x,z,w,d,hh+2);return g}
+/* Details für Waschplatz und Werkstatt: Lack, Schläuche, Regale und Werkzeug, mit Kanten wie bei den Maschinen */
+function bhWaschDetail(q){const bl=BH.blau,gb=BH.gelb,blank=mat(0x4a8fc0,{roughness:.3,metalness:.2}),borste=mat(0x2a6f9e,{roughness:1}),nass=new THREE.MeshStandardMaterial({color:0x6fb1d6,transparent:true,opacity:.35,roughness:.05,depthWrite:false});
+  // Bürsten an den Säulen, Walze oben, Düsenbalken, Rohre
+  for(const z of [-1.9,1.9])for(const s of [-1,1]){const x=s*3.1;for(let i=0;i<14;i++)cyl(.62-.012*(i%2),.14,i%2?borste:blank,q,x,.6+i*.2,z,'y',18);cyl(.16,3.2,M.ch,q,x,2.1,z,'y',10)}
+  cyl(.42,6.2,borste,q,0,4.15,-1.9,'x',20);for(let i=0;i<12;i++)cyl(.46,.04,blank,q,-2.9+i*.53,4.15,-1.9,'x',20);for(const s of [-1,1])box(.4,.7,.5,M.dk,q,s*3.4,4.15,-1.9);
+  for(const z of [-1.9,1.9]){box(7.5,.12,.7,gb,q,0,5.93,z);for(let i=0;i<15;i++)box(.3,.06,.72,i%2?M.dk:gb,q,-3.5+i*.5,6.0,z);cyl(.07,6.4,M.ch,q,0,5.15,z+.35,'x',10);for(let i=0;i<9;i++){cyl(.035,.22,M.dk,q,-3+i*.75,4.95,z+.35,'y',8);box(.12,.025,.18,M.st,q,-3+i*.75,4.82,z+.35)}}
+  for(const s of [-1,1]){cyl(.06,5.4,M.st,q,s*3.78,2.8,-1.9,'y',10);for(const y of [1,2.4,3.8])box(.14,.14,.2,M.st,q,s*3.78,y,-1.9)}
+  // Bedienkasten mit Münzschlitz, Wasseranschluss, Schlauchtrommel, Lanze
+  box(.9,1.6,.5,bl,q,-4.1,1.0,-2.9);box(.72,.5,.04,M.dk,q,-4.1,1.5,-2.63);box(.55,.16,.05,mat(0x7ef0a0,{roughness:.3,emissive:0x1d7a42,emissiveIntensity:.8}),q,-4.1,1.55,-2.61);for(let i=0;i<3;i++)box(.14,.1,.05,[M.rd,BH.gruen,gb][i],q,-4.35+i*.25,1.15,-2.62);box(.2,.28,.05,M.st,q,-4.1,.8,-2.62);box(.05,.14,.06,M.dk,q,-4.1,.85,-2.6);
+  cyl(.38,.2,M.dk,q,-4.1,1.95,-2.9,'z',20);cyl(.24,.24,gb,q,-4.1,1.95,-2.9,'z',20);schlauch(q,[[-3.8,1.95,-2.7],[-3.5,1.2,-2.2],[-3.2,.4,-1.7],[-3.5,.12,-1.2]],.04);cyl(.03,.9,M.ch,q,-3.5,.34,-1.2,'y',8);box(.1,.14,.1,M.rd,q,-3.5,.84,-1.2);
+  box(.25,2,.25,bl,q,4.1,1,-2.9);box(.9,.7,.5,M.wh,q,4.1,2.25,-2.9);box(.8,.22,.52,bl,q,4.1,2.6,-2.9);
+  for(const x of [3.2,4.2]){cyl(.24,.5,mat(x<3.7?0xd8391b:0x2b76c4,{roughness:.6}),q,x,.28,-2.4,'y',14);cyl(.26,.06,M.dk,q,x,.55,-2.4,'y',14)}box(.5,.32,.04,M.dk,q,3.7,.9,-2.6);
+  // Abflussrinnen, Pfützen, Warnschild, Schlammspuren, Poller
+  for(const s of [-1,1]){box(.35,.04,6.6,M.dk,q,s*2.9,.04,0);for(let i=0;i<20;i++)box(.3,.02,.04,M.st,q,s*2.9,.07,-3.1+i*.33)}box(5.4,.02,.7,M.dk,q,0,.04,0);
+  for(const [x,z,r] of [[-1,1.2,.8],[1.4,-.6,.6],[0,2.6,.9],[-1.7,-2.2,.5]]){const p=new THREE.Mesh(new THREE.CircleGeometry(r,18),nass);p.rotation.x=-Math.PI/2;p.position.set(x,.075,z);q.add(p)}
+  for(const [x,z] of [[-3.3,3.2],[3.3,3.2]]){cyl(.13,.95,gb,q,x,.5,z,'y',14);cyl(.135,.12,M.dk,q,x,.6,z,'y',14)}
+  box(1,1.25,.06,gb,q,-3.4,.9,3.3);box(.8,.8,.04,M.wh,q,-3.4,1.1,3.34);cyl(.28,.03,M.rd,q,-3.4,1.12,3.37,'z',20)}
+function bhWerkDetail(q,v){const bl=BH.blau,rot=M.rd,gb=BH.gelb,fass=mat(0x2b76c4,{roughness:.6});
+  // Hallenkran: Schiene, Laufkatze, Kettenzug
+  box(20,.3,.36,M.st,q,0,5.2,-.8);box(20,.08,.5,gb,q,0,5.4,-.8);for(const x of [-9.7,9.7])box(.25,5.2,.3,M.st,q,x,2.6,-.8);box(1.1,.5,.9,gb,q,1.5,4.8,-.8);cyl(.14,.6,M.dk,q,1.5,4.3,-.8,'y',10);for(let i=0;i<9;i++)cyl(.05,.07,M.ch,q,1.5,4.0-i*.07,-.8,'y',6);cyl(.04,.55,M.dk,q,1.5,3.35,-.8,'y',6);box(.28,.12,.2,M.rd,q,1.5,3.05,-.8);
+  // Rohre und Kabelwanne unter dem Dach
+  cyl(.1,19,M.st,q,0,5.55,-5.2,'x',10);cyl(.07,19,M.rd,q,0,5.35,-5.25,'x',10);box(19,.08,.34,M.dk,q,0,5.8,-5);for(let i=0;i<10;i++)box(.08,.5,.1,M.st,q,-9+i*2,5.5,-5.2);
+  // Werkbank mit Schraubstock, Amboss, Schleifbock, Lampe, Werkzeugwand
+  box(5,.14,.9,BH.holz,q,5.2,1.0,-4.9);for(const x of [2.8,7.6])box(.2,1,.8,M.dk,q,x,.5,-4.9);box(4.6,.6,.85,M.st,q,5.2,.45,-4.9);for(let i=0;i<3;i++)box(1.4,.5,.04,M.dk,q,3.9+i*1.3,.45,-4.46);for(let i=0;i<3;i++)box(.2,.04,.05,M.ch,q,3.9+i*1.3,.45,-4.43);
+  box(.3,.3,.25,M.st,q,3.4,1.25,-4.7);box(.12,.2,.2,M.dk,q,3.4,1.45,-4.7);cyl(.025,.3,M.ch,q,3.55,1.35,-4.55,'x',8);box(.5,.28,.34,M.dk,q,7.0,1.2,-4.8);box(.3,.16,.5,M.dk,q,7.0,1.4,-4.8);cyl(.14,.07,M.st,q,6.7,1.45,-4.8,'z',14);cyl(.14,.07,M.st,q,7.3,1.45,-4.8,'z',14);
+  cyl(.03,.9,M.st,q,6.2,1.7,-5.1,'y',8);cyl(.03,.7,M.st,q,6.55,2.1,-5.1,'x',8).rotation.z=.4;const cone=new THREE.Mesh(new THREE.ConeGeometry(.2,.28,12,1,true),M.gl);cone.position.set(6.8,2.2,-5.05);cone.rotation.z=Math.PI+.5;q.add(cone);
+  box(4.8,1.5,.07,mat(0x5b6b73,{roughness:1}),q,5.2,2.55,-5.43);for(let i=0;i<8;i++)box(.05,.7+(i%3)*.15,.04,i%2?M.ch:M.dk,q,3.2+i*.55,2.5,-5.5);for(let i=0;i<4;i++)box(.3,.18,.04,[rot,gb,bl,M.or][i],q,3.5+i*1.1,3.1,-5.5);
+  // Regal mit Kisten und Ölkannen, Reifenständer, Druckluft, Fässer, Schweißwagen
+  
+  for(const [x,z] of [[7.2,-3.1],[9.3,-3.1],[7.2,-3.9],[9.3,-3.9]])box(.07,2.8,.07,M.st,q,x,1.4,z);for(const y of [.2,1,1.8,2.6]){box(2.2,.06,.9,M.st,q,8.25,y,-3.5);for(let i=0;i<3;i++){const h=.3+((i*7+Math.round(y*10))%3)*.08;box(.55,h,.5,[BH.holz,M.rd,bl][(i+Math.round(y*5))%3],q,7.6+i*.6,y+.03+h/2,-3.5);}}
+  for(let i=0;i<4;i++){cyl(.09,.26,[gb,rot,bl,gb][i],q,7.5+i*.45,3.0,-3.5,'y',12);cyl(.04,.08,M.ch,q,7.5+i*.45,3.2,-3.5,'y',8)}
+  for(let i=0;i<3;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.5,.2,10,20),BH.reifen);r.rotation.x=1.5708;r.position.set(-9,.22+i*.4,-1.3);q.add(r)}box(.06,1.4,.06,M.st,q,-9.7,.7,-2);box(.06,1.4,.06,M.st,q,-9.7,.7,-.7);box(.06,.06,1.4,M.st,q,-9.7,1.4,-1.3);
+  cyl(.45,1.4,M.rd,q,9.2,.75,1.2,'x',20);for(const z of [.6,1.8])box(.1,.55,.1,M.dk,q,9.2,.3,z);cyl(.08,.2,M.ch,q,9.2,1.28,1.2,'y',10);cyl(.2,.1,M.dk,q,9.2,1.4,1.0,'y',12);schlauch(q,[[9.0,1.3,1.2],[8.4,1.6,1.4],[7.9,.6,1.6],[8.3,.1,1.9]],.035);
+  for(const [x,z,m] of [[9.3,3.2,fass],[8.5,3.4,rot],[9.35,4.1,M.dk]]){cyl(.36,.9,m,q,x,.45,z,'y',16);for(const y of [.12,.45,.78])cyl(.375,.04,M.st,q,x,y,z,'y',16);cyl(.14,.06,M.ch,q,x,.93,z,'y',10)}cyl(.15,.18,M.st,q,9.3,1.0,3.2,'y',10);
+  box(.9,.5,.7,M.dk,q,-9,.3,3.2);cyl(.13,1.4,M.rd,q,-8.85,1.2,3.2,'y',10);cyl(.13,1.4,mat(0x3a7a9a,{roughness:.4}),q,-9.2,1.2,3.2,'y',10);cyl(.05,.12,M.ch,q,-8.85,1.95,3.2,'y',8);cyl(.05,.12,M.ch,q,-9.2,1.95,3.2,'y',8);schlauch(q,[[-8.9,1.8,3.2],[-8.4,1.5,3.5],[-8.2,.7,3.8],[-8.5,.2,4.1]],.03);
+  // Feuerlöscher, Erste-Hilfe, Wanduhr, Kalender
+  cyl(.1,.5,M.rd,q,-9.55,1.2,-5.1,'y',12);box(.3,.08,.2,M.dk,q,-9.55,.95,-5.38);box(.5,.5,.14,M.wh,q,-9.4,1.9,-5.43);box(.34,.1,.15,BH.gruen,q,-9.4,1.9,-5.43);box(.1,.34,.15,BH.gruen,q,-9.4,1.9,-5.43);
+  cyl(.38,.07,M.wh,q,-1.9,4.2,-5.43,'z',24);cyl(.4,.04,M.dk,q,-1.9,4.2,-5.45,'z',24);box(.04,.25,.03,M.dk,q,-1.9,4.3,-5.5);box(.03,.2,.03,M.dk,q,-1.8,4.2,-5.5).rotation.z=1.2;
+  // Bodenmarkierungen um die Hebebühne, Ölflecken, Bodenablauf
+  for(const [x,z,w,d] of [[-5.3,-.3,5.6,3.8]]){box(w,.02,.12,gb,q,x,.04,z-d/2);box(w,.02,.12,gb,q,x,.04,z+d/2);box(.12,.02,d,gb,q,x-w/2,.04,z);box(.12,.02,d,gb,q,x+w/2,.04,z)}
+  for(const [x,z,r] of [[-3,3.3,.7],[2,2.5,.5],[-7.5,.5,.45]]){const p=new THREE.Mesh(new THREE.CircleGeometry(r,16),mat(0x1a1816,{roughness:.2,metalness:.2}));p.rotation.x=-Math.PI/2;p.position.set(x,.075,z);q.add(p)}box(.6,.02,.6,M.dk,q,3,.04,1);for(let i=0;i<6;i++)box(.5,.02,.04,M.st,q,3,.07,.8+i*.08);
+  // Außen: Fallrohre, Wandlampen, Seitenfenster, Dachlüfter, Hausnummer, Regenrinne
+  for(const x of [-10.05,10.05])cyl(.09,6,M.st,q,x,3,v,'y',10);for(const x of [-8.2,8.2]){box(.4,.22,.3,M.dk,q,x,4.5,v+.25);box(.3,.08,.2,BH.licht,q,x,4.38,v+.3)}
+  for(const s of [-1,1])for(const z of [-3,0,3]){box(.14,1.3,2.0,M.dk,q,s*10.05,3.6,z);box(.06,1.1,1.8,BH.fenster,q,s*10.08,3.6,z);box(.07,.06,1.9,M.wh,q,s*10.1,3.0,z)}
+  for(const x of [-6,0,6]){cyl(.45,.5,M.st,q,x,6.8,0,'y',16);cyl(.5,.08,M.dk,q,x,7.08,0,'y',16)}box(21.4,.14,.2,M.st,q,0,6.15,6.0);schrift(q,'12',.8,.9,9.2,3.4,v+.17,0,'#1f1a15');}
 const BHSCHILD={}; // Schilder, die die eigene Firma ändert (firma.js)
 {const g=bhG;bhG.add(bhSchnee);
  klotz(g,176,.5,12,BH.boden,0,-.235,-53.6); // Betonplatte hinter der Kartenkante
@@ -33,7 +78,7 @@ const BHSCHILD={}; // Schilder, die die eigene Firma ändert (firma.js)
    for(const x of [-8,-5.3,-2.6])klotz(q,.25,.1,7,BH.licht,x,5.7,0);klotz(q,4.2,.95,.8,M.dk,-6,.5,-4.9);klotz(q,4.4,.08,.9,BH.holz,-6,1,-4.9);klotz(q,1,.3,.4,M.st,-7,1.2,-4.9);klotz(q,4.2,1.5,.06,BH.blau,-6,2.4,-5.5);for(let i=0;i<9;i++)klotz(q,.09,.5+(i%3)*.16,.05,i%2?M.ch:M.rd,-7.7+i*.42,2.4,-5.44);
    klotz(q,1.1,1.5,.65,M.rd,-1.7,.78,-4.8);for(let i=0;i<5;i++)klotz(q,1,.03,.68,M.ch,-1.7,.35+i*.26,-4.79);for(let i=0;i<4;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.5,.21,10,20),BH.reifen);r.rotation.x=1.5708;r.position.set(-9,.22+i*.4,-2.6);q.add(r)}
    for(const x of [-7,-3.6])for(const z of [-1.8,1.2])klotz(q,.3,2.1,.3,BH.gelb,x,1.05,z);klotz(q,4,.14,.5,M.st,-5.3,1.62,-1.8);klotz(q,4,.14,.5,M.st,-5.3,1.62,1.2);ext([[-1.5,0],[1.4,0],[1.6,.7],[.6,.85],[.35,1.6],[-1.5,1.6]],1.9,M.rd,q,-5.3,1.75,-.3,.06);klotz(q,1.2,.55,1.95,M.gl,-5.6,2.95,-.3); // Auto auf der Bühne
-   klotz(q,.9,.7,.5,M.st,-9,3.3,v+.4);cyl(.16,1.3,M.st,q,8.2,7.3,-2,'y',12);cyl(.22,.12,M.dk,q,8.2,8,-2,'y',12)});
+   klotz(q,.9,.7,.5,M.st,-9,3.3,v+.4);cyl(.16,1.3,M.st,q,8.2,7.3,-2,'y',12);cyl(.22,.12,M.dk,q,8.2,8,-2,'y',12);bhWerkDetail(q,v);kanten(q)});
  for(const [x,z,m] of [[-23.7,-40.3,M.bl],[-23.7,-41,M.rd],[-24.3,-40.6,M.bl]])tonne(g,x,z,m);palette(g,-24.2,-43);palette(g,-24.2,-43,.13);palette(g,-24.2,-43,.26,.1);wand(-24.1,-41.6,1.4,4,1.2);
  /* Büro, zwei Stockwerke */
  {const q=new THREE.Group();q.position.set(4,0,-44);g.add(q);klotz(q,9,6.2,8,BH.weiss,0,3.1,0);klotz(q,9.3,.3,8.3,M.dk,0,6.3,0);klotz(q,9.1,.35,8.1,BH.gelb,0,3.15,0);klotz(q,9.1,.5,8.1,BH.boden,0,.25,0);for(const y of [1.85,4.7])for(const x of [-3.1,-.95,1.2,3.3])if(y>2||x<0||x>3){klotz(q,1.5,1.3,.1,BH.fenster,x,y,4.02);klotz(q,1.66,.09,.18,M.dk,x,y-.7,4.05);klotz(q,.06,1.3,.14,M.dk,x,y,4.03)}for(const s of [-1,1])for(const y of [1.85,4.7])for(const z of [-2,1.2])klotz(q,.1,1.2,1.7,BH.fenster,s*4.52,y,z);
@@ -55,7 +100,7 @@ const BHSCHILD={}; // Schilder, die die eigene Firma ändert (firma.js)
   klotz(q,3.6,.75,.14,M.y,0,3.25,1);schrift(q,'CURRYWURST',3.3,.6,0,3.25,1.09,0,'#b3200f');for(const z of [-.9,.9])for(const x of [-1.6,1.6])cyl(.28,.2,BH.reifen,q,x,.28,z*1.05,'z',16);wand(-49,-41,4.8,2.9,3.6);
   for(const [x,z] of [[-44.5,-38.6],[-53.6,-38.8]]){klotz(g,1.9,.07,.8,BH.holz,x,.8,z);for(const s of [-1,1]){klotz(g,1.9,.06,.3,BH.holz,x,.46,z+s*.72);klotz(g,.08,.8,1.5,BH.holz,x+s*.7,.4,z)}cyl(.03,2.5,M.dk,g,x,1.3,z,'y',8);const s=new THREE.Mesh(new THREE.ConeGeometry(1.5,.6,8),x>-50?M.rd:BH.gelb);s.position.set(x,2.6,z);g.add(s);wand(x,z,1.9,1.5,1)}}
  /* Waschplatz */
- {const q=new THREE.Group();q.position.set(-38.8,0,-36);g.add(q);klotz(q,7.4,.05,6.6,mat(0x5d7f93,{roughness:.35}),0,0,0);for(const z of [-1.9,1.9]){for(const s of [-1,1]){klotz(q,.35,5.6,.35,BH.blau,s*3.6,2.8,z);klotz(q,.5,.3,.5,BH.gelb,s*3.6,.15,z);cyl(.34,3.6,BH.blau,q,s*3.1,2.3,z,'y',14);wand(-38.8+s*3.6,-36+z,.5,.5,6)}klotz(q,7.5,.4,.5,BH.blau,0,5.6,z);for(let i=0;i<6;i++)cyl(.05,.18,M.ch,q,-2.5+i,5.32,z,'y',8)}klotz(q,4.2,.8,.14,BH.weiss,0,6.25,2);schrift(q,'WASCHPLATZ',3.8,.62,0,6.25,2.09,0,'#1f5f9e');for(let i=0;i<9;i++)klotz(q,.06,.02,6,M.dk,-.4+i*.1,.03,0)}
+ {const q=new THREE.Group();q.position.set(-38.8,0,-36);g.add(q);klotz(q,7.4,.05,6.6,mat(0x5d7f93,{roughness:.35}),0,0,0);for(const z of [-1.9,1.9]){for(const s of [-1,1]){klotz(q,.35,5.6,.35,BH.blau,s*3.6,2.8,z);klotz(q,.5,.3,.5,BH.gelb,s*3.6,.15,z);cyl(.34,3.6,BH.blau,q,s*3.1,2.3,z,'y',14);wand(-38.8+s*3.6,-36+z,.5,.5,6)}klotz(q,7.5,.4,.5,BH.blau,0,5.6,z);for(let i=0;i<6;i++)cyl(.05,.18,M.ch,q,-2.5+i,5.32,z,'y',8)}klotz(q,4.2,.8,.14,BH.weiss,0,6.25,2);schrift(q,'WASCHPLATZ',3.8,.62,0,6.25,2.09,0,'#1f5f9e');for(let i=0;i<9;i++)klotz(q,.06,.02,6,M.dk,-.4+i*.1,.03,0);bhWaschDetail(q);kanten(q)}
  /* Lagerplatz ganz links, Rohre, Container */
  for(const [x,y,z,m,r] of [[-66,1.35,-43,M.bl,0],[-66,1.35,-40.1,M.rd,0],[-66,4,-42,BH.gruen,.1],[-74,1.35,-42.4,M.or,.25]]){const q=new THREE.Group();q.position.set(x,y,z);q.rotation.y=r;g.add(q);klotz(q,6.2,2.6,2.5,m,0,0,0);rippen(q,-3,3,0,2.3,1.27,m);rippen(q,-3,3,0,2.3,-1.27,m);klotz(q,6.3,.12,2.6,M.dk,0,1.28,0);if(y<2)BAUTEN.push({x,z,yaw:r,l:3.1,b:1.27,h:y*2})}
  for(let i=0;i<4;i++)for(let q=0;q<4-i;q++){cyl(.5,5,M.st,g,-59.5+q*1.05+i*.52,.5+i*.9,-41.5,'z',16);cyl(.42,5.02,M.dk,g,-59.5+q*1.05+i*.52,.5+i*.9,-41.5,'z',16)}wand(-57.9,-41.5,4.3,5,3);
