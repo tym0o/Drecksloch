@@ -237,7 +237,15 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  // Kakteen fuer die Wueste
  {const g=ENV.kaktus=new THREE.Group(),n=90,im=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.4,2.6,4,8),mat(0x5f8a45,{roughness:1}),n*3);let q=0;for(let i=0;q<n*3;i++){const x=(hash(i,1)*2-1)*190*WEIT,z=Z0-40+hash(i,2)*300*WEIT;if(inMap(x,z,4)||Math.abs(z+29)<9)continue;const s=1+hash(i,3)*1.2;O.rotation.set(0,0,0);for(const [a,b,c] of [[0,1.5,1],[.75,2,.5],[-.75,1.6,.45]]){O.position.set(x+a*s,b*s,z);O.scale.set(s*Math.sqrt(c),s*c,s*Math.sqrt(c));O.updateMatrix();im.setMatrixAt(q++,O.matrix)}}im.castShadow=true;im.frustumCulled=false;g.add(im);scene.add(g)}
  // Berge
- for(let i=0;i<26;i++){const a=i/26*6.283,r=(285+rnd()*50)*1.75,hh=(25+rnd()*42)*2.6,m=new THREE.Mesh(new THREE.ConeGeometry((45+rnd()*35)*1.8,hh,9),new THREE.MeshStandardMaterial({color:0x7d9a86,roughness:1,flatShading:true}));m.position.set(Math.cos(a)*r,hh/2-3,Z0+H+Math.sin(a)*r);m.rotation.y=rnd()*6;scene.add(m);ENV.mt.push(m.material)}
+ // Berge: drei Bergketten hintereinander. Je weiter weg, desto flacher, heller und näher an der Dunstfarbe (wie die Luft in echt). Unten laufen sie weich in den Dunst aus.
+ for(let i=0;i<130;i++)rnd(); // früher 26 Kegel, die Zufallsfolge bleibt gleich
+ {const ridge=x=>{const s=Math.abs(Math.sin(x));return 1-s*s*(3-2*s)*.9},S=[[560,44,.40,1.1],[690,60,.60,2.3],[840,78,.78,4.1]];
+  for(const [R,A,k,ph] of S){const n=480,pos=[],idx=[];for(let i=0;i<=n;i++){const w=i/n*6.2832;let h=.45*ridge(w*3+ph)+.3*ridge(w*7+ph*2.1)+.18*ridge(w*17+ph*3.3)+.07*ridge(w*41+ph);h=6+A*(h*h*1.25+.1);const x=Math.cos(w)*R,z=Z0+H+Math.sin(w)*R;pos.push(x,-25,z,x,h,z);if(i<n){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
+   const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,fog:false,uniforms:{cB:{value:new THREE.Color(0x7d9a86)},cF:{value:scene.fog.color},k:{value:k},hh:{value:A}},
+    vertexShader:'varying float y;void main(){y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:'varying float y;uniform vec3 cB,cF;uniform float k,hh;void main(){float l=clamp(dot(cF,vec3(.3,.6,.1))*1.25,.12,1.);vec3 c=cB*l;c*=1.+.22*smoothstep(.3,1.,y/hh);c=mix(c,cF,k);c=mix(cF,c,smoothstep(0.,hh*.75,y+4.));gl_FragColor=vec4(c,1.);}'});
+   m.color=m.uniforms.cB.value;const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;scene.add(me);ENV.mt.push(m)}}
  // Wolken
  const cm=new THREE.MeshBasicMaterial({color:0xffffff,fog:false});for(let i=0;i<13;i++){const g=new THREE.Group();for(let q=0;q<4;q++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),cm);m.position.set(q*9-14,rnd()*3,rnd()*6);m.scale.set(9+rnd()*6,3+rnd()*2.5,6);g.add(m)}const a=rnd()*6.283;g.position.set(Math.cos(a)*300*WEIT,(75+rnd()*70)*1.5,Math.sin(a)*300*WEIT+Z0+H);g.rotation.y=-a+1.57;scene.add(g)}
  // Bauhof: nur Kran und Silo, der Rest steht in bauhof.js
