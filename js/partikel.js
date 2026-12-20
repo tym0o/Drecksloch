@@ -23,7 +23,7 @@ function melt(p){lift(p);if(p.v)pour(p.x,p.z,p.v,p.g,p.m,p.q);p.v=0;p.st=WEG;p.t
 function flushClods(){for(const p of cp)if(p.on){if(p.v)pour(p.x,p.z,p.v,p.g,p.m,p.q);p.v=0;p.st=WEG;p.t=0}pile.fill(0)}
 const fillUp=(o,v,g,m,s)=>{o.load+=v;const a=Math.min(1,v/o.load);o.mx[0]=lerp(o.mx[0],g,a);o.mx[1]=lerp(o.mx[1],m,a);o.mx[2]=lerp(o.mx[2],s,a)};
 // Ladung fuer eine Maschine, die ein Mitspieler faehrt, geht uebers Netz
-const ladeAuf=(o,v,g,m,s)=>{fillUp(o,v,g,m,s);if(NET.an&&!netzMein(o))NET.fuell.push([o===truck?9:V.indexOf(o),v,g,m,s])};
+const ladeAuf=(o,v,g,m,s)=>{fillUp(o,v,g,m,s);if(NET.an&&!o.park&&!netzMein(o))NET.fuell.push([o===truck?9:V.indexOf(o),v,g,m,s])};
 let zoneV=0,zoneT=0;
 const dt64=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 const dust=[];for(let i=0;i<70;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:dt64,color:0xffffff,transparent:true,depthWrite:false,opacity:0}));s.visible=false;scene.add(s);dust.push({s,t:0,l:1,g:1,u:0})}let dn=0;

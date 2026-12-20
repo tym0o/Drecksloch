@@ -21,11 +21,12 @@ const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S,offen=m=>!!WELT[m]&&(!hart()||m>=GROSSW||m<=S.frei); // nur in Knallhart muss man sich die Welten freischalten, Erztal und Tagebau sind immer offen
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, oel (Quellen als Bits), grab (1, wenn ausgegraben), mx und mxM (Bestzeit und Medaille), zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
 function ladeStand(m){modus=MODI[m]?m:'karriere';
-  S={raster:RASTER,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer(),tagebau:leer()};
-  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','erztal','tagebau','firma','leute','hof'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k; // nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
+  S={raster:RASTER,cash:0,srad:'',park:[],mehr:{},lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer(),tagebau:leer()};
+  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','erztal','tagebau','firma','leute','hof','srad','park','mehr'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k; // nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
   if(k)S=Object.assign(S,k);
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
   if(!S.lack||typeof S.lack!=='object')S.lack={};
+  S.park=Array.isArray(S.park)?S.park.filter(p=>p&&Number.isInteger(p.i)&&p.i>=0&&p.i<7&&typeof p.id==='string'&&Number.isInteger(p.n)).slice(0,12):[];if(!S.mehr||typeof S.mehr!=='object')S.mehr={};
   S.hof=Array.isArray(S.hof)?S.hof.filter((x,i,l)=>HOFIDS.includes(x)&&l.indexOf(x)===i):known?[...HOFALT]:[];if(frei())for(const x of HOFALT)if(!S.hof.includes(x))S.hof.push(x); // alte Stände behalten den ganzen Hof
   if(!Array.isArray(S.kauf))S.kauf=[];if(!Array.isArray(S.wahl))S.wahl=[];while(S.wahl.length<7)S.wahl.push(''); // gekaufte Fahrzeuge (Kuerzel) und was je Platz gerade dasteht
   S.tank=[0,1,2,3,4,5,6].map(i=>Array.isArray(S.tank)&&Number.isFinite(S.tank[i])?clamp(S.tank[i],0,1):1); // alte Spielstaende starten vollgetankt
@@ -57,7 +58,7 @@ function restore(d=rd(wKey(map))){if(!d||!d.h)return;try{
 genesis();restore();
 let changed=false,full=false,spar=null;
 const packFeld=(n,a,f)=>{const q=ganz(a,f);for(let k=0;k<NN;k++)q[k]-=snap[n][k];return pack(q)};
-const merke=()=>{W.pos=V.map(v=>[+v.x.toFixed(2),+v.z.toFixed(2),+v.yaw.toFixed(3),+(v.sunk||0).toFixed(2)]);W.staemme=stammListe();W.steine=steineListe()};
+const merke=()=>{smSichern();pkSichern();W.pos=V.map(v=>[+v.x.toFixed(2),+v.z.toFixed(2),+v.yaw.toFixed(3),+(v.sunk||0).toFixed(2)]);W.staemme=stammListe();W.steine=steineListe()};
 const voll=()=>{if(!full){full=true;toast('Speichern klappt hier nicht')}};
 function save(){if(NET.gast)return;spar=null;merke();const o={v:4,gel,S:modus==='karriere'&&!map?S:0};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);
   if(wr(sKey(),S)&wr(wKey(map),o))changed=false;else voll();wr('dreckspatz-modus',modus)}

@@ -37,7 +37,7 @@ cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);
   setPtr(e)});
 const upP=e=>{if(isPro()&&e.pointerType==='mouse')K.KeyL=K.KeyJ=false;pts.delete(e.pointerId);gest=null;orb.drag=false;if(!pts.size)ptr.down=false};cv.addEventListener('pointerup',upP);cv.addEventListener('pointercancel',upP);
 cv.addEventListener('wheel',e=>{e.preventDefault();orb.d=clamp(orb.d*(1+Math.sign(e.deltaY)*.1),fuss.an?2.6:6,fern())},{passive:false});
-const fern=()=>34*Math.max(1,fuss.an?1:V[cur].g*.9); // so weit darf die Kamera weg, bei Riesen weiter
+const fern=()=>smIch?Math.max(34,smIch.weit*1.5):34*Math.max(1,fuss.an?1:V[cur].g*.9); // so weit darf die Kamera weg, bei Riesen weiter
 const go=n=>{if(NET.an&&!netzSitz(n))return;if(cab)innenZeigen(false);cur=n;if(cab)innenZeigen(true);cabO.neu=true;ptr.down=false;orb.hold=0;document.querySelectorAll('#cars button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('bAct').textContent=['Kippen','Ebnen','Gas','Abkippen','Teeren','Ablegen','Auskippen'][n];$('bGate').hidden=$('bNoGate').hidden=n!==2&&!W.gates.length;orb.d=[15,15,9,17,13,17,17][n]*V[n].g;orb.pitch=n===2?.28:.5;einsteigen();knoepfe();hud(true)};
 addEventListener('keydown',()=>{if(AC&&AC.state==='suspended')AC.resume()});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||!playing||/INPUT|TEXTAREA/.test(e.target.tagName))return;const c=e.code;

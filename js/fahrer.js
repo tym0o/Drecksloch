@@ -9,7 +9,7 @@ function licht(){if(fuss.an)return;V[cur].licht=!V[cur].licht;beep([500],.03);sc
 const fuss={an:false,x:0,z:0,y:0,yaw:0,v:0,gy:0,t:0,luft:0,vy:0,wink:0,auf:false}; // auf: fährt die Teermaschine
 let ich=null;const ichNeu=()=>{if(ich)figurWeg(ich);ich=figurBauen(meinAus);ich.visible=fuss.an;scene.add(ich)};ichNeu();
 const naechste=()=>{let b=-1,bd=99;V.forEach((v,i)=>{const d=Math.hypot(v.x-fuss.x,v.z-fuss.z)-v.rad;if(d<2.2&&d<bd){bd=d;b=i}});return b};
-function ausEin(){if(!playing||paused)return;if(smIch)return smAb();if(fuss.auf)return teAb();if(fuss.an){const i=naechste();if(i<0&&teFern(fuss)<4.4)return teAuf();if(i<0&&smFern(fuss))return smAuf(smFern(fuss));if(i<0&&hubTaste())return;if(i<0)return toast('Geh näher an eine Maschine ran');return go(i)}
+function ausEin(){if(!playing||paused)return;if(smIch)return smAb();if(fuss.auf)return teAb();if(fuss.an){const i=naechste();if(i<0&&teFern(fuss)<4.4)return teAuf();if(i<0&&pkNah(fuss))return pkTausch(pkNah(fuss));if(i<0&&smFern(fuss))return smAuf(smFern(fuss));if(i<0&&hubTaste())return;if(i<0)return toast('Geh näher an eine Maschine ran');return go(i)}
   const v=V[cur];if(v.air||Math.abs(v.v)>1.5)return toast('Erst anhalten');if(v.hoch>1)return toast('Erst landen');if(cab)kabineUm();pinselUm(false);const [fx,fz]=fwd(v.yaw),r=v.rad*.8+.8;
   Object.assign(fuss,{an:true,x:clamp(v.x+fz*r,-H+2,H-2),z:clamp(v.z-fx*r,Z0+2,Z1-2),yaw:v.yaw,v:0,luft:0,vy:0,wink:0});fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);ich.visible=true;ptr.down=false;orb.d=6;orb.pitch=.28;schalter();hud(true)}
 /* go() ruft das auf: wer eine Maschine nimmt, sitzt wieder drin */
