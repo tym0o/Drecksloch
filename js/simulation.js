@@ -15,20 +15,28 @@ function settleBody(v,hl,hw,dt,k=9){const [fx,fz]=fwd(v.yaw),rx=-fz,rz=fx;const 
   // gy und hang: ruhige Werte fuer Schild und Steigung. y, pitch und roll federn auf der buckligen Oberflaeche
   if(v.gy===undefined||Math.abs(y-v.gy)>1.5){v.gy=y;v.hang=0}v.gy=damp(v.gy,y,k,dt);v.hang=damp(v.hang||0,Math.atan2(f-b,2*hl),k*.8,dt);feder(v,hl,hw,dt)}
 const FED=new Map([[ex,[11,.36,.007,.003]],[dz,[11.5,.38,.007,.003]],[kp,[8.5,.27,.012,.013]],[wz,[13,.42,.006,.004]],[hf,[9,.34,.01,.008]],[rl,[10,.36,.009,.01]]]); // Haerte, Daempfung, Nicken beim Gasgeben, Neigen in Kurven
+/* Wie weit steckt ein Reifen oder eine Kette im Boden, wenn die Maschine so steht (Höhe y, Nicken p, Neigen r)? Negativ heißt Luft darunter */
+const STUETZ=[-1,-.5,0,.5,1];
+function steckt(v,hl,hw,y,p,r){const [fx,fz]=fwd(v.yaw),tp=Math.tan(p),tr=Math.tan(r);let m=-9;for(const u of STUETZ)for(const w of [-hw,hw]){const a=u*hl;m=Math.max(m,rhAt(v.x+fx*a-fz*w,v.z+fz*a+fx*w)-(y+a*tp-w*tr))}return m}
+/* Nase oder Heck vor einer Wand aus Erde? Raupe und Radlader dürfen rein, die schieben ja */
+function erdwand(v,hl){if(v===dz||v===rl||v.hoch>.3||!v.v)return false;const s=Math.sign(v.v),L=STOSS[V.indexOf(v)][s>0?1:0]*v.g,[fx,fz]=fwd(v.yaw),y=hAt(v.x+fx*hl*s,v.z+fz*hl*s);let m=-99;for(const b of [-.9,0,.9])m=Math.max(m,hAt(v.x+(fx*(L+.15))*s-fz*b*v.g,v.z+(fz*(L+.15))*s+fx*b*v.g));return m-y>Math.max(.9*v.g,(L-hl)*.95)}
 function feder(v,hl,hw,dt){const [w,d0,nick,neig]=FED.get(v),d=calm?1:d0,[fx,fz]=fwd(v.yaw),s=(a,b)=>rhAt(v.x+fx*a-fz*b,v.z+fz*a+fx*b);
   const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2;v.tiefe=(v.soft*v.sink+(v.sunk||0)*v.tief);
   v.be=damp(v.be||0,clamp((v.v-(v.vA??v.v))/dt,-14,14),9,dt);v.vA=v.v;
-  const y=Math.max((f+b)/2,(f+b+ml+mr)/4)-v.tiefe+(v.hoch||0),p=Math.atan2(f-b,2*hl)+v.be*nick+(v.lp||0),r=-Math.atan2(fr+mr+br-fl-ml-bl,6*hw)+clamp(v.v*v.w,-9,9)*neig+(v.lr||0);
+  let y=Math.max((f+b)/2,(f+b+ml+mr)/4)-v.tiefe+(v.hoch||0);const pg=Math.atan2(f-b,2*hl),rg=-Math.atan2(fr+mr+br-fl-ml-bl,6*hw),luft=(v===kp?.14:.05)*v.g;
+  if(!(v.hoch>.3))y+=clamp(steckt(v,hl,hw,y+v.tiefe,pg,rg)-luft,0,.7*v.g); // auf dem höchsten Punkt aufliegen statt durch den Boden
+  const p=Math.atan2(f-b,2*hl)+v.be*nick+(v.lp||0),r=-Math.atan2(fr+mr+br-fl-ml-bl,6*hw)+clamp(v.v*v.w,-9,9)*neig+(v.lr||0);
   if(Math.abs(y-v.y)>2){v.y=y;v.fy=v.fp=v.fr=0}v.fy=v.fy||0;v.fp=v.fp||0;v.fr=v.fr||0;const q=dt/3,w2=w*w,c=2*w*d;
   for(let i=0;i<3;i++){v.fy+=Math.max(-15,(y-v.y)*w2-c*v.fy)*q;v.y+=v.fy*q;v.fp+=((p-v.pitch)*w2*.8-c*v.fp)*q;v.pitch+=v.fp*q;v.fr+=((r-v.roll)*w2*.8-c*v.fr)*q;v.roll+=v.fr*q}
   v.pitch=clamp(v.pitch,-1.1,1.1);v.roll=clamp(v.roll,-.9,.9);
-  if(v.y<y-.2){if(v.fy<-1.2&&v===V[cur]&&playing){shake=Math.max(shake,Math.min(1,-v.fy*.22));crunch=Math.max(crunch,Math.min(.5,-v.fy*.12))}v.y=y-.2;v.fy=Math.max(0,v.fy)}}
+  if(v.y<y-.2){if(v.fy<-1.2&&v===V[cur]&&playing){shake=Math.max(shake,Math.min(1,-v.fy*.22));crunch=Math.max(crunch,Math.min(.5,-v.fy*.12))}v.y=y-.2;v.fy=Math.max(0,v.fy)}
+  if(!(v.hoch>.3)){const t=steckt(v,hl,hw,v.y+v.tiefe,v.pitch,v.roll)-luft-.05;if(t>0){v.y+=Math.min(t,.5);v.fy=Math.max(0,v.fy)}}} // auch beim Federn nie tiefer
 /* Alles, was sich nebenbei bewegt: Raeder einzeln, Auspuff, Dreck am Lack */
 const PUFF=[[-1.5,3.5,.8],[.95,3,.45],null,[1.75,3.9,1.1],[-.75,3.2,0],[-1.4,3.6,.65],[-1.2,3.4,.8]];
 function leben(dt){WIND.value=time;for(let i=0;i<V.length;i++){const v=V[i],an=i===cur&&playing,q=cell(v.x,v.z),f=FAHR.value[i],tempo=Math.abs(v.v)+Math.abs(v.w||0);
     if(v.mud===undefined)v.mud=.3;if(q>=0&&!v.air){if(v.y<wlAt(v.x,v.z)&&!(v.soft>.3))v.mud=Math.max(.1,v.mud-dt*.25);else if(!road[q]&&!fix[q])v.mud=Math.min(1,v.mud+tempo*dt*(.003+.02*(v.soft||0)+.012*Math.min(1,loose[q]*4)))}f.set(v.x,v.y,v.z,v.mud);
     if(an&&PUFF[i]&&v.m.ton<2){const last=clamp(Math.abs(v.be||0)/5+(i===0?hydV:0)+(i===1?dz.push*2:0)+(v.dreh?.8:0),0,1);if(Math.random()<dt*(1.5+last*16)){lv.set(...PUFF[i]).applyMatrix4((i?v.root:up).matrixWorld);puff(lv.x,lv.y,lv.z,.35+last*.5,last>.4?0x3b3735:0x8b8681,1.6)}}}
-  const r0=kp.m.id==='elch'?.763:.7;for(const w of kp.wh){if(w.rotation.order!=='YXZ')w.rotation.order='YXZ';if(w.position.x>2)w.rotation.y=kp.lenk||0;lv.set(w.position.x,0,w.position.z).applyMatrix4(kp.root.matrixWorld);const d=clamp((rhAt(lv.x,lv.z)-(kp.tiefe||0)-lv.y)/kp.g,-.3,.3);w.position.y=damp(w.position.y,(w.r0||r0)+d,24,dt)}
+  const r0=kp.m.id==='elch'?.763:.7;for(const w of kp.wh){if(w.rotation.order!=='YXZ')w.rotation.order='YXZ';if(w.position.x>2)w.rotation.y=kp.lenk||0;lv.set(w.position.x,0,w.position.z).applyMatrix4(kp.root.matrixWorld);const d=clamp((rhAt(lv.x,lv.z)-(kp.tiefe||0)-lv.y)/kp.g,-.28,.15);w.position.y=damp(w.position.y,(w.r0||r0)+d,24,dt)}
   const [fx,fz]=fwd(bi.yaw),e=(x,z)=>inMap(x,z,-1)?rhAt(x,z)-hAt(x,z):0,a=bi.air?-.05:e(bi.x+fx*.72,bi.z+fz*.72),b=bi.air?-.05:e(bi.x-fx*.72,bi.z-fz*.72);bb.position.y=damp(bb.position.y,(a+b)/2,28,dt);bb.rotation.z=damp(bb.rotation.z,clamp((a-b)/1.44,-.2,.2),24,dt)}
 const place=v=>{if(cab&&playing&&v===V[cur])return ruhigStellen(v);v.root.position.set(v.x,v.y,v.z);const z=v!==bi&&v===V[cur]&&playing&&!calm&&G.wackeln&&v.m.ton<2?.0016:0;v.root.rotation.set(v.roll+z*Math.sin(time*83),v.yaw,v.pitch+z*.6*Math.sin(time*71),'YZX');v.root.updateMatrixWorld(true)};
 function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro(),wa=!only||hebelT()&&shiftAn(),pf=!only||pad.an;if(on){t=clamp((wa&&K.KeyW||pf&&K.ArrowUp?1:0)-(wa&&K.KeyS||pf&&K.ArrowDown?1:0)+joy.y,-1,1);s=clamp((wa&&K.KeyA||pf&&K.ArrowLeft?1:0)-(wa&&K.KeyD||pf&&K.ArrowRight?1:0)-joy.x*(Math.abs(joy.x)>.25),-1,1)}
@@ -38,7 +46,7 @@ function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro(),
   v.lenk=damp(v.lenk||0,s*.5,6,dt);
   if(wheel)s*=clamp(v.v/3.5,-1,1);if(tot(v)||v.hand)s=0;
   const eis=glatt(v)?.22:1;const schwer=v.g*(v===kp?1+.7*(W.fuhre?.6:kp.load/kp.cap)+kp.holz.length*.02:1),zieh=v.hand?7:t*v.v<-.02?2.2:wheel?(t?.75:.6):(t?1.5:2.4); // Masse: zaeh anfahren, lang ausrollen
-  v.v=damp(v.v,t*top,(zieh/schwer+(so>.4?4:0)+(wheel?steil*10:steil*4))*eis,dt);if(!t&&Math.abs(v.v)<.04)v.v=0;v.w=damp(v.w,s*(wheel?.85:.72),2.6/v.g*(eis<1?.35:1),dt);v.quer=eis<1?clamp(damp(v.quer||0,-v.w*v.v*.9,1.2,dt),-4,4):damp(v.quer||0,Math.abs(v.v)>.3&&!(v.hoch>.3)?-Math.sign(v.roll)*clamp((Math.abs(v.roll)-.2)*(2.2+3*so),0,1.3):0,4,dt);v.yaw+=v.w*dt;const [fx,fz]=fwd(v.yaw);v.x+=(fx*v.v+fz*v.quer)*dt;v.z+=(fz*v.v-fx*v.quer)*dt;
+  v.v=damp(v.v,t*top,(zieh/schwer+(so>.4?4:0)+(wheel?steil*10:steil*4))*eis,dt);if(!t&&Math.abs(v.v)<.04)v.v=0;if(erdwand(v,hl)){const q=Math.abs(v.v);if(q>1.2){const [fx,fz]=fwd(v.yaw),s=Math.sign(v.v)*hl*1.4;kracht(v.x+fx*s,v.z+fz*s,v.y,q,v===V[cur]&&playing)}v.v=0}v.w=damp(v.w,s*(wheel?.85:.72),2.6/v.g*(eis<1?.35:1),dt);v.quer=eis<1?clamp(damp(v.quer||0,-v.w*v.v*.9,1.2,dt),-4,4):damp(v.quer||0,Math.abs(v.v)>.3&&!(v.hoch>.3)?-Math.sign(v.roll)*clamp((Math.abs(v.roll)-.2)*(2.2+3*so),0,1.3):0,4,dt);v.yaw+=v.w*dt;const [fx,fz]=fwd(v.yaw);v.x+=(fx*v.v+fz*v.quer)*dt;v.z+=(fz*v.v-fx*v.quer)*dt;
   v.x=clamp(v.x,-H+4,H-4);v.z=clamp(v.z,Z0+4,Z1-4);
   v.tl+=(v.v-v.w*gap/2)*dt;v.tr+=(v.v+v.w*gap/2)*dt;
   settleBody(v,hl,gap/2,dt);
