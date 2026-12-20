@@ -1,8 +1,10 @@
 # Drecksloch
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, Schnee räumen, Bäume fällen und mit dem Crossbike drüberballern. Beim Händler gibt es über 26 weitere Fahrzeuge von garantiert erfundenen Marken. Arbeite dich durch sieben große Welten, tob dich in der Sandbox aus oder bagger mit bis zu vier Freunden zusammen.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Acht große Welten, eine Sandbox und Mehrspieler mit bis zu vier Freunden.
 
-![Straße durch den Sumpf](screenshots/05-strasse-durch-den-sumpf.jpg)
+![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger.jpg)
+
+**Neu in 1.1 „Tagebau“:** eine neue Welt, Schaufelradbagger, ein Mobilkran, mehrere Maschinen von jeder Art, einfachere Steuerung und eine aufgeräumte Anzeige für Handy und iPad.
 
 ## Spielen
 
@@ -12,12 +14,30 @@ Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, ent
 
 Der Spielstand liegt im Browser, getrennt nach Ort: Die Version hier und die auf claude.ai haben jeweils ihren eigenen. Unter „Konto und Sicherung“ nimmst du ihn mit.
 
+## Steuerung
+
+| Taste | Was passiert |
+|---|---|
+| W A S D | Fahren und laufen |
+| Maus halten, Leertaste | Arbeiten |
+| F | Ein- und aussteigen, Gebäude öffnen |
+| E | Das Besondere der Maschine |
+| Q halten | Aktionsrad mit allem anderen |
+| C / M / Esc | Kabinensicht / Karte / Menü |
+
+Am Handy (quer halten) und iPad gibt es Joystick und Knöpfe, alles andere steckt hinter den drei Punkten. Controller gehen auch.
+
 Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Changelog](CHANGELOG.md).
 
 ## Was drin ist
 
-- **Sieben Welten** mit je 416 mal 416 m: Wiese, Sumpftal, Treibsandwüste, Schneepass, Tiefer Wald, Steinbruch und Erztal
-- **Jede Welt hat ihr Ding:** Crossstrecke, Unwetter, Ölquellen und Sandstürme, Lawine, Sägewerk, Sprengungen in Reihe
+- **Acht Welten** mit je 416 mal 416 m: Wiese, Sumpftal, Treibsandwüste, Schneepass, Tiefer Wald, Steinbruch, Erztal und Tagebau. Alle sind von Anfang an offen, nur in Knallhart schaltest du sie frei
+- **Jede Welt hat ihr Ding:** Crossstrecke, Unwetter, Ölquellen und Sandstürme, Lawine, Sägewerk, Sprengungen in Reihe, Förderband
+- **Eigene Baufirma** mit Name, Logo und Farbe, Mitarbeitern und einem Bauhof zum Ausbauen
+- **Großprojekte:** Material hinfahren und zusehen, wie das Bauwerk Stück für Stück wächst, bis zur eigenen Firmenzentrale
+- **Schaufelradbagger** in vier Größen. Er frisst den Berg wirklich weg, und die Wand bricht nach
+- **Mobilkran** zum Selberfahren
+- **Fuhrpark:** über 30 Fahrzeuge beim Händler von garantiert erfundenen Marken, von jeder Art auch mehrere
 - **Ausgrabungen:** vom T-Rex bis zum Ufo
 - **Erz:** dreizehn Sorten von Ton bis Smaragd, je wertvoller, desto schwerer zu erreichen
 - **Großaufträge:** Seen leeren, Dämme aufschütten, Straßen über den ganzen Pass
@@ -30,11 +50,13 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 - **Sprit und Tanke**, Motor, Handbremse, Licht, Aussteigen, Tag und Nacht
 - **Boden, der sich merkt, was du tust:** Er rutscht, verdichtet sich, und Gras wächst nur langsam nach
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
-- **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad, dort mit zwei Hebeln für den Bagger
+- **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad, auf Wunsch mit zwei Hebeln für den Bagger
 
 Landwirtschaft mit eigener großer Karte ist geplant.
 
 ## Screenshots
+
+Aus älteren Versionen, inzwischen sieht es noch besser aus.
 
 | | |
 |---|---|
