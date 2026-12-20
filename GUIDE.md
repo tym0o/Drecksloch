@@ -11,9 +11,9 @@
 | Rechte Maustaste ziehen, Q / E | Kamera drehen |
 | Mausrad | Zoomen |
 | C | Kabinensicht an oder aus, am Handy hinter den drei Punkten |
-| F | Seilwinde an oder ab |
+| U | Seilwinde an oder ab |
 | R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €, in Knallhart 500 €) |
-| U | Aussteigen. Neben einer Maschine wieder einsteigen |
+| F | Aussteigen. Neben einer Maschine wieder einsteigen |
 | W A S D zu Fuß | Vor, links, zurück, rechts laufen, so wie du gerade schaust. Maus ziehen oder Q / E dreht die Kamera |
 | Shift, Leertaste, G | Zu Fuß: rennen, springen, winken |
 | N / H / V | Motor, Handbremse, Licht |
@@ -308,7 +308,7 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 
 **Ohne Pflöcke:** Stell dich dahin, wo die Straße anfangen soll, schau in die Richtung und drück „Teermaschine“. Sie ebnet, walzt und teert bis zu 80 m geradeaus, für 8 € pro Meter. Vor Wasser, Sumpf und steilen Hängen hört sie auf. Nochmal drücken schickt sie zum Bauhof.
 
-**Selbst fahren:** Zur Teermaschine laufen und U drücken. W A S D fährt, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Die Bohle gleicht Buckel aus, grob eben und trocken muss es vorher sein. Auf einer Trasse nimmt sie die Höhe der Pflöcke. „Teermaschine“ in den drei Punkten schaltet die Automatik an und aus, U steigt ab.
+**Selbst fahren:** Zur Teermaschine laufen und F drücken. W A S D fährt, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Die Bohle gleicht Buckel aus, grob eben und trocken muss es vorher sein. Auf einer Trasse nimmt sie die Höhe der Pflöcke. „Teermaschine“ in den drei Punkten schaltet die Automatik an und aus, U steigt ab.
 
 ## Felsen sprengen
 
@@ -329,7 +329,7 @@ Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, �
 In Sumpf, Treibsand und Lava sinkst du ein, und Gas geben macht es schlimmer. Steckst du fest, hilft nur Ziehen:
 
 1. Eine andere Maschine auf festen Boden stellen, höchstens 32 m entfernt. Das Bike kann nicht ziehen.
-2. F drücken, am Handy „Seilwinde“. Das geht aus beiden Maschinen.
+2. U drücken, am Handy „Seilwinde“. Das geht aus beiden Maschinen.
 3. Warten, bis sie frei ist. Mit dem Seil dran kannst du sie auch weiter abschleppen. F löst es.
 
 Alternative: Schotter drunterkippen oder mit R den Abschleppdienst rufen.

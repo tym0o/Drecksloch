@@ -64,8 +64,8 @@ $('cars').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.v);
 /* Schnellwechsel gibt es nur in der Sandbox und im Mehrspieler. Sonst: zu Fuß, daneben stehen (Tab) oder über das Menü */
 const MNAME=['Bagger','Raupe','Bike','Kipper','Walze','Holzfäller','Radlader'],flott=()=>frei()||NET.an;
 function umNah(){if(fuss.an)return -1;const v=V[cur];let b=-1,bd=9;V.forEach((o,i)=>{if(i===cur)return;const d=Math.hypot(o.x-v.x,o.z-v.z)-o.rad-v.rad;if(d<bd){bd=d;b=i}});return b}
-function umsteigen(){const i=umNah();if(i<0)return toast('Keine Maschine daneben. Aussteigen geht mit U',2.6);go(i)}
-const wechsel=i=>flott()||i===cur||umNah()===i?go(i):toast('Dahin musst du laufen (U) oder übers Menü wechseln',2.6);
+function umsteigen(){const i=umNah();if(i<0)return toast('Keine Maschine daneben. Aussteigen geht mit F',2.6);go(i)}
+const wechsel=i=>flott()||i===cur||umNah()===i?go(i):toast('Dahin musst du laufen (F) oder übers Menü wechseln',2.6);
 let umT=0;function wechselHud(dt){if((umT-=dt)>0)return;umT=.25;const f=flott(),i=f?-1:umNah(),b=$('bUm');document.body.classList.toggle('flott',f);b.hidden=i<0;b.classList.toggle('jetzt',i>=0);if(i>=0&&b.dataset.i!==''+i){b.dataset.i=i;b.textContent='In '+MNAME[i]+' umsteigen'}}
 $('bUm').onclick=e=>{umsteigen();e.target.blur()};$('mListe').onclick=e=>{const b=e.target.closest('button');if(b){go(+b.dataset.m);panel(null)}};$('bGate').onclick=e=>{gate();e.target.blur()};$('bNoGate').onclick=e=>{W.gates=[];W.best=0;drawGates();save();e.target.blur();go(cur)};
 const begin=()=>{audio();if(isTouch)try{document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch(()=>{})}catch{}playing=true;document.body.classList.add('play');$('start').hidden=true;panel(null);go(NET.gast?Math.max(0,NET.sitze.indexOf(NET.nr)):cur);document.activeElement.blur();if(NET.an&&NET.gast)return;known=true;wr('dreckspatz-modus',modus)};

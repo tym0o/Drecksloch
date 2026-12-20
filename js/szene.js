@@ -32,8 +32,8 @@ function dreckig(s){s.uniforms.fahr=FAHR;s.uniforms.lehm=LEHM;
 const mat=(c,o={})=>{const {lack,...q}=o,w=Object.assign({color:c,roughness:.6,metalness:.05,envMapIntensity:.7},q),m=lack&&!schwach?new THREE.MeshPhysicalMaterial({...w,clearcoat:.55,clearcoatRoughness:.18}):new THREE.MeshStandardMaterial(w); // Klarlack nur auf starken Geräten
   m.onBeforeCompile=dreckig;return m};
 /* Dunkle Kanten wie getuscht */
-const KANTE=new THREE.LineBasicMaterial({color:0x120d09,transparent:true,opacity:.6});
-function kanten(o){const l=[];o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&/Extrude|Cylinder/.test(m.geometry.type))l.push(m)});for(const m of l){m.geometry.computeBoundingSphere();if(m.geometry.boundingSphere.radius>.3)m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,40),KANTE))}}
+const KANTE=new THREE.LineBasicMaterial({color:0x120d09,transparent:true,opacity:.6}),KANTE2=new THREE.LineBasicMaterial({color:0x080504,transparent:true,opacity:.95});
+function kanten(o){const l=[];o.traverse(m=>{if(m.isMesh&&!m.isInstancedMesh&&/Extrude|Cylinder|Box/.test(m.geometry.type)&&!m.children.some(c=>c.isLineSegments))l.push(m)});for(const m of l){m.geometry.computeBoundingSphere();const r=m.geometry.boundingSphere.radius,p=m.geometry.parameters;if(r>.3&&r<40&&!(p&&p.width&&Math.min(p.width,p.height,p.depth)<.09))m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,40),p&&p.width?KANTE2:KANTE))}}
 const M={y:mat(0xffa800,{roughness:.42,lack:true}),dk:mat(0x2a2825,{roughness:.8}),st:mat(0x6d6a66,{roughness:.45,metalness:.5}),ch:mat(0xdcdcdc,{roughness:.2,metalness:.8}),gl:mat(0x2c4653,{roughness:.08,metalness:.4}),rd:mat(0xd8391b,{lack:true}),wh:mat(0xf4f0e8),or:mat(0xff5a1f),bl:mat(0x2767a8),dirt:mat(0x96492a,{roughness:1,envMapIntensity:.3}),wood:mat(0x6b4427,{roughness:1}),gold:mat(0xffc83a,{metalness:.7,roughness:.25}),bone:mat(0xefe3c4)};
 const shade=o=>{o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});return o};
 /* Wellblech per Code: Streifen, Kratzer, Rost. art 'v' = senkrechte Wellen (Container), 'h' = waagerechte Ringe (Silo) */
