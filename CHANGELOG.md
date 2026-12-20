@@ -4,6 +4,8 @@
 
 - Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
 - Bäume behalten ihre volle Auflösung viel länger (erst ab ca. 45, 100 und 175 m wird gröber), deutlich sichtbare helle und dunkle Bäume
+- Ketten rückwärts: A heißt jetzt hinten links, wie bei einem Auto
+- Schotter laden klingt nicht mehr nach hohem Klingeln, sondern nach Kies
 - Aussteigen und einsteigen liegt jetzt auf F, die Seilwinde auf U
 - Alle Gebäude auf dem Bauhof haben schwarze Kanten wie die Maschinen; das Büro hat verschiedene Fenster, Balkon, Solarmodule und Leiter, die Werkstatt Motorkran, Reifenmaschine, Werkstattwagen und Ampel; der Boden hinten sieht aus wie der Hof
 - Bauhof umgebaut: Die Gebäude stehen weiter hinten und weiter auseinander, vorn ist mehr Platz zum Durchfahren. Der Hof reicht jetzt bis zum Zaun ganz hinten
