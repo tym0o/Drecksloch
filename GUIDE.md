@@ -144,8 +144,8 @@ Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
 3. Ist der Boden fertig, braucht es Material. Mit dem Kipper zum Baustofflager links auf dem Bauhof, in den Kreis, Enter (oder der Knopf). Die Mulde muss leer sein.
 4. Zum grünen Strahl an der Baustelle fahren und im Stand abkippen. Kran und Bauarbeiter machen daraus das nächste Stück, du kannst derweil schon die nächste Fuhre holen. Oben links steht, was gebraucht wird.
 5. Große Kipper schaffen zwei oder drei Fuhren auf einmal. Kalle fährt das Material auch, wenn sein Abladepunkt an der Baustelle liegt und er dort hinkommt. Im Sumpf braucht er erst einen Damm durchs Moor.
-4. Beim Staudamm läuft danach der See voll. Läuft er über, die blauen Stellen aufschütten.
-5. Es gibt je Schritt etwas Geld, den Rest und Ruf am Ende. Abbrechen geht jederzeit, der Boden bleibt.
+6. Beim Staudamm läuft danach der See voll. Läuft er über, die blauen Stellen aufschütten.
+7. Es gibt je Schritt und Fuhre etwas Geld, den Rest und Ruf am Ende. Abbrechen geht jederzeit, der Boden bleibt.
 
 | Welt | Projekt |
 |---|---|
