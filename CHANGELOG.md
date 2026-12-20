@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2 Farming DLC, erste Version (Beta 0.1) (20.12.2026)
+
+Am Baggerspiel selbst ändert sich nichts, neu ist nur die Kachel „Landwirtschaft“ im Menü. Der Hof hat eine eigene Kasse und einen eigenen Spielstand.
+
+- Neue Karte „Rotbachtal“, 730 mal 730 m: Fluss mit Brücken, Bahnstrecke mit Güterzug, Dorf mit Windmühle, Hafen, 22 Felder und Wiesen zum Kaufen
+- Fahrzeuge: vier Traktoren von 75 bis 370 PS und zwei Mähdrescher. Gewicht, Haftung, Hang und Gerät im Boden bremsen wirklich, die Federung schwingt nach, Anhänger knicken ein
+- 21 Geräte zum An- und Abhängen: Schneidwerke, Pflüge, Grubber, Sämaschinen, Düngerstreuer, Güllefässer, Mähwerk, Wender, Schwader, Ladewagen, Ballenpresse, Ballenwagen, Kipper
+- Ackern: grubbern oder pflügen, säen, düngen, dreschen. Weizen, Raps, Mais und Sonnenblumen wachsen in fünf Stufen
+- Heu: mähen, wenden, schwaden, einsammeln oder pressen. Stroh fällt beim Dreschen an
+- Tiere: Kühe, Schafe und Schweine füttern, einstreuen, ausmisten
+- Biogasanlage nimmt Gras, Heu, Stroh und Mais, hinten kommt Gärrest zum Düngen raus
+- Helfer: auf dem Feld H drücken, dann fährt einer allein weiter. Kostet Lohn
+- Fünf Abnehmer mit Preisen, die schwanken, und ab und zu ein dringendes Angebot
+- Landhandel mit 3D-Vorschau, Lieferung auf den Hof und Verkauf
+- Kabinensicht, Licht, Tempomat, große Karte, Steuerung für Handy und iPad
+- Fehlt noch: reparieren, waschen, Mehrspieler, weitere Karten. Die Sicherung unter „Konto“ nimmt den Hof noch nicht mit
+
 ## 1.1.1 (20.12.2026)
 
 - Keine unsichtbare Wand mehr an Hängen, zum Beispiel mitten im Steinbruch

@@ -4,13 +4,17 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg)
 
+**Neu in 1.2, Farming DLC (erste Version, Beta 0.1):** ein eigener Hof auf einer eigenen großen Karte. Pflügen, säen, düngen, dreschen, Heu machen, Tiere füttern, Biogas, Helfer und ein Landhandel voller Parodie-Marken. Da kommt noch mehr.
+
+![Dreschen im Farming DLC](screenshots/10-farming-dreschen.jpg)
+
 **Neu in 1.1 „Tagebau“:** eine neue Welt, Schaufelradbagger, ein Mobilkran, mehrere Maschinen von jeder Art, einfachere Steuerung und eine aufgeräumte Anzeige für Handy und iPad.
 
 ## Spielen
 
 **[Jetzt im Browser spielen](https://tym0o.github.io/Drecksloch/)**
 
-Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Die Ordner `css` und `js` müssen daneben liegen. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden. Für den Mehrspieler kommt PeerJS dazu, das die Spieler über einen öffentlichen Server zusammenbringt.
+Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Alles andere aus der ZIP muss daneben liegen bleiben. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden. Für den Mehrspieler kommt PeerJS dazu, das die Spieler über einen öffentlichen Server zusammenbringt.
 
 Der Spielstand liegt im Browser, getrennt nach Ort: Die Version hier und die auf claude.ai haben jeweils ihren eigenen. Unter „Konto und Sicherung“ nimmst du ihn mit.
 
@@ -52,7 +56,7 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
 - **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad, auf Wunsch mit zwei Hebeln für den Bagger
 
-Landwirtschaft mit eigener großer Karte ist geplant.
+**Farming DLC (Beta 0.1):** im Menü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Eigene Karte mit 22 Feldern und Wiesen, 6 Fahrzeuge, 21 Geräte, eigener Spielstand. Es ist die erste Version, Werkstatt, Mehrspieler und weitere Karten fehlen noch.
 
 ## Screenshots
 
