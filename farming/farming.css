@@ -19,3 +19,4 @@ body.hofseite:not(.touch) #hint{bottom:150px}
 @media(max-width:480px){.hofseite #modusName{display:none}}
 
 #nCodeBox{bottom:168px}#chat{bottom:212px}#start #netzStart{margin-top:16px}#start .karte #nListe .mann{color:inherit}.hofseite #netzBox button{min-height:44px}
+@media(max-height:520px){#chat{left:176px;top:96px;bottom:auto}}
