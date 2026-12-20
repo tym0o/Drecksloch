@@ -1,2 +1,4 @@
+# Zeilenenden automatisch, Bilder nie anfassen
 * text=auto
 *.jpg binary
+*.png binary
