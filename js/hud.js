@@ -44,13 +44,13 @@ $('bReset').onclick=e=>{if(e.target.textContent!=='Echt jetzt?'){e.target.textCo
 const STELLE=[[-4.7,-34.9,2.35,'BAGGER'],[10.9,-34,2.5,'RAUPE'],[22.4,-32.5,.6,'BIKE'],[24.75,-34,1.7,'KIPPER'],[35,-33.2,1.7,'WALZE'],[42,-33.9,1.95,'HOLZ'],[-22.4,-33.9,2.15,'LADER']];
 /* Riesen passen nicht auf den Hof, sie parken in einer Reihe davor: x, z je Platz */
 const RIESENPLATZ=[[24,-8],[35,-8],[19,-13],[45,-8],[54,-8],[62,-8],[72,-8]];
-const HOME=()=>STELLE.map((p,i)=>V[i].g>1.35?[...RIESENPLATZ[i],-1.57]:[p[0],p[1],-1.57]);
+const HOME=()=>STELLE.map((p,i)=>V[i].g>1.35?[...(typeof hofPlatz==='function'&&hofPlatz(i)||RIESENPLATZ[i]),-1.57]:[p[0],p[1],-1.57]);
 /* Wer beim Laden in einer Wand, im Laster oder in einer anderen Maschine steckt, kommt auf seinen Platz. Steht dort schon einer, muss der auch heim.
    W.platz fehlt in Ständen von vor 0.9.1: dann fahren einmal alle auf die neuen Plätze */
 function parken(){if(NET.gast)return;const heim=i=>{const v=V[i],p=HOME()[i];v.x=p[0];v.z=p[1];v.yaw=p[2];v.sunk=0;v.fest=false;v.y=hAt(v.x,v.z);da[i]=1;if(v===ex)ex.slew=ex.sv=0},da=V.map(()=>0),k=i=>kasten(V[i],STOSS[i]);
   if(W.platz!==1){V.forEach((v,i)=>heim(i));if(!teOk(W.teer))W.teP=null;W.platz=1;return}
   const fest=BAUTEN.map(bauKasten);for(let n=0,neu=true;neu&&n<9;n++){neu=false;for(let i=0;i<V.length;i++){if(da[i])continue;const a=k(i);if(fest.some(b=>V[i].y<b.h&&(kastenStoss(a,b)?.[0]||0)>.15)||V.some((_,j)=>j!==i&&(kastenStoss(a,k(j))?.[0]||0)>.15&&(da[j]||j<i))){heim(i);neu=true}}}}
-function dress(){dressWorld();dressTufts();dressFinds();drawGates();cabO.neu=true;torHin();erzDress();extrasDress();projektDress();teamDress();for(const p of cp){p.v=0;p.st=WEG;p.t=0}pile.fill(0);rope=null;ex.soll=null;loeffelUm(ex.loe);daN=0;hudK='';truck.load=ex.load=kp.load=0;depth=0;hitW=false;zoneV=0;eisZeit=0;pinselUm(false);
+function dress(){dressWorld();dressTufts();dressFinds();drawGates();cabO.neu=true;torHin();erzDress();extrasDress();projektDress();teamDress();hofDress();for(const p of cp){p.v=0;p.st=WEG;p.t=0}pile.fill(0);rope=null;ex.soll=null;loeffelUm(ex.loe);daN=0;hudK='';truck.load=ex.load=kp.load=0;depth=0;hitW=false;zoneV=0;eisZeit=0;pinselUm(false);
   HOME().forEach((p,i)=>{const v=V[i];v.x=p[0];v.z=p[1];v.yaw=p[2];v.v=v.w=v.pitch=v.roll=0;v.soft=v.sunk=v.hoch=v.quer=0;v.gy=undefined;v.ruhe=null;v.fest=false;const q=W.pos&&W.pos[i];if(q&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){v.x=q[0];v.z=q[1];v.yaw=q[2];v.sunk=q[3]||0;v.fest=v.sunk>FEST}v.y=hAt(v.x,v.z)});parken();orb.yaw=V[cur].yaw+(V[cur].z<YARD-3?.75:0);daN=V.filter(amZiel).length;bi.air=0;bi.vy=0;for(let i=0;i<30;i++)settle();dressWasser();sN=0;sA=[0,0,0,0];stats();dressWald();dressHolz();for(const v of V)place(v);steineNeu();remesh(1e9);
   look.set(V[cur].x+3,V[cur].y+1,V[cur].z);weltListe()}
 function loadMap(m){if(m===map||!offen(m)||NET.gast)return;if(playing){flushClods();save()}map=S.map=m;W=weltOf(m);genesis();restore();dress();hud(true);if(NET.an)netzWelt()}

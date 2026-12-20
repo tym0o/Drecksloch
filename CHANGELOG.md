@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.13 Der Bauhof wächst (20.12.2026)
+
+- Wer neu anfängt, startet mit Baucontainer, Silo und Tanke. Currywurstbude, Umkleide, Waschplatz, Büro, Werkstatt und Händler baust du einzeln dazu, am abgesteckten Bauplatz oder unter „Firma“
+- Die Gebäude wachsen mit Gerüst, Staub und Gehämmer aus dem Boden. Jedes bringt ein bisschen Ruf
+- Ganz am Ende: die Riesenhalle mit Stellplätzen für drei Riesenmaschinen, auch für alle, die schon länger spielen
+- Bestehende Spielstände und die Sandbox behalten den ganzen Bauhof. Händler und Werkstatt gehen immer übers Menü
+
 ## 0.12 Mitarbeiter (20.12.2026)
 
 - Drei Leute zum Einstellen, unter „Firma“ im Pausenmenü: Kalle fährt Kipper, Gerda Walze, Mehmet Raupe. Bezahlt wird nur, was sie schaffen

@@ -147,6 +147,10 @@ Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
 
 In der Sandbox stellt „Sofort fertig“ alles auf einmal hin. Im Mehrspieler bauen alle mit, gezählt wird beim Gastgeber.
 
+## Bauhof ausbauen
+
+Neue Spielstände (Karriere und Knallhart) starten mit einem kleinen Hof. Zum Bauplatz fahren und Enter drücken oder im Pausenmenü unter „Firma“ bauen. Maschinen, Händler und Werkstatt stehen dir trotzdem sofort offen, die letzten beiden übers Menü. Steht alles, kommt die Riesenhalle dazu: Die ersten drei Riesenmaschinen parken dann drinnen. Der Hof gilt in allen Welten.
+
 ## Mitarbeiter
 
 Im Pausenmenü unter „Firma“. Sie fahren deine echten Maschinen. Steigst du selbst ein, machen sie solange Pause.

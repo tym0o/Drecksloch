@@ -18,8 +18,8 @@ const strich=(p,x0,z0,x1,z1,m=BH.weiss,b=.14)=>{const l=Math.hypot(x1-x0,z1-z0);
 const feldMalen=(p,x,z,w,d,m)=>{const a=w/2,b=d/2;strich(p,x-a,z-b,x+a,z-b,m,.2);strich(p,x-a,z+b,x+a,z+b,m,.2);strich(p,x-a,z-b,x-a,z+b,m,.2);strich(p,x+a,z-b,x+a,z+b,m,.2)};
 const bodenText=(p,t,w,hh,x,z,fg='#ffb700')=>{const o=schrift(p,t,w,hh,x,.035,z,0,fg);o.rotation.x=-Math.PI/2;return o};
 const bhLampen=[];
-function bhLaterne(x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;bhG.add(g);klotz(g,.5,.4,.5,BH.boden,0,.2,0);cyl(.08,6.6,M.dk,g,0,3.5,0,'y',10);klotz(g,.09,.09,1.5,M.dk,0,6.7,.65);klotz(g,.34,.1,.8,M.dk,0,6.68,1.4);klotz(g,.26,.04,.68,BH.licht,0,6.61,1.4);const [fx,fz]=[Math.sin(ry),Math.cos(ry)];bhLampen.push([x+fx*1.4,6.5,z+fz*1.4]);
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(11,11),BH.schein);s.rotation.x=-Math.PI/2;s.position.set(x+fx*2,.05,z+fz*2);s.renderOrder=1;s.userData.flach=true;bhG.add(s);BAUTEN.push({x,z,yaw:0,l:.25,b:.25,h:7})}
+function bhLaterne(x,z,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.userData.bleibt=true;bhG.add(g);klotz(g,.5,.4,.5,BH.boden,0,.2,0);cyl(.08,6.6,M.dk,g,0,3.5,0,'y',10);klotz(g,.09,.09,1.5,M.dk,0,6.7,.65);klotz(g,.34,.1,.8,M.dk,0,6.68,1.4);klotz(g,.26,.04,.68,BH.licht,0,6.61,1.4);const [fx,fz]=[Math.sin(ry),Math.cos(ry)];bhLampen.push([x+fx*1.4,6.5,z+fz*1.4]);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(11,11),BH.schein);s.rotation.x=-Math.PI/2;s.position.set(x+fx*2,.05,z+fz*2);s.renderOrder=1;s.userData.flach=s.userData.bleibt=true;bhG.add(s);BAUTEN.push({x,z,yaw:0,l:.25,b:.25,h:7})}
 /* Halle mit Satteldach. f baut die Vorderseite */
 function bhHalle(x,z,w,d,hh,m,m2,f){const g=new THREE.Group();g.position.set(x,0,z);bhG.add(g);klotz(g,w,.06,d,BH.innen,0,.0,0);klotz(g,w,hh,.25,m,0,hh/2,-d/2+.12);for(const s of [-1,1]){klotz(g,.25,hh,d,m,s*(w/2-.12),hh/2,0);rippenZ(g,-d/2+.2,d/2-.2,hh/2,hh-.2,s*(w/2+.02),m2)}
   const dach=ext([[-w/2-.5,0],[w/2+.5,0],[w/2+.5,.22],[0,1.75],[-w/2-.5,.22]],d+1,BH.dach,g,0,hh,0,.03);for(let i=0;i<9;i++)for(const s of [-1,1]){const r=klotz(g,w/2+.5,.07,.1,M.dk,s*(w/4+.25),hh+1.02,-d/2+i*d/8);r.rotation.z=-s*Math.atan2(1.53,w/2+.5)}
@@ -73,6 +73,11 @@ wand(SAEULE.x,SAEULE.z,2.6,1,3);wand(SAEULE.x,SAEULE.z-4.2,4.4,2,3);for(const x 
 /* Fahnen wehen, darum eigene Gruppe */
 const bhFahnen=[M.y,BH.weiss,M.or].map((m,i)=>{const x=10.6+i*1.1;cyl(.05,8,M.st,bhG,x-.2,4,-38.4,'y',8);const f=new THREE.Group();f.position.set(x-.15,7.1,-38.4);scene.add(f);const t=new THREE.Mesh(new THREE.PlaneGeometry(1.9,1.2,10,1).translate(.95,0,0),new THREE.MeshStandardMaterial({color:m.color,side:THREE.DoubleSide,roughness:.9}));t.castShadow=true;f.add(t);return t});
 BAUTEN.push({x:11.5,z:-38.4,yaw:0,l:1.3,b:.15,h:8});
+/* Gebäude in eigene Gruppen, damit man sie einzeln bauen kann (hof.js): Kasten je Gebäude [x0,x1,z0,z1] */
+const HOFT={};{bhG.updateMatrixWorld(true);const B=new THREE.Box3(),m=new THREE.Vector3(),T={werk:[-26,-2.95,-60,-39.6],buero:[-.6,9,-60,-39],haendler:[10.8,25.8,-60,-39],umkleide:[35.4,43,-60,-40.2],bude:[-56,-43,-46,-36.5],wasch:[-43.2,-34.4,-41,-31]},wo=(x,z)=>Object.keys(T).find(id=>{const t=T[id];return x>t[0]&&x<t[1]&&z>t[2]&&z<t[3]});
+ for(const id of [...Object.keys(T),'riesen']){const t=HOFT[id]={g:new THREE.Group(),sn:new THREE.Group()};scene.add(t.g,t.sn)}
+ for(const [p,a] of [[bhG,'g'],[bhSchnee,'sn']])for(const o of [...p.children]){if(o===bhSchnee||o.userData.bleibt)continue;B.setFromObject(o).getCenter(m);if(B.max.x-B.min.x>40)continue;const id=wo(m.x,m.z);if(id)HOFT[id][a].add(o)}
+ for(const o of BAUTEN){const id=o.l<.3&&o.h===7?null:wo(o.x,o.z);if(id)o.hof=id}}
 shade(bhG);bhG.traverse(o=>{if(o.material===BH.schein||o.material===BH.glas||o.schild){o.castShadow=false;o.receiveShadow=o.material!==BH.schein}});for(const o of [...bhG.children])if(o.userData.flach)o.userData.einzeln=true;bhSchnee.traverse(o=>{o.userData.einzeln=true});
 BEWEGT.add(bhSchnee);{const q=bhSchnee;bhG.remove(q);fest(bhG);scene.add(q);q.traverse(o=>{o.userData.einzeln=false});fest(q)}
 

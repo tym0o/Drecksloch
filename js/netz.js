@@ -88,7 +88,7 @@ const freierSitz=()=>[0,1,3,5,6,2,4].find(i=>NET.sitze[i]==null)??-1;
 
 /* ---------- Geld, Fortschritt, Fundstuecke ---------- */
 const NS=['cash','loads','dug'],NWZ=['sold','rock','zug','holz','faell','oel','grab','feg'];
-const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf','lack'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','pumpen','best','fertig','weg','proj'].map(k=>[k,W[k]??0])),c:cheat,f:S.firma,lt:leute(),tm:team(),l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
+const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf','lack'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','pumpen','best','fertig','weg','proj'].map(k=>[k,W[k]??0])),c:cheat,f:S.firma,ho:S.hof,lt:leute(),tm:team(),l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
 const merkAlt=()=>{NET.alt={s:Object.fromEntries(NS.map(k=>[k,S[k]||0])),w:Object.fromEntries(NWZ.map(k=>[k,W[k]||0])),found:W.found.length,gates:JSON.stringify(W.gates),tr:JSON.stringify(W.trassen),pu:JSON.stringify(W.pumpen),best:W.best,lv:S.lv.join(),kauf:S.kauf.join()}};
 const ganze=l=>Array.isArray(l)?l.filter(Number.isInteger):[],tore=l=>Array.isArray(l)?l.filter(g=>Array.isArray(g)&&g.length===3&&g.every(Number.isFinite)).slice(0,12):[],kuerzel=l=>Array.isArray(l)?l.filter(q=>MODELLE.some(r=>r.some(m=>m.id&&m.id===q))):[];
 function netzInfoLesen(d){const s=d.s||{},w=d.w||{},a=NET.alt,torAlt=JSON.stringify(W.gates),trAlt=JSON.stringify(W.trassen),puNeu=JSON.stringify(W.pumpen)!==a.pu;for(const k of NS){const offen=(S[k]||0)-(a.s[k]||0);S[k]=zahl(s[k])+offen;}for(const k of NWZ){const offen=(W[k]||0)-(a.w[k]||0);W[k]=zahl(w[k])+offen}
@@ -98,7 +98,7 @@ function netzInfoLesen(d){const s=d.s||{},w=d.w||{},a=NET.alt,torAlt=JSON.string
   if(!trNeu)W.trassen=trLies(w.trassen);if(!puNeu){W.pumpen=puLies(w.pumpen);pumpenNeu()}
   if(map===5)for(const i of ganze(w.weg))if(wald[i]&&!wald[i].st&&!wald[i].stumpf)baumWeg(i,true);
   if(d.c)for(const k in OHNE)if(typeof d.c[k]===typeof OHNE[k])cheat[k]=d.c[k];if(Array.isArray(d.l)&&d.l.slice(0,4).every(Number.isFinite)&&Array.isArray(d.l[4]))NET.laster=d.l;
-  S.leute=TL.map((_,n)=>Array.isArray(d.lt)&&d.lt[n]?1:0);W.team=teamLies(d.tm);
+  S.hof=Array.isArray(d.ho)?HOFIDS.filter(x=>d.ho.includes(x)):[...HOFALT];S.leute=TL.map((_,n)=>Array.isArray(d.lt)&&d.lt[n]?1:0);W.team=teamLies(d.tm);
   if(JSON.stringify(d.f||null)!==fiAlt){S.firma=d.f||null;firmaAn()}
   const lv=S.lv.join(),ka=S.kauf.join();merkAlt();NS.forEach((k,i)=>NET.alt.s[k]-=os[i]);NWZ.forEach((k,i)=>NET.alt.w[k]-=ow[i]);for(const f of eigen)if(!W.found.includes(f))W.found.push(f);if(torNeu)NET.alt.gates=a.gates;if(trNeu)NET.alt.tr=a.tr;if(puNeu)NET.alt.pu=a.pu;hud()}
 /* Gast: was hab ich verdient, gefunden, gekauft? Nur der Unterschied geht raus */

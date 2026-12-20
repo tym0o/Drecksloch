@@ -31,7 +31,7 @@ function klebSuchen(T,klein){T.updateMatrixWorld(true);const l=[],B=new THREE.Bo
 function firmaKleben(i,m){const T=KLEB[i];if(!T)return;for(const o of T.children.filter(q=>q.firma))T.remove(o);if(!S.firma)return;for(const [x,y,z,ry,w] of klebOrt[i+m.id]||(klebOrt[i+m.id]=klebSuchen(T,i===2))){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,i===2?w:w/3),i===2?fiBild.logo.m:fiBild.schild.m);o.position.set(x,y,z);o.rotation.y=ry;o.schild=[w,w/3];o.sitzt=o.firma=true;o.malen=()=>{};T.add(o)}}
 
 /* ---- Schilder am Tor und am Büro, Fahnen ---- */
-const fiG=new THREE.Group();scene.add(fiG);{const pl=(w,hh,m,x,y,z,ry=0)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),m);o.position.set(x,y,z);o.rotation.y=ry;fiG.add(o)};for(const x of [-6.6,6.6]){pl(1.9,1.9,fiBild.logo.m,x,8.1,-23.8);pl(1.9,1.9,fiBild.logo.m,x,8.1,-24.4,Math.PI)}pl(4.6,1.53,fiBild.schild.m,-1.35,9,-40.5);pl(1.5,1.5,fiBild.logo.m,-13,7.1,-39.15);fest(fiG)}
+const fiG=new THREE.Group();scene.add(fiG);{const pl=(w,hh,m,x,y,z,ry=0,p=fiG)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,hh),m);o.position.set(x,y,z);o.rotation.y=ry;p.add(o)};for(const x of [-6.6,6.6]){pl(1.9,1.9,fiBild.logo.m,x,8.1,-23.8);pl(1.9,1.9,fiBild.logo.m,x,8.1,-24.4,Math.PI)}pl(4.6,1.53,fiBild.schild.m,-1.35,9,-40.5,0,HOFT.buero.g);pl(1.5,1.5,fiBild.logo.m,-13,7.1,-39.15,0,HOFT.werk.g);fest(fiG)}
 const fiFahne=bhFahnen.map(t=>t.material);
 let fiAlt='';
 /* Firma anzeigen. Nur beim ersten Mal und beim Umlackieren müssen die Maschinen in Einzelteile */
