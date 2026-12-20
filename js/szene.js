@@ -240,19 +240,13 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  // Berge
  // Berge: drei Bergketten hintereinander. Je weiter weg, desto flacher, heller und näher an der Dunstfarbe (wie die Luft in echt). Unten laufen sie weich in den Dunst aus.
  for(let i=0;i<130;i++)rnd(); // früher 26 Kegel, die Zufallsfolge bleibt gleich
- {const ridge=x=>{const s=Math.abs(Math.sin(x));return 1-s*s*(3-2*s)*.9},S=[[470,26,.18,5.7],[560,44,.40,1.1],[690,60,.60,2.3],[840,78,.78,4.1]];ENV.fw=[];
-  for(const [R,A,k,ph] of S){const n=480,pos=[],idx=[],hs=[];for(let i=0;i<=n;i++){const w=i/n*6.2832;let h=.45*ridge(w*3+ph)+.3*ridge(w*7+ph*2.1)+.18*ridge(w*17+ph*3.3)+.07*ridge(w*41+ph);h=6+A*(h*h*1.25+.1);const x=Math.cos(w)*R,z=Z0+H+Math.sin(w)*R;pos.push(x,-25,z,x,h,z);hs.push(h);if(i<n){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}}
+ {const ridge=x=>{const s=Math.abs(Math.sin(x));return 1-s*s*(3-2*s)*.9},S=[[470,20,.30,5.7],[560,48,.34,1.1],[690,66,.52,2.3],[840,84,.70,4.1]];ENV.fw=[];
+  for(const [R,A,k,ph] of S){const n=480,pos=[],idx=[],hs=[];for(let i=0;i<=n;i++){const w=i/n*6.2832;let h=.45*ridge(w*3+ph)+.3*ridge(w*7+ph*2.1)+.18*ridge(w*17+ph*3.3)+.07*ridge(w*41+ph);h=6+A*(Math.pow(h,1.7)*1.7+.08);const x=Math.cos(w)*R,z=Z0+H+Math.sin(w)*R;pos.push(x,-25,z,x,h,z);hs.push(h);if(i<n){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
    const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,fog:false,uniforms:{cB:{value:new THREE.Color(0x7d9a86)},cF:{value:scene.fog.color},k:{value:k},hh:{value:A}},
     vertexShader:'varying float y;void main(){y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'varying float y;uniform vec3 cB,cF;uniform float k,hh;void main(){float l=clamp(dot(cF,vec3(.3,.6,.1))*1.25,.12,1.);vec3 c=cB*l;c*=1.+.22*smoothstep(.3,1.,y/hh);c=mix(c,cF,k);c=mix(cF,c,smoothstep(0.,hh*.75,y+4.));gl_FragColor=vec4(c,1.);}'});
-   m.color=m.uniforms.cB.value;const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;scene.add(me);ENV.mt.push(m);
-   // Wald am Fuß der Kette: dunkelgrüner Streifen mit Tannenzacken, geht unten im Dunst auf
-   if(R<800){const RF=R-7,nf=Math.round(6.2832*R/8),fp=[],fi=[],fh=R<500?1:.62,top=hs.map(v=>v*fh);for(let i=0;i<=nf;i++){const w=i/nf*6.2832,hb=top[Math.round(i/nf*n)],pk=i%2?1.5:5+(Math.sin(i*12.9898)*43758.5453%1+1)%1*9*(R/560)*(R<500?1.7:1),x=Math.cos(w)*RF,z=Z0+H+Math.sin(w)*RF;fp.push(x,-25,z,x,hb+pk,z);if(i<nf){const q=i*2;fi.push(q,q+1,q+2,q+1,q+3,q+2)}}
-    const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));fg.setIndex(fi);
-    const fm=new THREE.ShaderMaterial({side:THREE.DoubleSide,fog:false,uniforms:{cB:{value:new THREE.Color(0x7d9a86)},cF:{value:scene.fog.color},k:{value:k*.8},hh:{value:A*fh+10}},vertexShader:m.vertexShader,
-     fragmentShader:'varying float y;uniform vec3 cB,cF;uniform float k,hh;void main(){float l=clamp(dot(cF,vec3(.3,.6,.1))*1.25,.12,1.);vec3 c=cB*vec3(.42,.66,.4)*l;c=mix(c,cF,k);c=mix(cF,c,smoothstep(-2.,hh*.55,y+4.));gl_FragColor=vec4(c,1.);}'});
-    fm.color=fm.uniforms.cB.value;const fe=new THREE.Mesh(fg,fm);fe.frustumCulled=false;fe.renderOrder=-1;scene.add(fe);ENV.mt.push(fm);ENV.fw.push(fe)}}}
+    fragmentShader:'varying float y;uniform vec3 cB,cF;uniform float k,hh;void main(){float l=clamp(dot(cF,vec3(.3,.6,.1))*1.25,.12,1.);vec3 c=cB*.72*l;c*=1.+.06*smoothstep(.3,1.,y/hh);c=mix(c,cF,k);c=mix(cF,c,smoothstep(0.,hh*1.1,y+8.));gl_FragColor=vec4(c,1.);}'});
+   m.color=m.uniforms.cB.value;const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;scene.add(me);ENV.mt.push(m);}}
  // Wolken
  const cm=new THREE.MeshBasicMaterial({color:0xffffff,fog:false});for(let i=0;i<13;i++){const g=new THREE.Group();for(let q=0;q<4;q++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),cm);m.position.set(q*9-14,rnd()*3,rnd()*6);m.scale.set(9+rnd()*6,3+rnd()*2.5,6);g.add(m)}const a=rnd()*6.283;g.position.set(Math.cos(a)*300*WEIT,(75+rnd()*70)*1.5,Math.sin(a)*300*WEIT+Z0+H);g.rotation.y=-a+1.57;scene.add(g)}
  // Bauhof: nur Kran und Silo, der Rest steht in bauhof.js
