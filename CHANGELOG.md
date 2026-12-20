@@ -4,6 +4,7 @@
 
 - **Neues Hauptmenü:** Unter „Weiterspielen“ wählst du direkt Baggern oder Landwirtschaft. Konto, Grafik und Steuerung liegen jetzt unter „Einstellungen“. „Weiterspielen“ bringt dich dahin, wo du zuletzt warst, auch auf den Hof
 - Das Menü lädt nicht mehr bei jedem Klick: Modus und Welt erst aussuchen, geladen wird bei „Los“
+- **Eigenes Icon:** Im Browser-Tab und auf dem Startbildschirm vom Handy und iPad hat Drecksloch jetzt ein richtiges Bild
 - Unten rechts im Menü steht, wer das Spiel macht
 - **Farming mit drei Modi:** Karriere, Sandbox und Knallhart, jeder mit eigenem Hof. Dein bisheriger Hof ist die Karriere. In der Sandbox gehören dir alle Felder und alles ist umsonst, in Knallhart startest du mit einem Feld, 6.000 € und höheren Preisen
 - Das Hauptmenü vom Hof sieht aus wie das vom Baggern, weitere Karten sind angekündigt. Zusammen ackern geht nur, wenn alle die neue Version haben
