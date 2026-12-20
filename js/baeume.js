@@ -19,7 +19,7 @@ BaForm.prototype.fl=function(A,B,C,col,out){let ux=B[0]-A[0],uy=B[1]-A[1],uz=B[2
   const n=[nx,ny,nz];this.tri(A,B,C,col,col,col,n,n,n);return n};
 /* Farbe einer Fläche: oben hell, unten dunkel, dazu etwas Zufall pro Fläche. pal = [dunkel, mittel, hell] */
 const baFarbe=(pal,ny,j)=>{const t=clamp(.52+.55*ny+.3*(j-.5),0,1);return t<.5?pal[0].clone().lerp(pal[1],t*2):pal[1].clone().lerp(pal[2],(t-.5)*2)};
-const BA_GRUEN=[baMk(0x1a6a2c),baMk(0x3c9e36),baMk(0x78cc4a)],BA_SCHNEE=[baMk(0x6f9486),baMk(0xc3d6d0),baMk(0xf4f8fa)],BA_UNTEN=baMk(0x1c5a24),BA_UNTENS=baMk(0x5a7f72);
+const BA_GRUEN=[baMk(0x0a3018),baMk(0x1a5a28),baMk(0x2f8038)],BA_SCHNEE=[baMk(0x6f9486),baMk(0xc3d6d0),baMk(0xf4f8fa)],BA_UNTEN=baMk(0x1c5a24),BA_UNTENS=baMk(0x5a7f72);
 
 /* ---- Tanne ----
    Gestufte Röcke wie auf Zeichnungen: jede Etage hat Spitze, Wulst und einen unregelmäßig gezackten Rand, darunter eine dunkle Unterseite.
@@ -29,7 +29,7 @@ function baTanne(stufe,schnee){const F=new BaForm(),pal=schnee?BA_SCHNEE:BA_GRUE
   F.stamm([[0,.34,0],[1.5,.2,0],[9.6,.04,0]],stufe<2?7:5,baMk(0x5b3a22),baMk(0x73492b));
   /* Eine geschlossene Form: Profil aus Ringen von unten nach oben, Rand der Etage, Kehle zur nächsten Etage, usw. Jeder Ring hat je Seite eine Abweichung, damit es nicht wie gedreht aussieht */
   const prof=[]; // [Radius, Höhe, Streuung, Zeilenart]
-  for(let t=0;t<T;t++){const u=t/(T-1),R=3.15*Math.pow(1-u,.78)+.75,yr=y00+t*sp;
+  for(let t=0;t<T;t++){const u=t/(T-1),R=2.15*Math.pow(1-u,.8)+.5,yr=y00+t*sp;
     prof.push([R,yr,.2,1]);                              // Rand der Etage, hängt etwas
     if(mitte)prof.push([R*.74,yr+sp*.55,.16,0]);          // Wölbung der Oberseite
     prof.push([R*.42,yr+sp*.95,.08,2])}                   // Kehle, hier setzt die nächste Etage an

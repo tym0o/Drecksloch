@@ -4,7 +4,8 @@
 
 - Mischwald aus Tannen, Eichen und Birken im kantigen Low-Poly-Stil: gestufte Tannen, Kronen aus großen Flächen, helle Farben. Je näher ein Baum kommt, desto mehr Details hat er (vier Stufen, weich überblendet), ganz weit weg bleibt er einfach
 - Kein Gras mehr im See oder auf Schotter, unter Wasser ist der Boden Erde oder Sand. Bäume stehen nicht mehr im Wasser
-- Neuer Mischwald: gestufte dunkle Tannen, dazu Eichen und Birken mit runden Kronen. Detailstufen nach Abstand wechseln in 0,3 Sekunden komplett durch
+- Neue Tannen: dunkelgrün, schlank, gestuft, aus der Nähe mit mehr Dreiecken, ohne Rundkronen
+- Wasser: weiche Wellen statt gerader Streifen, keine Naht mehr zwischen Wasserkacheln, Ufer gehen weich von Erde ins Gras
 - Spuren und Grasränder sind weicher und weniger eckig (breiterer Filter), die Bäume haben mehr Farbvariation
 - Neue Tannen: aus der Nähe mit gut 900 Dreiecken, Stamm mit Rinde und zwölf Etagen hängender Zweige. Weiter weg wechseln sie auf die einfache Form, das hält die Bildrate
 - Blumen sind echte kleine Blüten mit Stiel, Blättern und dunkler Mitte, in gedämpften Farben und in Nestern statt überall verstreut

@@ -76,7 +76,7 @@ function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.
     tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85-.5*trock[k])}
   if(L>.02)tmp.lerp(mixCol(tmp2,gr[k],mu[k],sa[k]),clamp(L*(gr[k]>.4?9:5),0,gr[k]+mu[k]+sa[k]>.3?.96:.65));
   if(z<YARD+1)tmp.lerp(YD,smooth(YARD+1,YARD-.5,z+g)*clamp(1-L*5,0,1));
-  const wv=(ww[k]*.7+wild[k]*.3)*(b===1?1:1-smooth(wl[k]+.25,wl[k]-.05,h[k])*.97); // unter Wasser kein Gras, sondern Erde oder Sand
+  const wv=(ww[k]*.7+wild[k]*.3)*(b===1?1:1-wn[k]*.97); // unter Wasser kein Gras, sondern Erde oder Sand
   if(wv>.05&&b!==2&&b!==4){if(b===1)tmp2.copy(SW2).lerp(SW1,g);else tmp2.copy(G1).lerp(G2,g);tmp.lerp(tmp2,clamp(wv*1.2,0,1)*(b===3?smooth(.5,.62,g)*.8:1))}
   const wet=map===3?smooth(wl[k]+.55,wl[k]+.05,h[k]):Math.max(smooth(0,.12,wd[k]),smooth(wl[k]+.55,wl[k]+.05,h[k])*(1-trock[k]));tmp.multiplyScalar((.8+g*.38)*(1-.35*tw[k]*(1-gr[k]*.7))*(1-(map===3?0:.5)*wet)*(1-.1*comp[k]));if(map===3&&wet)tmp.lerp(LAVA,wet*(.35+g*.4));
   CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;WG[o]=rw[k];WG[o+1]=gw[k];WG[o+2]=cb[k]}
@@ -136,7 +136,7 @@ const kl=Float32Array.from({length:NN},(_,k)=>(hash(k%N+3,(k/N|0)+11)-.5)*.8);
 /* rh ist die sichtbare Oberflaeche: Hoehenfeld plus Buckel plus Huckel. Walzen und Planieren (comp) machen sie glatt */
 /* Teer und Schotter liegen als eigene Schicht auf dem Boden. rw/gw sind die weichgezeichneten Felder (0 bis 1, 5x5), sie entstehen in weichChunk beim Neumalen eines Blocks.
    Farbe und Höhe lesen dasselbe Feld, deshalb sind die Kanten rund statt Treppen. Teer: TEER_DICK hoch mit deutlicher Kante. Schotter: flache Rampe */
-const rw=new Float32Array(NN),gw=new Float32Array(NN),cw=new Float32Array(NN),cb=new Float32Array(NN),ww=new Float32Array(NN),tw=new Float32Array(NN),TEER_DICK=.12,SCHOT_DICK=.04,BW=[1,4,6,4,1];
+const rw=new Float32Array(NN),gw=new Float32Array(NN),cw=new Float32Array(NN),cb=new Float32Array(NN),ww=new Float32Array(NN),tw=new Float32Array(NN),wn=new Float32Array(NN),TEER_DICK=.12,SCHOT_DICK=.04,BW=[1,4,6,4,1];
 function weichChunk(ci,cj){const j0=Math.max(0,cj*CH-1),j1=Math.min(N,cj*CH+CH+1),i0=Math.max(0,ci*CH-1),i1=Math.min(N,ci*CH+CH+1);
   for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){let a=0,g=0,c=0,cc=0,wi=0;
     for(let dj=-2;dj<=2;dj++){const jj=j+dj;if(jj<0||jj>=N)continue;for(let di=-2;di<=2;di++){const ii=i+di;if(ii<0||ii>=N)continue;const q=jj*N+ii,w=BW[di+2]*BW[dj+2];cc+=w*comp[q];
@@ -144,7 +144,7 @@ function weichChunk(ci,cj){const j0=Math.max(0,cj*CH-1),j1=Math.min(N,cj*CH+CH+1
     rw[j*N+i]=a/256;gw[j*N+i]=g/256;cw[j*N+i]=c/256;cb[j*N+i]=cc/256}
   // Gras und Spurdunkel mit breiterem Filter (7x7), damit Spuren nicht eckig wirken
   const B7=[1,6,15,20,15,6,1],a0=Math.max(0,cj*CH-3),a1=Math.min(N,cj*CH+CH+3),b0=Math.max(0,ci*CH-3),b1=Math.min(N,ci*CH+CH+3);
-  for(let j=a0;j<a1;j++)for(let i=b0;i<b1;i++){let wi=0,ti=0;for(let dj=-3;dj<=3;dj++){const jj=j+dj;if(jj<0||jj>=N)continue;for(let di=-3;di<=3;di++){const ii=i+di;if(ii<0||ii>=N)continue;const q=jj*N+ii,w=B7[di+3]*B7[dj+3];wi+=w*wild[q];ti+=w*tint[q]}}ww[j*N+i]=wi/4096;tw[j*N+i]=ti/4096}}
+  for(let j=a0;j<a1;j++)for(let i=b0;i<b1;i++){let wi=0,ti=0,ni=0;for(let dj=-3;dj<=3;dj++){const jj=j+dj;if(jj<0||jj>=N)continue;for(let di=-3;di<=3;di++){const ii=i+di;if(ii<0||ii>=N)continue;const q=jj*N+ii,w=B7[di+3]*B7[dj+3];wi+=w*wild[q];ti+=w*tint[q];ni+=w*(wd[q]>.004?1:smooth(wl[q]+.25,wl[q]-.05,h[q]))}}ww[j*N+i]=wi/4096;tw[j*N+i]=ti/4096;wn[j*N+i]=ni/4096}}
 const dicke=k=>Math.max(TEER_DICK*smooth(.4,.62,rw[k]),SCHOT_DICK*smooth(.05,.8,gw[k]));
 const rh=k=>{const e=rw[k]>.02||gw[k]>.02?dicke(k):0;if(road[k]||fix[k]&&loose[k]<.01)return h[k]+e;return e+rh0(k)};
 const rh0=k=>{const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])};
@@ -173,7 +173,7 @@ const LAVT=(()=>{const c=document.createElement('canvas');c.width=c.height=256;c
 /* Himmel, Nebel und Umland je Welt */
 let STAUB=0xc99a68;
 function dressWorld(){ENV.nr=(ENV.nr||0)+1;scene.fog.color.setHex([0xcfe2ee,0xc6d8d4,0xf2cd92,0x6b4038,0xdbe6ee,0xb4c9bd,0xd6d9dc][map]);sky.material.uniforms.f.value.set(...[[1,1,1],[.95,.97,.9],[1.25,.97,.68],[.7,.36,.28],[1.02,1,.98],[.86,.95,.88],[1,1,1.02]][map]);spiegelung();ENV.hemi.intensity=[.6,.6,.7,.7,.75,.55,.65][map];sun.intensity=[3.3,3,3.6,2.5,2.6,2.8,3.1][map];sun.color.setHex([0xfff0d4,0xfff0d4,0xffdfae,0xffb48a,0xffe6cc,0xffe9c0,0xfff2e0][map]);
-  ENV.gm.color.setHex([0x6f9f3c,0x6c8c40,0xd9b26a,0x47403d,0xe4ebf2,0x4d7433,0x7d8a55][map]);for(const m of ENV.mt)m.color.setHex([0x5f8a74,0x64886f,0xb98a5c,0x4b3f3c,0xc8d6e2,0x4c7258,0x8f9288][map]);const gruen=map<2||map>3;ENV.baum.zeig(gruen);ENV.baum.form(map===4?[BAUM_ARTS,null,null]:[BAUM_ART,BAUM_EICHE,BAUM_BIRKE]);ENV.busch.zeig(gruen&&map!==4);ENV.kaktus.visible=map===2;ENV.vulkan.visible=map===3;
+  ENV.gm.color.setHex([0x6f9f3c,0x6c8c40,0xd9b26a,0x47403d,0xe4ebf2,0x4d7433,0x7d8a55][map]);for(const m of ENV.mt)m.color.setHex([0x5f8a74,0x64886f,0xb98a5c,0x4b3f3c,0xc8d6e2,0x4c7258,0x8f9288][map]);const gruen=map<2||map>3;ENV.baum.zeig(gruen);ENV.baum.form(map===4?[BAUM_ARTS]:[BAUM_ART]);ENV.busch.zeig(gruen&&map!==4);ENV.kaktus.visible=map===2;ENV.vulkan.visible=map===3;
   SAND.setHex(map===4?0xf1f5fa:0xe0b970);G1.setHex(map===5?0x3f7a2c:0x5c9a34);G2.setHex(map===5?0x6f9a3a:0x93b94a);STAUB=[0xc99a68,0xa8845c,0xdcb878,0x6f6763,0xf2f6fa,0x9a7650,0xb3aa9c][map];
   LO.setHex([0xa0502c,0x965030,0xb98a50,0x5d524c,0x7a5e4c,0x74462a,0x8a847a][map]);LEHM.value.setHex([0x82402a,0x52321f,0xa87c48,0x3a322f,0xdde5ec,0x4a3020,0x6b6558][map])}
 function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='#ffb700';g.fillRect(0,0,512,128);g.strokeStyle='#1f1a15';g.lineWidth=10;g.strokeRect(9,9,494,110);g.fillStyle='#1f1a15';g.font='900 76px "Saira Extra Condensed",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,68);const m=new THREE.Mesh(new THREE.BoxGeometry(4*s,1*s,.1),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:.6}));m.material.map.colorSpace=THREE.SRGBColorSpace;m.position.set(x,y,z);return m}
@@ -181,13 +181,13 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  for(const [w,d,x,z] of [[800,300,0,Z1+150],[800,300,0,Z0-150],[328,2*H,H+164,Z0+H],[328,2*H,-H-164,Z0+H]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gm);m.rotation.x=-Math.PI/2;m.position.set(x,-.02,z);m.receiveShadow=true;scene.add(m)}
  for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(250,9),mat(0xb5a48c,{roughness:1,map:tex}));m.rotation.x=-Math.PI/2;m.position.set(s*(H+125),.01,-29);m.receiveShadow=true;scene.add(m)}
  // Baeume und Buesche rundherum
- const T0=230,T=isTouch?560:1500,bm=[],bo=[],im=[],map0Art=t=>{const r=hash(t,21);return r<.4?0:r<.76?1:2}; // Mischwald: 58 % Tanne, 26 % Eiche, 16 % Birke
+ const T0=230,T=isTouch?560:1500,bm=[],bo=[],im=[],map0Art=t=>{const r=hash(t,21);return 0}; // Mischwald: 58 % Tanne, 26 % Eiche, 16 % Birke
  
  for(let t=0;t<T;t++){let x,z,s;if(t<T0){do{const a=rnd()*6.283,r=112+rnd()**1.5*80;x=Math.cos(a)*r;z=Z0+H+Math.sin(a)*r}while(Math.abs(z+29)<9||inMap(x,z,4));s=1+rnd()*1.3;for(let q=0;q<13;q++)rnd()} // rnd() bleibt in Reihe, Berge und Wolken haengen daran
   else{let n=0;do{x=(hash(t,n+.3)*2-1)*(H+62);z=Z0-55+hash(t,n+.7)*(2*H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,5.5))&&n<40);s=.9+hash(t,5)*1.1}
   bm.push({x,z,a:map0Art(t)});im.push(s);const q=hash(t,11)*4|0,u=(hash(t,12)*2-1)*(H+4),w=H+1+hash(t,13)*5;bo.push({x:q<2?(q?w:-w):u,z:q<2?Z0+H+u:Z0+H+(q>2?w:-w)})}
- const tr=ENV.baum=new BaumK([BAUM_ART,BAUM_EICHE,BAUM_BIRKE],bm,{weite:48,schatten:true,hoch:14}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
- for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setRGB(.8+hash(t,10)*.4,.88+hash(t,17)*.3,.62+hash(t,18)*.6));
+ const tr=ENV.baum=new BaumK([BAUM_ART],bm,{weite:48,schatten:true,hoch:14}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
+ for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setRGB(.78+hash(t,10)*.3,.85+hash(t,17)*.3,.7+hash(t,18)*.45));
   O.position.set(bo[t].x,.15,bo[t].z);O.scale.setScalar(Math.abs(O.position.z+29)<8?0:.5+hash(t,14)*1.1);O.scale.y*=.75;O.updateMatrix();bu.ort(t,O.matrix);bu.farbe(t,tmp.setHSL(.27+hash(t,15)*.07,.5,.13+hash(t,16)*.1))}
  {const g=new Map(); // Bäume stehen nicht ineinander: zu nahe Nachbarn werden ganz klein
  for(let t=0;t<T;t++){const gx=Math.floor(bm[t].x/6),gz=Math.floor(bm[t].z/6);let ok=true;for(let a=-1;a<=1&&ok;a++)for(let b=-1;b<=1&&ok;b++)for(const q of g.get((gx+a)+','+(gz+b))||[])if(Math.hypot(bm[q].x-bm[t].x,bm[q].z-bm[t].z)<3.6*(im[q]+im[t])*.5+.8)ok=false;

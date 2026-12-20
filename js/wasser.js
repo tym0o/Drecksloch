@@ -7,7 +7,8 @@ const wu=F32(),wv=F32(),wAn=new Uint8Array(CN*CN),WB=32,WBN=Math.ceil((N-1)/WB),
 const WDT=.05,P_MAX=4,P_LEISTUNG=.9,P_PFAND=300;
 const gwAt=k=>map===1?pegel(k):-4;
 const wWach=k=>{const i=k%N,j=k/N|0,c=(j/CH|0)*CN+(i/CH|0),a=i%CH,b=j%CH;wAn[c]=1;if(!a&&i)wAn[c-1]=1;if(a===CH-1&&i<N-1)wAn[c+1]=1;if(!b&&j)wAn[c-CN]=1;if(b===CH-1&&j<N-1)wAn[c+CN]=1};
-const wZeigen=c=>{const i=c%CN*CH,j=(c/CN|0)*CH,a=Math.min(WBN-1,i/WB|0),b=Math.min(WBN-1,j/WB|0);wNeu[b*WBN+a]=1;if(a&&!(i%WB))wNeu[b*WBN+a-1]=1;if(b&&!(j%WB))wNeu[(b-1)*WBN+a]=1;if(a&&b)wNeu[(b-1)*WBN+a-1]=1};
+const wZeigen=c=>{const i=c%CN*CH,j=(c/CN|0)*CH,a=Math.min(WBN-1,i/WB|0),b=Math.min(WBN-1,j/WB|0);wNeu[b*WBN+a]=1;const L=!(i%WB),R=i%WB===WB-CH,U=!(j%WB),D=j%WB===WB-CH; // Nachbarkacheln mit neu zeichnen, wenn die Änderung am Rand liegt
+  for(let dj=U?-1:0;dj<=(D?1:0);dj++)for(let di=L?-1:0;di<=(R?1:0);di++){const aa=a+di,bb=b+dj;if(aa>=0&&bb>=0&&aa<WBN&&bb<WBN)wNeu[bb*WBN+aa]=1}};
 
 const wListe=[];let wZeit=0,wTakt=0;
 function wasserSchritt(){const G=4,dt=WDT,vmax=1.9;wListe.length=0;for(let c=0;c<CN*CN;c++)if(wAn[c]){wAn[c]=0;wListe.push(c)}
@@ -41,7 +42,7 @@ function dressWasser(){if(!wdDa&&map!==3){if(map===1||map>4)for(let i=0;i<300&&l
 const WFARBE=[[0x3f93b8,0x1d5878],[0x5c8f80,0x2c5548],[0x3f93b8,0x1d5878],[0,0],[0x62a6c4,0x2d6685],[0x5f9a92,0x27504f],[0x55a3b4,0x1f5f74]].map(l=>l.map(x=>new THREE.Color(x)));
 const wasserMat=new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.08,metalness:.15,depthWrite:false});
 wasserMat.onBeforeCompile=s=>{s.uniforms.wind=WIND;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWo;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWo=position;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float wind;varying vec3 vWo;').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec2 p=vWo.xz;vec2 w=.045*vec2(sin(p.x*2.1+p.y*.9+wind*1.9)+sin(p.x*4.7-p.y*3.1-wind*2.6)*.6,sin(p.y*2.4-p.x*1.1+wind*1.6)+sin(p.y*5.3+p.x*2.7+wind*2.9)*.6);normal=normalize(normal+(viewMatrix*vec4(w.x,0.,w.y,0.)).xyz);}')};
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float wind;varying vec3 vWo;float wvh(vec2 i){return fract(sin(dot(i,vec2(127.1,311.7)))*43758.5453);}float wvn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(wvh(i),wvh(i+vec2(1.,0.)),f.x),mix(wvh(i+vec2(0.,1.)),wvh(i+vec2(1.,1.)),f.x),f.y);}').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{vec2 p=vWo.xz;float t=wind;vec2 e=vec2(.07,0.);\nfloat h0=wvn(p*1.6+vec2(t*.35,t*.2))+.5*wvn(p*3.7-vec2(t*.45,-t*.3)),hx=wvn((p+e.xy)*1.6+vec2(t*.35,t*.2))+.5*wvn((p+e.xy)*3.7-vec2(t*.45,-t*.3)),hz=wvn((p+e.yx)*1.6+vec2(t*.35,t*.2))+.5*wvn((p+e.yx)*3.7-vec2(t*.45,-t*.3));vec2 w=.55*vec2(hx-h0,hz-h0);normal=normalize(normal+(viewMatrix*vec4(w.x,0.,w.y,0.)).xyz);}')};
 function wKachelNeu(b){const i0=b%WBN*WB,j0=(b/WBN|0)*WB,w=Math.min(N,i0+WB+1)-i0,d=Math.min(N,j0+WB+1)-j0,g=new THREE.BufferGeometry(),ix=[];
   for(let j=0;j<d-1;j++)for(let i=0;i<w-1;i++){const k=j*w+i;ix.push(k,k+w,k+1,k+1,k+w,k+w+1)}g.setIndex(ix);
   const t={i0,j0,w,d,p:new Float32Array(w*d*3),n:new Float32Array(w*d*3),c:new Float32Array(w*d*4)};

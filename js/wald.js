@@ -21,7 +21,7 @@ function dressWald(){if(waldK)waldK.weg();waldK=null;wald.length=0;const tief=ma
       for(let a=-1;a<=1&&ok;a++)for(let b=-1;b<=1&&ok;b++)for(const q of g.get((gx+a)+','+(gz+b))||[])if(Math.hypot(q.x-t.x,q.z-t.z)<3.4*(q.s+t.s)*.9+.6)ok=false;
       if(ok){const key=gx+','+gz;if(!g.has(key))g.set(key,[]);g.get(key).push(t)}else t.st=2}} // Bäume stehen nicht ineinander
   if(map>1&&!tief){wald.length=0;return stuempfe()}
-  waldK=new BaumK([BAUM_ART],wald,{weite:16,schatten:true,hoch:12});wald.forEach((t,i)=>{stell(i);waldK.farbe(i,tmp.setRGB((tief?.75:.8)+hash(i,77)*.4,.88+hash(i,78)*.3,.62+hash(i,79)*.6))});stuempfe()}
+  waldK=new BaumK([BAUM_ART],wald,{weite:16,schatten:true,hoch:12});wald.forEach((t,i)=>{stell(i);waldK.farbe(i,tmp.setRGB((tief?.72:.78)+hash(i,77)*.3,.85+hash(i,78)*.3,.7+hash(i,79)*.45))});stuempfe()}
 function faell(i,dx,dz2){const t=wald[i],l=Math.hypot(dx,dz2)||1;t.st=1;t.dx=dx/l;t.dz=dz2/l;t.dw=.5;wurzel(t);if(t.dick){merkWeg(i)}
   for(let n=0;n<6;n++)clump(t.x+Math.random()-.5,t.y+.4,t.z+Math.random()-.5,t.dx*2+Math.random()*2-1,2+Math.random()*2,t.dz*2+Math.random()*2-1,0,.08+Math.random()*.1,0,0,0,true);beep([140,95,60],.06,'sawtooth',.14)}
 const wurzel=t=>{for(const [a,b] of KER){const k=t.k+a+b*N;wild[k]=0;tint[k]=1;wake(k)}};
