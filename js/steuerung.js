@@ -17,7 +17,8 @@ function finger(el,hin,weg){let an=null;const los=()=>{if(an===null)return;an=nu
   for(const n of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,e=>{if(an==='maus'&&e.pointerType==='mouse')los()});
   haltend.push(f);return f}
 const alleLos=()=>{for(const f of haltend)f.los();pts.clear();gest=null;orb.drag=false;ptr.down=ptr.alt=false};
-addEventListener('blur',alleLos);document.addEventListener('visibilitychange',()=>{if(document.hidden)alleLos()});
+addEventListener('blur',alleLos);{const frei=()=>{alleLos();for(const k in K)K[k]=false};addEventListener('mousedown',e=>{if(e.button===2)frei()},true);addEventListener('contextmenu',frei,true)} // Rechtsklick (auch mit Shift, da öffnet der Browser sein Menü): keine Taste bleibt hängen
+document.addEventListener('visibilitychange',()=>{if(document.hidden)alleLos()});
 /* Nach jeder Berührung aufräumen: Was keinen echten Finger mehr hat, loslassen */
 {const tipp=new Map(),ordnen=e=>{const ids=new Set();let v=0;for(const t of e.touches){ids.add(t.identifier);if(t.target===cv)v++}for(const f of haltend)if(typeof f.da()==='number'&&!ids.has(f.da()))f.los();
     if(pts.size>v){for(const k of [...pts.keys()].slice(0,pts.size-v))pts.delete(k);gest=null;if(!v)ptr.down=orb.drag=false}};

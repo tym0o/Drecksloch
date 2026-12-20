@@ -3,6 +3,8 @@
 ## 1.1 (in Arbeit)
 
 - Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
+- Bäume behalten ihre volle Auflösung viel länger (erst ab ca. 45, 100 und 175 m wird gröber), deutlich sichtbare helle und dunkle Bäume
+- Rechtsklick (auch mit Shift) lässt keine Taste mehr hängen
 - Wasser: weiche Wellen statt gerader Streifen, keine Naht mehr zwischen den Wasserkacheln
 - Spuren, Grasränder und Ufer gehen weicher ineinander über (breiterer Filter), Erde zu Gras ohne Ecken am Wasser
 

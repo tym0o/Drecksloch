@@ -62,7 +62,7 @@ const BA_EICHE={cy:5.9,r:2.3,sk:[1.25,.86,1.2],k:[[1.6,.5,.4,.7],[-1.4,.25,-.9,.
 
 /* Eine Art = vier Geometrien. Jeder Baum hat einen weichen Stufenwert aLv (0 bis 3). Er läuft nach dem Wechsel in ca. 0,3 s zum Ziel,
    danach ist die Stufe ganz da. Der Shader blendet die Stufe li mit Raster-Dither ein, wenn aLv nahe li liegt */
-const BA_GRENZE=[22,55,118],BA_ZEIT=.3;
+const BA_GRENZE=[45,100,175],BA_ZEIT=.3;
 function baMat(li){const U={value:li},m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});
   m.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.uniforms.lvl=U;
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aLv;varying float vLv;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLv=aLv;');
