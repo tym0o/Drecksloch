@@ -31,7 +31,7 @@ const aufInfo=(id,w)=>{ // Auftrag zu einer id
   return{id,tp,giver:'Straßenbau',titel:'Straße bauen',menge:Math.round((30+r*30)*f/5)*5,idx:2,fest:false}};
 const aufTiefe=a=>a.extra||2;
 const aufZiel=a=>a.tp==='planieren'?100:a.tp==='aushub'?a.menge*a.menge*aufTiefe(a)*.8:a.tp==='wall'?a.menge*WALL_B*a.extra*.7:a.menge; // planieren in Prozent
-const aufLohn=a=>a.lohn||Math.round(3*{liefern:a.menge*45,planieren:a.menge*a.menge*4,aushub:a.menge*a.menge*aufTiefe(a)*.8*25,strasse:200+a.menge*12,bergen:500*a.menge,stunt:400,holz:200+a.menge*60}[a.tp]/5)*5;
+const aufLohn=a=>a.lohn?Math.round(a.lohn*.014)*100:Math.round(4.2*{liefern:a.menge*45,planieren:a.menge*a.menge*4,aushub:a.menge*a.menge*aufTiefe(a)*.8*25,strasse:200+a.menge*12,bergen:500*a.menge,stunt:400,holz:200+a.menge*60}[a.tp]/5)*5;
 const aufSterne=a=>Math.min(3,1+Math.floor(aufLohn(a)/700));
 const aufWunsch=a=>({liefern:a.menge*7+120,planieren:420,aushub:a.menge*a.menge*aufTiefe(a)+150,strasse:a.menge*8+200,bergen:420,stunt:300,holz:a.menge*30+200,erz:a.menge*60+600,leeren:1500,fluten:1200,zuschuetten:1200,wall:aufZiel(a)*6+300,sprengen:a.menge*90+300,gipfel:1500,freilegen:2400,raeumen:a.menge*1.2+200,lawine:600,oel:a.menge*400+300})[a.tp];
 const aufEinheit=a=>({liefern:' m³',planieren:' %',aushub:' m³',strasse:' m',bergen:'',stunt:' s',holz:'',erz:' m³',leeren:' %',fluten:' %',zuschuetten:' %',wall:' m³',sprengen:' Felsen',gipfel:' m',freilegen:' %',raeumen:' m²',lawine:' %',oel:' Quellen'})[a.tp];

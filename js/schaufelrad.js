@@ -3,10 +3,10 @@
    Kein Kubikmeter geht verloren: Was cut() wegnimmt, liegt in srb.bf, bis es am Abwurf wieder raus ist. W.radM abgebaut, W.radB übers Band verkauft, W.radK volle Kipper */
 /* Modelle beim Händler (Kategorie 7). cap: m³ je Sekunde, g: Größe, b: wie breit das Rad ist. Gekaufte kommen in jede Welt mit, S.srad merkt, welcher dasteht */
 const SRM=[
-  {id:'sr-haps',marke:'Kniffel',name:'SRS 40 Häppchen',preis:35000,text:'Der Kleine. Passt fast überall hin und knabbert sich durch jeden Hügel',lack:0xff7a1a,haus:0x3b4046,cap:13,g:.62,b:1},
-  {id:'sr-nimm',marke:'Kniffel & Sohn',name:'SRS 290 Nimmersatt',preis:90000,text:'Der Klassiker aus dem Tagebau. Zwölf Schaufeln und nie satt',lack:0xf0b41c,haus:0x2f6f9f,cap:30,g:1,b:1},
-  {id:'sr-berg',marke:'Krauts',name:'SRS 1400 Bergfresser',preis:220000,text:'Morgens Berg, abends Parkplatz',lack:0xd23a22,haus:0xe9e4d8,cap:75,g:1.32,b:1.3},
-  {id:'sr-ende',marke:'Krauts',name:'SRS 9999 Weltuntergang',preis:500000,text:'Das größte Ding, das je gefahren ist. Der Mond hat schon Angst',lack:0x2b2f36,haus:0xff5a1f,cap:170,g:1.7,b:1.6}];
+  {id:'sr-haps',marke:'Kniffel',name:'SRS 40 Häppchen',preis:30000,text:'Der Kleine. Passt fast überall hin und knabbert sich durch jeden Hügel',lack:0xff7a1a,haus:0x3b4046,cap:13,g:.62,b:1},
+  {id:'sr-nimm',marke:'Kniffel & Sohn',name:'SRS 290 Nimmersatt',preis:75000,text:'Der Klassiker aus dem Tagebau. Zwölf Schaufeln und nie satt',lack:0xf0b41c,haus:0x2f6f9f,cap:30,g:1,b:1},
+  {id:'sr-berg',marke:'Krauts',name:'SRS 1400 Bergfresser',preis:180000,text:'Morgens Berg, abends Parkplatz',lack:0xd23a22,haus:0xe9e4d8,cap:75,g:1.32,b:1.3},
+  {id:'sr-ende',marke:'Krauts',name:'SRS 9999 Weltuntergang',preis:380000,text:'Das größte Ding, das je gefahren ist. Der Mond hat schon Angst',lack:0x2b2f36,haus:0xff5a1f,cap:170,g:1.7,b:1.6}];
 const RA_R=3.5,RA_B=1.15,RA_A=17,raG=new THREE.Group(),srb={id:'rad',name:'Schaufelradbagger',root:raG,stoss:[7.2,7.2,4.7,900],get heim(){const m=srHab();if(!m)return null;srAn(m);return srb.g>1.1?[RBAND.x+11*srb.g,160,-1.57]:[RBAND.x+10.8*Math.max(.9,srb.g),186,0]},darf:()=>!!srHab(),nur:8,weit:34,auge:7,knopf:'Ausleger hoch',handK:'Rad an',an:false,sl:0,hb:-.2,sv:0,hv:0,bf:0,mx:[0,0,0],dw:0,druck:0,aw:Math.PI,al:13,voll:0,tl:0,zeigT:0,f:0};
 const raO=smGruppe(raG,0,2.9,0),raA=smGruppe(raO,3.2,5.2,0),raR=smGruppe(raA,RA_A-3.2,0,0),raB=smGruppe(raO,0,4.6,0),raT=smGruppe(raB,0,0,0),raSeil=[],raNam=[],raF={};let raX=null;
 /* Stab zwischen zwei Punkten und Fachwerk daraus */
@@ -46,12 +46,12 @@ const raPlatten=new THREE.InstancedMesh(new THREE.BoxGeometry(.5,.13,1.5),new TH
  for(let i=0;i<4;i++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,1,8),d);o.castShadow=true;o.frustumCulled=false;raO.add(o);raSeil.push(o)}}
 smNeu(srb);
 /* ---- Förderband auf der Sohle: hier landet der Abraum, bezahlt wird je m³ ---- */
-const RBAND={x:3.2,z0:150,z1:232},RB_LOHN=2,rbG=new THREE.Group(),rbKl=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.4,0),raKlump.material,60);let rbT=0,rbF=0,rbGeld=0,rbM=0;
+const RBAND={x:3.2,z0:150,z1:232},RB_LOHN=5,rbG=new THREE.Group(),rbKl=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.4,0),raKlump.material,60);let rbT=0,rbF=0,rbGeld=0,rbM=0;
 {const g=rbG,L=RBAND.z1-RBAND.z0,zm=(RBAND.z0+RBAND.z1)/2;for(let i=0;i<=14;i++){const z=RBAND.z0+i*L/14;for(const s of [-1,1]){klotz(g,.14,1.5,.14,M.st,s*.85,.55,z);klotz(g,.5,.12,.5,BH.boden,s*.85,-.16,z)}klotz(g,1.8,.12,.12,M.st,0,1.1,z)}for(const s of [-1,1]){klotz(g,.14,.24,L,BH.gelb,s*.95,1.3,zm)}klotz(g,1.5,.08,L,M.dk,0,1.34,zm);
  klotz(g,4,4.6,4.4,BH.gelb,0,2.1,RBAND.z1+2.6);klotz(g,4.3,.3,4.8,M.dk,0,4.5,RBAND.z1+2.6);klotz(g,2,1.3,.1,BH.fenster,0,3,RBAND.z1+4.85);klotz(g,3.4,2.2,.2,M.dk,0,1.6,RBAND.z0-.5);schrift(g,'ABRAUM',3.2,.8,0,3.7,RBAND.z1+.36,Math.PI,'#1f1a15');shade(g);fest(g);rbKl.frustumCulled=false;g.add(rbKl);g.visible=false;scene.add(g);
  BAUTEN.push({x:RBAND.x,z:-999,yaw:0,l:1.1,b:L/2+1,h:4,band:1},{x:RBAND.x,z:-999,yaw:0,l:2.2,b:2.4,h:8.4,band:2})}
 srb.m=SRM[1];const raDa=()=>map===8;
-srb.hint=()=>!srb.an?(isTouch?'Rad an startet das Schaufelrad':'H startet das Schaufelrad'):isTouch?'Joystick: fahren und schwenken. Knöpfe: Ausleger runter und hoch':'W S fahren, A D schwenken, Maustaste Ausleger runter, Leertaste hoch';
+srb.hint=()=>!srb.an?(isTouch?'Rad an startet das Schaufelrad':isTouch?'Rad an startet das Schaufelrad':'E startet das Schaufelrad'):isTouch?'Joystick: fahren und schwenken. Knöpfe: Ausleger runter und hoch':'W S fahren, A D schwenken, Maustaste Ausleger runter, Leertaste hoch';
 srb.hand2=()=>{srb.an=!srb.an;beep(srb.an?[90,120,160,220]:[200,140,90],.14,'sawtooth');toast(srb.an?'Schaufelrad läuft an':'Schaufelrad aus');schalter();hud(true)};
 srb.stand=()=>{Object.assign(srb,{an:false,sl:0,hb:-.2,v:0,bf:0,aw:Math.PI,druck:0,f:0});const m=srHab();if(m)srAn(m)};
 /* Modell anziehen: Größe, Farben, Schrift */
@@ -77,7 +77,7 @@ const raKipper=()=>[...(W.fuhre||kp.holz.length?[]:[kp]),...PARK.filter(p=>p.i==
 /* Schneiden: alle Felder unter der Radscheibe, höchstens RA_MAX m³ in der Sekunde */
 function raSchnitt(dt){const r=srb,[fx,fz]=fwd(r.yaw+r.sl),P=raP,R=RA_R*r.g,B=RA_B*r.g*r.m.b,max=r.m.cap*dt,tief=5*dt*r.g,M2=Math.ceil(R*5.2),n=Math.floor(Math.random()*M2);let got=0,rest=0,c=0,kohle=0;
   for(let i=0;i<M2;i++){const u=-R+((i+n)%M2+.5)*R*2/M2,yb=P.y-Math.sqrt(Math.max(0,R*R-u*u));for(let w=-B;w<=B+.01;w+=.38){const k=cell(P.x+fx*u-fz*w,P.z+fz*u+fx*w);if(k<0||fix[k]||h[k]<=yb)continue;c++;if(got<max){const oz=erzHier(k,h[k]),v=cut(k,yb,tief);if(v>0){got+=v;if(oz)kohle+=v;const a=v/(r.bf+=v);for(let q=0;q<3;q++)r.mx[q]=lerp(r.mx[q],CM[q],a);wild[k]=0;mob[k]=10}}rest+=Math.max(0,h[k]-yb)}}
-  r.druck=damp(r.druck,c?clamp(rest/c/1.6,0,1):0,6,dt);if(got>0){raBruch(dt);W.radM=(W.radM||0)+got;S.dug+=got;changed=true;if(kohle)rbGeld+=kohle*12;const g=r.yaw+r.sl;if(Math.random()<dt*26){const u=(Math.random()-.3)*2.6,x=P.x+fx*u,z=P.z+fz*u;puff(x,hAt(x,z)+.5,z,2.2);clump(x,hAt(x,z)+.6,z,-fx*(1+Math.random()*3),2+Math.random()*3,-fz*(1+Math.random()*3)+(Math.random()-.5)*3,0,.14+Math.random()*.2,CM[0],CM[1],CM[2])}}return got}
+  r.druck=damp(r.druck,c?clamp(rest/c/1.6,0,1):0,6,dt);if(got>0){raBruch(dt);W.radM=(W.radM||0)+got;S.dug+=got;changed=true;if(kohle)rbGeld+=kohle*20;const g=r.yaw+r.sl;if(Math.random()<dt*26){const u=(Math.random()-.3)*2.6,x=P.x+fx*u,z=P.z+fz*u;puff(x,hAt(x,z)+.5,z,2.2);clump(x,hAt(x,z)+.6,z,-fx*(1+Math.random()*3),2+Math.random()*3,-fz*(1+Math.random()*3)+(Math.random()-.5)*3,0,.14+Math.random()*.2,CM[0],CM[1],CM[2])}}return got}
 srb.takt=function(dt,ich2){const r=srb,[t,s]=ich2?smTasten():[0,0];r.dw=damp(r.dw,r.an?1.15*(1-.35*r.druck):0,r.an?.8:1.2,dt);
   // Fahren: das Fahrwerk dreht sich langsam dahin, wo der Ausleger zeigt
   const br=1-r.druck;const dy=clamp(r.sl,-.22,.22)*clamp(Math.abs(r.v)/1.2,0,1)*(r.v<0?-.4:1);smFahr(r,t>0?t*br:t,0,dt,1.5,0,true);r.yaw+=dy*dt;r.sl-=dy*dt;r.tl+=r.v*dt;

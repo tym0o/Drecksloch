@@ -198,7 +198,7 @@ function bike(on,dt){const G=cheat.mond?4.5:14.5,n=3;dt/=n;for(let q=0;q<n;q++){
   if(on){crunch=damp(crunch,bi.air?0:clamp(bi.v/60,0,.2),8,dt);
     if(gates.length>1){if(lapT>=0)lapT+=dt;const g=gates[gi];if(Math.hypot(bi.x-g.x,bi.z-g.z)<2.9){if(gi===0){if(lapT>0){const nb=!W.best||lapT<W.best;if(nb)W.best=lapT;earn(100,nb?'Bestzeit '+lapT.toFixed(2).replace('.',',')+' s':'Runde '+lapT.toFixed(2).replace('.',',')+' s')}lapT=0}else beep([880],.08);gi=(gi+1)%gates.length}}}}
 
-function lorry(dt){const t=truck;if(NET.gast)netzLaster(dt);else{if(t.stay&&t.load>=t.cap){t.stay=false;t.go=1;S.loads++;earn(300,'Laster voll!');setTimeout(()=>beep([233,233],.22,'sawtooth',.12),350)}
+function lorry(dt){const t=truck;if(NET.gast)netzLaster(dt);else{if(t.stay&&t.load>=t.cap){t.stay=false;t.go=1;S.loads++;earn(500,'Laster voll!');setTimeout(()=>beep([233,233],.22,'sawtooth',.12),350)}
   if(!t.stay){if(t.go){t.v=Math.min(14,t.v+4*dt);t.x+=t.v*dt;if(t.x>H-9){t.go=0;t.x=9-H;t.load=0;t.v=14}}else{t.v=clamp((3.5-t.x)*.55,.4,14);t.x+=t.v*dt;if(t.x>=3.4){t.x=3.5;t.v=0;t.stay=true}}}}
   mixCol(t.fill.material.color,...t.mx);const y=Math.abs(t.x)<H?(hAt(t.x+2.5,t.z)+hAt(t.x-2,t.z))/2:0;t.y=damp(t.y||0,Math.max(0,y)-t.load/t.cap*.09,8,dt);t.root.position.set(t.x,t.y,t.z);t.stoss=damp(t.stoss||0,(t.load-(t.lA||0))/Math.max(dt,.001)*.004,7,dt);t.lA=t.load;t.root.rotation.set(clamp(t.stoss,-.03,.03)*Math.sin(time*17)+Math.sin(time*6)*.008*Math.min(1,t.v/4),0,clamp(t.v/14,0,1)*.006*Math.sin(time*9));for(const w of t.wh)w.rotation.z-=t.v*dt/.58;
   const f=clamp(t.load/t.cap,0,1);t.fill.visible=f>.01;t.fill.position.set(-1.1,1.4+f*.75,0);t.fill.scale.set(2.65,.25+f*.75,1.36)}

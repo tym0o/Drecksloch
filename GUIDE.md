@@ -2,33 +2,26 @@
 
 ## Steuerung
 
+Vier Tasten reichen, unten rechts steht immer, was sie gerade tun:
+
 | Taste | Was passiert |
 |---|---|
-| 1 bis 7 | Bagger, Raupe, Bike, Kipper, Walze, Holzfäller, Radlader (Sandbox und Mehrspieler) |
-| Tab | In die Maschine daneben umsteigen. Sonst aussteigen und hinlaufen oder im Pausenmenü wechseln |
-| 9 | Dynamit legen |
-| W A S D | Fahren |
-| Rechte Maustaste ziehen, Q / E | Kamera drehen |
-| Mausrad | Zoomen |
-| C | Kabinensicht an oder aus, am Handy hinter den drei Punkten |
-| F | Seilwinde an oder ab |
-| R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €, in Knallhart 500 €) |
-| U | Aussteigen. Neben einer Maschine wieder einsteigen |
-| W A S D zu Fuß | Vor, links, zurück, rechts laufen, so wie du gerade schaust. Maus ziehen oder Q / E dreht die Kamera |
-| Shift, Leertaste, G | Zu Fuß: rennen, springen, winken |
-| N / H / V | Motor, Handbremse, Licht |
-| O / Z | Bagger: Planierlöffel dran oder ab / Sollhöhe stecken |
-| Y / X | Planierlöffel neigen, mit Shift drehen |
-| L | Bagger: langsam graben an oder aus (Shift halten geht auch) |
-| 9 | Dynamit. Im Steinbruch zündet Shift mit 9 alle gelegten Ladungen |
-| 0 | Karte klein, groß, aus |
-| 8 | Pumpe ins Wasser stellen oder einpacken |
-| M | Ton an oder aus |
-| Enter | In einem gelben Kreis auf dem Bauhof: aufmachen. Sonst Chat im Mehrspieler |
-| B, T, Shift, X | Nur Sandbox, siehe unten |
+| W A S D | Fahren und laufen. Startet auch den Motor und löst die Handbremse |
+| F | Benutzen: ein- und aussteigen, Gebäude öffnen, mit der Winde rausziehen, Tankwagen rufen |
+| E | Das Besondere der Maschine: Bagger wechselt den Löffel, Kran fährt die Stützen aus, Schaufelrad läuft an, Bike setzt ein Tor, der Rest nimmt die Seilwinde |
+| Q halten | Aktionsrad: Maus auf ein Feld, loslassen. Kurz tippen lässt es offen |
+| C | Kabinensicht an oder aus |
+| M | Karte klein, groß, aus |
+| Maus halten, Leertaste | Arbeiten, siehe unten |
+| Rechte Maustaste ziehen, Mausrad | Kamera drehen, zoomen (auch Bild auf und Bild ab) |
+| Shift, Leertaste zu Fuß | Rennen, springen |
 | Esc | Menü |
 
-Am Handy und iPad: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
+Im Aktionsrad steckt alles Seltene: Licht, Handbremse, Sollhöhe, Dynamit, Pumpe, Pflöcke, Brecher, Kran, Schaufelrad, Teermaschine, Ton.
+
+Wer Tasten mag, kann weiter direkt drücken: R befreien (Abschleppdienst 150 €, in Knallhart 500 €), N Motor, H Handbremse, V Licht, L langsam graben, O Planierlöffel, Z Sollhöhe, Y und X Löffel neigen, 8 Pumpe, 9 Dynamit (mit Shift zünden), P Pflock, G Tor oder winken, Tab Maschine daneben, 1 bis 7 direkt wechseln (Sandbox und Mehrspieler), Enter Chat. B und T gibt es nur in der Sandbox.
+
+Am Handy und iPad: Unten rechts stehen Einsteigen und das Besondere der Maschine als Knöpfe, die drei Punkte öffnen das Aktionsrad zum Antippen. Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
 
 Zu Fuß läuft die Figur dahin, wohin du den Joystick schiebst. Ganz außen rennt sie, der große Knopf springt. Ein Finger auf dem Bild dreht die Kamera.
 
@@ -90,7 +83,7 @@ Anschließen und bewegen, ein Klick mit der Maus schaltet zurück. Zwei einzelne
 | Walze | fährt fest, nichts weiter | fährt fest, nichts weiter |
 | Holzfäller | Baum oder Stämme anklicken | Stämme ablegen |
 
-Bike: W Gas, S Bremse, in der Luft S für den Backflip. G setzt ein Tor, ab zwei Toren läuft die Rundenzeit.
+Bike: W Gas, S Bremse, in der Luft S für den Backflip. E setzt ein Tor, ab zwei Toren läuft die Rundenzeit.
 
 In der Kabine lenkt die Maus den Arm wie ein Hebel: Maus nach rechts schwenkt nach rechts, Maus in der Mitte hält an.
 
@@ -116,7 +109,7 @@ Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mon
 
 ## Bauhof
 
-Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück Enter oder den Knopf unten rechts.
+Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück F oder den Knopf unten rechts.
 
 | Kreis | Was es gibt |
 |---|---|
@@ -138,11 +131,11 @@ Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
 
 **Firma gründen:** Name, Logo und Farbe aussuchen. Das Schild klebt dann auf Maschinen, Tor, Büro, Fahnen und Helm. Ändern geht jederzeit.
 
-**Bauprojekte:** Zum Bauschild fahren (auf der Karte ein P, „Wo ist das?“ zeigt einen grünen Strahl), in den Kreis und Enter drücken.
+**Bauprojekte:** Zum Bauschild fahren (auf der Karte ein P, „Wo ist das?“ zeigt einen grünen Strahl), in den Kreis und F drücken.
 
 1. Oben links steht die Aufgabe mit Prozent. Ab 95 % geht es weiter.
 2. Farben auf dem Boden: Rot ist zu hoch, Blau zu tief, Orange ist noch zu tun, Grün passt. Der gelbe Rahmen zeigt die Sollhöhe. Raupe (Leertaste) und Planierlöffel halten sie von allein.
-3. Ist der Boden fertig, braucht es Material. Mit dem Kipper zum Baustofflager links auf dem Bauhof, in den Kreis, Enter (oder der Knopf). Die Mulde muss leer sein.
+3. Ist der Boden fertig, braucht es Material. Mit dem Kipper zum Baustofflager links auf dem Bauhof, in den Kreis, F (oder der Knopf). Die Mulde muss leer sein.
 4. Zum grünen Strahl an der Baustelle fahren und im Stand abkippen. Kran und Bauarbeiter machen daraus das nächste Stück, du kannst derweil schon die nächste Fuhre holen. Oben links steht, was gebraucht wird.
 5. Große Kipper schaffen zwei oder drei Fuhren auf einmal. Kalle fährt das Material auch, wenn sein Abladepunkt an der Baustelle liegt und er dort hinkommt. Im Sumpf braucht er erst einen Damm durchs Moor.
 6. Beim Staudamm läuft danach der See voll. Läuft er über, die blauen Stellen aufschütten.
@@ -166,7 +159,7 @@ In der Sandbox stellt „Sofort fertig“ alles auf einmal hin. Im Mehrspieler b
 
 ## Bauhof ausbauen
 
-Neue Spielstände (Karriere und Knallhart) starten mit einem kleinen Hof. Zum Bauplatz fahren und Enter drücken oder im Pausenmenü unter „Firma“ bauen. Maschinen, Händler und Werkstatt stehen dir trotzdem sofort offen, die letzten beiden übers Menü. Steht alles, kommt die Riesenhalle dazu: Die ersten drei Riesenmaschinen parken dann drinnen. Der Hof gilt in allen Welten.
+Neue Spielstände (Karriere und Knallhart) starten mit einem kleinen Hof. Zum Bauplatz fahren und F drücken oder im Pausenmenü unter „Firma“ bauen. Maschinen, Händler und Werkstatt stehen dir trotzdem sofort offen, die letzten beiden übers Menü. Steht alles, kommt die Riesenhalle dazu: Die ersten drei Riesenmaschinen parken dann drinnen. Der Hof gilt in allen Welten.
 
 ## Mitarbeiter
 
@@ -227,7 +220,7 @@ Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle Maschinen 
 | Tiefer Wald | Dichte Stämme und der Fluss |
 | Steinbruch | Der Fluss und der steile Hang zum Dorf |
 
-Jede Welt hat einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
+Jede Welt hat einen Abladeplatz, der 45 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
 
 ## Welten
 
@@ -308,7 +301,7 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 
 **Ohne Pflöcke:** Stell dich dahin, wo die Straße anfangen soll, schau in die Richtung und drück „Teermaschine“. Sie ebnet, walzt und teert bis zu 80 m geradeaus, für 8 € pro Meter. Vor Wasser, Sumpf und steilen Hängen hört sie auf. Nochmal drücken schickt sie zum Bauhof.
 
-**Selbst fahren:** Zur Teermaschine laufen und U drücken. W A S D fährt, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Die Bohle gleicht Buckel aus, grob eben und trocken muss es vorher sein. Auf einer Trasse nimmt sie die Höhe der Pflöcke. „Teermaschine“ in den drei Punkten schaltet die Automatik an und aus, U steigt ab.
+**Selbst fahren:** Zur Teermaschine laufen und F drücken. W A S D fährt, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Die Bohle gleicht Buckel aus, grob eben und trocken muss es vorher sein. Auf einer Trasse nimmt sie die Höhe der Pflöcke. „Teermaschine“ in den drei Punkten schaltet die Automatik an und aus, U steigt ab.
 
 ## Felsen sprengen
 
@@ -329,8 +322,8 @@ Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, �
 In Sumpf, Treibsand und Lava sinkst du ein, und Gas geben macht es schlimmer. Steckst du fest, hilft nur Ziehen:
 
 1. Eine andere Maschine auf festen Boden stellen, höchstens 32 m entfernt. Das Bike kann nicht ziehen.
-2. F drücken, am Handy „Seilwinde“. Das geht aus beiden Maschinen.
-3. Warten, bis sie frei ist. Mit dem Seil dran kannst du sie auch weiter abschleppen. F löst es.
+2. In der festen Maschine F drücken, in der anderen „Seilwinde“ im Aktionsrad. Das geht aus beiden Maschinen.
+3. Warten, bis sie frei ist. Mit dem Seil dran kannst du sie auch weiter abschleppen. E löst es.
 
 Alternative: Schotter drunterkippen oder mit R den Abschleppdienst rufen.
 
@@ -368,8 +361,8 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 - Erz: 60 bis 4.500 € pro m³
 - Ausgrabungen: 3.000 bis 10.000 €
 - Ölquellen: zahlen von allein weiter
-- Laster voll machen: 300 €
-- Abladeplatz beliefern: 30 € pro m³
+- Laster voll machen: 500 €
+- Abladeplatz beliefern: 45 € pro m³
 - Bäume fällen: 25 €, Stämme verkaufen: 60 €
 - Schnee räumen auf dem Schneepass
 - Aufgaben oben links, Sprünge, Flips und Runden
@@ -406,15 +399,15 @@ Alle Marken sind ausgedacht.
 
 Beim Händler stellt „Noch eine“ eine weitere Maschine vor den Bauhof, bis zu zwölf insgesamt. „Eine verkaufen“ bringt den halben Preis. Deine Serienmaschinen behältst du immer.
 
-Aussteigen (U), hinlaufen, wieder U: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler gibt es den Fuhrpark nicht.
+Aussteigen (F), hinlaufen, wieder F: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler gibt es den Fuhrpark nicht.
 
 ## Schaufelradbagger
 
-Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in anderen Welten holst du ihn über die drei Punkte, „Schaufelrad holen“. Hinlaufen, U steigt ein.
+Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in anderen Welten holst du ihn über die drei Punkte, „Schaufelrad holen“. Hinlaufen, F steigt ein.
 
 | Taste | Wirkung |
 |---|---|
-| H | Rad an und aus |
+| E | Rad an und aus |
 | W S | Vor und zurück |
 | A D | Ausleger schwenken |
 | Maustaste / Leertaste | Rad runter / hoch |
@@ -423,12 +416,12 @@ Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: i
 
 ## Mobilkran
 
-Über die drei Punkte, „Mobilkran holen“, dann hinlaufen und U.
+Über die drei Punkte, „Mobilkran holen“, dann hinlaufen und F.
 
 | Taste | Wirkung |
 |---|---|
 | W A S D | Fahren |
-| H | Stützen raus und rein. Nur mit Stützen kann er heben |
+| E | Stützen raus und rein. Nur mit Stützen kann er heben |
 | A D, W S (mit Stützen) | Schwenken, Ausladung |
 | Maustaste / Leertaste | Haken runter / hoch |
 

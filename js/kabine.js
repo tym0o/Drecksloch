@@ -71,7 +71,7 @@ function tafelMalen(){if(cur===0){profil(tafel);tafelT.needsUpdate=true;return}c
 const cv3=new THREE.Vector3();
 function kabinensicht(dt){const v=V[cur],o=cur===0?up:v.root,a=AUGE[cur];
   if(cabO.neu){cabO.y=cabO.p=0;cabO.last=orb.yaw;wA=wV=wB=wW=0}
-  if(orb.drag||K.KeyQ&&!isPro()||K.KeyE||orb.hold>0)cabO.y=clamp(cabO.y+wrap(orb.yaw-cabO.last),-2.6,2.6);else if(Math.abs(v.v)>.4)cabO.y=damp(cabO.y,0,2,dt);
+  if(orb.drag||K.PageUp||K.PageDown||orb.hold>0)cabO.y=clamp(cabO.y+wrap(orb.yaw-cabO.last),-2.6,2.6);else if(Math.abs(v.v)>.4)cabO.y=damp(cabO.y,0,2,dt);
   cabO.last=orb.yaw;cabO.p=damp(cabO.p,(orb.pitch-(cur===2?.28:.5))*.9,12,dt);
   o.matrixWorld.decompose(cs,cq,cv3);cs.set(...a).applyMatrix4(o.matrixWorld);cock.position.copy(cs);cock.quaternion.copy(cq);
   cam.position.copy(cs);if(G.wackeln&&!calm&&shake>.01){const s=shake*.006*G.wackeln;cam.position.y+=Math.sin(time*31)*s;cam.position.x+=Math.sin(time*23)*s*.6}

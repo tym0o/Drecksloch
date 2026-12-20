@@ -75,7 +75,7 @@ const krBau=()=>pjL.find(r=>{if(!r.stG)return false;const [x,z]=fuOrt(r.d);retur
 /* Für projekt.js: wie schnell baut die Baustelle gerade? 0 heißt: Sie wartet auf den Kran */
 const krTempo=r=>{const s=pjSt(r);if(r.hand>(s.b||0)+1e-3)return 4;return smIch===kran&&kran.an&&krBau()===r?0:1};
 const krOrt=r=>{const [x,y,z]=r.d.mitte,b=hAt(x,z);return[x,clamp(y,b,b+8),z]};
-kran.hint=()=>{const g=isTouch;if(!kran.an)return(g?'Joystick fährt, Stützen fährt sie aus':'W A S D fahren, H fährt die Stützen aus');if(kran.last)return'Zum grünen Rahmen schwenken und ruhig halten';return(g?'Joystick schwenkt, Knöpfe: Haken runter und hoch':'A D schwenken, W S weiter raus oder rein, Maustaste Haken runter, Leertaste hoch')+(krBau()?'. Haken ans Material':'')};
+kran.hint=()=>{const g=isTouch;if(!kran.an)return(g?'Joystick fährt, Stützen fährt sie aus':'W A S D fahren, E fährt die Stützen aus');if(kran.last)return'Zum grünen Rahmen schwenken und ruhig halten';return(g?'Joystick schwenkt, Knöpfe: Haken runter und hoch':'A D schwenken, W S weiter raus oder rein, Maustaste Haken runter, Leertaste hoch')+(krBau()?'. Haken ans Material':'')};
 function krStuetzen(){const k=kran;if(k.last)return toast('Erst die Last absetzen');if(!k.an){if(Math.abs(k.v)>.4)return toast('Erst anhalten');if(Math.abs(k.p)>.3||Math.abs(k.r)>.3)return toast('Hier ist es zu schief für den Kran')}k.an=!k.an;k.rad=7;k.sl=wrap(k.sl);orb.d=k.an?26:17;beep(k.an?[200,260,330]:[330,260,200],.08);rausch(700,200,.6,.2);schalter();hud(true)}
 kran.takt=function(dt,ich2){const k=kran,[t,s]=ich2?smTasten():[0,0];k.st=clamp(k.st+(k.an?1:-1)*dt/1.6,0,1);const steht=k.st>=1;
   smFahr(k,k.st>0?0:t,k.st>0?0:s,dt,7.5,.62);if(k.st>0){k.v=0;k.kx=k.kz=0}smStellen(k,dt,4,1.1,k.st);krG.position.y+=k.st*.16;

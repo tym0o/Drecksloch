@@ -50,8 +50,8 @@ const MODELLE=[
  {id:'leturnix',marke:'Le Turnix',name:'L 2350 Goliath',preis:48000,text:'Der größte Radlader der Welt. 27 m³ auf einmal',lack:0x1f5fa8,g:1.9,cap:9,hyd:1.15,fahr:1,bog:1.05,steig:.08,ton:.48,laut:1.4}]
 ].map(l=>l.map(m=>Object.assign({},SERIE,m)));
 /* Seit dem Erztal sind Fahrzeuge teurer, große Bagger am meisten: oben steht der alte Preis (alt), hier wird daraus der neue. S.bez merkt sich, was neu gekauft wurde, sonst brächte ein alter Bagger beim Verkauf mehr, als er gekostet hat */
-MODELLE.forEach((l,i)=>{for(const m of l){m.alt=m.preis;m.preis=Math.round(m.alt*(i?2.5:3+m.alt/2000)/100)*100}});
-const rueck=m=>S.bez&&S.bez[m.id]?m.preis:m.alt;
+MODELLE.forEach((l,i)=>{for(const m of l){m.alt=m.preis;m.preis=Math.round(m.alt*(i?2.5:3+m.alt/4000)/100)*100}});
+const rueck=m=>S.bez&&S.bez[m.id]?+S.bez[m.id]||m.preis:m.alt;
 const hat=m=>!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c*(hart()?1.5:1));
 
 /* Schriftzuege. Werden neu gemalt, sobald die Schrift geladen ist */

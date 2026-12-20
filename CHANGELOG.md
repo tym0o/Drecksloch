@@ -2,9 +2,12 @@
 
 ## 1.1 Tagebau (in Arbeit)
 
+- Neue Steuerung: F steigt ein und aus und benutzt alles, E macht das Besondere der Maschine, Q halten öffnet ein Aktionsrad mit allem anderen. Am Handy und iPad öffnen es die drei Punkte. Unten rechts steht, was gerade geht. Losfahren startet den Motor und löst die Handbremse
+- Anzeige neu: Kasse als Schild, große Zahl für die Ladung, Tasten als Kappen in den Tipps
+- Mehr Geld: Laster 500 €, Abladeplatz 45 € pro m³, Aufträge zahlen 40 % mehr, große Bagger kosten bis zu 42 % weniger
 - Neue Welt Tagebau: zwei Berge in Stufen, ein Förderband und richtig viel zum Wegbaggern
 - Schaufelradbagger, vier Stück beim Händler, vom Häppchen bis zum Weltuntergang. Das Rad frisst den Berg wirklich weg, und was oben übersteht, bricht in Brocken nach
-- Das Material läuft über die Bänder in den Kipper dahinter, aufs Förderband (2 € pro m³, Kohle mehr) oder auf einen Haufen
+- Das Material läuft über die Bänder in den Kipper dahinter, aufs Förderband (5 € pro m³, Kohle mehr) oder auf einen Haufen
 - Mobilkran zum Selberfahren: Haken runter, Baumaterial anhängen, auf der Baustelle absetzen
 - Fuhrpark: von jeder Maschine mehrere kaufen und wieder verkaufen. Hinlaufen und einsteigen. Bagger und Schaufelrad laden auch abgestellte Kipper voll
 - In der Karriere sind alle Welten von Anfang an offen, nur in Knallhart schaltest du sie frei

@@ -193,3 +193,34 @@ body.mehr #karte:not(.gross){right:352px}.touch #karte:not(.gross){width:104px;h
 /* ---------- Firma ---------- */
 #teamruf{font-weight:700;font-size:14px;margin-top:3px;color:#ffb08a;max-width:36ch}.team .knopfreihe{flex:1 1 100%;margin-top:0}.team em{font-style:normal;font-weight:700;color:var(--warn)}
 #fiSchild{width:100%;max-width:400px;height:auto;display:block}.row #fiSchild{max-width:280px}#fiLogos button{width:54px;height:54px;min-height:0;padding:0;display:grid;place-items:center}#fiLogos canvas{width:40px;height:40px;pointer-events:none}#firmaSeite h3{font:900 26px/1 "Saira Extra Condensed",Impact,sans-serif;margin:22px 0 8px}
+
+/* ---------- 1.1: Anzeige und Aktionsrad ---------- */
+kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;box-sizing:border-box;margin:0 2px;background:#fff;color:#1f1a15;border-radius:5px;border-bottom:3px solid #b9ad9f;font:800 13px/1 Saira,sans-serif;text-shadow:none;vertical-align:middle}
+.hud{--glas:rgba(22,16,12,.78)}
+#cash{display:inline-block;background:var(--mach);color:var(--tinte);padding:3px 14px 4px;border-radius:6px;font-size:36px;line-height:1.05;text-shadow:none;transform-origin:left center}
+#cash.plus{animation:kassePlus .45s ease-out}@keyframes kassePlus{30%{transform:scale(1.14);background:#fff}}
+#goal{margin-top:8px;font-size:16px}
+#gauge{width:214px;padding:12px 14px;border-radius:8px}
+#gauge>b{flex-direction:column;gap:2px;font-size:13px}#gauge>b>span:first-child,#tank b>span:first-child{opacity:.75}
+#gVal{font:900 30px/1 "Saira Extra Condensed",Impact,sans-serif;white-space:nowrap}
+#bar{height:12px;border-radius:2px;margin-top:7px;-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 11px)}#bar i{transition:width .18s linear}
+#cars button{border-radius:6px;transition:transform .15s,opacity .15s}#cars button[aria-pressed=true]{transform:translateY(-6px)}
+#hint{background:var(--glas);border-radius:8px;padding:9px 16px;text-shadow:none;width:fit-content;box-sizing:border-box}
+#tasten{display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:#fff;font-weight:700;font-size:15px;text-shadow:0 1px 3px rgba(20,10,0,.95)}#tasten span{display:flex;align-items:center;gap:7px}
+.touch #tasten,body.mehr #tasten{display:none}body:not(.touch) #ctx #bRaus,body:not(.touch):not(.mehr) #ctx #bSeil,body:not(.touch):not(.mehr) #ctx #bTank{display:none!important}
+#arad{inset:0;background:radial-gradient(circle,rgba(16,11,8,.72),rgba(16,11,8,.35) 70%);pointer-events:none;z-index:30}#arad[hidden]{display:none}
+#aradM{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff}#aradM b{display:block;font:900 30px/1 "Saira Extra Condensed",Impact,sans-serif}#aradM small{font-size:13px;opacity:.8}
+#arad button{position:absolute;left:50%;top:50%;min-height:44px;padding:0 16px;white-space:nowrap;font-size:15px;background:rgba(30,22,16,.94);color:#fff;border-radius:8px}#arad button.aus{background:rgba(64,50,38,.94)}#arad button.ist{box-shadow:inset 0 -4px #5fd04d}#arad button.nun{background:var(--mach);color:var(--tinte)}
+@media(max-width:900px),(max-height:500px){#gauge{width:150px;padding:9px 11px}#gVal{font-size:22px}#cash{font-size:26px}}
+@media(prefers-reduced-motion:reduce){#cash.plus{animation:none}}
+#ctx #bHub{display:none!important}.touch #ctx #bRaus,.touch #ctx #bSeil,.touch #ctx #bTank{display:none!important}
+.touch #tasten{display:flex;flex-flow:row wrap;justify-content:flex-end;gap:8px;flex:1 1 auto}.touch #ctx #tasten button{display:block!important;min-height:46px;padding:0 14px;font-size:15px}.tablet #ctx #tasten button{min-height:56px;padding:0 20px;font-size:17px}
+.touch.loe #ctx #bKipL,.touch.loe #ctx #bKipR{display:flex!important}
+#arad.tipp{pointer-events:auto}#arad.tipp button{min-height:54px;font-size:16px;touch-action:manipulation}
+#arad.eng{display:flex;flex-flow:row wrap;align-content:center;justify-content:center;gap:8px;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));box-sizing:border-box;overflow-y:auto;background:rgba(16,11,8,.82)}#arad.eng[hidden]{display:none}
+#arad.eng #aradM{position:static;transform:none;flex:1 0 100%;margin-bottom:4px}#arad.eng button{position:static;min-height:48px;padding:0 14px}
+@media(max-height:500px) and (orientation:landscape){.touch #tasten{position:absolute;right:88px;bottom:62px;flex-wrap:nowrap;white-space:nowrap}.touch #hint{bottom:122px}}
+@media(max-width:640px) and (orientation:portrait){.touch #tasten{flex-direction:column;align-items:flex-end}.touch #joy,.touch #joy2{bottom:212px}.touch #act{bottom:246px}.touch #hint{bottom:356px}}
+.tablet #act{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 206px)}.tablet.hebel #joy,.tablet.hebel #joy2{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 206px)}
+@media(max-height:500px) and (orientation:landscape){.touch.hebel #tasten{right:128px}}
+@media(max-height:500px){.touch #fahr{transform:translateY(-34px)}}.tablet #fahr{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 206px)}
