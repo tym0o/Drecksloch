@@ -223,8 +223,9 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(250,9),mat(0xb5a48c,{roughness:1,map:tex}));m.rotation.x=-Math.PI/2;m.position.set(s*(H+125),.01,-29);m.receiveShadow=true;scene.add(m)}
  // Baeume und Buesche rundherum
  const aufPlatte=p=>Math.abs(p.x)<92&&p.z>-64&&p.z<-24;
- const T0=230,T=isTouch?560:1500,bm=[],bo=[],im=[];
+ const T0=230,EX=isTouch?260:1000,T=(isTouch?560:1500)+EX,bm=[],bo=[],im=[];
  for(let t=0;t<T;t++){let x,z,s;if(t<T0){do{const a=rnd()*6.283,r=(112+rnd()**1.5*80)*WEIT;x=Math.cos(a)*r;z=Z0+H+Math.sin(a)*r}while(Math.abs(z+29)<9||inMap(x,z,4));s=1+rnd()*1.3;for(let q=0;q<13;q++)rnd()} // rnd() bleibt in Reihe, Berge und Wolken haengen daran
+  else if(t>=T-EX){let n=0;do{x=(hash(t,n+31.3)*2-1)*(H+120);z=Z0+H+(hash(t,n+37.7)*2-1)*(H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,6))&&n<40);s=1.5+hash(t,5)*1.5} // Waldgürtel rund um die Karte, damit der Rand nicht nur Wiese ist
   else{let n=0;do{x=(hash(t,n+.3)*2-1)*(H+62);z=Z0-55+hash(t,n+.7)*(2*H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,5.5))&&n<40);s=.9+hash(t,5)*1.1}
   bm.push({x,z});im.push(s);const q=hash(t,11)*4|0,u=(hash(t,12)*2-1)*(H+4),w=H+1+hash(t,13)*5;bo.push({x:q<2?(q?w:-w):u,z:q<2?Z0+H+u:Z0+H+(q>2?w:-w)})}
  const tr=ENV.baum=new BaumK([BAUM_ART],bm,{weite:48,schatten:true,hoch:14}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
@@ -247,7 +248,7 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
     fragmentShader:'varying float y;uniform vec3 cB,cF;uniform float k,hh;void main(){float l=clamp(dot(cF,vec3(.3,.6,.1))*1.25,.12,1.);vec3 c=cB*l;c*=1.+.22*smoothstep(.3,1.,y/hh);c=mix(c,cF,k);c=mix(cF,c,smoothstep(0.,hh*.75,y+4.));gl_FragColor=vec4(c,1.);}'});
    m.color=m.uniforms.cB.value;const me=new THREE.Mesh(g,m);me.frustumCulled=false;me.renderOrder=-1;scene.add(me);ENV.mt.push(m);
    // Wald am Fuß der Kette: dunkelgrüner Streifen mit Tannenzacken, geht unten im Dunst auf
-   {const nf=Math.round(6.2832*R/8),fp=[],fi=[],fh=R<500?1:.62,top=hs.map(v=>v*fh);for(let i=0;i<=nf;i++){const w=i/nf*6.2832,hb=top[Math.round(i/nf*n)],pk=i%2?1.5:5+(Math.sin(i*12.9898)*43758.5453%1+1)%1*9*(R/560)*(R<500?1.7:1),x=Math.cos(w)*R,z=Z0+H+Math.sin(w)*R;fp.push(x,-25,z,x,hb+pk,z);if(i<nf){const q=i*2;fi.push(q,q+1,q+2,q+1,q+3,q+2)}}
+   if(R<800){const RF=R-7,nf=Math.round(6.2832*R/8),fp=[],fi=[],fh=R<500?1:.62,top=hs.map(v=>v*fh);for(let i=0;i<=nf;i++){const w=i/nf*6.2832,hb=top[Math.round(i/nf*n)],pk=i%2?1.5:5+(Math.sin(i*12.9898)*43758.5453%1+1)%1*9*(R/560)*(R<500?1.7:1),x=Math.cos(w)*RF,z=Z0+H+Math.sin(w)*RF;fp.push(x,-25,z,x,hb+pk,z);if(i<nf){const q=i*2;fi.push(q,q+1,q+2,q+1,q+3,q+2)}}
     const fg=new THREE.BufferGeometry();fg.setAttribute('position',new THREE.Float32BufferAttribute(fp,3));fg.setIndex(fi);
     const fm=new THREE.ShaderMaterial({side:THREE.DoubleSide,fog:false,uniforms:{cB:{value:new THREE.Color(0x7d9a86)},cF:{value:scene.fog.color},k:{value:k*.8},hh:{value:A*fh+10}},vertexShader:m.vertexShader,
      fragmentShader:'varying float y;uniform vec3 cB,cF;uniform float k,hh;void main(){float l=clamp(dot(cF,vec3(.3,.6,.1))*1.25,.12,1.);vec3 c=cB*vec3(.42,.66,.4)*l;c=mix(c,cF,k);c=mix(cF,c,smoothstep(-2.,hh*.55,y+4.));gl_FragColor=vec4(c,1.);}'});

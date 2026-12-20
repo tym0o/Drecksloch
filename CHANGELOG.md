@@ -19,6 +19,7 @@
 - Bäume behalten ihre volle Auflösung viel länger (erst ab ca. 45, 100 und 175 m wird gröber), deutlich sichtbare helle und dunkle Bäume
 - Neuer Knopf im Pausenmenü (Einstellungen): „Alles löschen“ setzt Kohle, Upgrades, Fahrzeuge, Bauhof und alle Welten des Spielmodus zurück (mit Nachfrage)
 - Wege schlängeln sich in Kurven, haben unebeneren Boden und kleine Steine am Rand
+- Mehr Bäume rund um die Karte, Hintergrund-Wälder flackern nicht mehr
 - Hintergrund: Waldstreifen mit Tannenzacken am Fuß der Berge und eine niedrige Waldlinie davor, alles geht unten im Dunst auf
 - Hintergrund: drei Bergketten hintereinander, flacher, nebliger und weicher im Dunst statt harter Kegel
 - Der Laster blendet am Kartenrand langsam aus und ein. Neues Modell: Frontscheibe, Seitenscheiben, Spiegel, Grill, Scheinwerfer, Reling, Leiter, Rücklichter
