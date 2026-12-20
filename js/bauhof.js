@@ -67,7 +67,7 @@ const BHSCHILD={}; // Schilder, die die eigene Firma ändert (firma.js)
  /* Tor zur Baustelle und Schranke */
  for(const s of [-1,1]){klotz(g,.8,7.4,.8,M.dk,s*8,3.7,-24.1);for(let i=0;i<5;i++)klotz(g,.84,.6,.84,BH.gelb,s*8,.7+i*1.5,-24.1);klotz(g,1.5,.4,1.5,BH.boden,s*8,.2,-24.1);BAUTEN.push({x:s*8,z:-24.1,yaw:0,l:.75,b:.75,h:8})}klotz(g,17.6,1.5,.5,M.dk,0,8,-24.1);klotz(g,17.8,.14,.6,BH.gelb,0,7.25,-24.1);klotz(g,17.8,.14,.6,BH.gelb,0,8.75,-24.1);BHSCHILD.tor=schrift(g,'DRECKSLOCH BAU',8.4,1.15,0,8,-23.83,0,'#ffb700');schrift(g,'GUTE FAHRT',6,1.15,0,8,-24.37,Math.PI,'#ffb700');
  for(const x of [-34,-20,20,34,60,-60])kegel(g,x,-24.7);for(const x of [-13.5,16.8])for(let i=0;i<2;i++){const z=-24.4,u=x+(x<0?-1:1)*i*2.1;klotz(g,1.9,.16,.06,M.rd,u,.95,z);for(let k=0;k<4;k++)klotz(g,.24,.17,.07,M.wh,u-.7+k*.47,.95,z);for(const s of [-.75,.75])klotz(g,.07,1,.4,M.dk,u+s,.5,z);BAUTEN.push({x:u,z,yaw:0,l:.95,b:.2,h:1.1})}
- for(const [x,z,r] of [[-24.9,-38.9,0],[-2.6,-40.4,0],[10,-39.6,0],[34.6,-39.6,0],[-44.6,-41.6,0],[47.6,-41.4,0],[-31,-23.9,Math.PI],[31,-23.9,Math.PI],[-60,-37.6,0],[75,-39,0]])bhLaterne(x,z,r)}
+ for(const [x,z,r] of [[-24.9,-38.9,0],[-2.6,-40.4,0],[10,-39.6,0],[34.6,-39.6,0],[-44.6,-41.6,0],[47.6,-41.4,0],[-31,-23.9,Math.PI],[38.6,-23.9,Math.PI],[-60,-37.6,0],[75,-39,0]])bhLaterne(x,z,r)}
 /* Was schon woanders gebaut ist: Tanksäule, Silobeine, Erzankauf, Kran */
 wand(SAEULE.x,SAEULE.z,2.6,1,3);wand(SAEULE.x,SAEULE.z-4.2,4.4,2,3);for(const x of [-3,3])for(const z of [-2.5,2.5])wand(SILO.x+x,SILO.z-6+z,.9,.9,6);wand(ANKAUF.x,ANKAUF.z-8.2,11.4,4.4,4);
 /* Fahnen wehen, darum eigene Gruppe */

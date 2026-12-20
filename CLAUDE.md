@@ -57,6 +57,7 @@
 | `js/firma.js` | Eigene Firma (`S.firma`): Logos, gemeinsame Schildbilder (`fiBild`), Aufkleber (`firmaKleben`), Seite „Firma“ im Pausenmenü (`FI_TEILE`, `FI_TU`) |
 | `js/projekt.js` | Bauprojekte, die Technik: Flächen (`pjZone`), Messen (`PJ_ART`, `PJ_ZAHL`), Markierung, wachsendes Bauwerk, Stausee, Kran, Kamerafahrt (`kino`), Stand in `W.proj` |
 | `js/projekte.js` | Bauprojekte, die Daten (`PROJ`): Schritte, Orte und Bauwerk je Welt |
+| `js/mitarbeiter.js` | Mitarbeiter (`TL`): `teamFahr()` steuert die echten Maschinen über `TM`, Wegsuche `teamWeg()`, Stand in `S.leute` und `W.team` |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
@@ -108,7 +109,7 @@ Versionen 0.10, 0.11 und so weiter, erst nach Etappe 6 heißt es 1.0. Nichts ver
 
 1. Staudamm: fertig (0.10)
 2. Firma mit Name, Logo, Farbe: fertig (0.11)
-3. Mitarbeiter: offen
+3. Mitarbeiter: fertig (0.12)
 4. Bauhof zum Ausbauen: offen
 5. Projekte in den anderen Welten: offen
 6. Finale und Abspann: offen
@@ -117,6 +118,7 @@ Regeln dazu:
 
 - Bauprojekte: Kürzel (`id`), Orte und Reihenfolge der Schritte in `PROJ` nie ändern, `W.proj` speichert sie. Teile eines Bauwerks immer über `r.teil()`, feste Wände in `waende`, runde in `runde`.
 - `S.firma` ist `null` oder `{name, logo, farbe, lack}`. Logos in `FI_LOGO` nur hinten anhängen. `BH.gelb` trägt die Firmenfarbe, was immer gelb bleiben soll, nimmt `M.y`. Nach jeder Änderung `firmaAn()` rufen.
+- Solange `TM.an` gilt, kommen Gas, Lenken, Kippen und Schild aus `TM` statt von Tasten. Neue Eingaben in Kipper, Walze oder Raupe müssen das beachten. Vor dem Silo (x 30, z bis -10) muss frei bleiben.
 - `grT[k]` ist der Boden, unter den keiner gräbt. Beton aus Projekten setzt `fix` und `grT` nach jedem Laden neu (`pjFest`).
 - Stationen im Gelände legt `hubNeu({..., frei:1, an:true})` an.
 

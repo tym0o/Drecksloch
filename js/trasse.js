@@ -19,7 +19,7 @@ function trKurve(t){let s=trCache.get(t);if(s)return s;s=[];trCache.set(t,s);con
   return s}
 const trDirty=t=>trCache.delete(t);
 /* Sollhöhe an einer Stelle (für die Raupe), null wenn dort keine Trasse ist */
-function trasseHoehe(x,z){const pj=projHoehe(x,z);if(pj!==null)return pj;let best=null,bd=3.2;if(!W.trassen)return null;for(const t of W.trassen)for(const q of trKurve(t)){const d=Math.hypot(q.x-x,q.z-z);if(d<bd){bd=d;best=q.y}}return best}
+function trasseHoehe(x,z){if(TM.an&&TM.soll!==null)return TM.soll;const pj=projHoehe(x,z);if(pj!==null)return pj;let best=null,bd=3.2;if(!W.trassen)return null;for(const t of W.trassen)for(const q of trKurve(t)){const d=Math.hypot(q.x-x,q.z-z);if(d<bd){bd=d;best=q.y}}return best}
 
 /* ---- Pflöcke setzen und ändern ---- */
 const trOrt=()=>fuss.an?fuss:V[cur];

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.12 Mitarbeiter (20.12.2026)
+
+- Drei Leute zum Einstellen, unter „Firma“ im Pausenmenü: Kalle fährt Kipper, Gerda Walze, Mehmet Raupe. Bezahlt wird nur, was sie schaffen
+- Kalle pendelt allein vom Silo (oder von deiner Baustelle) zu deinem Abladepunkt, sucht sich den Weg selbst und fährt rückwärts an den Haufen
+- Gerda und Mehmet bearbeiten eine Fläche, die du mit zwei Ecken markierst, oder die Fläche vom Bauprojekt
+- Steckt jemand fest, versucht er es dreimal selbst. Erst dann meldet er sich
+- Die Laterne vor dem Schottersilo steht nicht mehr im Weg
+
 ## 0.11 Deine Firma (20.12.2026)
 
 - Eigene Firma gründen: Name, acht Logos und 13 Farben. Zu finden im Pausenmenü unter „Firma“ oder im neuen Kreis vor dem Büro

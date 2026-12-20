@@ -147,6 +147,15 @@ Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
 
 In der Sandbox stellt „Sofort fertig“ alles auf einmal hin. Im Mehrspieler bauen alle mit, gezählt wird beim Gastgeber.
 
+## Mitarbeiter
+
+Im Pausenmenü unter „Firma“. Sie fahren deine echten Maschinen. Steigst du selbst ein, machen sie solange Pause.
+
+- **Kalle, Kipper:** An die Abladestelle stellen, „Hier abladen“, dann „Los geht’s“. Er lädt am Silo. Mit „Hier laden“ wartet er stattdessen an deiner Baustelle, bis du ihn voll machst.
+- **Gerda, Walze, und Mehmet, Raupe:** An eine Ecke stellen, „Erste Ecke hier“, zur Ecke gegenüber, „Zweite Ecke hier“. Höchstens 60 mal 60 Meter. Läuft ein Bauprojekt, gibt es auch „Bauprojekt-Fläche“.
+- Lohn gibt es je Fuhre oder Bahn, getankt wird von allein auf deine Kosten.
+- Meldungen stehen oben links, auf der Karte blinkt die Maschine orange. Im Matsch hilft die Seilwinde.
+
 ## Deine Figur
 
 Im Hauptmenü unter „Deine Figur“, im Pausenmenü oder in der Umkleide. „Überrasch mich“ würfelt. Im Mehrspieler sehen dich alle so, sobald du aussteigst.
