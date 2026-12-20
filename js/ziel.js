@@ -23,4 +23,4 @@ function zielHud(){const v=V[cur];document.querySelectorAll('#cars button').forE
   if(frei()||!REIHE.includes(map)){$("ziel").hidden=true;return}const d=Math.max(0,Math.hypot(PORTAL.x-v.x,PORTAL.z-v.z)-8);
   const t=W.fertig?(naechsteWelt(map)?(hart()?'Weg frei: ':'Geschafft! Weiter: ')+WELT[naechsteWelt(map)]+' im Menü':'Alle Welten geschafft'):'Tor: '+daN+' von '+soll()+' Maschinen'+(amZiel(v)?'':', noch '+Math.round(d)+' m');
   $('ziel').hidden=!daN&&d>45&&!W.fertig;if($('ziel').textContent!==t)$('ziel').textContent=t}
-function weltListe(){$('welten').innerHTML=WELT.map((w,i)=>!w?'':`<button data-w="${i}" ${!offen(i)||i===map||NET.gast?'disabled':''}>${offen(i)?'':'Gesperrt: '}${w}${weltOf(i).fertig?' ✓':''}</button>`).join('')}
+function weltListe(){$('welten').innerHTML=WELT.map((w,i)=>!w?'':`<button data-w="${i}" ${i===map?'class="hier" ':''}${!offen(i)||i===map||NET.gast?'disabled':''}>${offen(i)?'':'Gesperrt: '}${w}${weltOf(i).fertig?' ✓':''}</button>`).join('')}

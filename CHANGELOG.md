@@ -4,6 +4,7 @@
 
 - Neue Steuerung: F steigt ein und aus und benutzt alles, E macht das Besondere der Maschine, Q halten öffnet ein Aktionsrad mit allem anderen. Am Handy und iPad öffnen es die drei Punkte. Unten rechts steht, was gerade geht. Losfahren startet den Motor und löst die Handbremse
 - Handy und iPad aufgeräumt: Joystick links, Arbeiten rechts, Ladung in der Mitte, alles andere hinter den drei Punkten. Das Handy wird quer gehalten
+- Pausenmenü aufgeräumt: Händler, Werkstatt, Figur, Maschinen und Welten gleich vorn. Ton, Baggersteuerung und Grafik unter „Einstellungen“, Cheats und Hilfe getrennt, Hilfe zum Aufklappen
 - Anzeige neu: Kasse als Schild, große Zahl für die Ladung, Tasten als Kappen in den Tipps
 - Mehr Geld: Laster 500 €, Abladeplatz 45 € pro m³, Aufträge zahlen 40 % mehr, große Bagger kosten bis zu 42 % weniger
 - Neue Welt Tagebau: zwei Berge in Stufen, ein Förderband und richtig viel zum Wegbaggern

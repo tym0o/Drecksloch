@@ -16,4 +16,6 @@ $('start').addEventListener('click',e=>{const b=e.target.closest('[data-zu]');if
 function menueAuf(){fiEnt=null;firmaMalen();weltListe();cheatsMalen();grafikMalen();$('netzMenue').append($('netzBox'));netzMalen();$('bReset').disabled=NET.gast;$('modusName').textContent=MODI[modus].name}
 $('bHaupt').onclick=()=>{if(NET.an){if(NET.gast)return netzEnde('');netzEnde('')}flushClods();save();playing=false;if(cab)kabineUm();panel(null);pinselUm(false);document.body.classList.remove('play');$('start').hidden=false;known=true;$('netzStart').append($('netzBox'));zeigSeite('haupt')};
 for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{for(const q of document.querySelectorAll('[data-tab]'))q.setAttribute('aria-pressed',q===b);for(const d of document.querySelectorAll('[data-blatt]'))d.hidden=d.dataset.blatt!==b.dataset.tab;fiEnt=null;if(b.dataset.tab==='firma')firmaMalen()};
+/* Hilfe zum Aufklappen statt einer langen Textwand */
+for(const r of document.querySelectorAll('[data-blatt=hilfe] .row')){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=r.querySelector('b').textContent;d.append(s,r.querySelector('small'));r.replaceWith(d)}
 $('bLeute').onclick=()=>{panel('menu');document.querySelector('[data-tab=netz]').click()};

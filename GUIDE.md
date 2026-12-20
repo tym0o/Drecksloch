@@ -99,7 +99,7 @@ Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „S
 
 ### Cheats in der Sandbox
 
-Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mondschwerkraft und Fliegen ein.
+Im Menü unter „Cheats“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mondschwerkraft und Fliegen ein.
 
 | Taste | Was passiert |
 |---|---|
@@ -203,7 +203,7 @@ Alles freiwillig, zu finden im Hauptmenü. Ohne liegt dein Spielstand wie immer 
 
 ## Grafik
 
-Ruckelt es, nimm im Hauptmenü oder im Menü unter „Grafik“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung.
+Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung.
 
 Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.
 

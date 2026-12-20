@@ -47,31 +47,33 @@
 
 <div class="panel" id="menu" hidden>
   <div class="kopf"><h2>Pause</h2><span id="modusName"></span><button id="menuX" class="go">Weiterbaggern</button></div>
-  <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="grafik" aria-pressed="false">Grafik</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="firma" aria-pressed="false">Firma</button><button data-tab="erz" aria-pressed="false">Erz</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
-  <div data-blatt="spiel"><div id="schnell"><button id="bLaden">Händler</button><button id="bShop">Werkstatt</button><button id="bFigur">Figur</button><button id="bSnd" aria-pressed="true">Ton an</button><button id="bLeute" hidden></button></div><div id="cheats" hidden></div>
-    <div class="row"><span><b>Maschine wechseln</b><small>In Karriere und Knallhart geht es draußen nur zu Fuß oder daneben, hier immer</small></span><div id="mListe" class="welten"></div></div>
-    <div class="row"><span><b>Welten</b><small>Jede wird extra gespeichert</small></span><div id="welten" class="welten"></div></div>
+  <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="firma" aria-pressed="false">Firma</button><button data-tab="erz" aria-pressed="false">Erz</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="cheats" id="tabCheats" aria-pressed="false" hidden>Cheats</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
+  <div data-blatt="spiel"><div id="schnell"><button id="bLaden">Händler</button><button id="bShop">Werkstatt</button><button id="bFigur">Figur</button><button id="bLeute" hidden></button></div>
+    <h3>Maschine</h3><div id="mListe"></div>
+    <h3>Welt</h3><div id="welten"></div>
+    <button id="bHaupt">Zum Hauptmenü</button></div>
+  <div data-blatt="cheats" hidden><div id="cheats"></div></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd" aria-pressed="true">Ton an</button></div>
     <div class="row" id="ctlRow"><span><b>Baggersteuerung</b><small id="ctlNow"></small></span><button id="bCtl"></button></div>
     <div class="row"><span><b>Neues Gelände</b><small>Nur diese Karte wird zurückgesetzt, Kohle und Upgrades bleiben</small></span><button id="bReset">Platt machen</button></div>
-    <div class="row"><span><b>Hauptmenü</b><small>Modus wechseln. Gespeichert wird von allein</small></span><button id="bHaupt">Zum Hauptmenü</button></div></div>
+    <h3>Grafik</h3><div class="grafik"></div></div>
   <div data-blatt="auf" id="aufListe" hidden></div>
   <div data-blatt="firma" id="firmaSeite" hidden></div>
   <div data-blatt="erz" id="erzListe" hidden></div>
-  <div data-blatt="grafik" class="grafik" hidden></div>
   <div data-blatt="netz" id="netzMenue" hidden></div>
   <div data-blatt="hilfe" hidden><dl id="keys2"></dl>
     <div class="row"><span><b>Straße bauen</b><small>Kipper unterm Silo mit Schotter füllen, rückwärts an den Sumpf fahren und abkippen. Raupe auf festem Boden davor stellen, Leertaste (oder Knopf) halten und losfahren: Sie hält die Höhe und zieht den Schotter eben. Mit der Walze festfahren, dann mit der Walze teeren. Auf der Wiese reicht Walzen, im Sumpf tragen etwa 40 cm Schotter.</small></span></div>
-    <div class="row"><span><b>Straße nach Plan</b><small>Mit P Pflöcke setzen. Das grüne Gitter zeigt die Sollhöhe: rote Linien müssen weg, blaue brauchen Boden. Raupe draufhalten und fahren, sie folgt dem Gitter. Festwalzen, dann die Teermaschine rufen.</small></span></div>
+    <div class="row"><span><b>Straße nach Plan</b><small>Pflöcke setzen, im Aktionsrad oder mit P. Das grüne Gitter zeigt die Sollhöhe: rote Linien müssen weg, blaue brauchen Boden. Raupe draufhalten und fahren, sie folgt dem Gitter. Festwalzen, dann die Teermaschine rufen.</small></span></div>
     <div class="row"><span><b>Teermaschine</b><small>Geht immer. Ohne Pflöcke fährt sie geradeaus, dahin, wo deine Maschine hinguckt, ebnet, walzt und teert bis zu 80 Meter. Nochmal drücken schickt sie heim.</small></span></div>
     <div class="row"><span><b>Ausgrabungen</b><small>In jeder Welt liegt was Großes im Boden. Auf der Karte ist es das lila Fragezeichen. Erde wegbaggern, bis alles frei ist.</small></span></div>
-    <div class="row"><span><b>Sprengen</b><small>Vor einen Felsen fahren, 9 drücken und abhauen. Im Steinbruch warten die Ladungen: bis zu zwölf legen, dann Shift und 9 oder „Zünden“. Die Trümmer macht der rote Brecher zu Kies.</small></span></div>
-    <div class="row"><span><b>Erz abbauen</b><small>In jeder Welt steckt anderes Zeug im Boden: Kohle, Ton, Torf, Bernstein, Salz, Türkis, Marmor, Silber, Gold und mehr. Grab mit dem Bagger, dann kullern Brocken raus. Aufladen und am Erzankauf auf dem Bauhof abkippen. Wo was liegt, steht im Menü unter Erz. Die Karte schaltest du mit 0 um.</small></span></div>
-    <div class="row"><span><b>Glatt ziehen</b><small>Im Bagger mit O den Planierlöffel dranmachen. Halten zieht die Schneide auf einer Höhe zu dir ran. Z steckt die Sollhöhe da, wo die Maus ist, Punkt und Komma verstellen sie. Y und X neigen den Löffel für Böschungen, mit Shift dreht er sich. Mit Hebeln geht beides auch mit Shift und den Pfeiltasten.</small></span></div>
-    <div class="row"><span><b>Wasser ablassen</b><small>Wasser fließt. Grab einen Graben zu einer tieferen Stelle, dann läuft es ab. Oder schütte links und rechts einen Damm und stell mit 8 eine Pumpe rein. Ein trockenes Bachbett wird nach kurzer Zeit fest und trägt auch den Kipper.</small></span></div>
+    <div class="row"><span><b>Sprengen</b><small>Vor einen Felsen fahren, „Dynamit“ im Aktionsrad und abhauen. Im Steinbruch warten die Ladungen: bis zu zwölf legen, dann „Zünden“. Die Trümmer macht der rote Brecher zu Kies.</small></span></div>
+    <div class="row"><span><b>Erz abbauen</b><small>In jeder Welt steckt anderes Zeug im Boden: Kohle, Ton, Torf, Bernstein, Salz, Türkis, Marmor, Silber, Gold und mehr. Grab mit dem Bagger, dann kullern Brocken raus. Aufladen und am Erzankauf auf dem Bauhof abkippen. Wo was liegt, steht im Menü unter Erz. Die Karte schaltest du mit M um.</small></span></div>
+    <div class="row"><span><b>Glatt ziehen</b><small>Im Bagger mit E den Planierlöffel dranmachen. Halten zieht die Schneide auf einer Höhe zu dir ran. „Sollhöhe“ im Aktionsrad (oder Z) steckt sie da, wo die Maus ist, Punkt und Komma verstellen sie. Y und X neigen den Löffel für Böschungen, mit Shift dreht er sich. Mit Hebeln geht beides auch mit Shift und den Pfeiltasten.</small></span></div>
+    <div class="row"><span><b>Wasser ablassen</b><small>Wasser fließt. Grab einen Graben zu einer tieferen Stelle, dann läuft es ab. Oder schütte links und rechts einen Damm und stell über das Aktionsrad eine Pumpe rein. Ein trockenes Bachbett wird nach kurzer Zeit fest und trägt auch den Kipper.</small></span></div>
     <div class="row"><span><b>Controller</b><small>Einfach anschließen und bewegen. Im Bagger: links schwenken und Stiel, rechts Ausleger und Löffel, Trigger fahren, LB und RB neigen, A Sollhöhe, X Löffel wechseln. Sonst: links lenken, Trigger Gas und zurück, A und B arbeiten. Y Kabine, Select nächste Maschine.</small></span></div>
     <div class="row"><span><b>Holz machen</b><small>Holzfäller (6) neben einen Baum stellen und draufklicken. Klick auf die Stämme nimmt bis zu drei, Klick auf den Kipper lädt sie auf. Am Abladeplatz gibt es 60 € pro Stamm, im Sägewerk (Tiefer Wald) 140 €. Die ganz dicken Bäume geben sechs Stämme.</small></span></div>
     <div class="row"><span><b>Schnee räumen</b><small>Auf dem Schneepass hat der Kipper einen Pflug. Losfahren reicht, auf den Wegen gibt es Geld dafür. Alle paar Minuten schneit es neu, auf Teer bleibt nichts liegen. Für hohe Wehen nimm die Raupe, für die Lawine Dynamit.</small></span></div>
-    <div class="row"><span><b>Festgefahren?</b><small>Stell eine andere Maschine auf festen Boden in die Nähe und drück F (oder „Seilwinde“). Das Seil reicht 32 m. Das Bike kann nicht ziehen. Keiner da? R holt den Abschleppdienst, kostet was.</small></span></div></div>
+    <div class="row"><span><b>Festgefahren?</b><small>Stell eine andere Maschine auf festen Boden in die Nähe und drück in der festen Maschine F (oder den Knopf „Rausziehen“). Das Seil reicht 32 m. Das Bike kann nicht ziehen. Keiner da? R holt den Abschleppdienst, kostet was.</small></span></div></div>
 </div>
 
 <div class="panel" id="bauprojekt" hidden><div class="kopf"><h2 id="pjT"></h2><button id="pjZu">Zurück</button></div><div id="pjX"></div><div id="pjK" class="knopfreihe"></div></div>
