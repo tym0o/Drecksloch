@@ -2,7 +2,7 @@
 
 Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Acht große Welten, eine Sandbox und Mehrspieler mit bis zu vier Freunden.
 
-![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger.jpg)
+![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg)
 
 **Neu in 1.1 „Tagebau“:** eine neue Welt, Schaufelradbagger, ein Mobilkran, mehrere Maschinen von jeder Art, einfachere Steuerung und eine aufgeräumte Anzeige für Handy und iPad.
 
