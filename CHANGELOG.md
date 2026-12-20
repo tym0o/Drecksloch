@@ -4,6 +4,7 @@
 
 - Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
 - Bäume behalten ihre volle Auflösung viel länger (erst ab ca. 45, 100 und 175 m wird gröber), deutlich sichtbare helle und dunkle Bäume
+- Der Laster blendet am Kartenrand langsam aus und ein. Neues Modell: Frontscheibe, Seitenscheiben, Spiegel, Grill, Scheinwerfer, Reling, Leiter, Rücklichter
 - Ketten rückwärts: A heißt jetzt hinten links, wie bei einem Auto
 - Schotter laden klingt nicht mehr nach hohem Klingeln, sondern nach Kies
 - Aussteigen und einsteigen liegt jetzt auf F, die Seilwinde auf U
