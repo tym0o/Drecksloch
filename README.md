@@ -4,11 +4,11 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg)
 
-**Neu in 1.3, Farming DLC (Beta 0.2):** zusammen ackern mit bis zu fünf Leuten, eine Kasse für Baustelle und Hof und 29 neue Maschinen. Das DLC ist ein eigener Hof auf einer eigenen großen Karte. Pflügen, säen, düngen, dreschen, Heu machen, Tiere füttern, Biogas, Helfer und ein Landhandel voller Parodie-Marken. Da kommt noch mehr.
+## Neu
 
-![Dreschen im Farming DLC](screenshots/10-farming-dreschen.jpg)
-
-**Neu in 1.1 „Tagebau“:** eine neue Welt, Schaufelradbagger, ein Mobilkran, mehrere Maschinen von jeder Art, einfachere Steuerung und eine aufgeräumte Anzeige für Handy und iPad.
+- **1.3.1:** neues Hauptmenü, in dem du direkt zwischen Baggern und Landwirtschaft wählst, drei Modi auf dem Hof, getrennte Pedale und Lenkung am Handy und iPad
+- **1.3 „Zusammen ackern“:** Mehrspieler auf dem Hof mit bis zu fünf Leuten, eine Kasse für Baustelle und Hof, 29 neue Maschinen
+- **1.1 „Tagebau“:** neue Welt, Schaufelradbagger, Mobilkran und mehrere Maschinen von jeder Art
 
 ## Spielen
 
@@ -29,9 +29,9 @@ Der Spielstand liegt im Browser, getrennt nach Ort: Die Version hier und die auf
 | Q halten | Aktionsrad mit allem anderen |
 | C / M / Esc | Kabinensicht / Karte / Menü |
 
-Am Handy (quer halten) und iPad gibt es Joystick und Knöpfe, alles andere steckt hinter den drei Punkten. Controller gehen auch.
+Am Handy (quer halten) und iPad gibt es Joysticks und Knöpfe, beim Bagger zwei Hebel, auf dem Hof Pedale und Lenkung. Alles andere steckt hinter den drei Punkten. Controller gehen auch.
 
-Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Changelog](CHANGELOG.md).
+Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0o/Drecksloch/wiki). Was sich geändert hat, steht im [Changelog](CHANGELOG.md).
 
 ## Was drin ist
 
@@ -54,19 +54,33 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 - **Sprit und Tanke**, Motor, Handbremse, Licht, Aussteigen, Tag und Nacht
 - **Boden, der sich merkt, was du tust:** Er rutscht, verdichtet sich, und Gras wächst nur langsam nach
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
-- **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad, auf Wunsch mit zwei Hebeln für den Bagger
+- **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad
 
-**Farming DLC (Beta 0.2):** im Hauptmenü auf „Landwirtschaft“. Eigene Karte mit 22 Feldern und Wiesen, 18 Fahrzeuge, 38 Geräte, Mehrspieler. Das Geld teilt sich der Hof mit der Karriere. Werkstatt und weitere Karten fehlen noch.
+## Farming DLC (Beta 0.2)
+
+![Der Hof im Rotbachtal](screenshots/15-farming-hof.jpg)
+
+Im Hauptmenü auf „Landwirtschaft“. Ein eigener Hof auf einer eigenen großen Karte:
+
+- **Ackern:** pflügen, säen, düngen, dreschen, Heu machen, Ballen pressen
+- **Viecher und Biogas:** Kühe, Schafe und Schweine füttern, Reste in die Biogasanlage
+- **Maschinen:** 18 Fahrzeuge und 38 Geräte von garantiert erfundenen Marken, dazu Helfer, die allein weiterackern
+- **Drei Modi:** Karriere mit derselben Kasse wie beim Baggern, Sandbox und Knallhart
+- **Mehrspieler** mit bis zu fünf Leuten
+
+Werkstatt und weitere Karten fehlen noch.
 
 ## Screenshots
 
-Aus älteren Versionen, inzwischen sieht es noch besser aus.
-
 | | |
 |---|---|
-| ![Laster beladen](screenshots/02-laster-beladen.jpg) | ![Festgefahren im Sumpf](screenshots/03-im-sumpf-festgefahren.jpg) |
-| ![Schotterdamm](screenshots/04-schotterdamm.jpg) | ![Abladeplatz](screenshots/06-abladeplatz.jpg) |
-| ![Hebelsteuerung](screenshots/07-hebelsteuerung.jpg) | ![Crossbike](screenshots/08-crossbike.jpg) |
+| ![Hauptmenü](screenshots/11-hauptmenue.jpg) | ![Dreschen im Farming DLC](screenshots/10-farming-dreschen.jpg) |
+| ![Tiefer Wald](screenshots/12-tiefer-wald.jpg) | ![Schneepass](screenshots/13-schneepass.jpg) |
+| ![Treibsandwüste](screenshots/14-treibsandwueste.jpg) | ![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg) |
+
+## Wer dahintersteckt
+
+Entwicklung: [tym0o](https://github.com/tym0o). Art und Sound: LW Ventures.
 
 ## Lizenz
 

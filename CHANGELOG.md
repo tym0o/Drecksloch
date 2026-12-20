@@ -1,9 +1,10 @@
 # Changelog
 
-## 1.3.1 (20.12.2026)
+## 1.3.1 Neues Hauptmenü (20.12.2026)
 
 - **Neues Hauptmenü:** Unter „Weiterspielen“ wählst du direkt Baggern oder Landwirtschaft. Konto, Grafik und Steuerung liegen jetzt unter „Einstellungen“. „Weiterspielen“ bringt dich dahin, wo du zuletzt warst, auch auf den Hof
 - Das Menü lädt nicht mehr bei jedem Klick: Modus und Welt erst aussuchen, geladen wird bei „Los“
+- Unten rechts im Menü steht, wer das Spiel macht
 - **Farming mit drei Modi:** Karriere, Sandbox und Knallhart, jeder mit eigenem Hof. Dein bisheriger Hof ist die Karriere. In der Sandbox gehören dir alle Felder und alles ist umsonst, in Knallhart startest du mit einem Feld, 6.000 € und höheren Preisen
 - Das Hauptmenü vom Hof sieht aus wie das vom Baggern, weitere Karten sind angekündigt. Zusammen ackern geht nur, wenn alle die neue Version haben
 - **Bagger am iPad und Handy:** Beide Steuerungen haben jetzt zwei Hebel, daneben schaltest du zwischen Fahren und Schwenken um. Mit „Finger“ tippst du zusätzlich an, wo gegraben wird, mit „nur Hebel“ führst du Arm und Schaufel selbst
@@ -13,7 +14,7 @@
 - iPad als App: Der Streifen am unteren Rand soll weg sein, das Bild misst seine Höhe jetzt genauer
 - Wer mit Hebeln spielt, hatte nach dem Laden einen Bagger ohne Arm. Behoben
 
-## 1.3 Zusammen ackern (Farming DLC Beta 0.2) (20.12.2026)
+## 1.3 Zusammen ackern, Farming DLC Beta 0.2 (20.12.2026)
 
 - **Mehrspieler auf dem Hof:** bis zu fünf Leute mit Code oder Einladungslink, samt Chat, Namen und Figuren. Jeder fährt, was frei ist, umladen geht auch von Drescher zu Anhänger zwischen zwei Leuten. Geld, Felder, Tiere und Maschinen teilt ihr euch, gespeichert wird beim Gastgeber
 - **Eine Kasse für alles:** Karriere und Hof haben jetzt dasselbe Geld. Verdien es beim Baggern oder beim Ackern, wie du magst. Was auf dem Hof lag, kommt einmal dazu
@@ -23,7 +24,7 @@
 - Neu: Häckselgut. Aus Mais, Weizen und Gras, für die Biogasanlage und die Kühe
 - **Konto:** Sicherungsdatei, Umzug und Cloud nehmen den Hof jetzt mit. Die Cloud sichert auch, während du ackerst
 
-## 1.2 Farming DLC, erste Version (Beta 0.1) (20.12.2026)
+## 1.2 Farming DLC Beta 0.1 (20.12.2026)
 
 Am Baggerspiel selbst ändert sich nichts, neu ist nur die Kachel „Landwirtschaft“ im Menü. Der Hof hat eine eigene Kasse und einen eigenen Spielstand.
 

@@ -180,7 +180,7 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 ## Ideen für später
 
 - Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
-- Farming DLC ausbauen: Reparieren und Waschen, weitere Karten, Aufträge, Wetter. Das Skript des Nutzers liegt in `ideen/farming.md`.
+- Farming DLC ausbauen: Reparieren und Waschen, weitere Karten, Aufträge, Wetter.
 
 ## Testen
 
