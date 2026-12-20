@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9 Bauhof-Update (20.12.2026)
+
+- Der Bauhof ist jetzt ein richtiger Hof: Werkstatt mit Hebebühne, Büro, Händler mit Verkaufsraum, Umkleide, Currywurstbude, Waschplatz, Weltenbus, Parkplätze und ein Tor zur Baustelle. Nachts gehen Laternen und Fenster an, auf dem Schneepass liegt Schnee auf den Dächern
+- Gelbe Kreise auf dem Bauhof: reinlaufen oder reinfahren, dann Enter oder der Knopf unten rechts. Händler, Werkstatt, Aufträge, Umkleide und Weltwechsel gehen dort direkt auf. Im Pausenmenü bleibt alles wie gehabt
+- Vier Leute arbeiten auf dem Hof und quatschen dich an. Eine Currywurst für 4 € macht dich anderthalb Minuten schneller zu Fuß, der Waschplatz macht die Maschine sauber
+- Neue Figur, und du kannst sie anziehen: Helm, Cowboyhut, Krone oder Wikinger, Haut, Haare, Bart, Brille, Oberteil, Farben, Rucksack und mehr. Im Hauptmenü unter „Deine Figur“ oder in der Umkleide
+- Zu Fuß springt die Leertaste, G winkt
+- Mehrspieler: Wer aussteigt, ist für alle zu sehen, mit seinem Aussehen, Namen und Winken
+- Zusammenstöße: Maschinen schieben sich jetzt nach Gewicht weg, scheppern und stauben. Gebäude und Laster sind fest. Das gilt auch im Mehrspieler. Wer zu Fuß angefahren wird, fliegt ein Stück
+- Die Teermaschine kannst du selbst fahren: hinlaufen, U, W A S D, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Der Knopf „Automatik an“ lässt sie wie bisher allein fahren, du kannst dabei draufbleiben
+- Händler: Alle fünf Radlader sehen jetzt verschieden aus. Jedes Fahrzeug lässt sich für 400 € in dreizehn Farben lackieren
+- Schriftzüge sitzen auf dem Blech, auch auf dem runden Heck der Liebfrau. Am Ausleger steht nicht mehr die alte Marke unter der neuen
+- Dunkle Farben für alle Menüs, unter „Grafik“: wie das Gerät, hell oder dunkel
+- Kipper, Walze, Holzfäller und Radlader stehen nach „Platt machen“ und in neuen Welten auf eigenen Parkplätzen
+- Mehrspieler-Format NV 10, darum brauchen alle die neue Version. Neu: Dateien js/figur.js, js/stoss.js und js/bauhof.js
+
 ## 0.8.1 (20.12.2026)
 
 - Cloud-Konten sind an: im Hauptmenü unter „Konto und Sicherung“ Name und Passwort ausdenken, dann liegt der Spielstand auch im Netz und geht an jedem Gerät. Bleibt freiwillig

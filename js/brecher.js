@@ -46,7 +46,7 @@ const brG=new THREE.Group(),brWalz=[],brBand=new THREE.InstancedMesh(new THREE.B
  // Band mit Stützen und Zylinder
  const b=box(7,.22,1.15,d,t,4.2,2.75,0);b.rotation.z=.2;for(const z of [-.66,.66]){box(7,.24,.1,r,t,4.2,2.87,z).rotation.z=.2;cyl(.06,1.9,M.ch,t,5.2,2.1,z,'y').rotation.z=.25}for(const x of [.75,7.62])cyl(.17,1.2,s,t,x,2.75+(x-4.2)*.2027,0,'z',12);
  schrift(t,'KRÜMEL',1.5,.34,-1.7,1.72,1.28,0,'#ffffff');schrift(t,'KRÜMEL',1.5,.34,-1.7,1.72,-1.28,Math.PI,'#ffffff');const l=cyl(.1,.2,new THREE.MeshStandardMaterial({color:0xff7a00,emissive:0xff6a00,emissiveIntensity:.15}),t,-.16,3.65,1.6,'y');l.userData.einzeln=true;BR.lampe=l.material;
- shade(t);kanten(t);brBand.castShadow=true;brBand.userData.einzeln=true;t.add(brBand);buendeln(t);scene.add(t)}
+ shade(t);kanten(t);schilderRaus(t);brBand.castShadow=true;brBand.userData.einzeln=true;t.add(brBand);buendeln(t);scene.add(t)}
 
 /* ---- Was gerade wo mitfährt ---- */
 const stTrag=n=>n===0?bk:n===6?rlSch:bed;
@@ -134,8 +134,8 @@ function steinGriff(dt,sp,l,ra,e){const s=ex.stein,g=ex.g;ex.sT+=dt;if(!s||s.st!
   if(ex.ss>=2.15){ex.ss=0;ex.sT+=2}return[r,y,phi]}
 
 /* ---- Takt und Netz ---- */
-function steineNetz(dt){stNetz+=dt;if(stNetz<.15)return;stNetz=0;const voll=(stVoll=(stVoll+1)%12)===0,l=[];for(const s of steine){const da=s.st===FREI&&s.gA<-90||s.st===DRIN||s.st!==s.sA;if(!da&&!voll)continue;s.sA=s.st;l.push([s.i,s.st,s.von,auf3(s.x),auf3(s.y),auf3(s.z),auf3(s.v),...s.q.toArray().map(auf3),s.art||0])}if(l.length||voll)netzSag({t:'steine',l,p:W.brPos,n:BR.lauf>0?1:0,f:feWeg(),te:teOk(W.teer)?[...W.teer.map(auf3),te.v>.2?1:0]:0})}
-function steineLesen(m){if(Array.isArray(m.f))W.felsweg=m.f.filter(Number.isInteger).slice(0,FE_MAX);if(teOk(m.te)){W.teer=m.te.slice(0,6);W.teer.lauf=m.te[6]}else W.teer=null;if(brOk(m.p))W.brPos=m.p.slice(0,3);BR.lauf=m.n?1:0;if(Array.isArray(m.l))for(const a of m.l){const s=Array.isArray(a)&&a.length===12&&a.every(Number.isFinite)&&steine[a[0]];if(!s)continue;const neu=s.st!==a[1];s.art=ERZ[a[11]]?a[11]:0;
+function steineNetz(dt){stNetz+=dt;if(stNetz<.15)return;stNetz=0;const voll=(stVoll=(stVoll+1)%12)===0,l=[];for(const s of steine){const da=s.st===FREI&&s.gA<-90||s.st===DRIN||s.st!==s.sA;if(!da&&!voll)continue;s.sA=s.st;l.push([s.i,s.st,s.von,auf3(s.x),auf3(s.y),auf3(s.z),auf3(s.v),...s.q.toArray().map(auf3),s.art||0])}if(l.length||voll||teOk(W.teer)&&te.v>.1)netzSag({t:'steine',l,p:W.brPos,n:BR.lauf>0?1:0,f:feWeg(),te:teOk(W.teer)?[...W.teer.map(auf3),te.v>.2?1:0]:0,tp:tePOk(W.teP)?W.teP.map(auf3):0})}
+function steineLesen(m){if(Array.isArray(m.f))W.felsweg=m.f.filter(Number.isInteger).slice(0,FE_MAX);if(teOk(m.te)){W.teer=m.te.slice(0,6);W.teer.lauf=m.te[6]}else W.teer=null;if(!te.ich&&te.wer===null)W.teP=tePOk(m.tp)?m.tp:null;if(brOk(m.p))W.brPos=m.p.slice(0,3);BR.lauf=m.n?1:0;if(Array.isArray(m.l))for(const a of m.l){const s=Array.isArray(a)&&a.length===12&&a.every(Number.isFinite)&&steine[a[0]];if(!s)continue;const neu=s.st!==a[1];s.art=ERZ[a[11]]?a[11]:0;
     s.v=clamp(a[6],.01,2);s.r=radVon(s.v);if(a[1]===DRAUF&&[0,3,6].includes(a[2])){if(neu||s.von!==a[2]){if(!s.st){s.x=a[3];s.y=a[4];s.z=a[5]}s.q.fromArray(a,7);auf(s,a[2])}continue}
     s.st=a[1]===FREI||a[1]===DRIN?a[1]:0;s.nx=a[3];s.ny=a[4];s.nz=a[5];(s.nq=s.nq||new THREE.Quaternion()).fromArray(a,7);if(neu&&Math.hypot(s.x-s.nx,s.z-s.nz)>4){s.x=s.nx;s.y=s.ny;s.z=s.nz;s.q.copy(s.nq)}}}
 let brTipp=false;

@@ -12,7 +12,7 @@ const setz=(k,s)=>{try{localStorage.setItem(k,s);return true}catch(e){return fal
 const wr=(k,v)=>{const s=JSON.stringify(v),q=pKey(k);return setz(q,s)||aufraeumen()&&setz(q,s)};
 /* Erst wenn der Speicher voll ist: Gelände löschen, das seit den großen Welten keiner mehr laden kann (Format v:3 außer Erztal, dazu der alte Vulkan) */
 function aufraeumen(){let n=0;try{for(const k of Object.keys(localStorage))if(/^dreckspatz(@[a-z0-9]+)?-/.test(k)&&!/erztal$|-7$/.test(k)&&/"v":3,/.test(localStorage.getItem(k).slice(0,40))){localStorage.removeItem(k);n++}}catch(e){}return n>0}
-const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,auf:{},jetzt:null,autoN:0}); // steine null: werden neu verstreut
+const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0}); // steine null: werden neu verstreut
 /* Cheats wirken nur in der Sandbox, sonst gelten immer diese Werte */
 const OHNE={fest:false,sprit:false,tempo:1,loeffel:1,arm:1,mond:false,flug:false};
 let cheat={...OHNE},modus='karriere',known=false,S,W,map=0;
@@ -20,10 +20,11 @@ const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S,offen=m=>m===GROSSW||!!WELT[m]&&m<=S.frei; // ins Erztal darf jeder sofort
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, oel (Quellen als Bits), grab (1, wenn ausgegraben), mx und mxM (Bestzeit und Medaille), zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
 function ladeStand(m){modus=MODI[m]?m:'karriere';
-  S={raster:RASTER,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,auf:{},jetzt:null,autoN:0,ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer()};
-  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','erztal'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k; // nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
+  S={raster:RASTER,cash:0,lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer()};
+  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','erztal'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k; // nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
   if(k)S=Object.assign(S,k);
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
+  if(!S.lack||typeof S.lack!=='object')S.lack={};
   if(!Array.isArray(S.kauf))S.kauf=[];if(!Array.isArray(S.wahl))S.wahl=[];while(S.wahl.length<7)S.wahl.push(''); // gekaufte Fahrzeuge (Kuerzel) und was je Platz gerade dasteht
   S.tank=[0,1,2,3,4,5,6].map(i=>Array.isArray(S.tank)&&Number.isFinite(S.tank[i])?clamp(S.tank[i],0,1):1); // alte Spielstaende starten vollgetankt
   for(const i of REIHE)if(weltOf(i).fertig)S.frei=Math.max(S.frei,naechsteWelt(i)||0);

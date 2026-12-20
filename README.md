@@ -1,6 +1,6 @@
 # Drecksloch
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, Schnee räumen, Bäume fällen und mit dem Crossbike drüberballern. Beim Händler gibt es 21 weitere Fahrzeuge von garantiert erfundenen Marken. Arbeite dich durch sieben große Welten, tob dich in der Sandbox aus oder bagger mit bis zu vier Freunden zusammen.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, Schnee räumen, Bäume fällen und mit dem Crossbike drüberballern. Beim Händler gibt es 26 weitere Fahrzeuge von garantiert erfundenen Marken. Arbeite dich durch sieben große Welten, tob dich in der Sandbox aus oder bagger mit bis zu vier Freunden zusammen.
 
 ![Straße durch den Sumpf](screenshots/05-strasse-durch-den-sumpf.jpg)
 
@@ -22,9 +22,11 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 - **Erz:** dreizehn Sorten von Ton bis Smaragd, je wertvoller, desto schwerer zu erreichen
 - **Großaufträge:** Seen leeren, Dämme aufschütten, Straßen über den ganzen Pass
 - **Konto, wenn du willst:** Profile, Sicherungsdatei und Umzug auf ein anderes Gerät
-- **Sechs Maschinen:** Bagger, Raupe, Crossbike, Kipper, Walze und Holzfäller. Schwer, durstig und mit eigenem Cockpit
+- **Bauhof** mit Werkstatt, Händler, Umkleide, Waschplatz und Currywurstbude
+- **Deine Figur** zum Anziehen, vom Helm bis zum Wikinger
+- **Sieben Maschinen:** Bagger, Raupe, Crossbike, Kipper, Walze, Holzfäller und Radlader, dazu die Teermaschine. Schwer, durstig und mit eigenem Cockpit
 - **Drei Modi:** Karriere, Sandbox mit Cheats und Geländepinsel, Knallhart
-- **Mehrspieler** mit Code oder Link, samt Chat
+- **Mehrspieler** mit Code oder Link, samt Chat. Auch zu Fuß sieht man sich
 - **Sprit und Tanke**, Motor, Handbremse, Licht, Aussteigen, Tag und Nacht
 - **Boden, der sich merkt, was du tust:** Er rutscht, verdichtet sich, und Gras wächst nur langsam nach
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen

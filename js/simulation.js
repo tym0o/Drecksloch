@@ -37,9 +37,7 @@ function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro(),
   if(wheel)s*=clamp(v.v/3.5,-1,1);if(tot(v)||v.hand)s=0;
   const eis=glatt(v)?.22:1;const schwer=v.g*(v===kp?1+.7*kp.load/kp.cap+kp.holz.length*.02:1),zieh=v.hand?7:t*v.v<-.02?2.2:wheel?(t?.75:.6):(t?1.5:2.4); // Masse: zaeh anfahren, lang ausrollen
   v.v=damp(v.v,t*top,(zieh/schwer+(so>.4?4:0)+(wheel?steil*10:steil*4))*eis,dt);if(!t&&Math.abs(v.v)<.04)v.v=0;v.w=damp(v.w,s*(wheel?.85:.72),2.6/v.g*(eis<1?.35:1),dt);v.quer=eis<1?clamp(damp(v.quer||0,-v.w*v.v*.9,1.2,dt),-4,4):damp(v.quer||0,Math.abs(v.v)>.3&&!(v.hoch>.3)?-Math.sign(v.roll)*clamp((Math.abs(v.roll)-.2)*(2.2+3*so),0,1.3):0,4,dt);v.yaw+=v.w*dt;const [fx,fz]=fwd(v.yaw);v.x+=(fx*v.v+fz*v.quer)*dt;v.z+=(fz*v.v-fx*v.quer)*dt;
-  v.x=clamp(v.x,-H+4,H-4);v.z=clamp(v.z,v.yard?-38:YARD+1.6,Z1-4);
-  if(v.yard&&Math.abs(v.x-truck.x)<6.5&&Math.abs(v.z-truck.z)<2.9&&Math.abs(truck.x)<H)v.z=truck.z+(v.z>truck.z?2.9:-2.9);
-  for(const o of V)if(o!==v&&!(v.hoch>3||o.hoch>3)){const dx=v.x-o.x,dzz=v.z-o.z,d=Math.hypot(dx,dzz)||1,m=v.rad+o.rad;if(d<m){const b=o===bi?o:v,g=o===bi?-1:1;b.x+=g*dx/d*(m-d);b.z+=g*dzz/d*(m-d)}}
+  v.x=clamp(v.x,-H+4,H-4);v.z=clamp(v.z,Z0+4,Z1-4);
   v.tl+=(v.v-v.w*gap/2)*dt;v.tr+=(v.v+v.w*gap/2)*dt;
   settleBody(v,hl,gap/2,dt);
   if(Math.abs(v.v)+Math.abs(v.w)>.15&&!(v.hoch>.3)){const rx=-fz,rz=fx;for(const sd of [-1,1])for(let q=-hl;q<=hl;q+=.4)for(const w of [-.2,.2]){const k=cell(v.x+fx*q+rx*(sd*gap/2+w),v.z+fz*q+rz*(sd*gap/2+w));if(k<0||road[k])continue;
@@ -167,7 +165,6 @@ function bike(on,dt){const G=cheat.mond?4.5:14.5,n=3;dt/=n;for(let q=0;q<n;q++){
   if(!bi.air){const q=cell(bi.x,bi.z),so=cheat.fest?0:softK(q),wet=bi.y<wlAt(bi.x,bi.z);bi.soft=damp(bi.soft||0,so,8,dt);bi.v-=bi.v*so*2.2*dt;sink(bi,Math.abs(bi.v)<6?(t?1:.3):0,dt);if(bi.fest){bi.v=damp(bi.v,0,9,dt);if(t){bi.wh-=t*22*dt;wuehl(bi,t,.8,.3,dt)}}if(q>=0&&bio[q]===8&&loose[q]<.12&&Math.abs(bi.v)>3)eisZeit+=dt;bi.bel=damp(bi.bel||0,belag(q),6,dt);const vm=19*BT(bi.bel||0)*bi.m.fahr*cheat.tempo,acc=bi.hand?-clamp(bi.v*6,-20,20):bi.dead>0||bi.fest||t>0&&tot(bi)?0:t>0?t*10.5*cheat.tempo*bi.m.cap*(1-bi.v/vm):t<0?(bi.v>.5?-22:bi.v>-4?-6:0):-bi.v*.5;bi.v+=(acc-G*.75*Math.sin(bi.gp)-(wet?bi.v*2:0))*dt;if(!t&&Math.abs(bi.v)<.25&&Math.abs(bi.gp)<.3)bi.v=0;
     bi.yaw+=bi.st*2.5*clamp(bi.v/4,-1,1)*(1-bi.v/38)*dt}else bi.yaw+=bi.st*.7*dt;
   bi.x+=fx*bi.v*dt;bi.z+=fz*bi.v*dt;const lx=clamp(bi.x,-H+2,H-2),lz=clamp(bi.z,Z0+2,Z1-2);if(lx!==bi.x||lz!==bi.z){bi.x=lx;bi.z=lz;bi.v*=.9}
-  if(Math.abs(bi.x-truck.x)<4.6&&Math.abs(bi.z-truck.z)<2.1&&bi.y<2.6){bi.z=truck.z+(bi.z>truck.z?2.1:-2.1);bi.v*=.9}
   const f=gr(.72),b=gr(-.72),g=(f+b)/2-((bi.soft||0)*.22+(bi.sunk||0)*bi.tief);bi.gp=damp(bi.gp,Math.atan2(f-b,1.44),22,dt);
   if(cheat.flug&&on&&K.ShiftLeft){if(!bi.air){bi.air=dt;bi.rot=0;bi.arm=0}bi.vy=Math.min(9,bi.vy+32*dt)}if(bi.air){bi.air+=dt;bi.vy-=G*dt;bi.y+=bi.vy*dt;if(t<=0)bi.arm=1;const dp=t&&(t<0||bi.arm)?-t*7.4*bi.m.flip*dt:wrap(Math.atan2(bi.vy,Math.max(4,bi.v))*.8-bi.pitch)*1.8*dt;bi.pitch+=dp;bi.rot+=dp;
     if(bi.y<=g){const diff=Math.abs(wrap(bi.pitch-bi.gp)),im=bi.vy;bi.y=g;for(let i=0;i<5;i++)puff(bi.x,g+.2,bi.z,1.2);shake=Math.max(shake,clamp(-im/12,0,1));

@@ -13,7 +13,8 @@
 | C | Kabinensicht an oder aus, am Handy hinter den drei Punkten |
 | F | Seilwinde an oder ab |
 | R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €, in Knallhart 500 €) |
-| U | Aussteigen. Neben einer Maschine wieder einsteigen. Shift rennt |
+| U | Aussteigen. Neben einer Maschine wieder einsteigen |
+| Shift, Leertaste, G | Zu Fuß: rennen, springen, winken |
 | N / H / V | Motor, Handbremse, Licht |
 | O / Z | Bagger: Planierlöffel dran oder ab / Sollhöhe stecken |
 | Y / X | Planierlöffel neigen, mit Shift drehen |
@@ -21,11 +22,13 @@
 | 0 | Karte klein, groß, aus |
 | 8 | Pumpe ins Wasser stellen oder einpacken |
 | M | Ton an oder aus |
-| Enter | Chat im Mehrspieler |
+| Enter | In einem gelben Kreis auf dem Bauhof: aufmachen. Sonst Chat im Mehrspieler |
 | B, T, Shift, X | Nur Sandbox, siehe unten |
 | Esc | Menü |
 
 Am Handy und iPad: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
+
+Zu Fuß rennt der Joystick, wenn du ihn ganz nach oben schiebst, der große Knopf springt.
 
 Den Bagger gibt es auch mit zwei Hebeln: drei Punkte, „Zwei Hebel“. Links schwenken und Stiel, rechts Ausleger und Löffel, ein Finger aufs Bild dreht die Kamera. „Fahren“ legt den linken Hebel auf die Ketten, nochmal antippen schaltet zurück.
 
@@ -108,6 +111,29 @@ Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mon
 | T | Maschine dahin stellen, wo die Maus hinzeigt |
 | Shift / X | Hoch und runter, wenn Fliegen an ist |
 
+## Bauhof
+
+Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück Enter oder den Knopf unten rechts.
+
+| Kreis | Was es gibt |
+|---|---|
+| Werkstatt | Upgrades |
+| Händler | Fahrzeuge kaufen, tauschen, lackieren |
+| Aufträge | Das Brett vor dem Büro |
+| Umkleide | Deine Figur anziehen |
+| Weltenbus | Welt wechseln |
+| Currywurst | 4 €, danach rennst du 90 Sekunden schneller |
+
+Auf dem blauen Waschplatz wird die Maschine sauber. Tanke, Schottersilo und Erzankauf stehen, wo sie immer standen.
+
+## Deine Figur
+
+Im Hauptmenü unter „Deine Figur“, im Pausenmenü oder in der Umkleide. „Überrasch mich“ würfelt. Im Mehrspieler sehen dich alle so, sobald du aussteigst.
+
+## Zusammenstöße
+
+Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht es zäher. Laster und Gebäude geben nicht nach. Zu Fuß gehst du besser aus dem Weg.
+
 ## Mehrspieler
 
 1. Einer geht im Hauptmenü auf „Mehrspieler“ und dann „Aufmachen“. Es erscheint ein Code mit fünf Zeichen.
@@ -115,6 +141,9 @@ Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mon
 3. Jeder nimmt sich eine Maschine. Besetzte sind ausgegraut.
 
 - Gespielt wird die Welt vom Gastgeber, gespeichert wird nur bei ihm. Deinen eigenen Spielstand bekommst du danach zurück.
+- Wer aussteigt, läuft für alle sichtbar herum. Seine Maschine bleibt für ihn reserviert.
+- Fahrzeuge rempeln sich an, also Abstand halten.
+- Alle brauchen dieselbe Version. Passt sie nicht, hilft Neuladen.
 - Nur der Gastgeber wechselt die Welt. Schließt er, ist für alle Schluss.
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
@@ -131,6 +160,8 @@ Alles freiwillig, zu finden im Hauptmenü. Ohne liegt dein Spielstand wie immer 
 ## Grafik
 
 Ruckelt es, nimm im Hauptmenü oder im Menü unter „Grafik“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung.
+
+Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.
 
 ## Ziel
 
@@ -226,6 +257,8 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 
 **Ohne Pflöcke:** Stell dich dahin, wo die Straße anfangen soll, schau in die Richtung und drück „Teermaschine“. Sie ebnet, walzt und teert bis zu 80 m geradeaus, für 8 € pro Meter. Vor Wasser, Sumpf und steilen Hängen hört sie auf. Nochmal drücken schickt sie zum Bauhof.
 
+**Selbst fahren:** Zur Teermaschine laufen und U drücken. W A S D fährt, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Die Bohle gleicht Buckel aus, grob eben und trocken muss es vorher sein. Auf einer Trasse nimmt sie die Höhe der Pflöcke. „Teermaschine“ in den drei Punkten schaltet die Automatik an und aus, U steigt ab.
+
 ## Felsen sprengen
 
 Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber.
@@ -294,13 +327,14 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 
 ## Händler
 
-Im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
+Auf dem Bauhof in den Kreis vor dem Händler oder im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
 
 - Für jede der sieben Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
 - „Hinstellen“ tauscht sofort, genau da, wo die alte Maschine steht.
 - Bagger sind das Teuerste: von 4.300 € (Kuhbota) bis 176.000 € (Liebfrau). Dafür schaffen sie härteres Erz.
 - Verkaufen bringt die Hälfte zurück. Die Dreckspatz-Serie gehört dir immer.
 - Werkstatt-Upgrades gelten für alle Modelle.
+- Lackieren kostet 400 €. Farbe antippen zeigt sie erst mal nur, „Lackieren“ macht sie fest. Das Kreuz ist die Farbe ab Werk. Im Mehrspieler lackiert der Gastgeber.
 - „Matsch: super“ heißt, es sinkt langsamer ein. Gut für Sumpf, Treibsand und Lava.
 
 | Platz | Modelle |
@@ -311,6 +345,7 @@ Im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dr
 | Laster | Frau, Merzedich, Wolwo, Skandalia |
 | Walze | Dynapuck, Bommel, Hammel |
 | Holzfäller | Ponsel, John Reh |
+| Radlader | Weidefrau, Kommazu, Wolwo, Katz, Liebfrau |
 
 Alle Marken sind ausgedacht.
 

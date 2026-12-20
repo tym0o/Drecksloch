@@ -31,6 +31,7 @@
 | `js/schnee.js` | Schneepflug am Kipper, Eis, Schneeflocken |
 | `js/cheats.js` | Sandbox: Cheats, Pinsel, Hinbeamen, Fliegen |
 | `js/sprit.js` | Verbrauch, Tank (`S.tank`), Tanksäule, Tankwagen |
+| `js/figur.js` | Figur zu Fuß: Aussehen (`FWAHL`, `meinAus`), `figurBauen()`, `figurLauf()`, Umkleide (`umk`) |
 | `js/fahrer.js` | Aussteigen (`fuss`), Motor, Handbremse, Licht, Tageszeit, Gras wächst nach |
 | `js/simulation.js` | Fahren, Graben und Verhalten jeder Maschine |
 | `js/winde.js` | Versinken, Festfahren, Seilwinde |
@@ -46,9 +47,11 @@
 | `js/laden.js` | Radlader-Verhalten: Schaufel füllen, kippen, glattziehen |
 | `js/brecher.js` | Steine mit Physik (`steine`, `W.steine`), Steinbrecher (`BR`, `W.brPos`), Aufheben und Tragen |
 | `js/sprengen.js` | Felsen (`felsen`, gesprengte Nummern in `W.felsweg`), Dynamit, Druckwelle (`v.kx`, `v.kz`) |
-| `js/teerer.js` | Teermaschine, fährt allein die Trasse ab (`W.teer`) |
+| `js/teerer.js` | Teermaschine (`te`): fährt allein die Trasse ab (`W.teer`) oder von Hand (`teFahr()`), abgestellt in `W.teP` |
 | `js/erz.js` | Erz: Brocken (`s.art`), Erzankauf, Lager, Tieflader, Liste im Menü, Übersichtskarte (`karte`) |
 | `js/extras.js` | Was jede Welt besonders macht: Ausgrabungen, Crossstrecke, Wetter, Räumen, Lawine, Öl, Sägewerk, Dorf |
+| `js/stoss.js` | Zusammenstöße: Maschinen als gedrehte Kästen (`STOSS`), feste Wände (`BAUTEN`), Fußgänger (`stossFuss()`) |
+| `js/bauhof.js` | Bauhof: Gebäude, Leute, Stationen (`HUB`), Waschplatz |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
@@ -62,7 +65,7 @@
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
 - Das Spiel hieß früher Dreckspatz. Schlüssel, Repository und die Maschinen-Marke heißen weiter so.
-- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch` und `-erztal` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
+- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch` und `-erztal` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-figur`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:4`). Wer die Formeln in `karte.js`, `erztal.js` oder `welten.js` ändert, verschiebt gespeichertes Gelände. `v:3` gilt nur noch fürs Erztal, andere alte Stände werden ignoriert, Kohle, Upgrades, Fahrzeuge, Ruf und freie Welten bleiben.
 - Alle Welten haben dasselbe Raster (`N` 1041, 416 mal 416 m). Wege, Adern, Seen und Brocken in den Weltdaten nicht ändern. Neue Erzsorten in `ERZ` nur hinten anhängen.
 - Karte 3 war der Vulkan und bleibt ein leerer Platz (`WELT[3]` ist leer), damit die Nummern stimmen. Reihenfolge der Welten: `REIHE`, die nächste sagt `naechsteWelt()`.
@@ -76,6 +79,11 @@
 - `h` ist das Höhenfeld zum Graben, `rh()`/`rhAt()` die sichtbare Oberfläche mit Buckeln (`uneb`, nicht gespeichert). Fahrwerke und Deko stehen auf `rhAt()`. `v.y`, `v.pitch`, `v.roll` federn, ruhige Werte sind `v.gy` und `v.hang`.
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
 - Fahrzeuge vom Händler: `id` nie ändern, sie steht im Spielstand (`S.kauf`, `S.wahl`). Nur Parodie-Marken, keine echten Namen oder Logos.
+- Aussehen der Figur und Lack sind gespeicherte Nummern: Werte in `FWAHL` (figur.js) und `LACKE` (modelle.js) nur hinten anhängen.
+- Neue feste Gebäude auch als Kasten in `BAUTEN` eintragen, sonst fährt man durch. Auf dem Bauhof bleiben die Spur vom Laster (z um -27.6) und die Plätze aus `HOME()` frei.
+- Schilder mit `schrift()` setzt `schilderRaus()` von allein aufs Blech. Serienschriftzüge gehören in `serienSchild`, sonst bleiben sie bei gekauften Fahrzeugen stehen.
+- Farben im Menü immer über die Variablen in `:root` und `:root.dunkel` (style.css), nie fest.
+- `fuss.auf` heißt: zu Fuß ausgestiegen und auf der Teermaschine.
 - Maschinen können größer oder kleiner sein (`v.g`). Feste Maße in der Simulation immer mit `v.g` malnehmen.
 - `wl` ist nur der Wasserstand beim Start. Wie hoch das Wasser gerade steht, sagen `wd[k]` und `wlAt(x,z)` (-99 heißt trocken). Wer `h` ändert, muss `wake(k)` rufen, sonst schläft das Wasser weiter.
 - Auf dem Schneepass (Karte 4) ist Sand (`sa`) Schnee.
@@ -90,7 +98,6 @@
 
 - Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
 - Landwirtschaft (im Menü schon als „Coming soon“): eigener Spielmodus mit eigener, deutlich größerer Karte wie im Landwirtschafts-Simulator, Felder kaufen, grubbern, säen, ernten.
-- Bauhof (Startpunkt) cooler gestalten.
 
 ## Testen
 

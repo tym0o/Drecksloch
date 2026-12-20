@@ -196,13 +196,14 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  for(const [w,d,x,z] of [[2000,700,0,Z1+350],[2000,700,0,Z0-350],[792,2*H,H+396,Z0+H],[792,2*H,-H-396,Z0+H]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gm);m.rotation.x=-Math.PI/2;m.position.set(x,-.02,z);m.receiveShadow=true;scene.add(m)}
  for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(250,9),mat(0xb5a48c,{roughness:1,map:tex}));m.rotation.x=-Math.PI/2;m.position.set(s*(H+125),.01,-29);m.receiveShadow=true;scene.add(m)}
  // Baeume und Buesche rundherum
+ const aufPlatte=p=>Math.abs(p.x)<92&&p.z>-64&&p.z<-24;
  const T0=230,T=isTouch?560:1500,bm=[],bo=[],im=[];
  for(let t=0;t<T;t++){let x,z,s;if(t<T0){do{const a=rnd()*6.283,r=(112+rnd()**1.5*80)*WEIT;x=Math.cos(a)*r;z=Z0+H+Math.sin(a)*r}while(Math.abs(z+29)<9||inMap(x,z,4));s=1+rnd()*1.3;for(let q=0;q<13;q++)rnd()} // rnd() bleibt in Reihe, Berge und Wolken haengen daran
   else{let n=0;do{x=(hash(t,n+.3)*2-1)*(H+62);z=Z0-55+hash(t,n+.7)*(2*H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,5.5))&&n<40);s=.9+hash(t,5)*1.1}
   bm.push({x,z});im.push(s);const q=hash(t,11)*4|0,u=(hash(t,12)*2-1)*(H+4),w=H+1+hash(t,13)*5;bo.push({x:q<2?(q?w:-w):u,z:q<2?Z0+H+u:Z0+H+(q>2?w:-w)})}
  const tr=ENV.baum=new Kacheln(tanneGeo,tanneMat,bm,{weite:40,schatten:true,hoch:16}),bu=ENV.busch=new Kacheln(brocken(1),new THREE.MeshStandardMaterial({roughness:1,flatShading:true,envMapIntensity:.4}),bo,{weite:40,hoch:3});
- for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setScalar(.7+hash(t,10)*.5));
-  O.position.set(bo[t].x,.15,bo[t].z);O.scale.setScalar(Math.abs(O.position.z+29)<8?0:.5+hash(t,14)*1.1);O.scale.y*=.75;O.updateMatrix();bu.ort(t,O.matrix);bu.farbe(t,tmp.setHSL(.27+hash(t,15)*.07,.5,.13+hash(t,16)*.1))}
+ for(let t=0;t<T;t++){const s=im[t];O.rotation.set((hash(t,6)-.5)*.07,hash(t,7)*6,(hash(t,8)-.5)*.07);O.position.set(bm[t].x,-.2,bm[t].z);O.scale.set(s*.95,s*(.85+hash(t,9)*.4),s*.95);if(aufPlatte(bm[t]))O.scale.setScalar(0);O.updateMatrix();tr.ort(t,O.matrix);tr.farbe(t,tmp.setScalar(.7+hash(t,10)*.5));
+  O.position.set(bo[t].x,.15,bo[t].z);O.scale.setScalar(Math.abs(O.position.z+29)<8||aufPlatte(bo[t])?0:.5+hash(t,14)*1.1);O.scale.y*=.75;O.updateMatrix();bu.ort(t,O.matrix);bu.farbe(t,tmp.setHSL(.27+hash(t,15)*.07,.5,.13+hash(t,16)*.1))}
  O.rotation.set(0,0,0);
  // Kakteen fuer die Wueste
  {const g=ENV.kaktus=new THREE.Group(),n=90,im=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.4,2.6,4,8),mat(0x5f8a45,{roughness:1}),n*3);let q=0;for(let i=0;q<n*3;i++){const x=(hash(i,1)*2-1)*190*WEIT,z=Z0-40+hash(i,2)*300*WEIT;if(inMap(x,z,4)||Math.abs(z+29)<9)continue;const s=1+hash(i,3)*1.2;O.rotation.set(0,0,0);for(const [a,b,c] of [[0,1.5,1],[.75,2,.5],[-.75,1.6,.45]]){O.position.set(x+a*s,b*s,z);O.scale.set(s*Math.sqrt(c),s*c,s*Math.sqrt(c));O.updateMatrix();im.setMatrixAt(q++,O.matrix)}}im.castShadow=true;im.frustumCulled=false;g.add(im);scene.add(g)}
@@ -210,12 +211,8 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  for(let i=0;i<26;i++){const a=i/26*6.283,r=(285+rnd()*50)*1.75,hh=(25+rnd()*42)*2.6,m=new THREE.Mesh(new THREE.ConeGeometry((45+rnd()*35)*1.8,hh,9),new THREE.MeshStandardMaterial({color:0x7d9a86,roughness:1,flatShading:true}));m.position.set(Math.cos(a)*r,hh/2-3,Z0+H+Math.sin(a)*r);m.rotation.y=rnd()*6;scene.add(m);ENV.mt.push(m.material)}
  // Wolken
  const cm=new THREE.MeshBasicMaterial({color:0xffffff,fog:false});for(let i=0;i<13;i++){const g=new THREE.Group();for(let q=0;q<4;q++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,2),cm);m.position.set(q*9-14,rnd()*3,rnd()*6);m.scale.set(9+rnd()*6,3+rnd()*2.5,6);g.add(m)}const a=rnd()*6.283;g.position.set(Math.cos(a)*300*WEIT,(75+rnd()*70)*1.5,Math.sin(a)*300*WEIT+Z0+H);g.rotation.y=-a+1.57;scene.add(g)}
- // Bauhof
+ // Bauhof: nur Kran und Silo, der Rest steht in bauhof.js
  const y=new THREE.Group();scene.add(y);
- for(const [x,m] of [[-22,M.bl],[-14.5,M.or]]){box(6.4,2.6,2.5,m,y,x,1.35,-40);for(let q=0;q<11;q++)box(.12,2.3,2.62,m,y,x-2.8+q*.56,1.35,-40);box(1.3,.9,.1,M.gl,y,x+1,1.6,-38.7);box(.85,1.9,.1,M.wh,y,x-1.6,1.1,-38.7)}
- box(1.3,2.4,1.3,M.bl,y,-7,1.2,-40);box(1.45,.2,1.45,M.wh,y,-7,2.5,-40);box(.8,1.8,.08,M.wh,y,-7,1.1,-39.33);
- for(let i=0;i<9;i++){const x=-28+i*7;const c=new THREE.Mesh(new THREE.ConeGeometry(.24,.75,12),M.or);c.position.set(x,.4,-24.6);y.add(c);box(.6,.06,.6,M.dk,y,x,.04,-24.6);const w=new THREE.Mesh(new THREE.CylinderGeometry(.11,.16,.16,12),M.wh);w.position.set(x,.45,-24.6);y.add(w)}
- for(let i=0;i<5;i++)for(let q=0;q<5-i;q++)cyl(.5,4.5,M.st,y,18+q*1.05+i*.52,.5+i*.9,-40);
  // Kran
  const k=new THREE.Group();k.position.set(32,0,-56);scene.add(k);for(let i=0;i<14;i++){box(1.5,.12,1.5,M.y,k,0,i*2.2,0)}for(const a of [-.7,.7])for(const b of [-.7,.7])box(.16,31,.16,M.y,k,a,15,b);const jib=new THREE.Group();jib.position.y=31;jib.rotation.y=-2.4;k.add(jib);for(const b of [-.5,.5])box(34,.16,.16,M.y,jib,10,0,b);box(34,.16,.16,M.y,jib,10,1.1,0);for(let i=0;i<22;i++){const s=box(.1,1.5,.1,M.y,jib,-6+i*1.5,.55,0);s.rotation.z=i%2?.75:-.75}box(3,1.8,1.6,M.st,jib,-6,-.6,0);box(1.6,1.8,1.5,M.wh,jib,.5,-1.2,1.3);box(.05,14,.05,M.dk,jib,19,-7,0);
  // Schottersilo: Kipper drunterstellen
