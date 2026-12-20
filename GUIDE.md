@@ -13,17 +13,24 @@
 | C | Kabinensicht an oder aus, am Handy hinter den drei Punkten |
 | F | Seilwinde an oder ab |
 | R | Maschine befreien. Steckt sie fest, holt sie der Abschleppdienst zum Bauhof (150 €, in Knallhart 500 €) |
-| U | Aussteigen. Neben einer Maschine wieder einsteigen. Shift rennt |
+| U | Aussteigen. Neben einer Maschine wieder einsteigen |
+| W A S D zu Fuß | Vor, links, zurück, rechts laufen, so wie du gerade schaust. Maus ziehen oder Q / E dreht die Kamera |
+| Shift, Leertaste, G | Zu Fuß: rennen, springen, winken |
 | N / H / V | Motor, Handbremse, Licht |
 | O / Z | Bagger: Planierlöffel dran oder ab / Sollhöhe stecken |
 | Y / X | Planierlöffel neigen, mit Shift drehen |
+| L | Bagger: langsam graben an oder aus (Shift halten geht auch) |
+| 9 | Dynamit. Im Steinbruch zündet Shift mit 9 alle gelegten Ladungen |
+| 0 | Karte klein, groß, aus |
 | 8 | Pumpe ins Wasser stellen oder einpacken |
 | M | Ton an oder aus |
-| Enter | Chat im Mehrspieler |
+| Enter | In einem gelben Kreis auf dem Bauhof: aufmachen. Sonst Chat im Mehrspieler |
 | B, T, Shift, X | Nur Sandbox, siehe unten |
 | Esc | Menü |
 
 Am Handy und iPad: Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera. Am besten quer.
+
+Zu Fuß läuft die Figur dahin, wohin du den Joystick schiebst. Ganz außen rennt sie, der große Knopf springt. Ein Finger auf dem Bild dreht die Kamera.
 
 Den Bagger gibt es auch mit zwei Hebeln: drei Punkte, „Zwei Hebel“. Links schwenken und Stiel, rechts Ausleger und Löffel, ein Finger aufs Bild dreht die Kamera. „Fahren“ legt den linken Hebel auf die Ketten, nochmal antippen schaltet zurück.
 
@@ -32,7 +39,8 @@ iPhone und iPad ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“,
 ### Bagger mit Maus
 
 - Maus zielt den Arm.
-- Linke Taste halten: graben. Der Löffel zieht eine dünne Schicht zu dir ran und füllt sich dabei langsam. Ziehst du die Maus mit zum Bagger, bestimmst du die Strecke selbst. Ist der Löffel voll, nochmal drücken: auskippen.
+- Linke Taste drücken: ein voller Hub. Der Löffel sticht tief rein, reißt einen ganzen Löffel Erde raus und kommt von allein wieder hoch. Ist der Löffel voll, nochmal drücken: auskippen.
+- Lieber vorsichtig? L oder der Knopf „Langsam graben“ schaltet um, Shift halten geht auch. Dann zieht der Löffel eine dünne Schicht zu dir ran, solange du drückst. Ziehst du die Maus mit zum Bagger, bestimmst du die Strecke selbst.
 - Leertaste: jederzeit auskippen.
 
 ### Bagger mit Hebeln (Menü, „Auf Hebel umstellen“)
@@ -106,6 +114,77 @@ Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mon
 | T | Maschine dahin stellen, wo die Maus hinzeigt |
 | Shift / X | Hoch und runter, wenn Fliegen an ist |
 
+## Bauhof
+
+Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück Enter oder den Knopf unten rechts.
+
+| Kreis | Was es gibt |
+|---|---|
+| Werkstatt | Upgrades |
+| Händler | Fahrzeuge kaufen, tauschen, lackieren |
+| Aufträge | Das Brett vor dem Büro |
+| Firma | Name, Logo und Farbe deiner Firma, Bauprojekte |
+| Umkleide | Deine Figur anziehen |
+| Weltenbus | Welt wechseln |
+| Currywurst | 4 €, danach rennst du 90 Sekunden schneller |
+
+Jede Maschine hat ein eigenes Feld mit ihrem Namen auf dem Beton. Dort steht sie in neuen Welten, nach „Platt machen“ und nach dem Abschleppen.
+
+Auf dem blauen Waschplatz wird die Maschine sauber. Tanke, Schottersilo und Erzankauf stehen, wo sie immer standen.
+
+## Firma und Bauprojekte
+
+Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
+
+**Firma gründen:** Name, Logo und Farbe aussuchen. Das Schild klebt dann auf Maschinen, Tor, Büro, Fahnen und Helm. Ändern geht jederzeit.
+
+**Bauprojekte:** Zum Bauschild fahren (auf der Karte ein P, „Wo ist das?“ zeigt einen grünen Strahl), in den Kreis und Enter drücken.
+
+1. Oben links steht die Aufgabe mit Prozent. Ab 95 % geht es weiter.
+2. Farben auf dem Boden: Rot ist zu hoch, Blau zu tief, Orange ist noch zu tun, Grün passt. Der gelbe Rahmen zeigt die Sollhöhe. Raupe (Leertaste) und Planierlöffel halten sie von allein.
+3. Ist der Boden fertig, braucht es Material. Mit dem Kipper zum Baustofflager links auf dem Bauhof, in den Kreis, Enter (oder der Knopf). Die Mulde muss leer sein.
+4. Zum grünen Strahl an der Baustelle fahren und im Stand abkippen. Kran und Bauarbeiter machen daraus das nächste Stück, du kannst derweil schon die nächste Fuhre holen. Oben links steht, was gebraucht wird.
+5. Große Kipper schaffen zwei oder drei Fuhren auf einmal. Kalle fährt das Material auch, wenn sein Abladepunkt an der Baustelle liegt und er dort hinkommt. Im Sumpf braucht er erst einen Damm durchs Moor.
+6. Beim Staudamm läuft danach der See voll. Läuft er über, die blauen Stellen aufschütten.
+7. Es gibt je Schritt und Fuhre etwas Geld, den Rest und Ruf am Ende. Abbrechen geht jederzeit, der Boden bleibt.
+
+| Welt | Projekt |
+|---|---|
+| Wiese | Staudamm |
+| Sumpftal | Moorbrücke |
+| Treibsandwüste | Ölraffinerie |
+| Schneepass | Passstraße |
+| Tiefer Wald | Großes Sägewerk |
+| Steinbruch | Zementwerk |
+| Erztal | Tiefe Mine |
+
+**Das Finale:** Stehen alle sieben, kommt die Firmenzentrale im Tiefen Wald. Dafür braucht es jede Maschine einmal. Den Mischer füllt nur der Radlader: Schotter vom Haufen holen und im Strahl auskippen. Bei der Einweihungsrunde mit dem Bike immer zum nächsten grünen Strahl fahren. Den Abspann kannst du überspringen und unter „Firma“ nochmal ansehen. In der Sandbox ist das Finale sofort offen.
+
+Soll Kies angeliefert werden, zeigt ein grüner Strahl, wohin. Dort im Stand abkippen.
+
+In der Sandbox stellt „Sofort fertig“ alles auf einmal hin. Im Mehrspieler bauen alle mit, gezählt wird beim Gastgeber.
+
+## Bauhof ausbauen
+
+Neue Spielstände (Karriere und Knallhart) starten mit einem kleinen Hof. Zum Bauplatz fahren und Enter drücken oder im Pausenmenü unter „Firma“ bauen. Maschinen, Händler und Werkstatt stehen dir trotzdem sofort offen, die letzten beiden übers Menü. Steht alles, kommt die Riesenhalle dazu: Die ersten drei Riesenmaschinen parken dann drinnen. Der Hof gilt in allen Welten.
+
+## Mitarbeiter
+
+Im Pausenmenü unter „Firma“. Sie fahren deine echten Maschinen. Steigst du selbst ein, machen sie solange Pause.
+
+- **Kalle, Kipper:** An die Abladestelle stellen, „Hier abladen“, dann „Los geht’s“. Er lädt am Silo. Mit „Hier laden“ wartet er stattdessen an deiner Baustelle, bis du ihn voll machst.
+- **Gerda, Walze, und Mehmet, Raupe:** An eine Ecke stellen, „Erste Ecke hier“, zur Ecke gegenüber, „Zweite Ecke hier“. Höchstens 60 mal 60 Meter. Läuft ein Bauprojekt, gibt es auch „Bauprojekt-Fläche“.
+- Lohn gibt es je Fuhre oder Bahn, getankt wird von allein auf deine Kosten.
+- Meldungen stehen oben links, auf der Karte blinkt die Maschine orange. Im Matsch hilft die Seilwinde.
+
+## Deine Figur
+
+Im Hauptmenü unter „Deine Figur“, im Pausenmenü oder in der Umkleide. „Überrasch mich“ würfelt. Im Mehrspieler sehen dich alle so, sobald du aussteigst.
+
+## Zusammenstöße
+
+Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht es zäher. Laster und Gebäude geben nicht nach. Zu Fuß gehst du besser aus dem Weg.
+
 ## Mehrspieler
 
 1. Einer geht im Hauptmenü auf „Mehrspieler“ und dann „Aufmachen“. Es erscheint ein Code mit fünf Zeichen.
@@ -113,13 +192,27 @@ Im Menü unter „Spiel“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mon
 3. Jeder nimmt sich eine Maschine. Besetzte sind ausgegraut.
 
 - Gespielt wird die Welt vom Gastgeber, gespeichert wird nur bei ihm. Deinen eigenen Spielstand bekommst du danach zurück.
+- Wer aussteigt, läuft für alle sichtbar herum. Seine Maschine bleibt für ihn reserviert.
+- Fahrzeuge rempeln sich an, also Abstand halten.
+- Alle brauchen dieselbe Version. Passt sie nicht, hilft Neuladen.
 - Nur der Gastgeber wechselt die Welt. Schließt er, ist für alle Schluss.
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
 
+## Konto und Sicherung
+
+Alles freiwillig, zu finden im Hauptmenü. Ohne liegt dein Spielstand wie immer nur in diesem Browser.
+
+- **Profile:** Jeder am selben Gerät bekommt eigene Welten und eigenes Geld.
+- **Umzug:** Auf dem alten Gerät „Code holen“, auf dem neuen eingeben. Beide Fenster offen lassen, bis alles drüben ist. Das ersetzt den Stand auf dem neuen Gerät, vorher fragt das Spiel.
+- **Sicherung:** Speichert das ganze Profil in eine Datei, „Laden“ holt es zurück.
+- **Cloud:** Name und Passwort ausdenken, „Konto anlegen“, fertig. Beim Spielen sichert sie alle drei Minuten. Am anderen Gerät anmelden und den Stand übernehmen. Merk dir das Passwort, ein „Passwort vergessen“ gibt es nicht.
+
 ## Grafik
 
 Ruckelt es, nimm im Hauptmenü oder im Menü unter „Grafik“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung.
+
+Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.
 
 ## Ziel
 
@@ -127,26 +220,69 @@ Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle Maschinen 
 
 | Welt | Was im Weg ist |
 |---|---|
-| Wiese | Zwei Erdwälle. Durchgraben oder eine Rampe bauen |
-| Sumpftal | Drei Sümpfe, da braucht es Dämme |
-| Treibsandwüste | Dreimal Treibsand und zwei Schluchten |
-| Vulkan | Drei Lavaflüsse und zwei Felswände |
-| Schneepass | Schneewehen, zugefrorene Seen und zwei Lawinen |
-| Tiefer Wald | Dichte Stämme und zwei Bäche |
+| Wiese | Der Bach und der Hang dahinter |
+| Sumpftal | Drei Moorbänder, da braucht es Dämme |
+| Treibsandwüste | Treibsand und die tiefe Schlucht |
+| Schneepass | Schneewehen und die Lawine über der Passstraße |
+| Tiefer Wald | Dichte Stämme und der Fluss |
+| Steinbruch | Der Fluss und der steile Hang zum Dorf |
 
-Ab dem Sumpftal gibt es einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
+Jede Welt hat einen Abladeplatz, der 30 € pro m³ zahlt. Im Menü wechselst du zwischen freien Welten. Jede wird extra gespeichert, Kohle und Upgrades gelten überall.
+
+## Welten
+
+Alle sind 416 mal 416 m groß. Das Erztal ist von Anfang an offen.
+
+| Welt | Besonderheit | Erz | Im Boden liegt |
+|---|---|---|---|
+| Wiese | Crossstrecke: durch den Startbogen fahren, die Uhr läuft von allein. Gold zahlt am meisten | Ton, Kohle, Kupfer | T-Rex |
+| Sumpftal | Unwetter weichen den Boden auf, alle sieben Minuten etwa | Torf, Kohle, Bernstein | Raddampfer |
+| Treibsandwüste | Auf einem Ölfeld 4 m tief graben, dann sprudelt es und die Pumpe zahlt regelmäßig. Nach dem Sandsturm liegt irgendwo eine Truhe | Salz, Türkis, Gold | Tempel |
+| Schneepass | Räumen auf den Wegen bringt Geld, Neuschnee kommt nach. Die Lawine geht mit Dynamit ab | Kohle, Silber, Bergkristall | Mammut |
+| Tiefer Wald | Sägewerk: 140 € pro Stamm. Urwaldriesen geben sechs Stämme | Kupfer, Silber, Kohle | Dampflok |
+| Steinbruch | Bis zu zwölf Ladungen legen und in Reihe zünden | Marmor, Eisen, Kohle | Ufo |
+| Erztal | Klamm, zwei Berge, Bergsee | Kohle bis Smaragd | |
+
+**Ausgrabungen:** Auf der Karte zeigt das lila Fragezeichen, wo. Erde wegbaggern, bis fast alles frei ist. Das gibt einmal 3.000 bis 10.000 €.
+
+## Erz und Erztal
+
+Erz gibt es in jeder Welt, im Erztal am meisten. Ein Zieltor hat das Erztal nicht.
+
+| Erz | Preis je m³ | Wo | Bagger |
+|---|---|---|---|
+| Ton, Torf | 60 und 70 € | Wiese, Sumpftal | jeder |
+| Salz | 110 € | Treibsandwüste | jeder |
+| Kohle | 90 € | Alter Tagebau, Westhügel | jeder |
+| Kupfer | 260 € | Flanke vom Zinken | ab Hatschi |
+| Eisen | 380 € | Rotwand, Eisenspitz | ab Katz |
+| Marmor | 420 € | Steinbruch | ab Hatschi |
+| Bernstein | 1.500 € | Sumpftal | ab Hatschi |
+| Türkis | 2.000 € | Treibsandwüste | ab Katz mit größerem Löffel |
+| Bergkristall | 2.800 € | Schneepass, weit oben | Liebfrau |
+| Silber | 900 € | Grund vom Talsee, erst leerpumpen | ab Katz |
+| Gold | 2.200 € | Gipfel vom Eisenspitz | Liebfrau |
+| Smaragd | 4.500 € | Grund vom Bergsee | Liebfrau mit größerem Löffel |
+
+1. Such dir im Pausenmenü unter „Erz“ ein Vorkommen aus. „Zeigen“ setzt einen Lichtstrahl.
+2. Grab im farbigen Fels. Ab und zu kullert ein Brocken raus. Jede Löffelstufe aus der Werkstatt macht den Bagger 25 % stärker, dann reicht auch ein kleinerer. Dynamit löst jedes Erz.
+3. Brocken anklicken, auf den Kipper laden und am Erzankauf auf dem Bauhof abkippen (gelber Rahmen neben der blauen Halle). Der rote Brecher und der Laster zahlen nur 60 %.
+
+Über die Klamm kommst du an der Furt. Dahinter liegt das Lager mit einer zweiten Tanke. Warst du einmal dort, bringt dich der Tieflader für 250 € hin und zurück. Der Weg auf den Eisenspitz ist auf halber Höhe abgerutscht, und ganz oben brauchst du eine eigene Rampe.
+
+**Bergsee ablassen:** Grab den Damm an der Südseite durch. Das Wasser läuft die Rinne runter ins Speicherbecken, den Rest holt die Pumpe.
 
 ## Schnee
 
-Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und schiebt den Schnee beim Vorwärtsfahren nach rechts weg. Für die Lawine nimm Raupe und Bagger. Auf Eis rutscht alles.
+Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und schiebt den Schnee beim Vorwärtsfahren nach rechts weg. Auf den Wegen gibt es dafür Geld, auf Teer bleibt kein Schnee liegen. Das Schneebrett über der Passstraße sprengst du mit Dynamit ab, den Rest räumen Raupe und Bagger. Auf Eis rutscht alles.
 
 
 **Radlader (Taste 7):** Knicklenker, 3 m³ Schaufel. Halten senkt die Schaufel, dann vorwärts in einen Haufen fahren füllt sie (fester Boden nur dünn, Fels gar nicht). Loslassen bringt sie in Fahrhöhe. „Auskippen“ (Leertaste) hebt den Arm und kippt, am besten über einen Kipper. Leer, Schaufel unten und rückwärts fahren zieht die Fläche glatt.
 
 
-**Steinbruch (Welt 7):** Unten die Grube mit Felsstufen zum Graben, dann ein Fluss (Damm bauen oder rüber springen) und dahinter ein steiler Hügel mit dem Dorf. Mit der Trasse eine Serpentine abstecken.
+**Steinbruch:** Unten der Kessel mit Felsstufen zum Graben, dann ein Fluss und dahinter der steile Hang mit dem Dorf. Mit der Trasse eine Serpentine abstecken.
 
-**Aufträge:** Im Pausenmenü unter „Aufträge“ liegen drei Karten (nur Karriere und Knallhart). Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber.
+**Aufträge:** Im Pausenmenü unter „Aufträge“ liegen drei Karten (nur Karriere und Knallhart). Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber. Die Großaufträge kommen zum Schluss, dafür zahlen sie 5.000 bis 60.000 €.
 
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
 
@@ -157,7 +293,7 @@ Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 
 1. Mit dem Holzfäller nah an einen Baum fahren und draufklicken. Er sägt ihn ab und macht zwei bis drei Stämme draus.
 2. Stämme anklicken, er greift bis zu drei.
 3. Auf den Kipper klicken, dann liegen sie auf der Ladefläche.
-4. Am Abladeplatz abkippen: 60 € pro Stamm.
+4. Am Abladeplatz abkippen: 60 € pro Stamm. Das Sägewerk im Tiefen Wald zahlt 140 €.
 
 ## Boden und Bäume
 
@@ -170,9 +306,13 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 3. Mit der Walze festfahren, bis „Fest“ links voll ist. Im Sumpf vorher Schotter drunter.
 4. Am Anfang der Trasse „Teermaschine“ holen. Sie fährt allein bis zum letzten Pflock und kostet 5 € pro Meter. Bleibt sie stehen, sagt sie warum.
 
+**Ohne Pflöcke:** Stell dich dahin, wo die Straße anfangen soll, schau in die Richtung und drück „Teermaschine“. Sie ebnet, walzt und teert bis zu 80 m geradeaus, für 8 € pro Meter. Vor Wasser, Sumpf und steilen Hängen hört sie auf. Nochmal drücken schickt sie zum Bauhof.
+
+**Selbst fahren:** Zur Teermaschine laufen und U drücken. W A S D fährt, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Die Bohle gleicht Buckel aus, grob eben und trocken muss es vorher sein. Auf einer Trasse nimmt sie die Höhe der Pflöcke. „Teermaschine“ in den drei Punkten schaltet die Automatik an und aus, U steigt ab.
+
 ## Felsen sprengen
 
-Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber, er holt auch die Teermaschine.
+Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber.
 
 ## Steine und Brecher
 
@@ -225,6 +365,9 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 
 ## Geld
 
+- Erz: 60 bis 4.500 € pro m³
+- Ausgrabungen: 3.000 bis 10.000 €
+- Ölquellen: zahlen von allein weiter
 - Laster voll machen: 300 €
 - Abladeplatz beliefern: 30 € pro m³
 - Bäume fällen: 25 €, Stämme verkaufen: 60 €
@@ -235,22 +378,27 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 
 ## Händler
 
-Im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
+Auf dem Bauhof in den Kreis vor dem Händler oder im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
 
 - Für jede der sieben Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
 - „Hinstellen“ tauscht sofort, genau da, wo die alte Maschine steht.
-- Verkaufen bringt die Hälfte zurück. Die Dreckspatz-Serie gehört dir immer.
+- Bagger sind das Teuerste: von 4.300 € (Kuhbota) bis 176.000 € (Liebfrau). Dafür schaffen sie härteres Erz.
+- Verkaufen bringt die Hälfte zurück. Die Drecksloch-Serie gehört dir immer.
 - Werkstatt-Upgrades gelten für alle Modelle.
+- Lackieren kostet 400 €. Farbe antippen zeigt sie erst mal nur, „Lackieren“ macht sie fest. Das Kreuz ist die Farbe ab Werk. Im Mehrspieler lackiert der Gastgeber.
 - „Matsch: super“ heißt, es sinkt langsamer ein. Gut für Sumpf, Treibsand und Lava.
+
+Die Riesen sind so dick, dass sie nicht auf den Hof passen. Sie stehen auf der Wiese vor dem Tor. Schotter laden geht mit den großen Muldenkippern auch von vor dem Silo.
 
 | Platz | Modelle |
 |---|---|
-| Bagger | Kuhbota, Hatschi, Wolwo (Strom), Katz, Liebfrau |
-| Raupe | Kommazu, Liebfrau, Katz |
-| Bike | Hundi, Jammerha, Surrli (Strom), Kathi M |
-| Laster | Frau, Merzedich, Wolwo, Skandalia |
-| Walze | Dynapuck, Bommel, Hammel |
-| Holzfäller | Ponsel, John Reh |
+| Bagger | Kuhbota, Hatschi, Wolwo (Strom), Katz, Liebfrau. Riesen: Katz 6090 Säbelzahn, Liebfrau R 9800 Urgroßmutti |
+| Raupe | Kommazu, Liebfrau, Katz. Riese: Kommazu D 575 Ausrufezeichen |
+| Bike | Hundi, Jammerha, Surrli (Strom), Kathi M, Harald Fette Elfriede |
+| Laster | Frau, Merzedich, Wolwo, Skandalia. Riesen: Katz 797 Tiger, Belatz 75 Zar |
+| Walze | Dynapuck, Bommel, Hammel. Riese: Hammel HD 500 Planet Platt |
+| Holzfäller | Ponsel, John Reh. Riese: Tigerkatz X 900 Waldschreck |
+| Radlader | Weidefrau, Kommazu, Wolwo, Katz, Liebfrau. Riesen: Katz 994 Löwe, Le Turnix L 2350 Goliath |
 
 Alle Marken sind ausgedacht.
 

@@ -1,44 +1,54 @@
-let shake=0,time=0,saveT=0,zielT=0;
-function camera(dt){const v=fuss.an?fuss:V[cur];orb.hold-=dt;
+let shake=0,time=0,saveT=0,zielT=0,camHoch=0,camNah=1;
+let schattenNr=0;R.shadowMap.autoUpdate=false; // Schatten nur in jedem zweiten Bild neu, das spart fast die halbe Schattenarbeit
+/* Steht ein Gebäude zwischen Kamera und Maschine, rückt die Kamera bis vor die Wand und schaut dafür steiler von oben. Liefert Neigung und Abstand */
+function freieSicht(fx,fz,d,pi){const l=BAUTEN.filter(o=>o.h>2.5&&Math.min(o.l,o.b)>.9&&Math.hypot(o.x-look.x,o.z-look.z)<d+o.l+o.b);if(!l.length)return[pi,d];
+  const k=l.map(bauKasten),weit=p=>{const c=Math.cos(p),s=Math.sin(p);for(let t=2;t<d+.5;t+=.5){const x=look.x-fx*c*t,z=look.z-fz*c*t,y=look.y+s*t;for(const o of k)if(y<o.h+6&&drinK(o,x,z,.9))return Math.max(2,t-.5)}return d};
+  let p=pi,w=weit(p);const soll=Math.min(d,10);while(w<soll&&p<1.15)w=weit(p+=.05);return[p,w]}
+function camera(dt){if(kinoBild(dt))return;const v=fuss.an?fuss:V[cur];orb.hold-=dt;
   if(K.KeyQ)orb.yaw+=1.8*dt;if(K.KeyE)orb.yaw-=1.8*dt;
   if(playing&&!cab&&!fuss.an&&orb.hold<0&&Math.abs(v.v)>.5&&!orb.drag&&!(cur===0&&isPro()))orb.yaw+=wrap(v.yaw-orb.yaw)*(1-Math.exp(-(cur===2?3.2:.9)*dt))*(v.v<0?0:1);
   if(!playing)orb.yaw=.5+time*.05;
-  const [fx,fz]=fwd(orb.yaw),ah=!playing?0:cur===2?1.5:3.2;look.x=damp(look.x,v.x+fx*ah,cur===2?14:7,dt);look.z=damp(look.z,v.z+fz*ah,cur===2?14:7,dt);look.y=damp(look.y,(cur===2?v.y:v.gy??v.y)+(cur===2?1.2:1.4),cur===2?9:6,dt);
+  const [fx,fz]=fwd(orb.yaw),zf=playing&&fuss.an&&!fuss.auf,ah=!playing?0:zf?.6:cur===2?1.5:3.2;look.x=damp(look.x,v.x+fx*ah,cur===2?14:7,dt);look.z=damp(look.z,v.z+fz*ah,cur===2?14:7,dt);look.y=damp(look.y,(cur===2?v.y:v.gy??v.y)+(zf?1.35:cur===2?1.2:1.4),cur===2?9:6,dt);
   shake=damp(shake,0,7,dt);
   if(cab&&playing)kabinensicht(dt);
-  else{const asp=cam.aspect<.8?1.35:1,d=(playing?orb.d:30)*asp,pi=playing?orb.pitch:.3,cp2=Math.cos(pi)*d,x=look.x-fx*cp2,z=look.z-fz*cp2;let y=look.y+Math.sin(pi)*d;y=Math.max(y,(inMap(x,z)?hAt(x,z):0)+.9);
+  else{const asp=cam.aspect<.8?1.35:1,d0=(playing?orb.d:30)*asp,pi0=playing?orb.pitch:.3,fs=playing&&look.z<-18?freieSicht(fx,fz,d0,pi0):[pi0,d0],pi=pi0+(camHoch=damp(camHoch,fs[0]-pi0,5,dt)),d=d0*(camNah=damp(camNah,fs[1]/d0,7,dt)),cp2=Math.cos(pi)*d,x=look.x-fx*cp2,z=look.z-fz*cp2;let y=look.y+Math.sin(pi)*d;y=Math.max(y,(inMap(x,z)?hAt(x,z):0)+.9);
     const s=calm?0:shake*.035*G.wackeln;cam.position.set(x+Math.sin(time*47)*s,y+Math.sin(time*59+1)*s,z+Math.cos(time*41)*s);cam.lookAt(look);
-    const tf=cur===2&&playing?50+clamp(bi.v,0,19)*.9:48;if(Math.abs(cam.fov-tf)>.05){cam.fov=damp(cam.fov,tf,4,dt);cam.updateProjectionMatrix()}}
+    const tf=cur===2&&playing&&!fuss.an?50+clamp(bi.v,0,19)*.9:48;if(Math.abs(cam.fov-tf)>.05){cam.fov=damp(cam.fov,tf,4,dt);cam.updateProjectionMatrix()}}
   if(cab&&playing&&Math.abs(cam.fov-FELDW[cur])>.05){cam.fov=FELDW[cur];cam.updateProjectionMatrix()}
   sonneNach(look)}
 /* Jede Maschine rechnet der, der sie faehrt. Fremde werden nur gezeigt */
 const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   if(!paused||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.sitze[cur]===NET.nr);
-    for(let i=0;i<V.length;i++)if(netzMein(V[i]))FAHRT[i](on&&i===cur,dt);else netzZeig(i,dt);
-    tanken(dt);trasse(dt);auftrag(dt);gehen(dt);wachsen(dt);lorry(dt);pullRope(dt);leben(dt);baeume(dt);staemme(dt);brecher(dt);sprengen(dt);teerer(dt);wechselHud(dt);particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
-    if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*30,'Geliefert!');zoneV=0}stats(NN/50|0);
+    for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
+    stossen();tanken(dt);trasse(dt);auftrag(dt);gehen(dt);wachsen(dt);lorry(dt);pullRope(dt);leben(dt);baeume(dt);staemme(dt);brecher(dt);sprengen(dt);teerer(dt);erzTakt(dt);extras(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt);particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
+    if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*30,'Geliefert!');zoneV=0}stats(9000);
     if(cur!==0&&cur!==5)ring.visible=false;
     for(const f of finds)if(f.got&&f.g.visible){f.t+=dt;f.g.position.y=f.y+smooth(0,1,f.t)*5;f.g.rotation.y+=dt*5;f.g.scale.setScalar(1.4*(1-smooth(1.4,2,f.t)));if(f.t>2)f.g.visible=false}
     for(const g of gates)g.o.position.set(g.x,hAt(g.x,g.z),g.z);
     if(playing){const g=GOALS[map][W.goals];if(!frei()&&!NET.gast&&g&&g[2]()){W.goals++;earn(g[1],'Geschafft!');if(NET.an)netzSag({t:'toast',x:'Geschafft! +'+eur(g[1])})}hud()}
-    ziel(dt);if((zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}if(map===3)LAVT.offset.set(time*.004,Math.sin(time*.1)*.02);
-    const lt=cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):'';if($('lap').textContent!==lt)$('lap').textContent=lt}
-  netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();
+    ziel(dt);if((zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}
+    const lt=mxText()||(cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):'');if($('lap').textContent!==lt)$('lap').textContent=lt}
+  netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);bodenStufen();karteBild(dt);for(let i=0;i<V.length;i++){const d=i===cur?0:Math.hypot(V[i].x-cam.position.x,V[i].z-cam.position.z);V[i].root.visible=d<150;if((i!==cur||!cab)&&BUND[i])for(const o of BUND[i].neu)if(o.isLineSegments)o.visible=d<45}R.shadowMap.needsUpdate=(schattenNr=1-schattenNr)>0;loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);umkBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();wetterBild(dt);
   const gw=GRASW[G.gras]*(playing?1:1.3);tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);if(waldK)waldK.sicht(G.sicht?200:120);
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
-  sparen();if((saveT+=dt)>15&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
-function size(){R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2)*G.aufl*drossel);R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+  sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
+/* Als App auf dem iPad meldet Safari die Höhe ohne die Statusleiste, unten blieb ein Streifen frei. Dann zählt der echte Bildschirm */
+function bildHoehe(){let a=innerHeight;if(navigator.standalone===true){const w=innerWidth,s=screen,voll=Math.abs(w-s.width)<3?s.height:Math.abs(w-s.height)<3?s.width:0;if(voll>a&&voll-a<90)a=voll}return a}
+let bildB=0,bildI=0;const sizePruefen=()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()};setInterval(sizePruefen,700);
+function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2)*G.aufl*drossel);R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);grafikAn();const weglegen=()=>{if(playing&&!NET.gast){flushClods();save()}};addEventListener('pagehide',weglegen);document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch&&!NET.an)weglegen()}); // iPads werfen Seiten im Hintergrund einfach weg
-dress();ctl();
+firmaAn();dress();ctl();
 /* Hauptschleife. Die Zeit pro Bild wird leicht geglaettet, sonst ruckeln Bewegungen bei schwankender Bildrate doppelt */
+R.shadowMap.autoUpdate=false;let schTakt=false; // einfache Schatten nur jedes zweite Bild neu, das spart rund ein Viertel der Zeichenzeit
 let last=0,letztesBild=0,dtS=.016,lang=0,bilder=0,fpsT=0;
 function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(G.bild&&roh0<1000/G.bild-3)return;last=t;letztesBild=performance.now();
-  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.render(scene,cam);
+  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(schTakt=!schTakt);R.render(scene,cam);
   bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
   // dauerhaft zu langsam? Dann in wenigen grossen Schritten runter mit der Aufloesung
   if(G.auto&&playing&&roh0<200){const soll=Math.max(22,1000/(G.bild||60)*1.35);lang=lerp(lang,roh0>soll?1:0,.01);if(lang>.75&&drossel>.5){drossel=Math.max(.5,drossel-.2);lang=0;size()}}}
 requestAnimationFrame(frame);setTimeout(bildchen,400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');
-{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}}
-window.game={steine,BR,get gel(){return gel},wd,wl,trock,wAn,pad,pumpe,loeffelUm,V,wald,uneb,rhAt,cam,kabineUm,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,NET,G,LG,cheat:()=>cheat,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},get modus(){return modus},ST,ex,dz,bi,kp,wz,hf,rl,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,sa,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};
+{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);
+ if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}}
+window.game={abspann,abspannEnde,HOF,HOFT,hofBauen,TM,team,leute,get tRun(){return tRun},teamWeg,PROJ,get pjL(){return pjL},pjSt,pjGehtLos,pjBoden,pjSofort,pjWeiter,kino,steine,BR,get gel(){return gel},wd,wl,trock,wAn,pad,pumpe,loeffelUm,V,wald,uneb,rhAt,cam,kabineUm,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,NET,G,LG,cheat:()=>cheat,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},get modus(){return modus},ST,ex,dz,bi,kp,wz,hf,rl,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,sa,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};

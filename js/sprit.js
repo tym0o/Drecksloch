@@ -11,7 +11,7 @@ function tanken(dt){const i=cur,v=V[i];if(!playing||paused||NET.an&&NET.sitze[i]
   const max=VERB[i]*gross(v,i),hat0=S.tank[i];sprit.jetzt=damp(sprit.jetzt,tot(v)?0:max*lastVon(i),2.5,dt);
   if(!spritEgal()&&hat0>0){S.tank[i]=Math.max(0,hat0-sprit.jetzt*ZEITR/3600*dt/tankL(i));if(S.tank[i]<=0){toast(strom(v)?'Akku leer!':'Tank leer!',2.4);beep([220,150,90],.14,'sawtooth');hud(true)}else if(hat0>=.15&&S.tank[i]<.15){toast('Tank fast leer, ab zur Tanksäule',2.2);beep([600,450],.07)}}
   // Stehen bleiben neben der Saeule reicht
-  const nah=Math.hypot(v.x-SAEULE.x,v.z-SAEULE.z)<TANKWEIT+v.rad*.4&&Math.abs(v.v)<.4&&!v.air&&!spritEgal();
+  const nah=(Math.hypot(v.x-SAEULE.x,v.z-SAEULE.z)<TANKWEIT+v.rad*.4||Math.hypot(v.x-LAGER.x,v.z-LAGER.z-5)<TANKWEIT+v.rad*.4)&&Math.abs(v.v)<.4&&!v.air&&!spritEgal();
   if(nah&&S.tank[i]<(sprit.an?1:.97)){const l=Math.min(1-S.tank[i],dt*.14),c=l*tankL(i)*preis(1000)/1000*(strom(v)?.5:1.8);if(S.cash>=c){S.tank[i]+=l;S.cash-=c;sprit.kosten+=c;sprit.an=true;changed=true;crunch=Math.max(crunch,.05)}else if(!sprit.arm){sprit.arm=true;toast('Keine Kohle für Sprit',2)}}
   if(sprit.an&&(!nah||S.tank[i]>=1)){sprit.an=false;S.cash=Math.round(S.cash);toast('Getankt: '+eur(sprit.kosten),2);beep([520,780],.07);sprit.kosten=0;hud(true)}if(!nah)sprit.arm=false;
   tankZeig(i,v)}

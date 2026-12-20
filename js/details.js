@@ -75,6 +75,7 @@ lampenAn(rl,[[rlVw,1.02,3.5,-.7],[rlVw,1.02,3.5,.7],[rlVw,2.62,1.55,-.95,.26,.18
 /* Manschette am Zylinderende, dort wo die Stange rauskommt */
 for(const r of [...scene.children].filter(o=>o.von&&o.material===M.y&&o.geometry.type==='CylinderGeometry')){const q=r.geometry.parameters.radiusTop,k=new THREE.Mesh(new THREE.CylinderGeometry(q*1.2,q*1.2,.13,12),M.dk);k.castShadow=true;k.von=r.von;scene.add(k);pistons.push(()=>{v1.set(0,r.scale.y/2-.05,0).applyQuaternion(r.quaternion);k.position.copy(r.position).add(v1);k.quaternion.copy(r.quaternion)})}
 /* Markennamen der Serie, wird aus modelle.js gerufen, sobald es Schilder gibt */
-function beschriften(){beide(bm,'DRECKSPATZ',1.25,.19,3.4,.42,.25,'#ffc414','',-.36);
-  for(const [p,t,w,x,y,z] of [[up,'D 22',.85,-1.9,1.42,1.385],[dz.root,'DRECKSPATZ',1.1,-.85,1.68,.735],[wz.root,'DRECKSPATZ',1.5,.3,1.72,1.06]]){const g=new THREE.Group();p.add(g);beide(g,t,w,.22,x,y,z,'#1f1a15')}
-  const g=new THREE.Group();kp.root.add(g);beide(g,'DRECKSPATZ',1.3,.24,2.95,1.95,1.265,'#1f1a15');beide(hf.root,'D 60 H',.9,.24,-1.3,2.62,1.02,'#1f1a15');beide(rlHw,'R 55',.62,.3,-3.3,2.35,1.265,'#1f1a15')}
+const serienSchild=[]; // Bagger-Ausleger, Holzfäller, Radlader: verschwindet bei gekauften
+function beschriften(){const aus=new THREE.Group();bm.add(aus);beide(aus,'DRECKSLOCH',1.25,.19,3.4,.42,.25,'#ffc414','',-.36);serienSchild.push(aus);
+  for(const [p,t,w,x,y,z] of [[up,'D 22',.85,-1.9,1.42,1.385],[dz.root,'DRECKSLOCH',1.1,-.85,1.68,.735],[wz.root,'DRECKSLOCH',1.5,.3,1.72,1.06]]){const g=new THREE.Group();p.add(g);beide(g,t,w,.22,x,y,z,'#1f1a15')}
+  const g=new THREE.Group();kp.root.add(g);beide(g,'DRECKSLOCH',1.3,.24,2.95,1.95,1.265,'#1f1a15');for(const [p,t,w,hh,x,y,z] of [[hf.root,'D 60 H',.9,.24,-1.3,2.62,1.02],[rlHw,'R 55',.62,.3,-3.3,2.35,1.265]]){const q=new THREE.Group();p.add(q);serienSchild.push(q);beide(q,t,w,hh,x,y,z,'#1f1a15')}}

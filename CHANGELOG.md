@@ -1,13 +1,152 @@
 # Changelog
 
-## 0.7 (in Arbeit)
+## 1.1 (in Arbeit)
 
-- Mischwald aus Tannen, Eichen und Birken im kantigen Low-Poly-Stil: gestufte Tannen, Kronen aus großen Flächen, helle Farben. Je näher ein Baum kommt, desto mehr Details hat er (vier Stufen, weich überblendet), ganz weit weg bleibt er einfach
-- Kein Gras mehr im See oder auf Schotter, unter Wasser ist der Boden Erde oder Sand. Bäume stehen nicht mehr im Wasser
-- Neue Tannen: dunkelgrün, schlank, gestuft, aus der Nähe mit mehr Dreiecken, ohne Rundkronen
-- Wasser: weiche Wellen statt gerader Streifen, keine Naht mehr zwischen Wasserkacheln, Ufer gehen weich von Erde ins Gras
-- Spuren und Grasränder sind weicher und weniger eckig (breiterer Filter), die Bäume haben mehr Farbvariation
-- Neue Tannen: aus der Nähe mit gut 900 Dreiecken, Stamm mit Rinde und zwölf Etagen hängender Zweige. Weiter weg wechseln sie auf die einfache Form, das hält die Bildrate
+- Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
+- Wasser: weiche Wellen statt gerader Streifen, keine Naht mehr zwischen den Wasserkacheln
+- Spuren, Grasränder und Ufer gehen weicher ineinander über (breiterer Filter), Erde zu Gras ohne Ecken am Wasser
+
+## 1.0 Die eigene Baufirma (20.12.2026)
+
+### Material holen und Stück für Stück bauen
+
+- Bauwerke kommen nicht mehr von allein: Nach den Erdarbeiten holst du mit dem Kipper Betonteile, Stahlträger, Holz, Rohre, Ziegel, Glas und Technik vom neuen Baustofflager links auf dem Bauhof
+- Die Ladung liegt sichtbar auf dem Kipper und danach als Stapel auf der Baustelle. Nach jeder Fuhre setzt der Kran daraus Stück für Stück das nächste Teil zusammen, der Stapel wird dabei kleiner
+- Drei Bauarbeiter laufen auf der Baustelle herum, hämmern und schweißen
+- Jede Fuhre bringt Geld. Große Kipper nehmen zwei oder drei Fuhren auf einmal mit
+- Kalle holt das Material auch allein, wenn sein Abladepunkt an der Baustelle liegt
+
+### Zu Fuß
+
+- W A S D läuft direkt nach vorn, links, hinten und rechts, aus Sicht der Kamera. Die Figur dreht sich von allein in die Laufrichtung, auch mit dem Joystick
+- Schönere Bewegungen: Sie legt sich in die Kurve, lehnt sich beim Losrennen vor, bremst ab, geht nach dem Springen in die Knie. Schritte hört man, beim Rennen staubt es
+- Maus oder Finger auf dem Bild ziehen dreht die Kamera
+
+### iPad und Joysticks
+
+- Joystick bleibt nicht mehr hängen, ein neuer Finger übernimmt immer
+- Knöpfe reagieren auch, während ein Finger auf dem Joystick liegt
+- Graben mit zwei Joysticks: Setzt der Löffel zu flach auf, drückt ihn der Boden in den Grabwinkel. Steckt er zu tief, hält nur das eine Gelenk an, der Rest gräbt weiter
+- Einmal kurz auf den Boden tippen reicht für eine volle Schaufel
+- Der Streifen unten auf dem iPad ist weg, und die Karte liegt nicht mehr auf dem Menüknopf
+
+### Das Finale
+
+- Das Finale: die Firmenzentrale im Tiefen Wald. Elf Stockwerke mit deinem Schild auf dem Dach und einem goldenen Bagger vor der Tür. Geht erst, wenn alle sieben anderen Bauprojekte stehen
+- Jede der sieben Maschinen muss einmal ran: roden, graben, anliefern, Mischer füllen, ebnen, walzen und eine Einweihungsrunde mit dem Bike
+- Danach läuft der Abspann mit deinen Zahlen, dann geht es frei weiter. Nochmal anschauen unter „Firma“
+
+### Überall wird gebaut
+
+- Sechs neue Bauprojekte, eins in jeder Welt: Moorbrücke im Sumpftal, Ölraffinerie in der Wüste, Passstraße mit Lawinengalerie am Schneepass, großes Sägewerk im Tiefen Wald, Zementwerk im Steinbruch und die Tiefe Mine im Erztal
+- Über die Moorbrücke fährt man wirklich drüber, das Wasser läuft drunter durch
+- Neue Aufgaben: Bauplatz roden und Kies anliefern
+- Fertige Bauwerke leben: Fackel, Drehofen, Sägeblatt, Förderturm und Grubenbahn bewegen sich
+
+### Der Bauhof wächst
+
+- Wer neu anfängt, startet mit Baucontainer, Silo und Tanke. Currywurstbude, Umkleide, Waschplatz, Büro, Werkstatt und Händler baust du einzeln dazu, am abgesteckten Bauplatz oder unter „Firma“
+- Die Gebäude wachsen mit Gerüst, Staub und Gehämmer aus dem Boden. Jedes bringt ein bisschen Ruf
+- Ganz am Ende: die Riesenhalle mit Stellplätzen für drei Riesenmaschinen, auch für alle, die schon länger spielen
+- Bestehende Spielstände und die Sandbox behalten den ganzen Bauhof. Händler und Werkstatt gehen immer übers Menü
+
+### Mitarbeiter
+
+- Drei Leute zum Einstellen, unter „Firma“ im Pausenmenü: Kalle fährt Kipper, Gerda Walze, Mehmet Raupe. Bezahlt wird nur, was sie schaffen
+- Kalle pendelt allein vom Silo (oder von deiner Baustelle) zu deinem Abladepunkt, sucht sich den Weg selbst und fährt rückwärts an den Haufen
+- Gerda und Mehmet bearbeiten eine Fläche, die du mit zwei Ecken markierst, oder die Fläche vom Bauprojekt
+- Steckt jemand fest, versucht er es dreimal selbst. Erst dann meldet er sich
+- Die Laterne vor dem Schottersilo steht nicht mehr im Weg
+
+### Deine Firma
+
+- Eigene Firma gründen: Name, acht Logos und 13 Farben. Zu finden im Pausenmenü unter „Firma“ oder im neuen Kreis vor dem Büro
+- Dein Schild klebt auf allen sieben Maschinen, auch auf gekauften, hängt am Tor und am Büro, weht als Fahne und steckt vorn am Helm. Der Bauhof bekommt Streifen in deiner Farbe
+- Auf Wunsch tragen auch die Maschinen die Firmenfarbe. Lack vom Händler bleibt
+- Alles freiwillig und jederzeit änderbar. Ohne Firma sieht alles aus wie vorher
+
+### Staudamm
+
+- Erstes großes Bauprojekt auf der Wiese: der Staudamm am Bach, westlich vom Start. Zum Bauschild fahren oder im Menü unter „Firma“ auf „Wo ist das?“ tippen, dann Enter
+- Fünf Schritte: Baugrube ausheben, Damm aufschütten, walzen, Kies drauf, teeren. Farben auf dem Boden zeigen, was noch fehlt: Rot muss weg, Blau braucht Erde, Grün passt. Oben links steht, wie viel Prozent geschafft sind
+- Danach kommt die Mauer, Fuhre für Fuhre, mit Kran und Gerüst. Dann läuft der Stausee mit echtem Wasser voll. Wo die Krone zu niedrig ist, läuft er über, bis du nachschüttest
+- Zum Schluss gibt es Lohn, Ruf und eine Kamerafahrt. Der Damm bleibt für immer stehen
+- Alles freiwillig: Abbrechen geht jederzeit. In der Sandbox gibt es „Sofort fertig“
+- Mehrspieler: Alle brauchen die neue Version, einmal neu laden
+
+## 0.9.3 (20.12.2026)
+
+- Leistung: Schatten werden nur noch in jedem zweiten Bild neu berechnet, weit entfernte Maschinen sparen sich die Kantenlinien
+
+## 0.9.2 (20.12.2026)
+
+- Baggern mit richtigem Hub: einmal drücken, und der Löffel sticht tief rein, reißt einen vollen Löffel raus und kommt hoch. Langsam Schicht für Schicht geht weiter: L, der Knopf „Langsam graben“ oder Shift halten
+- Erde: Was auf der Schaufel liegt, fehlt auch im Boden, auf den Krümel genau. Es bleiben echte Löcher mit steilen Wänden, Wülste am Rand und grobe Brocken, die liegen bleiben. Lockere Erde ist jetzt klumpig
+- Kiesvorkommen: In jeder Welt liegen bis zu neun große Kiesflecken, zwei davon nah am Start
+- Zehn Riesen beim Händler: Katz 6090 Säbelzahn, Liebfrau R 9800 Urgroßmutti, Kommazu D 575, Harald Fette Elfriede, Katz 797 Tiger, Belatz 75 Zar, Hammel Planet Platt, Tigerkatz Waldschreck, Katz 994 Löwe und Le Turnix Goliath. Auf den Hof passen sie nicht, sie parken davor
+- Neuer Schalter in der Grafik: „Gras weht im Wind“. Ohne Wind hat die Grafikkarte etwas weniger zu rechnen
+- Die Serienmaschinen und der Bauhof heißen jetzt auch Drecksloch
+- Wer zu einer weit entfernten Maschine wechselt, sieht sie jetzt auch
+- Mehrspieler: Alle brauchen die neue Version, einmal neu laden
+
+## 0.9.1 (20.12.2026)
+
+- Feste Stellplätze auf dem Bauhof: Jede Maschine hat ihr eigenes Feld mit Namen auf dem Beton, keine steht mehr in einer anderen. Alte Spielstände: Beim ersten Laden fahren in jeder Welt einmal alle auf die neuen Plätze, danach bleibt wieder alles stehen, wo du es abstellst
+- Steckt beim Laden doch mal eine Maschine in einer anderen oder in einer Wand, kommt sie auf ihren Platz
+- Kies ist jetzt richtiger Kies: dicht gepackte kantige Steine, dünn gestreut liegen sie einzeln auf der Erde. Er fällt als Schwall kleiner Splitter, kullert den Hang runter, rieselt zu glatten Kegeln und rutscht beim Graben sofort nach
+- Erde klebt mehr: Haufen stehen steiler und rutschen in einem Schwung nach, die Klumpen haben Krümel, lockere Erde sieht krümelig aus
+- Zwischen den Gebäuden rückt die Kamera näher ran, statt hinter der Wand zu hängen
+- Geparkte Bagger ziehen den Arm ein
+
+## 0.9 Bauhof-Update (20.12.2026)
+
+- Der Bauhof ist jetzt ein richtiger Hof: Werkstatt mit Hebebühne, Büro, Händler mit Verkaufsraum, Umkleide, Currywurstbude, Waschplatz, Weltenbus, Parkplätze und ein Tor zur Baustelle. Nachts gehen Laternen und Fenster an, auf dem Schneepass liegt Schnee auf den Dächern
+- Gelbe Kreise auf dem Bauhof: reinlaufen oder reinfahren, dann Enter oder der Knopf unten rechts. Händler, Werkstatt, Aufträge, Umkleide und Weltwechsel gehen dort direkt auf. Im Pausenmenü bleibt alles wie gehabt
+- Vier Leute arbeiten auf dem Hof und quatschen dich an. Eine Currywurst für 4 € macht dich anderthalb Minuten schneller zu Fuß, der Waschplatz macht die Maschine sauber
+- Neue Figur, und du kannst sie anziehen: Helm, Cowboyhut, Krone oder Wikinger, Haut, Haare, Bart, Brille, Oberteil, Farben, Rucksack und mehr. Im Hauptmenü unter „Deine Figur“ oder in der Umkleide
+- Zu Fuß springt die Leertaste, G winkt
+- Mehrspieler: Wer aussteigt, ist für alle zu sehen, mit seinem Aussehen, Namen und Winken
+- Zusammenstöße: Maschinen schieben sich jetzt nach Gewicht weg, scheppern und stauben. Gebäude und Laster sind fest. Das gilt auch im Mehrspieler. Wer zu Fuß angefahren wird, fliegt ein Stück
+- Die Teermaschine kannst du selbst fahren: hinlaufen, U, W A S D, die Leertaste schaltet den Teer an und aus, 5 € pro Meter. Der Knopf „Automatik an“ lässt sie wie bisher allein fahren, du kannst dabei draufbleiben
+- Händler: Alle fünf Radlader sehen jetzt verschieden aus. Jedes Fahrzeug lässt sich für 400 € in dreizehn Farben lackieren
+- Schriftzüge sitzen auf dem Blech, auch auf dem runden Heck der Liebfrau. Am Ausleger steht nicht mehr die alte Marke unter der neuen
+- Dunkle Farben für alle Menüs, unter „Grafik“: wie das Gerät, hell oder dunkel
+- Kipper, Walze, Holzfäller und Radlader stehen nach „Platt machen“ und in neuen Welten auf eigenen Parkplätzen
+- Mehrspieler-Format NV 10, darum brauchen alle die neue Version. Neu: Dateien js/figur.js, js/stoss.js und js/bauhof.js
+
+## 0.8.1 (20.12.2026)
+
+- Cloud-Konten sind an: im Hauptmenü unter „Konto und Sicherung“ Name und Passwort ausdenken, dann liegt der Spielstand auch im Netz und geht an jedem Gerät. Bleibt freiwillig
+
+## 0.8 Weltenupdate (19.12.2026)
+
+- Alle Welten sind jetzt so groß wie das Erztal, 416 mal 416 m, und komplett neu gebaut. Der Wechsel geht ohne Neuladen
+- Den Vulkan gibt es nicht mehr. Nach der Treibsandwüste kommt gleich der Schneepass, es sind jetzt sieben Welten
+- Wiese: Bach mit Mühlteich, Windberg mit Windrad, Crossstrecke mit Bestzeit, Bronze, Silber und Gold
+- Sumpftal: drei Moorbänder, Moorinsel, Moorsee und Unwetter mit Blitzen, die den Boden aufweichen
+- Treibsandwüste: tiefe Schlucht, Tafelberge, Palmen, drei Ölquellen zum Anbohren. Nach einem Sandsturm liegt eine Truhe frei
+- Schneepass: Passstraße zwischen zwei Gipfeln. Räumen bringt Geld, alle paar Minuten schneit es neu, und das Schneebrett über der Straße geht mit Dynamit ab
+- Tiefer Wald: viel mehr Bäume, Urwaldriesen mit sechs Stämmen und ein Sägewerk, das 140 € pro Stamm zahlt
+- Steinbruch: Kessel mit Stufen, Grubensee, Marmorberg und ein Dorf oben am Hang. Bis zu zwölf Ladungen legen und mit Shift und 9 in Reihe zünden
+- Ausgrabungen: T-Rex, Raddampfer, Tempel, Mammut, Dampflok und Ufo liegen im Boden. Freibaggern bringt 3.000 bis 10.000 €
+- Erz in jeder Welt. Neu sind Torf, Bernstein, Salz, Türkis, Bergkristall, Marmor und Ton
+- Eigene Großaufträge für jede Welt, bis 60.000 €, dazu neue Arten: Freilegen, Räumen, Lawine, Öl. Auch die Ziele oben links sind neu
+- Die Teermaschine ist immer da. Ohne Pflöcke fährt sie geradeaus los, ebnet, walzt und teert bis zu 80 m für 8 € pro Meter. Im Mehrspieler dürfen jetzt auch Gäste sie rufen
+- Konto, ganz freiwillig: mehrere Profile auf einem Gerät, Sicherung als Datei, Umzug auf ein anderes Gerät per Code. Ein Cloud-Konto ist eingebaut, braucht aber erst einen eigenen Server (cloud/ANLEITUNG.md)
+- Spielstände: Geld, Werkstatt, Fahrzeuge, Ruf, freie Welten und das Erztal bleiben. Die Löcher und Straßen in den anderen Welten passen nicht auf das neue Gelände und sind weg
+- Mehrspieler-Format NV 9, Spielstand-Format v:4. Neu: Dateien js/welten.js, js/extras.js und js/konto.js
+
+## 0.7 (19.12.2026)
+
+- Neue Welt Erztal, viermal so groß wie die anderen (416 mal 416 m) und von Anfang an offen: Tal, Klamm mit Fluss und Furt, zwei Berge (56 und 40 m), Bergsee, Speicherbecken und ein Lager am Bergfuß mit Tanke. Der Wechsel dorthin lädt die Seite neu
+- Erz: Kohle, Kupfer, Eisen, Silber, Gold und Smaragd stecken im Fels. Beim Graben oder Sprengen kullern Brocken raus, verladen und am Erzankauf auf dem Bauhof verkaufen. Je wertvoller, desto schwerer zu erreichen und desto stärker muss der Bagger sein
+- Großaufträge: See leerpumpen, Bergsee durchstechen und ein Becken fluten, Tümpel zuschütten, Dämme aufschütten, Erz liefern, Felsen sprengen, Rampe zum Gipfel. Dreizehn Stück im Erztal, zwei neue in jeder anderen Welt, Lohn bis 60.000 €
+- Teurer: Bagger kosten jetzt 4.300 bis 176.000 €, andere Fahrzeuge zweieinhalbmal so viel, die Werkstatt drei- bis fünfmal so viel. Dafür zahlen die alten Aufträge 60 % mehr. Wer schon ein Fahrzeug hat, behält es und bekommt beim Verkauf die Hälfte vom alten Preis
+- Übersichtskarte (Taste 0: klein, groß, aus) mit Erz, Auftrag und Maschinen, auf allen Welten
+- Tieflader bringt die Maschine zwischen Bauhof und Bergfuß hin und her, 250 €
+- Flüssiger: Boden und Erdrutsche rechnen schneller, ferner Boden hat weniger Dreiecke, einfache Schatten werden jedes zweite Bild neu gerechnet
+- Neu: Dateien js/erztal.js und js/erz.js, Mehrspieler-Format NV 8
+- Kein Gras mehr im See oder auf Schotter, unter Wasser ist der Boden Erde oder Sand. Tannen stehen nicht mehr im Wasser
 - Blumen sind echte kleine Blüten mit Stiel, Blättern und dunkler Mitte, in gedämpften Farben und in Nestern statt überall verstreut
 - Gras ist dichter und sieht etwas weiter
 - Schotter ist dunkler und grauer. Straßenlinien gibt es nicht mehr von allein, sie kommen später mit einer eigenen Maschine

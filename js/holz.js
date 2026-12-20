@@ -13,7 +13,7 @@ function staemme(dt){let n=0;const M4=waM,leg=m=>stammM.setMatrixAt(n++,m);O.sca
     if(!l.rest){l.vy-=(cheat.mond?4:13)*dt;l.y+=l.vy*dt;if(l.y<=g||l.vy===0){let u=0;for(const q of LG)if(q!==l&&q.st===1&&q.rest&&Math.abs(q.x-l.x)<1.6&&Math.abs(q.z-l.z)<1.6&&Math.hypot(q.x-l.x,q.z-l.z)<.45)u++;l.hoch=Math.min(3,u)*.34;l.y=rhAt(l.x,l.z)+.2+l.hoch;l.vy=0;l.rest=true;if(Math.abs(l.x-V[cur].x)<20)crunch=Math.max(crunch,.3);puff(l.x,l.y,l.z,.9)}}
     else{if(l.y>g+.12){l.rest=false;l.hoch=0}else l.y=damp(l.y,g,10,dt);
       for(const v of V){if(Math.abs(v.v)+Math.abs(v.w||0)<.15||v===bi||v===hf)continue;const dx=l.x-v.x,dz2=l.z-v.z,d=Math.hypot(dx,dz2)||1;if(d<v.rad*.9&&netzMein(v)){l.x+=dx/d*3*dt;l.z+=dz2/d*3*dt;l.yaw+=dt;l.hoch=0;l.neu=true}}
-      if(map&&!NET.gast&&Math.abs(l.x-ZONE.x)<4.2&&Math.abs(l.z-ZONE.z)<4.2&&playing){l.st=0;W.holz=(W.holz||0)+1;earn(60,'Stamm verkauft!');if(NET.an)netzSag({t:'stamm',l:[[i,0,0,0,0,0]]});return}}
+      const saege=SAEGE&&Math.abs(l.x-SAEGE.x)<4.6&&Math.abs(l.z-SAEGE.z)<4.1;if(!NET.gast&&playing&&(saege||Math.abs(l.x-ZONE.x)<4.2&&Math.abs(l.z-ZONE.z)<4.2)){l.st=0;W.holz=(W.holz||0)+1;if(saege)saegen(l);earn(saege?140:60,saege?'Stamm gesägt!':'Stamm verkauft!');if(NET.an)netzSag({t:'stamm',l:[[i,0,0,0,0,0]]});return}}
     const [fx,fz]=fwd(l.yaw),s=(rhAt(l.x+fx,l.z+fz)-rhAt(l.x-fx,l.z-fz))/2;O.position.set(l.x,l.y,l.z);O.rotation.set(0,l.yaw,l.rest&&!l.hoch?Math.atan(s):0,'YZX');O.updateMatrix();leg(O.matrix)});
   O.rotation.set(0,Math.PI/2,0,'XYZ');hf.hat.forEach((q,j)=>{O.position.set(.42+(j>1?.2:0),-1.15-(j>1?.3:0),0);O.position.x+=j===1?.36:0;O.updateMatrix();leg(M4.copy(kf.matrixWorld).multiply(O.matrix))});
   O.rotation.set(0,0,0);kp.holz.forEach((q,j)=>{O.position.set(j&1?3.8:1.05,.38+.37*(j/10|0),((j>>1)%5-2)*.5);O.updateMatrix();leg(M4.copy(bed.matrixWorld).multiply(O.matrix))});
@@ -44,9 +44,9 @@ function holzer(on,dt){const g=hf.g,sp=(1+S.lv[1]*.28)*hf.m.hyd*cheat.arm*(tot(h
   const da=z&&Math.abs(e)*R0<.3&&Math.abs(hf.r-R0)<.3&&Math.abs(hf.y2-Y0)<.35;
   if(hf.st===1){zu=1;hf.t+=dt*sp;shake=Math.max(shake,on?.2:0);crunch=Math.max(crunch,.6);const t=wald[hf.baum];if(Math.random()<dt*40)puff(t.x+(Math.random()-.5)*.6,t.y+.35,t.z+(Math.random()-.5)*.6,.6,SPAN,.2);
     if(hf.t>1.1){t.st=3;t.zug=0;hf.st=2;hf.t=0;hf.n=0;t.stumpf=true;stuempfe();beep([170,110,70],.07,'sawtooth',.14)}}
-  else if(hf.st===2){zu=.9;hf.t+=dt*sp;const p=hf.t/3,t=wald[hf.baum],f=clamp((p-.35)/.65,0,1),soll=t.s>.85?3:2;kw=smooth(0,.36,p)*1.5;t.zug=f;hydV=Math.max(hydV,.7);if(f>0){crunch=Math.max(crunch,.45);if(Math.random()<dt*25){kopfOrt(lv);puff(lv.x,lv.y,lv.z,.8,0x3f6b35,.2)}}
+  else if(hf.st===2){zu=.9;hf.t+=dt*sp;const p=hf.t/3,t=wald[hf.baum],f=clamp((p-.35)/.65,0,1),soll=t.riese?6:t.s>.85?3:2;kw=smooth(0,.36,p)*1.5;t.zug=f;hydV=Math.max(hydV,.7);if(f>0){crunch=Math.max(crunch,.45);if(Math.random()<dt*25){kopfOrt(lv);puff(lv.x,lv.y,lv.z,.8,0x3f6b35,.2)}}
     while(hf.n<soll&&f>=(hf.n+1)/soll-.001){hf.n++;kopfOrt(lv);const a=hf.yaw+hf.slew,[fx,fz]=fwd(a);neuStamm(lv.x+fx*(hf.n*.5-.4),lv.y,lv.z+fz*(hf.n*.5-.4),a+(Math.random()-.5)*.5)}
-    if(p>=1){baumWeg(hf.baum);hf.baum=-1;hf.st=0;hf.ziel=null;W.faell=(W.faell||0)+1;changed=true;if(on)earn(25,'Baum gefällt!')}}
+    if(p>=1){baumWeg(hf.baum);hf.baum=-1;hf.st=0;hf.ziel=null;W.faell=(W.faell||0)+1;changed=true;if(on)earn(soll>3?300:25,soll>3?'Urwaldriese gefällt!':'Baum gefällt!')}}
   else if(da){if(z.typ==='baum'){hf.st=1;hf.t=0;hf.baum=z.i}
     else if(z.typ==='hol'){const l=LG[z.i];for(let i=0;i<LGN&&hf.hat.length<3;i++){const q=LG[i];if(q.st===1&&Math.hypot(q.x-l.x,q.z-l.z)<1.5){hf.hat.push(i)}}for(const i of hf.hat)LG[i].st=2;hf.ziel=null;beep([240,180],.05)}
     else{const b=bedOf(z.x,z.z,.4),[fx,fz]=fwd(hf.yaw+hf.slew+Math.PI/2);for(const i of hf.hat){if(b===kp&&kp.holz.length<holzMax()){LG[i].st=3;kp.holz.push(i);if(NET.an&&!netzMein(kp))NET.fuell.push([8,i,0,0,0])}
