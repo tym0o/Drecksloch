@@ -67,6 +67,9 @@
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
 | `js/konto.js` | Freiwilliges Konto: Profile, Sicherungsdatei, Umzug per Code, Cloud (`CLOUD`, leer heißt aus, siehe `cloud/`) |
+| `js/kran.js` | Sondermaschinen (`SM`, `smIch`, Stand in `W.sm`) und der Mobilkran (`kran`) |
+| `js/schaufelrad.js` | Schaufelradbagger (`srb`), Modelle `SRM`, nachbrechende Wand (`raBruch`), Förderband im Tagebau (`RBAND`) |
+| `js/fuhrpark.js` | Mehrere Maschinen je Art: abgestellte Kopien (`PARK`), tauschen (`pkTausch`), kaufen und verkaufen |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -76,12 +79,12 @@
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
 - Das Spiel hieß früher Dreckspatz. Schlüssel und Repository heißen weiter so, alles Sichtbare im Spiel heißt Drecksloch.
-- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch` und `-erztal` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-figur`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
+- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch`, `-erztal` und `-tagebau` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-figur`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:4`). Wer die Formeln in `karte.js`, `erztal.js` oder `welten.js` ändert, verschiebt gespeichertes Gelände. `v:3` gilt nur noch fürs Erztal, andere alte Stände werden ignoriert, Kohle, Upgrades, Fahrzeuge, Ruf und freie Welten bleiben.
 - Alle Welten haben dasselbe Raster (`N` 1041, 416 mal 416 m). Wege, Adern, Seen und Brocken in den Weltdaten nicht ändern. Neue Erzsorten in `ERZ` nur hinten anhängen.
 - Karte 3 war der Vulkan und bleibt ein leerer Platz (`WELT[3]` ist leer), damit die Nummern stimmen. Reihenfolge der Welten: `REIHE`, die nächste sagt `naechsteWelt()`.
 - Eigene Felder der Extras im Weltstand: `W.grab`, `W.mx`, `W.mxM`, `W.oel`, `W.feg`.
-- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen acht Einträge, auch für die leere 3. Ob eine Welt offen ist, sagt `offen(i)`.
+- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen neun Einträge, auch für die leere 3. Gesperrt sind Welten nur in Knallhart. Ob eine Welt offen ist, sagt `offen(i)`.
 - Aufträge nur hinten anhängen, die `id` nie ändern. Preise stehen in `MODELLE` als alter Preis, den neuen rechnet die Zeile darunter aus.
 - Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
 - Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr`. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.
@@ -111,7 +114,7 @@
 
 ## Stand von 1.0 „Die eigene Baufirma“ (Branch `v1`)
 
-Alles zusammen ist die Version 1.0, im Changelog steht es unter einer Überschrift. Nichts veröffentlichen, bis der Nutzer Ja sagt.
+Veröffentlicht.
 
 1. Staudamm: fertig (0.10)
 2. Firma mit Name, Logo, Farbe: fertig (0.11)
@@ -131,6 +134,14 @@ Regeln dazu:
 - Fahrbahnen in der Luft: `deck` im Projekt füllt `dk[k]`. `hAt()` und `rhAt()` liefern dort die Brücke, `h[k]` den Boden darunter. Mit Wänden (`waende`) absperren, sonst springt von unten jemand hoch.
 - `grT[k]` ist der Boden, unter den keiner gräbt. Beton aus Projekten setzt `fix` und `grT` nach jedem Laden neu (`pjFest`).
 - Stationen im Gelände legt `hubNeu({..., frei:1, an:true})` an.
+
+## Stand von 1.1 „Tagebau“ (Branch `v1.1`)
+
+Fertig gebaut, noch nicht veröffentlicht. Nichts veröffentlichen, bis der Nutzer Ja sagt. LW Ventures arbeitet an Texturen der Gebäude und an den Bäumen: nicht anfassen, vorher `origin/main` holen.
+
+- Sondermaschinen stehen nicht in `V`, sondern in `SM`. Wer drin sitzt, ist zu Fuß (`fuss.auf`), `smIch` sagt in welcher. Gibt es nur beim Gastgeber.
+- In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie. Nie direkt auf `V` anhängen.
+- `id` in `SRM` nie ändern (`S.kauf`, `S.srad`).
 
 ## Ideen für später
 

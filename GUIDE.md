@@ -98,7 +98,7 @@ In der Kabine lenkt die Maus den Arm wie ein Hebel: Maus nach rechts schwenkt na
 
 | Modus | Was anders ist |
 |---|---|
-| Karriere | Aufgaben schaffen, Kohle verdienen, Welten freischalten |
+| Karriere | Aufgaben schaffen, Kohle verdienen, alle Welten sind offen |
 | Sandbox | Alle Welten und Fahrzeuge offen, alles umsonst, Cheats und Pinsel |
 | Knallhart | Wie Karriere, aber du versinkst doppelt so schnell und alles ist teurer |
 
@@ -216,7 +216,7 @@ Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.
 
 ## Ziel
 
-Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle Maschinen gleichzeitig auf der Platte davor, ist die nächste Welt frei. Den Holzfäller brauchst du nur im Tiefen Wald. Oben siehst du, wie viele schon da sind.
+Am anderen Ende jeder Welt steht ein Tor mit Lichtstrahl. Stehen alle Maschinen gleichzeitig auf der Platte davor, ist die nächste Welt frei (nur in Knallhart nötig, sonst sind alle Welten offen). Den Holzfäller brauchst du nur im Tiefen Wald. Oben siehst du, wie viele schon da sind.
 
 | Welt | Was im Weg ist |
 |---|---|
@@ -401,6 +401,38 @@ Die Riesen sind so dick, dass sie nicht auf den Hof passen. Sie stehen auf der W
 | Radlader | Weidefrau, Kommazu, Wolwo, Katz, Liebfrau. Riesen: Katz 994 Löwe, Le Turnix L 2350 Goliath |
 
 Alle Marken sind ausgedacht.
+
+## Fuhrpark
+
+Beim Händler stellt „Noch eine“ eine weitere Maschine vor den Bauhof, bis zu zwölf insgesamt. „Eine verkaufen“ bringt den halben Preis. Deine Serienmaschinen behältst du immer.
+
+Aussteigen (U), hinlaufen, wieder U: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler gibt es den Fuhrpark nicht.
+
+## Schaufelradbagger
+
+Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in anderen Welten holst du ihn über die drei Punkte, „Schaufelrad holen“. Hinlaufen, U steigt ein.
+
+| Taste | Wirkung |
+|---|---|
+| H | Rad an und aus |
+| W S | Vor und zurück |
+| A D | Ausleger schwenken |
+| Maustaste / Leertaste | Rad runter / hoch |
+
+Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: in einen Kipper, wenn einer passend steht, im Tagebau sonst aufs Förderband, das verkauft es gleich. Ohne beides gibt es einen Haufen.
+
+## Mobilkran
+
+Über die drei Punkte, „Mobilkran holen“, dann hinlaufen und U.
+
+| Taste | Wirkung |
+|---|---|
+| W A S D | Fahren |
+| H | Stützen raus und rein. Nur mit Stützen kann er heben |
+| A D, W S (mit Stützen) | Schwenken, Ausladung |
+| Maustaste / Leertaste | Haken runter / hoch |
+
+Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 
 ## Werkstatt
 

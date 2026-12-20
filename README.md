@@ -1,6 +1,6 @@
 # Drecksloch
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, Schnee räumen, Bäume fällen und mit dem Crossbike drüberballern. Beim Händler gibt es 26 weitere Fahrzeuge von garantiert erfundenen Marken. Arbeite dich durch sieben große Welten, tob dich in der Sandbox aus oder bagger mit bis zu vier Freunden zusammen.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, Schnee räumen, Bäume fällen und mit dem Crossbike drüberballern. Beim Händler gibt es über 26 weitere Fahrzeuge von garantiert erfundenen Marken. Arbeite dich durch sieben große Welten, tob dich in der Sandbox aus oder bagger mit bis zu vier Freunden zusammen.
 
 ![Straße durch den Sumpf](screenshots/05-strasse-durch-den-sumpf.jpg)
 

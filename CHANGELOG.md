@@ -1,7 +1,14 @@
 # Changelog
 
-## 1.1 (in Arbeit)
+## 1.1 Tagebau (in Arbeit)
 
+- Neue Welt Tagebau: zwei Berge in Stufen, ein Förderband und richtig viel zum Wegbaggern
+- Schaufelradbagger, vier Stück beim Händler, vom Häppchen bis zum Weltuntergang. Das Rad frisst den Berg wirklich weg, und was oben übersteht, bricht in Brocken nach
+- Das Material läuft über die Bänder in den Kipper dahinter, aufs Förderband (2 € pro m³, Kohle mehr) oder auf einen Haufen
+- Mobilkran zum Selberfahren: Haken runter, Baumaterial anhängen, auf der Baustelle absetzen
+- Fuhrpark: von jeder Maschine mehrere kaufen und wieder verkaufen. Hinlaufen und einsteigen. Bagger und Schaufelrad laden auch abgestellte Kipper voll
+- In der Karriere sind alle Welten von Anfang an offen, nur in Knallhart schaltest du sie frei
+- Räder und Ketten stecken nicht mehr im Boden, und vor einer Erdwand ist Schluss
 - Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
 - Wasser: weiche Wellen statt gerader Streifen, keine Naht mehr zwischen den Wasserkacheln
 - Spuren, Grasränder und Ufer gehen weicher ineinander über (breiterer Filter), Erde zu Gras ohne Ecken am Wasser
