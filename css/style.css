@@ -3,8 +3,8 @@ html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-
 /* Dunkles Menü: --tinte bleibt dunkel (Schrift auf Gelb), alles andere dreht sich um */
 :root.dunkel{color-scheme:dark;--ink:#f4ede3;--paper:#211c18;--knopf:#3a322b;--leise:#b9ad9f;--aus:#2c2621;--aust:#8f8376;--ueber:#57483a;--rinne:#3d352d;--rand:#5f5347;--feld:#171310;--frage:#4b3a18;--warn:#ff9e70;--balken:#e0934f;--nav:rgba(33,28,24,.92);--buehne1:#2c3d49;--buehne2:#4a3b2c}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:#a9d3e6;color:var(--ink);font:500 16px/1.4 Saira,"Segoe UI",sans-serif}
-canvas#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+html{height:calc(100% + var(--luft,0px))}body{height:100%}html,body{margin:0;overflow:hidden;background:#1f1a15;color:var(--ink);font:500 16px/1.4 Saira,"Segoe UI",sans-serif}
+canvas#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
 button{font:700 16px/1 Saira,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button:hover{background:var(--ueber)}
 button:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -63,14 +63,23 @@ body:not(.play) .hud{visibility:hidden}
 #start nav button:not(.go){background:var(--nav)}#start nav button:not(.go):hover{background:var(--mach);color:var(--tinte)}
 #standText{opacity:.9}
 .zurueck{min-height:38px;font-size:15px;margin-bottom:16px;background:rgba(255,255,255,.16);color:#fff}.zurueck:hover{background:rgba(255,255,255,.3)}
-#modi,#wKarten{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
-#modi button,#wKarten button{text-align:left;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;line-height:1.2}
-#modi b,#wKarten b{font:900 25px/1 "Saira Extra Condensed",Impact,sans-serif}#modi small,#wKarten small{font-weight:500;font-size:14px;line-height:1.3}
-#modi button[aria-pressed=true]{background:var(--mach);color:var(--tinte)}
-#wKarten button{min-height:108px;justify-content:flex-end;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);position:relative;border:3px solid transparent}
-#wKarten button[aria-pressed=true]{border-color:var(--mach)}#wKarten i{position:absolute;top:8px;right:8px;background:#49b13a;border-radius:5px;padding:4px 7px;font:700 12px/1 Saira,sans-serif;text-shadow:none;color:#0c2407}
+/* Hofseite im Hauptmenü: ein Bild vom Hof statt der echten Welt, geladen wird erst bei Los */
+#start.hofbild{background:linear-gradient(80deg,rgba(24,14,6,.9),rgba(24,14,6,.66) 40%,rgba(24,14,6,0) 74%),url(../farming/hof.jpg) center/cover}
+#dlcZeile{display:flex;align-items:center;gap:12px;margin:0 0 16px}#dlcZeile b{font:900 clamp(34px,5vw,56px)/1 "Saira Extra Condensed",Impact,sans-serif;color:#fff}#dlcZeile i{background:#7cc96b;color:var(--tinte);border-radius:6px;padding:6px 10px;font:700 15px/1 Saira,sans-serif}#hofNetz{background:var(--nav);color:#fff}
+#start #wer{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));margin:0;font-size:12px;line-height:1;opacity:.85;text-shadow:0 1px 3px #000;pointer-events:none}
+/* Baggern oder Landwirtschaft: zwei Kacheln direkt unter Weiterspielen */
+.wo{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(400px,100%);margin:8px 0}#start nav:has(+.wo),#start .wo+nav{width:min(400px,100%)}
+.wo>*{position:relative;box-sizing:border-box;min-height:118px;padding:12px;border-radius:8px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;gap:4px;color:#fff;text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.8);line-height:1.2}.wo>:hover,.wo>:focus-visible{box-shadow:0 0 0 3px var(--mach)}
+.wo b{font:900 27px/1 "Saira Extra Condensed",Impact,sans-serif}.wo small{font-size:14px;font-weight:500}.wo i{position:absolute;top:8px;right:8px;background:#7cc96b;color:var(--tinte);border-radius:5px;padding:4px 7px;font:700 12px/1 Saira,sans-serif;text-shadow:none}
+#start .woBau{background:linear-gradient(transparent 30%,rgba(50,25,5,.55)),linear-gradient(#e0a35c 38%,#9a5f2c 39%,#5f3716)}#start .woHof{background:linear-gradient(transparent 30%,rgba(50,30,8,.55)),repeating-linear-gradient(100deg,#c9a03c 0 14px,#a87f2a 14px 22px)}
+.modi,.karten{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.modi button,.karten button{text-align:left;padding:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;line-height:1.2}
+.modi b,.karten b{font:900 25px/1 "Saira Extra Condensed",Impact,sans-serif}.modi small,.karten small{font-weight:500;font-size:14px;line-height:1.3}
+.modi button[aria-pressed=true]{background:var(--mach);color:var(--tinte)}
+.karten button{min-height:108px;justify-content:flex-end;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.75);position:relative;border:3px solid transparent}
+.karten button[aria-pressed=true]{border-color:var(--mach)}.karten i{position:absolute;top:8px;right:8px;background:#49b13a;border-radius:5px;padding:4px 7px;font:700 12px/1 Saira,sans-serif;text-shadow:none;color:#0c2407}
 .w0{background:linear-gradient(#7fc0e8 34%,#4d8a2c 35%,#2f5f1b)}.w1{background:linear-gradient(#a9c4bb 34%,#5c6b2c 35%,#33280f)}.w2{background:linear-gradient(#f0bb72 34%,#c98f43 35%,#7d4f1c)}.w4{background:linear-gradient(#8db6d4 34%,#7f9db5 35%,#4a6a86)}.w5{background:linear-gradient(#89a897 34%,#23502a 35%,#12301a)}.w6{background:linear-gradient(#c9c4bc 34%,#8a8478 35%,#3f3a33)}.w8{background:linear-gradient(#e8c98a 30%,#b98a50 31%,#94602e 55%,#5e3f24 56%,#2a2320)}.w7{background:linear-gradient(#8ec3e6 34%,#64903a 35%,#8a5634 75%,#c98a1a)}
-#wKarten button:disabled{filter:grayscale(1) brightness(.6);color:#fff}
+.karten button:disabled{filter:grayscale(1) brightness(.6);color:#fff}
 #bLos{margin-top:16px}#keys{grid-template-columns:auto 1fr}
 .karte{background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 18px 14px}.karte .row:first-child{border-top:0}
 .wahl{display:flex;gap:4px;flex-wrap:wrap}.wahl button{min-height:38px;padding:0 12px;font-size:15px}.row .wahl button[aria-pressed=true],.tabs button[aria-pressed=true],#pinsel button[aria-pressed=true],#bPinsel[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -88,12 +97,10 @@ input{font:700 18px/1 Saira,"Segoe UI",sans-serif;color:var(--ink);background:va
 #chat{left:12px;bottom:190px;width:min(330px,70vw);font-size:15px;color:#fff;text-shadow:0 1px 3px #000;font-weight:700}#chat div{background:rgba(24,14,6,.6);border-radius:7px;padding:5px 10px;margin-top:4px;width:fit-content;max-width:100%;overflow-wrap:anywhere}
 #chatZeile{left:50%;transform:translateX(-50%);bottom:170px;width:min(420px,calc(100% - 24px));pointer-events:auto;z-index:4}
 #pinsel{left:50%;transform:translateX(-50%);top:70px;color:var(--ink);background:var(--paper);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px;width:max-content;max-width:calc(100% - 24px)}#pinsel div{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-weight:700}#pinsel button{min-height:36px;padding:0 11px;font-size:14px;background:var(--knopf)}#pinsel span{font-size:14px;padding:0 6px}
-@media(max-width:640px){#modi{grid-template-columns:1fr}#wKarten{grid-template-columns:1fr 1fr}#start{background:rgba(24,14,6,.72)}#cars button{font-size:12px}}
-@media(max-height:500px) and (orientation:landscape){#start{padding:0}#start>.blatt{padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}#start nav{display:grid;grid-template-columns:1fr 1fr;width:min(520px,100%);gap:6px}#start nav button,#start nav .go{min-height:40px;font-size:15px}#start nav .go{grid-column:1/-1}#start h2{font-size:24px}.zurueck{margin-bottom:8px}}
+@media(max-width:640px){.modi{grid-template-columns:1fr}.karten{grid-template-columns:1fr 1fr}#start{background:rgba(24,14,6,.72)}#cars button{font-size:12px}}
+@media(max-height:500px) and (orientation:landscape){#start{padding:0}.wo,#start nav:has(+.wo),#start .wo+nav{width:min(520px,100%)}.wo>*{min-height:74px;padding:8px 12px}.wo{margin:6px 0}#start>.blatt{padding:14px max(20px,env(safe-area-inset-right)) 14px max(20px,env(safe-area-inset-left))}#start nav{display:grid;grid-template-columns:1fr 1fr;width:min(520px,100%);gap:6px}#start nav button,#start nav .go{min-height:40px;font-size:15px}#start nav .go{grid-column:1/-1}#start h2{font-size:24px}.zurueck{margin-bottom:8px}}
 /* Sechs Maschinen auf kleinen Schirmen */
 /* Tank und Landwirtschaft */
-#bald{text-decoration:none;position:relative;margin-top:8px;border-radius:8px;padding:14px;min-height:76px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);background:linear-gradient(transparent 30%,rgba(50,30,8,.55)),repeating-linear-gradient(100deg,#c9a03c 0 14px,#a87f2a 14px 22px)}
-#bald b{font:900 25px/1 "Saira Extra Condensed",Impact,sans-serif}#bald small{font-size:14px;line-height:1.3}#bald i{position:absolute;top:10px;right:10px;background:var(--mach);color:var(--tinte);border-radius:5px;padding:5px 9px;font:700 14px/1 Saira,sans-serif;text-shadow:none}
 /* ---------- Anzeige im Spiel: wenig, dunkel durchscheinend ---------- */
 .hud{--glas:rgba(26,18,12,.66)}
 .hud button{background:var(--glas);color:#fff}.hud button:hover{background:rgba(26,18,12,.88)}
@@ -127,7 +134,7 @@ body.mehr #ctx button:not(#bMehr):not([hidden]),#ctx #bSeil.jetzt:not([hidden]),
 #lap{left:0;right:0;top:20px;text-align:center;color:#fff;font-size:30px;text-shadow:0 2px 0 rgba(40,20,5,.7)}
 #nCodeBox{top:auto;left:16px;bottom:118px}#fps{top:66px}#pinsel button{color:var(--ink)}#pinsel button[aria-pressed=true]{color:var(--paper)}
 #schnell{display:flex;gap:6px;margin:4px 0 10px}#schnell button{flex:1;background:var(--mach);color:var(--tinte);min-height:50px}#schnell button:hover{background:#ffc93d}
-.touch #joy,.touch #act,.touch.hebel #joy2,.touch.hebel #fahr{display:block}.touch.hebel #act,.touch.mehr #joy2{display:none!important}body:not(.play) #joy,body:not(.play) #joy2,body:not(.play) #act,body:not(.play) #fahr{display:none!important}
+.touch #joy,.touch #act,.touch.hebel #joy2,.touch.hebel #fahr{display:block}.touch.hebel:not(.tippen) #act,.touch.mehr #joy2{display:none!important}body:not(.play) #joy,body:not(.play) #joy2,body:not(.play) #act,body:not(.play) #fahr{display:none!important}
 #act button{background:var(--mach);color:var(--tinte)}
 @media(prefers-reduced-motion:reduce){#hint,#toast{transition:none}}
 @media(max-width:900px){#cars button{width:48px;height:44px}#gauge{width:150px}}
@@ -272,3 +279,8 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 @media(max-height:500px){#menu .tabs{padding:6px 8px;gap:1px}#menu .tabs button{flex:1 1 0;min-height:30px}}
 #bRunter{display:none}.touch.heben.play #act #bRunter{display:block;position:absolute;bottom:0;right:calc(var(--a) + 10px)}.touch.heben.play #bMehr{right:calc(var(--re) + var(--a) * 2 + 20px)}
 .touch.heben:not(.tablet).play #gauge{display:none}
+/* Bagger am Touch: zwei Hebel in beiden Steuerungen, daneben Fahren oder Schwenken. Wer mit dem Finger gräbt, hat über dem rechten Hebel noch Kippen */
+.touch.hebel.play #fahr{display:flex;flex-direction:column;gap:6px}.touch:not(.tablet) #fahr button{min-height:40px;padding:0 10px;font-size:13px}
+.touch.hebel.play #ctx{bottom:calc(var(--un) + var(--j) + 34px)}
+.touch.hebel.tippen.play #act{bottom:calc(var(--un) + var(--j) + 34px)}.touch.hebel.tippen.play #act button{width:var(--j);height:46px;border-radius:14px}.tablet.hebel.tippen.play #act button{height:64px}
+.touch.hebel.tippen.play #ctx{bottom:calc(var(--un) + var(--j) + 90px)}.tablet.hebel.tippen.play #ctx{bottom:calc(var(--un) + var(--j) + 108px)}

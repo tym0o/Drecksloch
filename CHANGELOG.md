@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.1 (20.12.2026)
+
+- **Neues Hauptmenü:** Unter „Weiterspielen“ wählst du direkt Baggern oder Landwirtschaft. Konto, Grafik und Steuerung liegen jetzt unter „Einstellungen“. „Weiterspielen“ bringt dich dahin, wo du zuletzt warst, auch auf den Hof
+- Das Menü lädt nicht mehr bei jedem Klick: Modus und Welt erst aussuchen, geladen wird bei „Los“
+- **Farming mit drei Modi:** Karriere, Sandbox und Knallhart, jeder mit eigenem Hof. Dein bisheriger Hof ist die Karriere. In der Sandbox gehören dir alle Felder und alles ist umsonst, in Knallhart startest du mit einem Feld, 6.000 € und höheren Preisen
+- Das Hauptmenü vom Hof sieht aus wie das vom Baggern, weitere Karten sind angekündigt. Zusammen ackern geht nur, wenn alle die neue Version haben
+- **Bagger am iPad und Handy:** Beide Steuerungen haben jetzt zwei Hebel, daneben schaltest du zwischen Fahren und Schwenken um. Mit „Finger“ tippst du zusätzlich an, wo gegraben wird, mit „nur Hebel“ führst du Arm und Schaufel selbst
+- **Farming am iPad und Handy:** Gas, Bremse und Lenkung sind getrennt. In der Mitte der Lenkung geht es genau geradeaus. Dazu ein Knopf für den Tempomat. Den alten Stick gibt es in den Einstellungen
+- **Tagebau:** Das Förderband steckte unsichtbar im Boden, man fuhr dagegen wie gegen eine Wand. Jetzt sieht man es
+- **Schaufelradbagger:** Im Tagebau kannst du wählen, ob der Abraum aufs Förderband geht (wird verkauft) oder als Haufen liegen bleibt
+- iPad als App: Der Streifen am unteren Rand soll weg sein, das Bild misst seine Höhe jetzt genauer
+- Wer mit Hebeln spielt, hatte nach dem Laden einen Bagger ohne Arm. Behoben
+
 ## 1.3 Zusammen ackern (Farming DLC Beta 0.2) (20.12.2026)
 
 - **Mehrspieler auf dem Hof:** bis zu fünf Leute mit Code oder Einladungslink, samt Chat, Namen und Figuren. Jeder fährt, was frei ist, umladen geht auch von Drescher zu Anhänger zwischen zwei Leuten. Geld, Felder, Tiere und Maschinen teilt ihr euch, gespeichert wird beim Gastgeber

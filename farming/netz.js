@@ -3,7 +3,7 @@
    Der Gastgeber hat recht. Ihm gehören Wachstum, Tiere, Uhr, Ziele, Helfer und alles, worin keiner sitzt. Wer in einer Maschine sitzt, rechnet sie samt Gerät (meins(v)).
    Felder: merk(k) sammelt geänderte Zellen, sie gehen mit ihrem echten Wert raus. Geld, Lager, Tiere: Gäste schicken nur Unterschiede, der Gastgeber schickt den Stand zurück.
    Kaufen, Verkaufen, Abholen und Helfer macht immer der Gastgeber (netzTu). Gäste speichern nie. Ändert sich eine Nachricht, HV hochzählen */
-const HV=1,HPRE='dreckspatz-hof'+HV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const HV=2,HPRE='dreckspatz-hof'+HV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 Object.assign(NET,{nr:0,code:'',peer:null,bereit:false,leute:[],verb:new Map(),ack:{},seq:0,offen:[],alt:{},zellen:new Set(),still:false,fuell:[],zuf:new Map(),t:0,tz:0,ti:0,gT:0,gAn:false});
 const vonNr=(l,nr)=>l.find(m=>m.nr===nr),r3=v=>Math.round((Number.isFinite(v)?v:0)*1000)/1000,gut=(l,a,b)=>{for(let i=a;i<=b;i++)if(!Number.isFinite(l[i]))return false;return true};
 const meins=v=>!NET.an||(v.helfer||v.wer==null?!NET.gast:v.wer===NET.nr),meinsG=G=>G.an?meins(G.an):!NET.gast;
@@ -123,8 +123,8 @@ function infoLesen(m){if(m.f&&typeof m.f==='object')netzStand(m.f,+(m.a||{})[NET
   const k=Math.round(FS.geld);if(k!==NET.kAlt){NET.kAlt=k;if(offen==='laden')ladenMalen();if(offen==='stall')stallMalen()}}
 
 /* ---------- Ganzer Hof für Neue ---------- */
-const weltPost=nr=>({t:'welt',nr,karte:KARTE.id,leute:NET.leute,felder:FELDER.map(feldPack),ballen:FS.ballen,flotte:flotte(),sitze:sitzListe(),info:infoPost()});
-function weltLesen(m){if(m.karte!==KARTE.id||!Array.isArray(m.felder))return netzEnde('Andere Karte, ladet beide neu');if(drin)aussteigen(true);NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);NET.seq=0;NET.offen=[];NET.alt={};NET.zellen.clear();FS.geld=FS.bio=0;FS.lager={};FS.buch={};FS.stat={};FS.land=[];for(const a in TIERE)Object.assign(FS.tiere[a],{n:0,futter:0,stroh:0,mist:0,ware:0,wachs:0});
+const weltPost=nr=>({t:'welt',nr,modus,karte:KARTE.id,leute:NET.leute,felder:FELDER.map(feldPack),ballen:FS.ballen,flotte:flotte(),sitze:sitzListe(),info:infoPost()});
+function weltLesen(m){if(m.karte!==KARTE.id||!Array.isArray(m.felder))return netzEnde('Andere Karte, ladet beide neu');if(drin)aussteigen(true);modus=Object.hasOwn(HOFMODI,m.modus)?m.modus:'karriere';preiseSetzen();NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);NET.seq=0;NET.offen=[];NET.alt={};NET.zellen.clear();FS.geld=FS.bio=0;FS.lager={};FS.buch={};FS.stat={};FS.land=[];for(const a in TIERE)Object.assign(FS.tiere[a],{n:0,futter:0,stroh:0,mist:0,ware:0,wachs:0});
   FELDER.forEach((f,i)=>{f.mein=false;f.st=null;if(typeof m.felder[i]==='string')feldLies(f,m.felder[i])});KACHEL.forEach((_,n)=>kNeu.add(n));FS.ballen=Array.isArray(m.ballen)?m.ballen.filter(balOk).slice(0,BMAX):[];balNeu=true;
   for(const v of [...FL]){helferFigWeg(v);v.hinten=v.kopf=null;maschineWeg(v)}for(const G of [...GL]){G.an=null;maschineWeg(G)}NET.alt=flach();infoLesen(m.info||{});NET.alt=flach();flotteLesen(m.flotte||{});const M=new Map(Array.isArray(m.sitze)?m.sitze:[]);for(const v of FL)v.wer=Number.isInteger(M.get(v.nr))?M.get(v.nr):null;
   NET.bereit=true;netzStatus('');if(!playing)losAckern();fuss.x=93+NET.nr*1.4;fuss.z=90;fuss.y=rhAt(fuss.x,fuss.z);look.set(fuss.x,fuss.y+1.5,fuss.z);panel(null);kartF=null;netzMalen();hudNeu();toast('Willkommen auf dem Hof von '+(NET.leute[0]||{}).name,3)}

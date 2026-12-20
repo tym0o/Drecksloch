@@ -67,7 +67,7 @@ function pick(){rc.setFromCamera(ptr,cam);const o=rc.ray.origin,d=rc.ray.directi
 
 function digger(on,dt){
   const g=ex.g,mc=ex.m.cap;crawl(ex,on,dt,2.3*moS()*ex.m.fahr,1.6*g,2.7*g);place(ex);ex.spin(ex.tl/g,ex.tr/g);
-  const sp=hyS(),pro=isPro(),ht=hebelT(),arm=!(ht&&shiftAn()),pfa=ht&&(arm||!ex.loe);const kab=on&&!pro&&innen(),rate=kab?kabZiel(ex,dt,3.6*g,9*g,0):0,los=on&&!pinsel.an;if(on&&!pro&&!kab)pick();
+  const sp=hyS(),pro=isPro()&&Number.isFinite(ex.a1)/* nach dem Laden fehlen die Winkel noch, sonst verschwindet der Arm */,ht=hebelT(),arm=!(ht&&shiftAn()),pfa=ht&&(arm||!ex.loe);const kab=on&&!pro&&innen(),rate=kab?kabZiel(ex,dt,3.6*g,9*g,0):0,los=on&&!pinsel.an;if(on&&!pro&&!kab)pick();
   // Ziel in Maschinenkoordinaten
   lv.copy(aim);ex.root.worldToLocal(lv);let want=ex.slew,ra=(V[cur]===ex&&!fuss.an?5:3.9)*g,ay=aim.y; // geparkt: Arm eingezogen
   if(on){want=kab?ex.slew:Math.atan2(-lv.z,lv.x);ra=clamp(Math.hypot(lv.x,lv.z),3.6,9)*g}

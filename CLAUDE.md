@@ -90,7 +90,7 @@
 - Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
 - Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr` und ins Aktionsrad (`AR_IN` oder `AR_OUT`), keine neuen Einzeltasten. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.
 - Touch: Halteknöpfe und Joysticks immer über `finger(el,hin,weg)` (steuerung.js), nie über eigene Pointer-Events, Safari verschluckt dort das Loslassen. Halteknöpfe tragen die Klasse `halten`. Bildhöhe ist `bild.h`, nicht `innerHeight`.
-- Touch: `isTouch` gilt auch für iPads (die sich als Mac ausgeben), `istTablet` nur für große. `touchHebel()` heißt zwei Joysticks, Werte in `griffe`.
+- Touch: `isTouch` gilt auch für iPads (die sich als Mac ausgeben), `istTablet` nur für große. Der Bagger hat am Touch immer zwei Joysticks (`touchGriffe()`, Werte in `griffe`), `touchHebel()` heißt: gegraben wird nur mit ihnen. `griffe.hand` heißt: der Arm hängt gerade an den Hebeln, bis wieder einer tippt.
 - `x` geht von `-H` bis `H`, `z` von `Z0` bis `Z1`. Nicht verwechseln.
 - `h` ist das Höhenfeld zum Graben, `rh()`/`rhAt()` die sichtbare Oberfläche mit Buckeln (`uneb`, nicht gespeichert). Fahrwerke und Deko stehen auf `rhAt()`. `v.y`, `v.pitch`, `v.roll` federn, ruhige Werte sind `v.gy` und `v.hang`.
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
@@ -146,7 +146,7 @@ Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäume
 
 ## Farming DLC (Version 1.3, Beta 0.2)
 
-Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel `#bald` im Hauptmenü. Mit dem Hauptspiel teilt es nur die Kasse und das Konto.
+Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „Landwirtschaft“ im Hauptmenü. Mit dem Hauptspiel teilt es nur die Kasse und das Konto.
 
 | Datei | Inhalt |
 |---|---|
@@ -167,11 +167,14 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel `#b
 
 - Die Seite lädt `basis`, `erde`, `grafik`, `kacheln`, `baeume`, `szene`, `ton` und `figur` aus `js/` unverändert mit. Wer dort etwas ändert, muss auch `farming.html` starten. Namen auf oberster Ebene dürfen sich mit diesen Dateien nicht doppeln.
 - Gespeichert werden Nummern und Kürzel: `id` in `FAHRZEUGE` und `GERAETE`, Reihenfolge von `FELDER`, `FRUCHT`, `ZIELE` und die Werte `Z_*` nie ändern, Neues hinten anhängen. Neue Felder in `FS` brauchen einen Wert in `FSTART`.
+- Modi auf dem Hof: `HOFMODI` und `modus` (stand.js), gemerkt in `dreckspatz-hofmodus`, Stände in `dreckspatz-hof` (Karriere), `-hof-frei` und `-hof-hart`. Wechseln lädt die Seite neu. Gemeinsame Kasse gilt nur in der Karriere. Preise je Modus setzt `preiseSetzen()` (Grundpreis `p0`), Geld immer über `geld()`, anzeigen mit `kohle()`. Gäste übernehmen den Modus vom Gastgeber.
+- Hauptmenüs: Auswählen lädt nie etwas, erst „Los“ (`wahlM`, `wahlW`, `wahlH`). Die Hofseite in `index.html` zeigt nur das Bild `farming/hof.jpg`. Hinüber geht es mit `#wahl` (Moduswahl) und `#sicherung` (Konto), `dreckspatz-zuletzt` (`bau` oder `hof`) sagt, wohin „Weiterspielen“ führt.
 - Was E, R, Q, G, H und F gerade tun, steht nur in `aktionen()` (anzeige.js). Daraus entstehen Tastenleiste und Knöpfe.
 - Nach jeder Änderung an einer Feldzelle `merk(k)` rufen, sonst sieht man sie nicht.
 - Gemeinsame Kasse: Das Geld liegt in `cash` in `dreckspatz-s`. `FS.geld` ist eine Kopie, `kasseSchreiben()` und im Hauptspiel `kasseNeu` verrechnen nur Unterschiede. Nie absolut überschreiben. `nurHof:1` heißt: noch nie gebaggert.
 - `KMUSTER` und `CLOUD` stehen in `js/konto.js` und `farming/konto.js`, immer beide ändern.
 - Mehrspieler: `meins(v)` sagt, wer eine Maschine rechnet (Fahrer, sonst Gastgeber, Helfer immer Gastgeber). Kaufen, Verkaufen, Versetzen und Helfer laufen bei Gästen über `netzTu()`, Ballen über `balDazu()`/`balWeg()`, Geld, Lager und Tiere gleicht `flach()` von allein ab. Neue Felder in `FS`, die alle teilen, dort und in `pfadOk()` eintragen. Ändert sich eine Nachricht, `HV` hochzählen.
+- Touch im Fahrzeug: Gas, Bremse und Lenkung stehen in `ped`, `G.stick` schaltet auf den alten Stick.
 - Felder sind fest (`fix`), gegraben wird im DLC nicht. Wege geben unter Reifen nach, aber nur begrenzt.
 
 ## Ideen für später

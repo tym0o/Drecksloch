@@ -25,7 +25,7 @@ Am Handy und iPad: Unten rechts stehen Einsteigen und das Besondere der Maschine
 
 Zu Fuß läuft die Figur dahin, wohin du den Joystick schiebst. Ganz außen rennt sie, der große Knopf springt. Ein Finger auf dem Bild dreht die Kamera.
 
-Den Bagger gibt es auch mit zwei Hebeln: drei Punkte, „Zwei Hebel“. Links schwenken und Stiel, rechts Ausleger und Löffel, ein Finger aufs Bild dreht die Kamera. „Fahren“ legt den linken Hebel auf die Ketten, nochmal antippen schaltet zurück.
+Der Bagger hat dort immer zwei Hebel. Daneben stehen „Fahren“ und „Schwenken“: Damit fährt der linke Hebel die Ketten oder bewegt Oberwagen und Stiel. Der rechte bewegt Ausleger und Löffel. Antippen gräbt von allein. Über die drei Punkte, „Graben: nur Hebel“, führst du Arm und Schaufel ganz selbst, ein Finger aufs Bild dreht dann die Kamera.
 
 iPhone und iPad ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“, dann über das Symbol starten. Der Spielstand dort ist ein eigener.
 
@@ -95,7 +95,7 @@ In der Kabine lenkt die Maus den Arm wie ein Hebel: Maus nach rechts schwenkt na
 | Sandbox | Alle Welten und Fahrzeuge offen, alles umsonst, Cheats und Pinsel |
 | Knallhart | Wie Karriere, aber du versinkst doppelt so schnell und alles ist teurer |
 
-Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „Spielmodus und Welten“.
+Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „Baggern“.
 
 ### Cheats in der Sandbox
 
@@ -194,7 +194,7 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 
 ## Konto und Sicherung
 
-Alles freiwillig, zu finden im Hauptmenü. Ohne liegt dein Spielstand wie immer nur in diesem Browser.
+Alles freiwillig, zu finden im Hauptmenü unter „Einstellungen“. Ohne liegt dein Spielstand wie immer nur in diesem Browser.
 
 Der Hof aus dem Farming DLC gehört immer dazu.
 
@@ -414,7 +414,7 @@ Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in an
 | A D | Ausleger schwenken |
 | Leertaste / Shift | Ausleger hoch / runter, am Handy „Hoch“ und „Runter“ |
 
-Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: in einen Kipper, wenn einer passend steht, im Tagebau sonst aufs Förderband, das verkauft es gleich. Ohne beides gibt es einen Haufen.
+Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: in einen Kipper, wenn einer passend steht, im Tagebau sonst aufs Förderband, das verkauft es gleich. Ohne beides gibt es einen Haufen. Willst du die Erde im Tagebau behalten: Aktionsrad, „Abraum auf Haufen“.
 
 ## Mobilkran
 
@@ -431,7 +431,13 @@ Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen
 
 ## Landwirtschaft (DLC, Beta 0.2)
 
-Im Hauptmenü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Der Hof ist ein eigenes Spiel, nur die Kasse teilt er sich mit der Karriere: Was du beim Baggern verdienst, kannst du hier ausgeben, und andersrum. Zurück geht es im Pausenmenü unter „Hof“.
+Im Hauptmenü auf „Landwirtschaft“. Dort wählst du den Modus, jeder hat einen eigenen Hof. Zurück geht es im Pausenmenü unter „Hof“ und dann „Zum Hauptmenü“.
+
+| Modus | Was anders ist |
+|---|---|
+| Karriere | Dieselbe Kasse wie in der Karriere beim Baggern: Was du dort verdienst, kannst du hier ausgeben, und andersrum |
+| Sandbox | Alle Felder gehören dir, alles ist umsonst, der Tank wird nie leer |
+| Knallhart | Eigene Kasse mit 6.000 €, nur ein Feld. Maschinen, Land, Saatgut und Helfer kosten mehr, die Ernte bringt 20 % weniger, Abschleppen kostet 500 € |
 
 | Taste | Was |
 |---|---|
@@ -450,7 +456,7 @@ Im Hauptmenü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Der Ho
 | Enter | Chat im Mehrspieler |
 | Esc | Menü |
 
-Am Handy und iPad: links der Stick, rechts die Knöpfe für das, was gerade geht.
+Am Handy und iPad: links die Lenkung (in der Mitte geht es genau geradeaus), rechts Gas und Bremse, darüber die Knöpfe für das, was gerade geht. Die Bremse weiter halten fährt rückwärts. „Tempomat“ hält das Tempo, dann lenkst du nur noch. Zu Fuß gibt es den Stick, in den Einstellungen auch zum Fahren.
 
 - **Acker:** grubbern oder pflügen, säen, warten, dreschen. Pflügen zählt wie einmal düngen. Reif wird es in ungefähr sechs Minuten, unter Einstellungen geht es auch schneller
 - **Düngen:** jede Runde Dünger oder Gülle bringt 25 % mehr Ernte, höchstens zwei Runden

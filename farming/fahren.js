@@ -1,9 +1,9 @@
 /* ---------- Drecksloch-Farming: Steuerung, Fahrphysik, Koppeln, Kamera ----------
    Gerechnet wird in echten Einheiten: t, kN, kW, m/s. Motorleistung, Gänge, Haftung je Boden, Rollwiderstand, Hangabtrieb und der Zug vom Gerät
    ergeben zusammen das Tempo. Darum zieht der kleine Rote den großen Grubber eben nicht.
-   drin: Maschine, in der man sitzt (oder null), fuss: die Figur. Eingaben stehen in K (Tasten) und joy */
+   drin: Maschine, in der man sitzt (oder null), fuss: die Figur. Eingaben stehen in K (Tasten), joy (Stick) und ped (Pedale und Lenkung am Touch) */
 let cur=0,playing=false,paused=false,cab=false,drin=null,shake=0,time=0;
-const K={},joy={x:0,y:0},orb={yaw:.9,pitch:.34,d:11,hold:0,drag:false},look=new THREE.Vector3(),cv=$('view'),pts=new Map(),bild={h:innerHeight};let gest=null;
+const K={},joy={x:0,y:0},ped={gas:0,br:0,lenk:0},orb={yaw:.9,pitch:.34,d:11,hold:0,drag:false},look=new THREE.Vector3(),cv=$('view'),pts=new Map(),bild={h:innerHeight};let gest=null;
 const V=[],bi={air:false},BR={lauf:0},steine=[],tot=()=>!drin||drin.aus,ohr={x:0,z:0,v:0,w:0,load:0,m:{ton:1,laut:1}};V[0]=V[1]=ohr; // das, was ton.js hören will
 const ort=(v,a,b)=>{const [fx,fz]=fwd(v.yaw);return[v.x+fx*a-fz*b,v.z+fz*a+fx*b]};
 
@@ -35,7 +35,7 @@ function fahrStep(v,e,dt){const d=v.d,G=v.hinten,kopf=v.kopf,bd=bodenArt(v.x,v.z
   if(Math.abs(nx)>H-9||Math.abs(nz)>H-9||hv>Math.abs(vor)*.75+.35){if(sp>2)shake=Math.max(shake,sp*.1);v.v*=-.12}else{v.x=nx;v.z=nz}
   /* Motor: Drehzahl und Gänge für Ton, Verbrauch und Anzeige */
   const g=d.stufenlos?[.5,1]:[.1,.17,.27,.42,.64,1],q=clamp(sp/(d.vmax/3.6),0,1);if(q>g[v.gang-1]*.97&&v.gang<g.length)v.gang++;else if(v.gang>1&&q<g[v.gang-2]*.72)v.gang--;const lo=v.gang>1?g[v.gang-2]*.55:0,soll=v.aus?0:.18+.72*clamp((q-lo)/(g[v.gang-1]-lo),0,1)*(d.stufenlos?.7:1)+.16*Math.abs(gas)+v.schl*.25+(G&&G.lauf||kopf&&kopf.lauf?.22:0);v.rpm=damp(v.rpm,clamp(soll,0,1.1),v.aus?2:5,dt);v.gas=gas;
-  if(!v.aus)v.tank=Math.max(0,v.tank-(.05+.95*Math.abs(F)*sp/Math.max(1,P)+(A?.35:0))*d.ps*dt/(d.tank*4200));if(v.tank<=0&&!v.aus){v.aus=true;if(v===drin)toast('Tank leer! Ruf den Tankwagen im Menü',3)}
+  if(!v.aus&&!frei())v.tank=Math.max(0,v.tank-(.05+.95*Math.abs(F)*sp/Math.max(1,P)+(A?.35:0))*d.ps*dt/(d.tank*4200));if(v.tank<=0&&!v.aus){v.aus=true;if(v===drin)toast('Tank leer! Ruf den Tankwagen im Menü',3)}
   v.weg=(v.weg||0)+sp*dt;v.dreck=clamp(v.dreck+(mu<.7?sp*dt*.0012:0)-(v.nass>.3?dt*.2:0),0,.9)}
 
 /* ---- Federung: vier Räder tasten den Boden ab, der Aufbau schwingt nach ---- */
@@ -117,7 +117,7 @@ function wechselMaschine(r=1){const l=FL.filter(v=>v===drin||!besetzt(v));if(!l.
 
 /* ---- Eingaben vom Spieler ---- */
 const eing={gas:0,lenk:0,bremse:false};
-function eingaben(dt){const g=clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+(Math.abs(joy.y)>.12?joy.y*1.1:0),-1,1),l=clamp((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+(Math.abs(joy.x)>.1?joy.x:0),-1,1);eing.gas=damp(eing.gas,g,g?6:12,dt);if(Math.abs(eing.gas)<.02)eing.gas=0;eing.lenk=l;eing.bremse=!!K.Space;return eing}
+function eingaben(dt){const g=clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+(Math.abs(joy.y)>.12?joy.y*1.1:0)+(ped.br?-1:ped.gas),-1,1),l=clamp((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+(Math.abs(joy.x)>.1?joy.x:0)+ped.lenk,-1,1);eing.gas=damp(eing.gas,g,g?6:12,dt);if(Math.abs(eing.gas)<.02)eing.gas=0;eing.lenk=l;eing.bremse=!!K.Space;return eing}
 
 /* ---- Kamera: folgt von hinten, dreht in Fahrtrichtung, rückt vor Wände. In der Kabine sitzt sie auf Augenhöhe ---- */
 const cabV=new THREE.Vector3(),cabQ=new THREE.Quaternion(),cabQ2=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-Math.PI/2,0)),cabE=new THREE.Euler(0,0,0,'YXZ');let cabY=0,cabP=0,camNah=1;
@@ -136,6 +136,10 @@ function finger(el,hin,weg){let an=null;const los=()=>{if(an===null)return;an=nu
   el.addEventListener('pointerdown',e=>{audio();if(e.pointerType!=='mouse')return;try{el.setPointerCapture(e.pointerId)}catch(_){}an='maus';hin(e)});el.addEventListener('pointermove',e=>{if(an==='maus'&&e.pointerType==='mouse')hin(e)});for(const n of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(n,e=>{if(an==='maus'&&e.pointerType==='mouse')los()});haltend.push(f);return f}
 const alleLos=()=>{for(const f of haltend)f.los();pts.clear();gest=null;orb.drag=false;for(const k in K)K[k]=false};addEventListener('blur',alleLos);document.addEventListener('visibilitychange',()=>{if(document.hidden)alleLos()});
 {const j=$('joy'),kn=j.querySelector('i');finger(j,t=>{const r=j.getBoundingClientRect(),q=r.width/2-18;let x=(t.clientX-r.left-r.width/2)/q,y=(t.clientY-r.top-r.height/2)/q;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}joy.x=Math.abs(x)<.12?0:x;joy.y=Math.abs(y)<.12?0:-y;kn.style.transform=`translate(${x*q*.8}px,${y*q*.8}px)`},()=>{joy.x=joy.y=0;kn.style.transform=''})}
+/* Gas, Bremse und Lenkung getrennt. In der Mitte der Lenkung fährt man wirklich geradeaus, außen wird sie immer stärker. G.stick schaltet auf den alten Stick zurück */
+const pedaleAn=()=>isTouch&&!!drin&&!G.stick;
+for(const [id,f] of [['pGas','gas'],['pBr','br']]){const b=$(id);finger(b,()=>{ped[f]=1;b.classList.add('an')},()=>{ped[f]=0;b.classList.remove('an')})}
+{const j=$('lenkrad'),kn=j.querySelector('i');finger(j,t=>{const r=j.getBoundingClientRect(),q=(r.width-kn.offsetWidth)/2-5,x=clamp((t.clientX-r.left-r.width/2)/q,-1,1),a=Math.abs(x);ped.lenk=a<.14?0:Math.sign(x)*((a-.14)/.86)**1.5;kn.style.transform=`translateX(${a<.14?0:x*q}px)`},()=>{ped.lenk=0;kn.style.transform=''})}
 for(const t of ['contextmenu','selectstart'])document.addEventListener(t,e=>{if(!(e.target.closest&&e.target.closest('input')))e.preventDefault()});cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 cv.addEventListener('pointerdown',e=>{audio();if(AC&&AC.state==='suspended')AC.resume();try{cv.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,[e.clientX,e.clientY]);orb.drag=true;gest=null});
 cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o[0],dy=e.clientY-o[1];pts.set(e.pointerId,[e.clientX,e.clientY]);

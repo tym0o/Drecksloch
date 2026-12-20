@@ -20,3 +20,16 @@ body.hofseite:not(.touch) #hint{bottom:150px}
 
 #nCodeBox{bottom:168px}#chat{bottom:212px}#start #netzStart{margin-top:16px}#start .karte #nListe .mann{color:inherit}.hofseite #netzBox button{min-height:44px}
 @media(max-height:520px){#chat{left:176px;top:96px;bottom:auto}}
+
+/* Touch im Fahrzeug: links die Lenkung, rechts Gas und Bremse, darüber die Knöpfe fürs Gerät */
+#lenkrad,#pedale{display:none}.touch{--lb:176px;--lh:68px;--pg:88px;--pb:68px;--ph:88px;--ah:50px}.touch.tablet{--lb:280px;--lh:108px;--pg:132px;--pb:104px;--ph:132px;--ah:72px}
+.touch.play.pedale #joy{display:none!important}
+.touch.play.pedale #lenkrad{display:flex;align-items:center;justify-content:space-between;left:var(--li);bottom:var(--un);width:var(--lb);height:var(--lh);padding:0 8px;box-sizing:border-box;border-radius:calc(var(--lh)/2);background:var(--glas);border:3px solid rgba(255,255,255,.35);pointer-events:auto;touch-action:none}
+#lenkrad svg{width:calc(var(--lh)*.36);fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.75}
+#lenkrad i{position:absolute;left:calc(50% - var(--lh)*.39);top:50%;margin-top:calc(var(--lh)*-.39);width:calc(var(--lh)*.78);height:calc(var(--lh)*.78);border-radius:50%;background:var(--mach);pointer-events:none}
+.touch.play.pedale #pedale{display:flex;align-items:flex-end;gap:10px;right:var(--re);bottom:var(--un);pointer-events:auto}
+#pedale button{width:var(--pb);height:calc(var(--ph)*.8);padding:0;flex-direction:column;justify-content:center;text-align:center;font-size:14px;background:var(--glas);color:#fff;border:3px solid rgba(255,255,255,.35);touch-action:none}#pedale small{display:block;font-size:11px;line-height:1.2;opacity:.8}#pedale #pGas{width:var(--pg);height:var(--ph);font-size:20px;background:#3f8f3a;border-color:#7cc96b}#pedale button.an{filter:brightness(1.35);transform:translateY(3px)}.tablet #pedale button{font-size:18px}.tablet #pedale small{font-size:14px}.tablet #pedale #pGas{font-size:28px}
+.touch.play.pedale #act{bottom:calc(var(--un) + var(--ph) + 10px)}.touch.play.pedale #act button{width:calc(var(--pg) + var(--pb) + 10px);height:var(--ah);border-radius:14px}
+.touch.play.pedale #ctx{bottom:calc(var(--un) + var(--ph) + var(--ah) + 20px)}
+.touch.play.pedale #tacho{left:calc(var(--li) + 12px);bottom:calc(var(--un) + var(--lh) + 8px)}
+@media(orientation:portrait){.touch.tablet.play.pedale #gauge{left:var(--li);transform:none;bottom:calc(var(--un) + var(--lh) + 84px)}}

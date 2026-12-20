@@ -34,6 +34,6 @@ function zugSchnitt(cx,cz){const q=ex.hz,g=ex.g;if(!q)return 0;const hb=.85*(1+S
   if(!q.voll&&ex.load>=cap()*.985)q.voll=true;
   if(got>0&&q.u<.3){ex.fp-=.5*ddt*Math.cos(ex.slew)*(1+q.hart*.3);shake=Math.max(shake,.5)}
   return got}
-function langsamTaste(){if(!playing||paused||fuss.an||cur!==0||isPro())return;ex.langsam=!ex.langsam;beep(ex.langsam?[420,320]:[320,420],.05);toast(ex.langsam?'Langsam: dünne Schichten':'Voller Hub: ein Klick, eine Schaufel');knoepfe()}
+function langsamTaste(){if(!playing||paused||fuss.an||cur!==0||S.pro||pad.an)return;ex.langsam=!ex.langsam;beep(ex.langsam?[420,320]:[320,420],.05);toast(ex.langsam?'Langsam: dünne Schichten':'Voller Hub: ein Klick, eine Schaufel');knoepfe()}
 $('bLangsam').onclick=e=>{langsamTaste();e.target.blur()};
 addEventListener('keydown',e=>{if(e.code==='KeyL'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA/.test(e.target.tagName))langsamTaste()});

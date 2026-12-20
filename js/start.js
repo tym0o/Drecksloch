@@ -33,8 +33,6 @@ function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   const gw=GRASW[G.gras]*(playing?1:1.3);tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);if(waldK)waldK.sicht(G.sicht?200:120);
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
   sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
-/* Als App auf dem iPad meldet Safari die Höhe ohne die Statusleiste, unten blieb ein Streifen frei. Dann zählt der echte Bildschirm */
-function bildHoehe(){let a=innerHeight;if(navigator.standalone===true){const w=innerWidth,s=screen,voll=Math.abs(w-s.width)<3?s.height:Math.abs(w-s.height)<3?s.width:0;if(voll>a&&voll-a<90)a=voll}return a}
 let bildB=0,bildI=0;const sizePruefen=()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()};setInterval(sizePruefen,700);
 function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2)*G.aufl*drossel);R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);grafikAn();const weglegen=()=>{if(playing&&!NET.gast){flushClods();save()}};addEventListener('pagehide',weglegen);document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch&&!NET.an)weglegen()}); // iPads werfen Seiten im Hintergrund einfach weg
@@ -49,6 +47,7 @@ function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(G.bild&&roh0
   if(G.auto&&playing&&roh0<200){const soll=Math.max(22,1000/(G.bild||60)*1.35);lang=lerp(lang,roh0>soll?1:0,.01);if(lang>.75&&drossel>.5){drossel=Math.max(.5,drossel-.2);lang=0;size()}}}
 requestAnimationFrame(frame);setTimeout(bildchen,400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');
-{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);
+{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);if(c==='wahl'||c==='sicherung'){/* vom Hof: gleich auf die richtige Seite */zeigSeite(c==='wahl'?'spiel':'konto');try{history.replaceState(null,'',location.pathname)}catch(e){}}
+
  if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}}
 window.game={abspann,abspannEnde,HOF,HOFT,hofBauen,TM,team,leute,get tRun(){return tRun},teamWeg,PROJ,get pjL(){return pjL},pjSt,pjGehtLos,pjBoden,pjSofort,pjWeiter,kino,steine,BR,get gel(){return gel},wd,wl,trock,wAn,pad,pumpe,loeffelUm,V,wald,uneb,rhAt,cam,kabineUm,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,NET,G,LG,cheat:()=>cheat,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},get modus(){return modus},ST,ex,dz,bi,kp,wz,hf,rl,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,sa,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};

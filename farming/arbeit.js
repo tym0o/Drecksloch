@@ -3,14 +3,14 @@
    Schnittstellen nach außen: geld(), lagerRein(), station(), tanken(). Reparieren und Waschen haben noch keine Station, der Dreck je Maschine wird aber schon mitgezählt */
 const streut=a=>a==='streuer'||a==='fass'||a==='spritze';
 const LE=6/255,DUENG=.25,LOHN=.42; // Ertrag je Düngerstufe, Lohn vom Helfer je Sekunde
-const geld=(n,grund='')=>{FS.geld+=n;if(n>0)FS.stat.verkauft+=n;if(grund)FS.buch[grund]=(FS.buch[grund]||0)+n};
+const geld=(n,grund='')=>{if(n>0)FS.stat.verkauft+=n;if(frei())return;FS.geld+=n;if(grund)FS.buch[grund]=(FS.buch[grund]||0)+n};
 const fz2=fz,lagerMax=w=>w==='guelle'?120000:KORNW.includes(w)?200000:300000;
 const lagerRein=(w,n)=>{const l=FS.lager,a=l[w]||0,m=Math.max(0,Math.min(n,lagerMax(w)-a));l[w]=a+m;return m};
 /* Preise: Grundpreis mal Ort, dazu schwankt es von Tag zu Tag. Ab und zu will einer unbedingt etwas haben */
 const PREISF=2.4,GRUND={weizen:.46,raps:.82,mais:.4,sonne:.78,gras:.11,heu:.19,stroh:.17,haecksel:.17},EINKAUF={saat:.55,duenger:.42};
 const nachfrage=()=>{const q=Math.floor(FS.lauf/420),s=STAT.filter(o=>o.kauf),o=s[Math.floor(hash(q,3.1)*s.length)],w=Object.keys(o.kauf);return hash(q,8.8)<.55?{o,w:w[Math.floor(hash(q,5.7)*w.length)],f:1.35,rest:420-FS.lauf%420}:null};
-const preisVon=(o,w)=>{if(!o.kauf||!o.kauf[w])return 0;const t=FS.lauf/300,i=STAT.indexOf(o)*7.3+Object.keys(GRUND).indexOf(w)*2.1,n=nachfrage();return GRUND[w]*PREISF*o.kauf[w]*(1+.13*Math.sin(t+i)+.07*Math.sin(t*2.7+i*3))*(n&&n.o===o&&n.w===w?n.f:1)};
-const einkaufPreis=w=>EINKAUF[w]*1.05;
+const preisVon=(o,w)=>{if(!o.kauf||!o.kauf[w])return 0;const t=FS.lauf/300,i=STAT.indexOf(o)*7.3+Object.keys(GRUND).indexOf(w)*2.1,n=nachfrage();return GRUND[w]*PREISF*(hart()?.8:1)*o.kauf[w]*(1+.13*Math.sin(t+i)+.07*Math.sin(t*2.7+i*3))*(n&&n.o===o&&n.w===w?n.f:1)};
+const einkaufPreis=w=>EINKAUF[w]*(hart()?1.4:1.05);
 const ertragVon=k=>FRUCHT[ff[k]].ertrag*FC*(1+DUENG*fd[k]);
 
 /* Arbeitet die Maschine gerade? Dann ihr Höchsttempo in km/h */
@@ -72,7 +72,7 @@ function ballenLaden(v,G,dt){if(G.kippt){G.kt=(G.kt||0)-dt;if(G.kt>0)return;G.kt
 function geraetUm(v){const G=v.kopf||v.hinten;if(!G)return toast(v.d.kat==='drescher'?'Kein Schneidwerk dran':'Kein Gerät dran');if(v.helfer)return toast('Der Helfer macht das schon');if(G.d.art==='kipper')return rTaste(v);const an=!G.lauf;G.lauf=an;G.soll=an;G.pass++;beep(an?[320,420]:[420,300],.05,'square',.08)}
 const geraetText=G=>{const a=G.d.art,s=streut(a);return G.lauf?(s?'Ausschalten':'Anheben'):s?'Streuen':a==='ballenwagen'?'Ballen sammeln':a==='kopf'?'Dreschen':'Absenken'};
 const stopp=v=>{v.laedt=null;v.tankt=false;if(v.hinten)v.hinten.kippt=false};
-function rInfo(v){const s=statFuer(v),G=v.hinten,tank=s&&s.sprit&&v.tank<.97;if(v.laedt||v.tankt||G&&G.kippt)return{t:'Stopp',tu:()=>stopp(v)};if(v.nass>.6||v.klemmt>3)return{t:'Rausziehen (150 €)',tu:()=>rausziehen(v)};
+function rInfo(v){const s=statFuer(v),G=v.hinten,tank=s&&s.sprit&&v.tank<.97;if(v.laedt||v.tankt||G&&G.kippt)return{t:'Stopp',tu:()=>stopp(v)};if(v.nass>.6||v.klemmt>3)return{t:'Rausziehen'+(frei()?'':` (${schlepp()} €)`),tu:()=>rausziehen(v)};
   if(v.rohr){if(s&&v.load>1&&passtRein(s,v.ware))return{t:WARE[v.ware]+(s.kauf?' verkaufen':' abladen'),tu:()=>{const n=abgeben(s,v.ware,v.load);v.load=Math.max(0,v.load-n);rausch(900,500,.8,.25);if(s.kauf)kasseZeigen(s);else toast('Abgeladen')}};if(tank)return{t:'Tanken',tu:()=>v.tankt=true};return{t:v.rohrAn?'Rohr einklappen':'Rohr ausschwenken',tu:()=>v.rohrAn=!v.rohrAn}}
   if(s&&G){const a=G.d.art;if(a==='ballenwagen'&&G.ballenA.length&&passtRein(s,G.ballenA[G.ballenA.length-1]))return{t:s.kauf?'Ballen verkaufen':'Ballen abladen',tu:()=>G.kippt=true};if((a==='kipper'||a==='ladewagen')&&G.load>1&&passtRein(s,G.ware)&&!(s.lager&&v.geladen===s))return{t:s.kauf?WARE[G.ware]+' verkaufen':s.tier?'Füttern':'Abladen',tu:()=>G.kippt=true};
     if(s.gibt&&G.d.was&&G.load<G.d.cap*.98){const l=s.gibt.filter(w=>G.d.was.includes(w)&&(G.load<1||G.ware===w)&&(EINKAUF[w]||(FS.lager[w]||0)>1));if(l.length){const w=l.includes(v.wahlW)?v.wahlW:l[0];return{t:WARE[w]+' laden',l,w,tu:()=>{v.laedt={s,G,w};v.geladen=s}}}}}
@@ -81,4 +81,4 @@ function rTaste(v){const r=rInfo(v);if(!r)return toast(v.hinten&&v.hinten.load>1
 /* G-Taste: Frucht an der Sämaschine oder Ware am Silo */
 function gTaste(v){const G=v.hinten;if(G&&G.d.art==='saat'){G.frucht=G.frucht%4+1;toast('Saatgut: '+FRUCHT[G.frucht].name);return}const r=rInfo(v);if(r&&r.l&&r.l.length>1){v.wahlW=r.l[(r.l.indexOf(r.w)+1)%r.l.length];return toast(WARE[v.wahlW])}toast('Hier gibt es nichts zu wählen')}
 /* Festgefahren oder abgesoffen: zurück auf den nächsten Weg */
-function rausziehen(v){let b=null,bd=1e9;for(const s of [...linien(KARTE.strassen),...linien(KARTE.wege)]){const dx=s[3]-s[1],dz=s[4]-s[2],t=clamp(((v.x-s[1])*dx+(v.z-s[2])*dz)/(dx*dx+dz*dz||1),.05,.95),x=s[1]+dx*t,z=s[2]+dz*t,q=Math.hypot(v.x-x,v.z-z);if(q<bd&&hAt(x,z)>WASSER+1){bd=q;b=[x,z,Math.atan2(-dz,dx)]}}if(!b)return;const G=v.hinten;v.x=b[0];v.z=b[1];v.yaw=b[2];v.v=0;v.fed=false;v.y=0;v.vy=v.vp=v.vr=0;v.aus=v.tank<=0;v.nass=0;v.klemmt=0;if(G&&G.d.an==='zug'){[G.x,G.z]=ort(v,v.kugel-G.d.L,0);G.yaw=v.yaw;G.fed=false}geld(-150,'Abschleppdienst');toast('Rausgezogen, macht 150 €')}
+function rausziehen(v){let b=null,bd=1e9;for(const s of [...linien(KARTE.strassen),...linien(KARTE.wege)]){const dx=s[3]-s[1],dz=s[4]-s[2],t=clamp(((v.x-s[1])*dx+(v.z-s[2])*dz)/(dx*dx+dz*dz||1),.05,.95),x=s[1]+dx*t,z=s[2]+dz*t,q=Math.hypot(v.x-x,v.z-z);if(q<bd&&hAt(x,z)>WASSER+1){bd=q;b=[x,z,Math.atan2(-dz,dx)]}}if(!b)return;const G=v.hinten;v.x=b[0];v.z=b[1];v.yaw=b[2];v.v=0;v.fed=false;v.y=0;v.vy=v.vp=v.vr=0;v.aus=v.tank<=0;v.nass=0;v.klemmt=0;if(G&&G.d.an==='zug'){[G.x,G.z]=ort(v,v.kugel-G.d.L,0);G.yaw=v.yaw;G.fed=false}geld(-schlepp(),'Abschleppdienst');toast('Rausgezogen'+(frei()?'':', macht '+eur(schlepp())))}

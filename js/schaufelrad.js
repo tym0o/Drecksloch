@@ -1,6 +1,6 @@
 /* ---------- Schaufelradbagger ----------
    Das Rad frisst sich mit zwölf Schaufeln durch den Berg, Bänder bringen die Erde nach hinten. Der Abwurf sucht sich allein ein Ziel: Kipper, sonst das Förderband im Tagebau, sonst ein Haufen.
-   Kein Kubikmeter geht verloren: Was cut() wegnimmt, liegt in srb.bf, bis es am Abwurf wieder raus ist. W.radM abgebaut, W.radB übers Band verkauft, W.radK volle Kipper */
+   Kein Kubikmeter geht verloren: Was cut() wegnimmt, liegt in srb.bf, bis es am Abwurf wieder raus ist. W.radM abgebaut, W.radB übers Band verkauft, W.radK volle Kipper, W.halde: Haufen statt Band */
 /* Modelle beim Händler (Kategorie 7). cap: m³ je Sekunde, g: Größe, b: wie breit das Rad ist. Gekaufte kommen in jede Welt mit, S.srad merkt, welcher dasteht */
 const SRM=[
   {id:'sr-haps',marke:'Kniffel',name:'SRS 40 Häppchen',preis:30000,text:'Der Kleine. Passt fast überall hin und knabbert sich durch jeden Hügel',lack:0xff7a1a,haus:0x3b4046,cap:13,g:.62,b:1},
@@ -48,7 +48,7 @@ smNeu(srb);
 /* ---- Förderband auf der Sohle: hier landet der Abraum, bezahlt wird je m³ ---- */
 const RBAND={x:3.2,z0:150,z1:232},RB_LOHN=5,rbG=new THREE.Group(),rbKl=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.4,0),raKlump.material,60);let rbT=0,rbF=0,rbGeld=0,rbM=0;
 {const g=rbG,L=RBAND.z1-RBAND.z0,zm=(RBAND.z0+RBAND.z1)/2;for(let i=0;i<=14;i++){const z=RBAND.z0+i*L/14;for(const s of [-1,1]){klotz(g,.14,1.5,.14,M.st,s*.85,.55,z);klotz(g,.5,.12,.5,BH.boden,s*.85,-.16,z)}klotz(g,1.8,.12,.12,M.st,0,1.1,z)}for(const s of [-1,1]){klotz(g,.14,.24,L,BH.gelb,s*.95,1.3,zm)}klotz(g,1.5,.08,L,M.dk,0,1.34,zm);
- klotz(g,4,4.6,4.4,BH.gelb,0,2.1,RBAND.z1+2.6);klotz(g,4.3,.3,4.8,M.dk,0,4.5,RBAND.z1+2.6);klotz(g,2,1.3,.1,BH.fenster,0,3,RBAND.z1+4.85);klotz(g,3.4,2.2,.2,M.dk,0,1.6,RBAND.z0-.5);schrift(g,'ABRAUM',3.2,.8,0,3.7,RBAND.z1+.36,Math.PI,'#1f1a15');shade(g);fest(g);rbKl.frustumCulled=false;g.add(rbKl);g.visible=false;scene.add(g);
+ klotz(g,4,4.6,4.4,BH.gelb,0,2.1,RBAND.z1+2.6);klotz(g,4.3,.3,4.8,M.dk,0,4.5,RBAND.z1+2.6);klotz(g,2,1.3,.1,BH.fenster,0,3,RBAND.z1+4.85);klotz(g,3.4,2.2,.2,M.dk,0,1.6,RBAND.z0-.5);schrift(g,'ABRAUM',3.2,.8,0,3.7,RBAND.z1+.36,Math.PI,'#1f1a15');shade(g);fest(g);g.matrixAutoUpdate=true;rbKl.frustumCulled=false;g.add(rbKl);g.visible=false;scene.add(g);
  BAUTEN.push({x:RBAND.x,z:-999,yaw:0,l:1.1,b:L/2+1,h:4,band:1},{x:RBAND.x,z:-999,yaw:0,l:2.2,b:2.4,h:8.4,band:2})}
 srb.m=SRM[1];const raDa=()=>map===8;
 srb.hint=()=>!srb.an?(isTouch?'Rad an startet das Schaufelrad':'E startet das Schaufelrad'):isTouch?'Joystick: fahren und schwenken. Hoch und Runter bewegen den Ausleger':'W S fahren, A D schwenken, Leertaste Ausleger hoch, Shift runter';
@@ -71,7 +71,7 @@ let brT=0;function raBruch(dt){if((brT-=dt)>0)return;const g=srb.g,P=raP;for(let
 const raP=new THREE.Vector3(),raQ=new THREE.Vector3();
 /* Wohin mit der Erde? Liefert [x,z,Art,Ziel] */
 function raZiel(){const r=srb,frei2=(x,z,lo,hi)=>{const d=Math.hypot(x-r.x,z-r.z);return d>lo*r.g&&d<hi*r.g&&Math.abs(wrap(Math.atan2(-(z-r.z),x-r.x)-r.yaw-r.sl))>.75};let best=null,bd=99;for(const t of raKipper())if(t.load<t.cap-.05&&Math.abs(t.v)<.8&&t.tilt<.08){const [fx,fz]=fwd(t.yaw),x=t.x-fx*1.1*t.g,z=t.z-fz*1.1*t.g,d=Math.hypot(x-r.x,z-r.z);if(d<bd&&frei2(x,z,8.5,19)){bd=d;best=[x,z,1,t]}}if(best)return best;
-  if(raDa()){const z=clamp(r.z,RBAND.z0+1,RBAND.z1-1);if(frei2(RBAND.x,z,8.5,19))return[RBAND.x,z,2];for(const q of [8,-8,14,-14]){const z2=clamp(r.z+q,RBAND.z0+1,RBAND.z1-1);if(frei2(RBAND.x,z2,8.5,19))return[RBAND.x,z2,2]}}
+  if(raDa()&&!W.halde){const z=clamp(r.z,RBAND.z0+1,RBAND.z1-1);if(frei2(RBAND.x,z,8.5,19))return[RBAND.x,z,2];for(const q of [8,-8,14,-14]){const z2=clamp(r.z+q,RBAND.z0+1,RBAND.z1-1);if(frei2(RBAND.x,z2,8.5,19))return[RBAND.x,z2,2]}}
   const a=r.yaw+r.sl+Math.PI,[fx,fz]=fwd(a);return[r.x+fx*18*r.g,r.z+fz*18*r.g,0]}
 const raKipper=()=>[...(W.fuhre||kp.holz.length?[]:[kp]),...PARK.filter(p=>p.i===3)];
 /* Schneiden: alle Felder unter der Radscheibe, höchstens RA_MAX m³ in der Sekunde */
@@ -103,6 +103,8 @@ function raBild(dt){const r=srb,O3=O;
   raKlump.visible=r.f>.02;if(raKlump.visible){mixCol(raC,...r.mx);raKlump.material.color.copy(raC);raG.updateMatrixWorld();raErde.forEach((e,i)=>{const u=((i/46+time*.11)%1),A=u<.5;if(A)lv.set(lerp(RA_A-5,.2,u*2),.35,e[0]*.7).applyMatrix4(raA.matrix).applyMatrix4(raO.matrix);else lv.set(lerp(.5,r.al-.3,u*2-1),lerp(.9,1.5,u*2-1),e[0]*.6).applyMatrix4(raB.matrix).applyMatrix4(raO.matrix);O3.position.copy(lv);O3.rotation.set(e[1],e[1]*2,0);O3.scale.setScalar(e[2]*r.f);O3.updateMatrix();raKlump.setMatrixAt(i,O3.matrix)});raKlump.instanceMatrix.needsUpdate=true}
   O3.rotation.set(0,0,0);O3.scale.setScalar(1)}
 /* Das Förderband steht nur im Tagebau, auch wenn der Bagger woanders ist */
-let rbMap=-1;function bandTakt(dt){if(rbMap!==map){rbMap=map;const an=raDa();rbG.visible=an;rbG.position.set(RBAND.x,SOHLE.y+.1,0);for(const b of BAUTEN)if(b.band)b.z=an?b.band===1?(RBAND.z0+RBAND.z1)/2:RBAND.z1+2.6:-999;if(an)for(const b of BAUTEN)if(b.band)b.y=SOHLE.y}
+let rbMap=-1;function bandTakt(dt){if(rbMap!==map){rbMap=map;const an=raDa();rbG.visible=an;rbG.position.set(RBAND.x,SOHLE.y+.1,0);/* fest() friert auch die Gruppe ein, darum oben matrixAutoUpdate, sonst steckt das Band im Boden */for(const b of BAUTEN)if(b.band)b.z=an?b.band===1?(RBAND.z0+RBAND.z1)/2:RBAND.z1+2.6:-999;if(an)for(const b of BAUTEN)if(b.band)b.y=SOHLE.y}
   if(!raDa())return;rbF=Math.max(0,rbF-dt*.12);rbKl.visible=rbF>0;if(rbKl.visible){for(let i=0;i<60;i++){const u=(i/60+time*.05)%1,z=lerp(clamp(srb.z,RBAND.z0,RBAND.z1-4),RBAND.z1,u),e=raErde[i%46];O.position.set(e[0]*.8,1.5,z);O.rotation.set(e[1],e[1],0);O.scale.setScalar(e[2]*Math.min(1,rbF*2));O.updateMatrix();rbKl.setMatrixAt(i,O.matrix)}O.rotation.set(0,0,0);O.scale.setScalar(1);rbKl.instanceMatrix.needsUpdate=true}}
+/* Im Tagebau wählbar: Abraum aufs Band (bezahlt, aber weg) oder als Haufen liegen lassen. W.halde merkt es sich */
+$('bAbw').onclick=e=>{W.halde=W.halde?0:1;changed=true;schalter();beep([330,440],.05);toast(W.halde?'Abraum bleibt als Haufen liegen':'Abraum geht aufs Förderband',2.4);e.target.blur()};
 $('bRad').onclick=e=>{smHolen(srb);e.target.blur()};

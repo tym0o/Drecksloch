@@ -56,7 +56,7 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
 - **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad, auf Wunsch mit zwei Hebeln für den Bagger
 
-**Farming DLC (Beta 0.2):** im Menü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Eigene Karte mit 22 Feldern und Wiesen, 18 Fahrzeuge, 38 Geräte, Mehrspieler. Das Geld teilt sich der Hof mit der Karriere. Werkstatt und weitere Karten fehlen noch.
+**Farming DLC (Beta 0.2):** im Hauptmenü auf „Landwirtschaft“. Eigene Karte mit 22 Feldern und Wiesen, 18 Fahrzeuge, 38 Geräte, Mehrspieler. Das Geld teilt sich der Hof mit der Karriere. Werkstatt und weitere Karten fehlen noch.
 
 ## Screenshots
 

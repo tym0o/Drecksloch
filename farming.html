@@ -30,6 +30,8 @@
   <div id="ctx"></div>
 </div>
 <div class="hud" id="joy"><i></i></div>
+<div class="hud" id="lenkrad" aria-label="Lenken"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></div>
+<div class="hud" id="pedale"><button id="pBr">Bremse<small>Zurück</small></button><button id="pGas">Gas</button></div>
 <div class="hud" id="act"><button id="bAct">Gerät</button></div>
 
 <div class="panel" id="laden" hidden>
@@ -44,17 +46,29 @@
   <div class="tabs"><button data-tab="hof" aria-pressed="true">Hof</button><button data-tab="land" aria-pressed="false">Land</button><button data-tab="preise" aria-pressed="false">Lager und Preise</button><button data-tab="maschinen" aria-pressed="false">Maschinen</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
   <div data-blatt="hof"></div><div data-blatt="land" hidden></div><div data-blatt="preise" hidden></div><div data-blatt="maschinen" hidden></div>
   <div data-blatt="netz" id="netzMenue" hidden></div>
-  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd">Ton an</button></div><div class="row"><span><b>Wachstum</b><small>Wie schnell die Felder reif werden</small></span><div class="wahl" id="tempoWahl"></div></div><div class="row"><span><b>Neuer Hof</b><small>Felder, Maschinen und Tiere auf Anfang. Deine Kohle und deine Baustellen bleiben</small></span><button id="bNeu">Neu anfangen</button></div><h3>Grafik</h3><div class="grafik"></div></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd">Ton an</button></div><div class="row" id="stickZeile" hidden><span><b>Lenkung</b><small>Gilt nur auf diesem Gerät</small></span><div class="wahl" id="stickWahl"></div></div><div class="row"><span><b>Wachstum</b><small>Wie schnell die Felder reif werden</small></span><div class="wahl" id="tempoWahl"></div></div><div class="row"><span><b>Neuer Hof</b><small>Felder, Maschinen und Tiere auf Anfang. In der Karriere bleibt deine Kohle</small></span><button id="bNeu">Neu anfangen</button></div><h3>Grafik</h3><div class="grafik"></div></div>
   <div data-blatt="hilfe" hidden></div>
 </div>
-<div id="start"><div class="blatt"><h1>Drecks&shy;loch</h1><div id="dlcZeile"><b>Farming</b><i>DLC · Beta 0.2</i></div><p>Vom Bau aufs Feld: pflügen, säen, düngen, dreschen, Heu machen, Viecher füttern. Allein oder zusammen mit Freunden. Das DLC ist noch jung, da kommt noch mehr.</p><nav><button id="bStart" class="go" disabled>Lädt</button><button id="bNetz">Zusammen spielen</button><button id="bHilfe">So geht's</button><button id="bBau">Zurück zum Baggern</button></nav><div id="netzStart" class="karte" hidden><div id="netzBox">
+<div id="start"><div class="blatt"><h1>Drecks&shy;loch</h1><div id="dlcZeile"><b>Farming</b><i>DLC · Beta 0.2</i></div>
+  <section data-s="haupt">
+    <p id="standText"></p>
+    <nav><button id="bStart" class="go" disabled>Lädt …</button></nav>
+    <div class="wo"><a class="woBau" href="index.html#wahl"><b>Baggern</b><small>Modus und Welt wählen</small></a><button class="woHof" data-zu="spiel"><i>DLC · Beta</i><b>Landwirtschaft</b><small>Modus und Karte wählen</small></button></div>
+    <nav><button data-zu="netz">Mehrspieler</button><button data-zu="figur">Deine Figur</button><button data-zu="einst">Einstellungen</button></nav>
+  </section>
+  <section data-s="spiel" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Wie willst du spielen?</h2><div id="modi" class="modi"></div><h2>Wo?</h2><div id="wKarten" class="karten"></div><button class="go" id="bLos"></button></section>
+  <section data-s="einst" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Einstellungen</h2><nav><button id="bKonto">Konto und Sicherung</button><button data-zu="grafik">Grafik</button><button data-zu="steuer">Steuerung</button></nav></section>
+  <section data-s="figur" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Deine Figur</h2><div class="karte" id="figStart"><div id="figKiste"><div id="figLinks"><canvas id="figBild" aria-label="Deine Figur in 3D, ziehen zum Drehen"></canvas><button id="figZufall">Überrasch mich</button></div><div id="figReihen"></div></div></div></section>
+  <section data-s="grafik" hidden><button class="zurueck" data-zu="einst">Zurück</button><h2>Grafik</h2><div class="karte grafik"></div></section>
+  <section data-s="steuer" hidden><button class="zurueck" data-zu="einst">Zurück</button><h2>Steuerung</h2><dl id="keys"></dl></section>
+  <section data-s="netz" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Zusammen ackern</h2><div id="netzStart" class="karte"><div id="netzBox">
     <div id="nAus"><label class="feld">Dein Name<input id="nName" maxlength="16" placeholder="Landwirt" autocomplete="off"></label>
       <div class="row"><span><b>Hof aufmachen</b><small>Dein Hof, bis zu vier Leute können dazukommen</small></span><button class="go" id="nHost">Aufmachen</button></div>
       <div class="row"><span><b>Mitmachen</b><small>Code vom Gastgeber eingeben</small></span><span class="code"><input id="nText" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code"><button class="go" id="nJoin">Rein da</button></span></div></div>
     <div id="nAn" hidden><div id="nListe"></div><div class="lk"><button class="go" id="nKopie">Einladung kopieren</button><button id="nChat">Nachricht</button><button id="nEnde"></button></div><p class="klein">Geld, Felder und Maschinen teilt ihr euch. Gespeichert wird beim Gastgeber. Enter öffnet den Chat.</p></div>
-    <p id="nStatus" role="status"></p><p class="klein">Eure Browser verbinden sich direkt, dabei sehen die Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.</p></div></div><dl id="keys" hidden></dl><p class="klein" id="standText"></p></div></div>
-<div id="laedt">Moment</div>
-<div hidden><dl id="keys2"></dl><div id="figReihen"></div><button id="figZufall"></button><canvas id="figBild"></canvas></div>
+    <p id="nStatus" role="status"></p><p class="klein">Eure Browser verbinden sich direkt, dabei sehen die Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.</p></div></div></section></div><p id="wer">dev: tym0o · art/sfx: LW Ventures</p></div>
+<div id="laedt" role="status">Hof wird gebaut …</div>
+<div hidden><dl id="keys2"></dl></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
 <script src="js/basis.js"></script>
 <script src="farming/karte.js"></script>

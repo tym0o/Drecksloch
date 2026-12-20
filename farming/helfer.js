@@ -27,7 +27,7 @@ function helferWeg(v,grund){const q=v.helfer;if(!q)return;if(NET.gast)return net
 const werkVorn=(v,G)=>(G.d.an==='kopf'?v.kx+v.kl:G.d.an==='zug'?v.kugel-G.d.L:v.hh)+G.d.xa;
 function helferFahr(v,dt){const q=v.helfer,G=v.kopf||v.hinten,e={gas:0,lenk:0,bremse:false},name=HNAME[q.n],ende=t=>(helferWeg(v,name+': '+t),e);if(!G)return ende('Kein Gerät dran');
   helferFig(v);
-  const l=LOHN*dt*(v.d.kat==='drescher'?1.6:1);geld(-l,'Helfer');q.lohn+=l;if(FS.geld<-2000)return ende('Erst will ich Kohle sehen');if(v.tank<=.01)return ende('Tank ist leer!');
+  const l=LOHN*(hart()?1.6:1)*dt*(v.d.kat==='drescher'?1.6:1);geld(-l,'Helfer');q.lohn+=l;if(FS.geld<(hart()?0:-2000))return ende('Erst will ich Kohle sehen');if(v.tank<=.01)return ende('Tank ist leer!');
   /* Voll: warten, bis wieder Platz ist */
   if(v.rohr?v.load>=v.d.cap*.995:G.d.art==='ladewagen'&&G.load>=G.d.cap*.995){if(!q.voll){q.voll=true;const tx=`${name}: ${v.rohr?(v.d.haeck?'Der Häcksler':'Korntank'):'Wagen'} ist voll!`;toast(tx,3);sagAn(v.wer,tx);beep([700,500,700],.12)}if(v.rohr)v.rohrAn=true;else return ende('Wagen ist voll, fahr ihn weg')}
   if(q.voll){if(v.load>v.d.cap*(v.d.haeck?.4:.06)&&(v.rohrAn||v.load>v.d.cap*.9)){v.rohrAn=true;e.bremse=true;G.lauf=false;return e}q.voll=false;v.rohrAn=!!v.d.haeck;if(G.soll)G.lauf=true}
