@@ -113,7 +113,7 @@ function dorfBau(){const hs=DORF.map(([x,z,w,f])=>[x,z,w,f,8,6]);hs.push([24,330
 
 /* Stangen am Wegrand, sonst findet man die Wege in Sand und Schnee nicht */
 let stangen=[];
-function stangenBau(){stangen=[];for(const w of WD[map].wege()){let rest=0;for(let i=1;i<w.length;i++){const [x0,z0]=w[i-1],[x1,z1]=w[i],l=Math.hypot(x1-x0,z1-z0)||1,tx=(x1-x0)/l,tz=(z1-z0)/l;for(let s=rest;s<l;s+=11)for(const q of [-4.6,4.6]){const x=x0+tx*s-tz*q,z=z0+tz*s+tx*q,k=cell(x,z);if(k>=0&&pdW[k]>4&&!fix[k]&&z>YARD+3)stangen.push([x,z,k])}rest=(rest-l)%11;if(rest<0)rest+=11}}
+function stangenBau(){stangen=[];for(const w of WEGW){let rest=0;for(let i=1;i<w.length;i++){const [x0,z0]=w[i-1],[x1,z1]=w[i],l=Math.hypot(x1-x0,z1-z0)||1,tx=(x1-x0)/l,tz=(z1-z0)/l;for(let s=rest;s<l;s+=11)for(const q of [-4.6,4.6]){const x=x0+tx*s-tz*q,z=z0+tz*s+tx*q,k=cell(x,z);if(k>=0&&pdW[k]>4&&!fix[k]&&z>YARD+3)stangen.push([x,z,k])}rest=(rest-l)%11;if(rest<0)rest+=11}}
   const im=new THREE.InstancedMesh(new THREE.CylinderGeometry(.05,.06,2.1,6),new THREE.MeshStandardMaterial({color:map===4?0xff5a1f:0xf4f0e8,roughness:.6}),stangen.length);im.castShadow=true;im.frustumCulled=false;exG.add(im);exBau.set('stangen',im);stangenStellen()}
 function stangenStellen(){const im=exBau.get('stangen');O.rotation.set(0,0,0);O.scale.setScalar(1);stangen.forEach(([x,z,k],i)=>{O.position.set(x,h[k]-loose[k]+.95,z);O.updateMatrix();im.setMatrixAt(i,O.matrix)});im.instanceMatrix.needsUpdate=true}
 
@@ -121,7 +121,11 @@ function stangenStellen(){const im=exBau.get('stangen');O.rotation.set(0,0,0);O.
 function harte(){const schieb=(v,r)=>{for(const o of HARTE){const dx=v.x-o.x,dz=v.z-o.z,m=o.r+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=Math.hypot(dx,dz)||1;if(d<m){v.x=o.x+dx/d*m;v.z=o.z+dz/d*m;if(v.v)v.v*=.8}}};for(const v of V)if(netzMein(v)&&!(v.hoch>2.5))schieb(v,v.rad*.62);if(fuss.an)schieb(fuss,.35)}
 
 /* Läuft in dress() vor den Bäumen und Felsen, damit die nichts zuwachsen */
-function extrasDress(){exWeg();palmen=[];mxDress();wetterDress();oelF.length=0;oelG=0;grabW=-1;
+/* Kleine Steine am Wegrand */
+let randSt=null;
+function randSteine(){if(randSt){scene.remove(randSt);randSt.dispose()}const P=[];let q=0;for(const w of WEGW)for(let i=1;i<w.length;i++){const [x0,z0]=w[i-1],[x1,z1]=w[i],L=Math.hypot(x1-x0,z1-z0)||1,tx=(x1-x0)/L,tz=(z1-z0)/L;for(let s=0;s<L;s+=1.7){q++;const hh=hash(q,6.1);if(hh>.75)continue;const side=hash(q,2.2)<.5?-1:1,d=3.5+hash(q,3.3)*2.6,x=x0+tx*s-tz*d*side+(hash(q,7.7)-.5),z=z0+tz*s+tx*d*side,k=cell(x,z);if(k<0||fix[k]||z<YARD+4||wl[k]>-50)continue;P.push([x,z,.14+hash(q,4.4)**2*.5,hash(q,5.5)*6.28])}}
+  const m=new THREE.InstancedMesh(brocken(0),new THREE.MeshStandardMaterial({color:0x8a8478,roughness:1,flatShading:true,envMapIntensity:.3}),Math.max(1,P.length));const o=new THREE.Object3D();P.forEach(([x,z,s,r],i)=>{o.position.set(x,hAt(x,z)+s*.25,z);o.rotation.set(r,r*2,0);o.scale.set(s*1.3,s*.8,s);o.updateMatrix();m.setMatrixAt(i,o.matrix)});m.count=P.length;m.castShadow=false;m.frustumCulled=false;scene.add(m);randSt=m}
+function extrasDress(){exWeg();randSteine();palmen=[];mxDress();wetterDress();oelF.length=0;oelG=0;grabW=-1;
   if(GRAB){const g=exNeu('grab',GRAB.x,GRAB.z,GRAB.yaw,GRAB.y+.06);FUND[GRAB.name](g);shade(g);fest(g);const x=GRAB.x-Math.cos(GRAB.yaw)*(GRAB.l+7),z=GRAB.z+Math.sin(GRAB.yaw)*(GRAB.l+7),t=exNeu('grabS',x,z);for(const q of [-.9,.9])cyl(.07,2.2,M.wood,t,q,1.1,.08,'y',8);const s=sign('Ausgrabung',0,2.2,0,.8);s.rotation.y=Math.PI;t.add(s);shade(t)}
   if(map===0)windrad();if(map===2){palmenBau();OEL.forEach(([x,z],i)=>{const g=exNeu('oelS'+i,x-5,z-5);cyl(.07,2.2,M.wood,g,0,1.1,.08,'y',8);const s=sign('Öl? 4 m tief',0,2.2,0,.75);s.rotation.y=Math.PI;g.add(s);shade(g)})}
   if(map===2||map===4)stangenBau();if(SAEGE)saegeBau();if(map===6)dorfBau();lawine.t=lawine.m=lawine.stand=0;raeumG=0;zuendMax=0}

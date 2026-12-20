@@ -17,6 +17,8 @@
 - Räder und Ketten stecken nicht mehr im Boden, und vor einer Erdwand ist Schluss
 - Neue Tannen: dunkelgrün, schlank und gestuft, aus der Nähe mit mehr Dreiecken. Die Stufen wechseln in 0,3 Sekunden komplett durch, jeder Baum hat eine leicht andere Farbe, und Bäume stehen nicht mehr ineinander
 - Bäume behalten ihre volle Auflösung viel länger (erst ab ca. 45, 100 und 175 m wird gröber), deutlich sichtbare helle und dunkle Bäume
+- Neuer Knopf im Pausenmenü (Einstellungen): „Alles löschen“ setzt Kohle, Upgrades, Fahrzeuge, Bauhof und alle Welten des Spielmodus zurück (mit Nachfrage)
+- Wege schlängeln sich in Kurven, haben unebeneren Boden und kleine Steine am Rand
 - Hintergrund: drei Bergketten hintereinander, flacher, nebliger und weicher im Dunst statt harter Kegel
 - Der Laster blendet am Kartenrand langsam aus und ein. Neues Modell: Frontscheibe, Seitenscheiben, Spiegel, Grill, Scheinwerfer, Reling, Leiter, Rücklichter
 - Ketten rückwärts: A heißt jetzt hinten links, wie bei einem Auto

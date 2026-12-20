@@ -41,6 +41,8 @@ const panel=id=>{for(const p of ['shop','menu','won','laden','figur','bauprojekt
 $('bShop').onclick=()=>panel($('shop').hidden?'shop':null);$('bMenu').onclick=()=>panel($('menu').hidden?'menu':null);$('shopX').onclick=$('menuX').onclick=()=>panel(null);
 $('bFigur').onclick=()=>panel('figur');$('figX').onclick=()=>panel(null);
 $('bSnd').onclick=()=>{snd=!snd;$('bSnd').textContent=snd?'Ton an':'Ton aus';$('bSnd').setAttribute('aria-pressed',snd)};
+$('bAlles').disabled=false;$('bAlles').onclick=e=>{const b=e.target;if(b.dataset.s!=='1'){b.dataset.s='1';b.textContent='Wirklich ALLES weg?';setTimeout(()=>{b.dataset.s='';b.textContent='Alles löschen'},5000);return}
+  for(const k of [sKey(),...KEY.map((_,m)=>m===3?null:wKey(m))])if(k)localStorage.removeItem(pKey(k));kontoNeuLaden()};
 $('bReset').onclick=e=>{if(e.target.textContent!=='Echt jetzt?'){e.target.textContent='Echt jetzt?';return}W.found=[];W.gates=[];W.trassen=[];W.pumpen=[];W.jetzt=null;W.best=0;W.pos=null;W.weg=[];W.staemme=[];W.raum=0;W.steine=W.brPos=W.teer=W.teP=null;W.felsweg=[];W.abbau=0;feW=null;W.oel=W.grab=0;W.proj=W.team=null;genesis();dress();save();panel(null);toast('Frisches Gelände')};
 /* Feste Stellplätze auf dem Beton, einer je Maschine: x, z, halbe Breite vom Feld, Aufschrift. Breit genug für das größte Fahrzeug vom Händler, die Fahrspur bei z -27.6 bleibt frei. Geradeaus nach vorn kommt jede raus: kein Platz hinter dem wartenden Laster (x -1 bis 8), den Torpfosten oder den Sperren */
 const STELLE=[[-4.7,-34.9,2.35,'BAGGER'],[10.9,-34,2.5,'RAUPE'],[22.4,-32.5,.6,'BIKE'],[24.75,-34,1.7,'KIPPER'],[35,-33.2,1.7,'WALZE'],[42,-33.9,1.95,'HOLZ'],[-22.4,-33.9,2.15,'LADER']];
