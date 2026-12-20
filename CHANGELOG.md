@@ -20,7 +20,7 @@
 - Neuer Knopf im Pausenmenü (Einstellungen): „Alles löschen“ setzt Kohle, Upgrades, Fahrzeuge, Bauhof und alle Welten des Spielmodus zurück (mit Nachfrage)
 - Wege schlängeln sich in Kurven, haben unebeneren Boden und kleine Steine am Rand
 - Mehr Bäume rund um die Karte, Hintergrund-Wälder flackern nicht mehr
-- Hintergrund: vier Bergketten, dunkler, spitzer und weich im Dunst, ohne harte Kante
+- Hintergrund: vier niedrige, dunkle Bergketten mit wenig Dunst, grüne Welten haben dunkleren Dunst, die fernen Hügel bleichen nicht mehr aus
 - Hintergrund: drei Bergketten hintereinander, flacher, nebliger und weicher im Dunst statt harter Kegel
 - Der Laster blendet am Kartenrand langsam aus und ein. Neues Modell: Frontscheibe, Seitenscheiben, Spiegel, Grill, Scheinwerfer, Reling, Leiter, Rücklichter
 - Ketten rückwärts: A heißt jetzt hinten links, wie bei einem Auto

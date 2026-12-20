@@ -213,7 +213,8 @@ tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.fragmentShader=s.fragmen
 /* Umgebung */
 /* Himmel, Nebel und Umland je Welt */
 let STAUB=0xc99a68;
-function dressWorld(){ENV.nr=(ENV.nr||0)+1;scene.fog.color.setHex([0xcfe2ee,0xc6d8d4,0xf2cd92,0x6b4038,0xdbe6ee,0xb4c9bd,0xd6d9dc,0xc9dceb,0xdcdcd4][map]);sky.material.uniforms.f.value.set(...[[1,1,1],[.95,.97,.9],[1.25,.97,.68],[.7,.36,.28],[1.02,1,.98],[.86,.95,.88],[1,1,1.02],[.96,1,1.03],[1.06,1,.94]][map]);spiegelung();ENV.hemi.intensity=[.6,.6,.7,.7,.75,.55,.65,.62,.64][map];sun.intensity=[3.3,3,3.6,2.5,2.6,2.8,3.1,3.4,3.4][map];sun.color.setHex([0xfff0d4,0xfff0d4,0xffdfae,0xffb48a,0xffe6cc,0xffe9c0,0xfff2e0,0xfff0d4,0xfff0d0][map]);
+function dressWorld(){ENV.nr=(ENV.nr||0)+1;scene.fog.color.setHex([0xcfe2ee,0xc6d8d4,0xf2cd92,0x6b4038,0xdbe6ee,0xb4c9bd,0xd6d9dc,0xc9dceb,0xdcdcd4][map]);if([0,1,5,7].includes(map))scene.fog.color.multiplyScalar(.8); // grüne Welten: dunklerer Dunst, die fernen Hügel sollen nicht ausbleichen
+ sky.material.uniforms.f.value.set(...[[1,1,1],[.95,.97,.9],[1.25,.97,.68],[.7,.36,.28],[1.02,1,.98],[.86,.95,.88],[1,1,1.02],[.96,1,1.03],[1.06,1,.94]][map]);spiegelung();ENV.hemi.intensity=[.6,.6,.7,.7,.75,.55,.65,.62,.64][map];sun.intensity=[3.3,3,3.6,2.5,2.6,2.8,3.1,3.4,3.4][map];sun.color.setHex([0xfff0d4,0xfff0d4,0xffdfae,0xffb48a,0xffe6cc,0xffe9c0,0xfff2e0,0xfff0d4,0xfff0d0][map]);
   for(const f of ENV.fw)f.visible=map!==2;ENV.gm.color.setHex([0x6f9f3c,0x6c8c40,0xd9b26a,0x47403d,0xe4ebf2,0x4d7433,0x7d8a55,0x64903a,0x7f8c48][map]);for(const m of ENV.mt)m.color.setHex([0x5f8a74,0x64886f,0xb98a5c,0x4b3f3c,0xc8d6e2,0x4c7258,0x8f9288,0x7f93a6,0x9a8f7c][map]);const gruen=map!==2;ENV.baum.zeig(gruen);ENV.baum.form(map===4?[BAUM_ARTS]:[BAUM_ART]);ENV.busch.zeig(gruen&&map!==4);ENV.kaktus.visible=map===2;
   SAND.setHex(map===4?0xf1f5fa:0xe0b970);G1.setHex(map===5?0x3f7a2c:0x5c9a34);G2.setHex(map===5?0x6f9a3a:0x93b94a);STAUB=[0xc99a68,0xa8845c,0xdcb878,0x6f6763,0xf2f6fa,0x9a7650,0xb3aa9c,0xb59a74,0xb8976a][map];
   LO.setHex([0xa0502c,0x965030,0xb98a50,0x5d524c,0x7a5e4c,0x74462a,0x8a847a,0x8a5634,0x94602e][map]);LEHM.value.setHex([0x82402a,0x52321f,0xa87c48,0x3a322f,0xdde5ec,0x4a3020,0x6b6558,0x6a4028,0x5e3f24][map])}
@@ -240,7 +241,7 @@ function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;
  // Berge
  // Berge: drei Bergketten hintereinander. Je weiter weg, desto flacher, heller und näher an der Dunstfarbe (wie die Luft in echt). Unten laufen sie weich in den Dunst aus.
  for(let i=0;i<130;i++)rnd(); // früher 26 Kegel, die Zufallsfolge bleibt gleich
- {const ridge=x=>{const s=Math.abs(Math.sin(x));return 1-s*s*(3-2*s)*.9},S=[[470,20,.30,5.7],[560,48,.34,1.1],[690,66,.52,2.3],[840,84,.70,4.1]];ENV.fw=[];
+ {const ridge=x=>{const s=Math.abs(Math.sin(x));return 1-s*s*(3-2*s)*.9},S=[[470,13,.16,5.7],[560,32,.22,1.1],[690,44,.34,2.3],[840,56,.48,4.1]];ENV.fw=[];
   for(const [R,A,k,ph] of S){const n=480,pos=[],idx=[],hs=[];for(let i=0;i<=n;i++){const w=i/n*6.2832;let h=.45*ridge(w*3+ph)+.3*ridge(w*7+ph*2.1)+.18*ridge(w*17+ph*3.3)+.07*ridge(w*41+ph);h=6+A*(Math.pow(h,1.7)*1.7+.08);const x=Math.cos(w)*R,z=Z0+H+Math.sin(w)*R;pos.push(x,-25,z,x,h,z);hs.push(h);if(i<n){const q=i*2;idx.push(q,q+1,q+2,q+1,q+3,q+2)}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
    const m=new THREE.ShaderMaterial({side:THREE.DoubleSide,fog:false,uniforms:{cB:{value:new THREE.Color(0x7d9a86)},cF:{value:scene.fog.color},k:{value:k},hh:{value:A}},
