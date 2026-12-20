@@ -155,6 +155,8 @@ Im Pausenmenü unter „Firma“. Alles hier ist freiwillig.
 | Steinbruch | Zementwerk |
 | Erztal | Tiefe Mine |
 
+**Das Finale:** Stehen alle sieben, kommt die Firmenzentrale im Tiefen Wald. Dafür braucht es jede Maschine einmal. Den Mischer füllt nur der Radlader: Schotter vom Haufen holen und im Strahl auskippen. Bei der Einweihungsrunde mit dem Bike immer zum nächsten grünen Strahl fahren. Den Abspann kannst du überspringen und unter „Firma“ nochmal ansehen. In der Sandbox ist das Finale sofort offen.
+
 Soll Kies angeliefert werden, zeigt ein grüner Strahl, wohin. Dort im Stand abkippen.
 
 In der Sandbox stellt „Sofort fertig“ alles auf einmal hin. Im Mehrspieler bauen alle mit, gezählt wird beim Gastgeber.

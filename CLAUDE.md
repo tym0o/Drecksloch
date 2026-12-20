@@ -58,6 +58,7 @@
 | `js/projekt.js` | Bauprojekte, die Technik: Flächen (`pjZone`), Messen (`PJ_ART`, `PJ_ZAHL`), Markierung, wachsendes Bauwerk, Stausee, Kran, Kamerafahrt (`kino`), Stand in `W.proj` |
 | `js/projekte.js` | Bauprojekte, die Daten (`PROJ`): Schritte, Orte und Bauwerk je Welt |
 | `js/projekte2.js` | Bauprojekte der anderen Welten, Bauteile dafür (`pbTank`, `pbBand`, `pbHalle`) |
+| `js/finale.js` | Finale: Firmenzentrale (`zentrale`), Einweihungsrunde, Abspann (`abspann()`) |
 | `js/mitarbeiter.js` | Mitarbeiter (`TL`): `teamFahr()` steuert die echten Maschinen über `TM`, Wegsuche `teamWeg()`, Stand in `S.leute` und `W.team` |
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
@@ -114,7 +115,7 @@ Versionen 0.10, 0.11 und so weiter, erst nach Etappe 6 heißt es 1.0. Nichts ver
 3. Mitarbeiter: fertig (0.12)
 4. Bauhof zum Ausbauen: fertig (0.13)
 5. Projekte in den anderen Welten: fertig (0.14)
-6. Finale und Abspann: offen
+6. Finale und Abspann: fertig (1.0)
 
 Regeln dazu:
 

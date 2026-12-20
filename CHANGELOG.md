@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0 Die eigene Baufirma (20.12.2026)
+
+- Das Finale: die Firmenzentrale im Tiefen Wald. Elf Stockwerke mit deinem Schild auf dem Dach und einem goldenen Bagger vor der Tür. Geht erst, wenn alle sieben anderen Bauprojekte stehen
+- Jede der sieben Maschinen muss einmal ran: roden, graben, anliefern, Mischer füllen, ebnen, walzen und eine Einweihungsrunde mit dem Bike
+- Danach läuft der Abspann mit deinen Zahlen, dann geht es frei weiter. Nochmal anschauen unter „Firma“
+
 ## 0.14 Überall wird gebaut (20.12.2026)
 
 - Sechs neue Bauprojekte, eins in jeder Welt: Moorbrücke im Sumpftal, Ölraffinerie in der Wüste, Passstraße mit Lawinengalerie am Schneepass, großes Sägewerk im Tiefen Wald, Zementwerk im Steinbruch und die Tiefe Mine im Erztal
