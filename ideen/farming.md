@@ -1,6 +1,6 @@
 # Drecksloch-Farming
 
-Skript vom Nutzer. Die erste Version (Beta 0.1) ist mit 1.2 gebaut und liegt in `farming.html` und `farming/`. Offen sind Reparieren, Waschen, Mehrspieler und weitere Karten.
+Skript vom Nutzer. Die erste Version (Beta 0.1) ist mit 1.2 gebaut und liegt in `farming.html` und `farming/`. Mehrspieler und mehr Maschinen kamen mit 1.3 (Beta 0.2). Offen sind Reparieren, Waschen und weitere Karten.
 
 ---
 Du bist Lead-Game-Architekt für unser Spiel **Drecksloch**. Analysiere zuerst die bestehende Codebase (Ordnerstruktur, Game-Loop, Fahrzeug-/Tanksystem, Fake-Marken-Registry, Geld/Wirtschaft, 3D-Erde-System) und plane darauf aufbauend ein modulares Add-on / DLC: **Drecksloch-Farming**.

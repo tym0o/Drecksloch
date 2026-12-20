@@ -11,6 +11,7 @@ const FAHRZEUGE=[
  {id:'jr370',kat:'traktor',marke:'John Reh',name:'8370 Hirsch',ps:370,t:13.2,vmax:50,tank:520,preis:189000,ton:.82,laut:1.15,text:'Zwillingsreifen, Röhre im Dach, Geweih inklusive. Hier wird nicht geackert, hier wird umgezogen.',farbe:0x2f7a34,felge:0xf2c21b,L:3.1,rr:1.06,rb:.56,fr:.8,fb:.5,sp:1.02,zwilling:true,stil:'schraeg',hl:2.65,hb:1,kab:[1.8,1.75,1.7]},
  {id:'kd80',kat:'drescher',marke:'Klaas-Dieter',name:'Dominierer 80',ps:140,t:8.2,vmax:24,tank:250,preis:46000,cap:4200,ton:.95,laut:1.1,text:'Älter als dein Lehrer, drischt aber besser. Mit Sonnendach statt Klima.',farbe:0x9fbf3a,felge:0xc8281c,L:-3.3,rr:.86,rb:.6,fr:.5,fb:.34,sp:1.25,gr:.94},
  {id:'nh450',kat:'drescher',marke:'Neu Holländer',name:'Dreschflegel CX',ps:450,t:17,vmax:32,tank:800,preis:246000,cap:11500,ton:.78,laut:1.2,text:'Frisst Felder zum Frühstück. Der Korntank ist größer als deine erste Wohnung.',farbe:0xf0c419,felge:0xe9e4d6,L:-3.9,rr:1.02,rb:.85,fr:.66,fb:.5,sp:1.4,gr:1.14}];
+const BAUF={}; // eigene Aufbauten, nach d.bau, siehe neue.js
 const FZ=id=>FAHRZEUGE.find(q=>q.id===id);
 
 /* ---- Teile, die viele Maschinen haben ---- */
@@ -33,7 +34,7 @@ function traktorBauen(v,d){const p=v.root,c=lackFarbe(d.farbe),hc=d.haube?lackFa
   /* Rahmen, Getriebe, Achsen */
   box(L+.5,.34,.5,M.dk,p,L/2,fr+.16,0);box(1.1,.62,.62,M.st,p,.1,rr+.02,0);cyl(.17,sp*2-.2,M.dk,p,0,rr,0,'z',14);
   const va=bew(p,L,fr,0);v.vachse=va;cyl(.12,fs*2-.25,M.dk,va,0,0,0,'z',12);box(.36,.3,.5,M.st,va,0,.06,0);
-  for(const z of [-1,1]){const lg=bew(va,0,0,z*fs);v.lenk.push(lg);cyl(.1,.36,M.dk,lg,0,0,-z*.06,'y',10);const r=reifen(lg,0,0,0,fr,d.fb,f);r.position.z=z*.06;if(z<0)r.rotation.y=0;v.wh.push(r);ext(bogen(fr+.05,fr+.085,.5,2.5,9),d.fb+.02,M.dk,lg,0,0,z*.06,.01);
+  for(const z of [-1,1]){const lg=bew(va,0,0,z*fs);v.lenk.push(lg);if(d.raupe){raupe(v,p,z*sp,d,f);continue}cyl(.1,.36,M.dk,lg,0,0,-z*.06,'y',10);const r=reifen(lg,0,0,0,fr,d.fb,f);r.position.z=z*.06;if(z<0)r.rotation.y=0;v.wh.push(r);ext(bogen(fr+.05,fr+.085,.5,2.5,9),d.fb+.02,M.dk,lg,0,0,z*.06,.01);
     v.wh.push(reifen(p,0,rr,z*(sp+(d.zwilling?.02:0)),rr,d.rb,f));if(d.zwilling)v.wh.push(reifen(p,0,rr,z*(sp+d.rb+.1),rr,d.rb,f));
     const bb=d.rb+(d.zwilling?d.rb+.1:0)+.08;ext(bogen(rr+.07,rr+.13,.35,2.55,14),bb,c,p,0,rr,z*(sp+(d.zwilling?d.rb/2+.05:0)-.02),.02);ext([[-rr*.7,rr*.72],[rr*.75,rr*.72],[rr*.95,.2],[-rr*.9,.2]],.05,c,p,0,rr,z*(sp-d.rb/2-.06),.01);
     klotz(p,.05,.12,.24,RLICHT,-rr-.04,rr+rr*.62,z*(sp-.02));klotz(p,.05,.1,.12,BLINK,-rr-.04,rr+rr*.62,z*(sp+.2))}
@@ -47,7 +48,7 @@ function traktorBauen(v,d){const p=v.root,c=lackFarbe(d.farbe),hc=d.haube?lackFa
   if(d.ps>200){stab(p,[x0+.04,top-.1,kb/2-.06],[x0-.02,hy+kh+.5,kb/2-.1],.06,AN.schwarz);cyl(.075,.5,M.ch,p,x0+.04,top+.35,kb/2-.06,'y',12)}else{cyl(.05,.75,AN.schwarz,p,x0+hl*.62,top+.36,hb*.24,'y',12);cyl(.085,.36,AN.schwarz,p,x0+hl*.62,top+.3,hb*.24,'y',12);const k=cyl(.052,.14,M.ch,p,x0+hl*.62-.03,top+.78,hb*.24,'y',12);k.rotation.z=.6}
   cyl(.1,.26,M.dk,p,x0+hl*.35,top+.12,-hb*.2,'y',14);cyl(.14,.06,M.dk,p,x0+hl*.35,top+.27,-hb*.2,'y',14);
   for(const z of [-1,1]){const tz=z*(kb/2+.1);ext([[-.28,-.2],[.4,-.2],[.4,.2],[-.28,.2]],.3,z>0?c:M.dk,p,x0+.1,hy-.22,z*(kb/2-.1),.05);for(let i=0;i<3;i++)klotz(p,.32,.035,.2,M.st,x0-.06,hy-.5+i*.24-.1,tz+z*.05*(2-i));stab(p,[x0+.18,hy-.4,tz],[x0+.14,hy+.5,tz],.016,M.ch)}
-  Object.assign(v,tKabine(p,c,kx,hy+.16,d.kab,{dach:d.stil==='schraeg'?hc:M.wh,schraeg:d.stil==='schraeg'?.26:.14,holm:M.dk}));
+  Object.assign(v,(d.offen?tOffen:tKabine)(p,c,kx,hy+.16,d.kab,{dach:d.stil==='schraeg'?hc:M.wh,schraeg:d.stil==='schraeg'?.26:.14,holm:M.dk}));
   if(d.id==='jr370'){for(const z of [-1,1])for(const [a,b,e] of [[[.1,0,.1],[.0,.22,.32],.03],[[0,.22,.32],[.14,.48,.36],.024],[[.03,.24,.33],[-.14,.4,.46],.02]])stab(p,[x1-.3+a[0],top-.2+a[1],z*a[2]*1.2],[x1-.3+b[0],top-.2+b[1],z*b[2]*1.2],e,M.bone)} // kleines Geweih auf der Haube
   if(d.id==='mv75'){box(.5,.05,.36,M.wood,p,-rr-.1,hy+.34,0)} // Opas Brotzeitbrett
   /* Frontgewicht, Zugmaul, Hydraulikanschlüsse */

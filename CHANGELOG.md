@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3 Zusammen ackern (Farming DLC Beta 0.2) (20.12.2026)
+
+- **Mehrspieler auf dem Hof:** bis zu fünf Leute mit Code oder Einladungslink, samt Chat, Namen und Figuren. Jeder fährt, was frei ist, umladen geht auch von Drescher zu Anhänger zwischen zwei Leuten. Geld, Felder, Tiere und Maschinen teilt ihr euch, gespeichert wird beim Gastgeber
+- **Eine Kasse für alles:** Karriere und Hof haben jetzt dasselbe Geld. Verdien es beim Baggern oder beim Ackern, wie du magst. Was auf dem Hof lag, kommt einmal dazu
+- Der Hof zahlt besser, Saatgut und Dünger kosten kaum noch Aufschlag
+- **12 neue Fahrzeuge:** Traktoren von 45 bis 570 PS, einer davon auf Raupen, ein Unimops, ein Pickup, zwei Drescher und ein Feldhäcksler
+- **17 neue Geräte:** größerer Pflug, Scheibenegge, Direktsaat, zwei Feldspritzen, Doppelmähwerk, Schneidwerke, große Kipper und mehr
+- Neu: Häckselgut. Aus Mais, Weizen und Gras, für die Biogasanlage und die Kühe
+- **Konto:** Sicherungsdatei, Umzug und Cloud nehmen den Hof jetzt mit. Die Cloud sichert auch, während du ackerst
+
 ## 1.2 Farming DLC, erste Version (Beta 0.1) (20.12.2026)
 
 Am Baggerspiel selbst ändert sich nichts, neu ist nur die Kachel „Landwirtschaft“ im Menü. Der Hof hat eine eigene Kasse und einen eigenen Spielstand.

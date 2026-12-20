@@ -196,6 +196,8 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 
 Alles freiwillig, zu finden im Hauptmenü. Ohne liegt dein Spielstand wie immer nur in diesem Browser.
 
+Der Hof aus dem Farming DLC gehört immer dazu.
+
 - **Profile:** Jeder am selben Gerät bekommt eigene Welten und eigenes Geld.
 - **Umzug:** Auf dem alten Gerät „Code holen“, auf dem neuen eingeben. Beide Fenster offen lassen, bis alles drüben ist. Das ersetzt den Stand auf dem neuen Gerät, vorher fragt das Spiel.
 - **Sicherung:** Speichert das ganze Profil in eine Datei, „Laden“ holt es zurück.
@@ -427,9 +429,9 @@ Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: i
 
 Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 
-## Landwirtschaft (DLC, Beta 0.1)
+## Landwirtschaft (DLC, Beta 0.2)
 
-Im Hauptmenü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Der Hof ist ein eigenes Spiel mit eigener Kasse, die Karriere bleibt unberührt. Zurück geht es im Pausenmenü unter „Hof“.
+Im Hauptmenü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Der Hof ist ein eigenes Spiel, nur die Kasse teilt er sich mit der Karriere: Was du beim Baggern verdienst, kannst du hier ausgeben, und andersrum. Zurück geht es im Pausenmenü unter „Hof“.
 
 | Taste | Was |
 |---|---|
@@ -445,6 +447,7 @@ Im Hauptmenü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Der Ho
 | Leertaste | Bremse |
 | C, L, M | Kabine, Licht, große Karte |
 | P | Landhandel |
+| Enter | Chat im Mehrspieler |
 | Esc | Menü |
 
 Am Handy und iPad: links der Stick, rechts die Knöpfe für das, was gerade geht.
@@ -454,9 +457,11 @@ Am Handy und iPad: links der Stick, rechts die Knöpfe für das, was gerade geht
 - **Dreschen:** Weizen und Raps mit dem Schnittchen, Mais und Sonnenblumen mit dem Kolbenfresser. Ist der Korntank voll, Rohr raus und den Anhänger links daneben
 - **Heu:** mähen, wenden, schwaden, dann Ladewagen oder Presse
 - **Tiere:** Futter und Stroh an den gelben Rahmen vor dem Stall fahren. Ausmisten füllt die Güllegrube
-- **Biogas:** zahlt für Gras, Heu, Stroh und Mais und gibt Gärrest zurück
+- **Häckseln:** Der Feldhäcksler bläst Mais, Weizen oder hohes Gras beim Fahren auf den Anhänger links daneben
+- **Biogas:** zahlt für Gras, Heu, Stroh, Mais und am besten für Häckselgut und gibt Gärrest zurück
 - **Helfer:** mit dem Gerät aufs eigene Feld fahren und H drücken. Er kauft Saatgut und Dünger nach. Mit vollem Korntank wartet er auf deinen Anhänger
 - **Verkaufen:** Preise und dringende Angebote stehen im Menü unter „Lager und Preise“
+- **Zusammen spielen:** auf dem Startbild oder im Menü unter „Mehrspieler“ den Hof aufmachen und Code oder Einladung weitergeben. Bis zu fünf Leute. Geld, Felder, Tiere und Maschinen gehören allen, gespeichert wird nur beim Gastgeber. Tempo und Ziele stellt auch er ein. Macht er zu, hat jeder wieder seinen eigenen Hof
 
 ## Werkstatt
 

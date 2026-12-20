@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Drecksloch-Farming (Beta 0.1)</title>
+<title>Drecksloch-Farming (Beta 0.2)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Drecksloch">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap">
@@ -21,6 +21,9 @@
 <div class="hud" id="feldinfo" hidden></div>
 <div class="hud" id="toast" role="status"></div>
 <div class="hud" id="hint" role="status"></div>
+<div class="hud" id="nCodeBox" hidden>Code <b id="nCode"></b></div>
+<div class="hud" id="chat" role="log"></div>
+<form class="hud" id="chatZeile" hidden><input id="chatText" maxlength="120" placeholder="Nachricht, dann Enter" autocomplete="off" aria-label="Nachricht"></form>
 <div class="hud" id="bottom">
   <div id="gauge"><b><span id="gName">Traktor</span><span id="gVal"></span></b><div id="bar"><i></i></div><div id="tank"><b><span>Tank</span><span id="tVal"></span></b><div><i id="tBar"></i></div></div></div>
   <div id="tacho" hidden><div id="kmh" class="num">0</div><small id="gang"></small></div>
@@ -37,13 +40,19 @@
 </div>
 <div class="panel" id="stall" hidden></div>
 <div class="panel" id="menu" hidden>
-  <div class="kopf"><h2>Pause</h2><span id="modusName">Farming, Beta 0.1</span><button id="menuX" class="go">Weiterackern</button></div>
-  <div class="tabs"><button data-tab="hof" aria-pressed="true">Hof</button><button data-tab="land" aria-pressed="false">Land</button><button data-tab="preise" aria-pressed="false">Lager und Preise</button><button data-tab="maschinen" aria-pressed="false">Maschinen</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
+  <div class="kopf"><h2>Pause</h2><span id="modusName">Farming, Beta 0.2</span><button id="menuX" class="go">Weiterackern</button></div>
+  <div class="tabs"><button data-tab="hof" aria-pressed="true">Hof</button><button data-tab="land" aria-pressed="false">Land</button><button data-tab="preise" aria-pressed="false">Lager und Preise</button><button data-tab="maschinen" aria-pressed="false">Maschinen</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
   <div data-blatt="hof"></div><div data-blatt="land" hidden></div><div data-blatt="preise" hidden></div><div data-blatt="maschinen" hidden></div>
-  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd">Ton an</button></div><div class="row"><span><b>Wachstum</b><small>Wie schnell die Felder reif werden</small></span><div class="wahl" id="tempoWahl"></div></div><div class="row"><span><b>Neuer Hof</b><small>Alles auf Anfang. Deine Karriere auf dem Bau bleibt, wie sie ist</small></span><button id="bNeu">Neu anfangen</button></div><h3>Grafik</h3><div class="grafik"></div></div>
+  <div data-blatt="netz" id="netzMenue" hidden></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd">Ton an</button></div><div class="row"><span><b>Wachstum</b><small>Wie schnell die Felder reif werden</small></span><div class="wahl" id="tempoWahl"></div></div><div class="row"><span><b>Neuer Hof</b><small>Felder, Maschinen und Tiere auf Anfang. Deine Kohle und deine Baustellen bleiben</small></span><button id="bNeu">Neu anfangen</button></div><h3>Grafik</h3><div class="grafik"></div></div>
   <div data-blatt="hilfe" hidden></div>
 </div>
-<div id="start"><div class="blatt"><h1>Drecks&shy;loch</h1><div id="dlcZeile"><b>Farming</b><i>DLC · Beta 0.1</i></div><p>Vom Bau aufs Feld: pflügen, säen, düngen, dreschen, Heu machen, Viecher füttern. Das hier ist die allererste Version vom DLC, es kommt noch mehr.</p><nav><button id="bStart" class="go" disabled>Lädt</button><button id="bHilfe">So geht's</button><button id="bBau">Zurück zum Baggern</button></nav><dl id="keys" hidden></dl><p class="klein" id="standText"></p></div></div>
+<div id="start"><div class="blatt"><h1>Drecks&shy;loch</h1><div id="dlcZeile"><b>Farming</b><i>DLC · Beta 0.2</i></div><p>Vom Bau aufs Feld: pflügen, säen, düngen, dreschen, Heu machen, Viecher füttern. Allein oder zusammen mit Freunden. Das DLC ist noch jung, da kommt noch mehr.</p><nav><button id="bStart" class="go" disabled>Lädt</button><button id="bNetz">Zusammen spielen</button><button id="bHilfe">So geht's</button><button id="bBau">Zurück zum Baggern</button></nav><div id="netzStart" class="karte" hidden><div id="netzBox">
+    <div id="nAus"><label class="feld">Dein Name<input id="nName" maxlength="16" placeholder="Landwirt" autocomplete="off"></label>
+      <div class="row"><span><b>Hof aufmachen</b><small>Dein Hof, bis zu vier Leute können dazukommen</small></span><button class="go" id="nHost">Aufmachen</button></div>
+      <div class="row"><span><b>Mitmachen</b><small>Code vom Gastgeber eingeben</small></span><span class="code"><input id="nText" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code"><button class="go" id="nJoin">Rein da</button></span></div></div>
+    <div id="nAn" hidden><div id="nListe"></div><div class="lk"><button class="go" id="nKopie">Einladung kopieren</button><button id="nChat">Nachricht</button><button id="nEnde"></button></div><p class="klein">Geld, Felder und Maschinen teilt ihr euch. Gespeichert wird beim Gastgeber. Enter öffnet den Chat.</p></div>
+    <p id="nStatus" role="status"></p><p class="klein">Eure Browser verbinden sich direkt, dabei sehen die Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.</p></div></div><dl id="keys" hidden></dl><p class="klein" id="standText"></p></div></div>
 <div id="laedt">Moment</div>
 <div hidden><dl id="keys2"></dl><div id="figReihen"></div><button id="figZufall"></button><canvas id="figBild"></canvas></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
@@ -61,6 +70,7 @@
 <script src="farming/feld.js"></script>
 <script src="farming/maschinen.js"></script>
 <script src="farming/geraete.js"></script>
+<script src="farming/neue.js"></script>
 <script src="farming/fahren.js"></script>
 <script src="farming/hofbau.js"></script>
 <script src="farming/arbeit.js"></script>
@@ -68,6 +78,8 @@
 <script src="farming/helfer.js"></script>
 <script src="farming/anzeige.js"></script>
 <script src="farming/menue.js"></script>
+<script src="farming/netz.js"></script>
+<script src="farming/konto.js"></script>
 <script src="farming/start.js"></script>
 </body>
 </html>

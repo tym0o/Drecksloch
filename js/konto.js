@@ -2,7 +2,7 @@
    Vier Dinge: Profile auf diesem Gerät, Sicherung als Datei, Umzug auf ein anderes Gerät per Code (direkt von Browser zu Browser) und ein Cloud-Konto.
    Das Cloud-Konto braucht einen eigenen kostenlosen Server bei Supabase. Solange CLOUD leer ist, bleibt der Teil im Menü unsichtbar. Einrichten: siehe cloud/ANLEITUNG.md */
 const CLOUD={url:'https://qnfpslzvktbvhxxymnza.supabase.co',key:'sb_publishable_t--Fkjex0Vq_pSZ9XF7bdw_TBS9O6tM'}; // url: https://xxxx.supabase.co, key: der öffentliche Schlüssel (sb_publishable_…). Beides darf jeder sehen
-const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur)$/;
+const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof)$/;
 const kEl=(tag,txt,kl)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(kl)e.className=kl;return e};
 const kRoh=k=>{try{return localStorage.getItem(k)}catch(e){return null}},kLies=(k,d)=>{try{return JSON.parse(kRoh(k))??d}catch(e){return d}};
 
@@ -21,7 +21,7 @@ function profilWeg(id){for(const k of eigene(id))localStorage.removeItem(k);if(i
 function kontoPacken(){kontoSpeichern();const daten={};for(const k of eigene())daten[profilId?k.replace('@'+profilId,''):k]=kRoh(k);return{was:'drecksloch',v:1,name:profilName(),zeit:Date.now(),daten}}
 /* Nur bekannte Schlüssel und gültiges JSON, sonst kommt nichts rein. Passt nicht alles in den Speicher, bleibt der alte Stand */
 function kontoAuspacken(o){if(!o||o.was!=='drecksloch'||!o.daten||typeof o.daten!=='object')throw Error('Das ist keine Sicherung aus Drecksloch');const l=Object.entries(o.daten).filter(([k,v])=>KMUSTER.test(k)&&typeof v==='string');if(!l.some(([k])=>/-s$/.test(k)))throw Error('In der Sicherung steckt kein Spielstand');for(const [,v] of l)JSON.parse(v);
-  const alt=eigene().map(k=>[k,kRoh(k)]);for(const [k] of alt)localStorage.removeItem(k);if(!l.every(([k,v])=>setz(pKey(k),v))){for(const k of eigene())localStorage.removeItem(k);for(const [k,v] of alt)setz(k,v);throw Error('Der Speicher im Browser reicht dafür nicht')}}
+  const weg=()=>eigene().filter(k=>!/-hof$/.test(k)||l.some(([q])=>q==='dreckspatz-hof')),alt=weg().map(k=>[k,kRoh(k)]);for(const [k] of alt)localStorage.removeItem(k);if(!l.every(([k,v])=>setz(pKey(k),v))){for(const k of weg())localStorage.removeItem(k);for(const [k,v] of alt)setz(k,v);throw Error('Der Speicher im Browser reicht dafür nicht')}}
 const kStrom=async(b,t)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(t)).arrayBuffer()),zip=o=>kStrom(new TextEncoder().encode(JSON.stringify(o)),new CompressionStream('gzip')),unzip=async u=>JSON.parse(new TextDecoder().decode(await kStrom(u,new DecompressionStream('gzip'))));
 const kontoStand=o=>{let s={};try{s=JSON.parse(o.daten['dreckspatz-s']||Object.entries(o.daten).find(([k])=>/-s$/.test(k))[1])}catch(e){}return`„${String(o.name).slice(0,16)}“ vom ${new Date(o.zeit).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}, ${eur(Math.round(+s.cash||0))}`};
 /* Vor dem Überschreiben immer nachfragen */
@@ -54,6 +54,11 @@ async function cloudRunter(){const k=kLies(cKey(),null);if(!k)return;kontoText('
 async function cloudWeg(){const k=kLies(cKey(),null);if(!k)return;try{await cloudRuf('konto_loeschen',{p_name:k.name,p_schluessel:k.schluessel});localStorage.removeItem(cKey());kontoMalen();kontoText('Konto in der Cloud gelöscht')}catch(e){kontoText(e.message)}}
 /* Alle drei Minuten von allein hochladen, wenn gespielt wurde */
 setInterval(()=>{if(playing&&!paused&&cloudDa()&&kRoh(cKey()))cloudHoch(false)},180000);
+
+/* ---- Gemeinsame Kasse: Der Hof (farming.html) bucht direkt in S.cash der Karriere. Ist das Spiel dabei in einem anderen Tab offen oder kommt per Zurück-Taste wieder, holt es sich das Geld hier ab ---- */
+const kasseNeu=()=>{if(playing)hud(true);else if(seite==='haupt')hauptMalen()};
+addEventListener('storage',e=>{if(e.key!==pKey('dreckspatz-s')||modus!=='karriere'||NET.gast||!e.newValue)return;try{const n=+JSON.parse(e.newValue).cash||0,a=e.oldValue?+JSON.parse(e.oldValue).cash||0:0;if(n!==a){S.cash+=n-a;kasseNeu()}}catch(_){}});
+addEventListener('pageshow',e=>{if(!e.persisted||modus!=='karriere'||NET.gast)return;const q=rd('dreckspatz-s');if(q&&Number.isFinite(q.cash)){S.cash=q.cash;kasseNeu()}});
 
 /* ---- Seite im Hauptmenü ---- */
 const kontoText=t=>{$('kStatus').textContent=t};

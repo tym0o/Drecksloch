@@ -16,14 +16,15 @@ const FC=C*C; // Fläche einer Zelle
 function feldStart(){for(const f of FELDER){f.i0=Math.ceil((f.x0+H)/C);f.i1=Math.floor((f.x1+H)/C);f.j0=Math.ceil((f.z0-Z0)/C);f.j1=Math.floor((f.z1-Z0)/C);f.w=f.i1-f.i0+1;f.d=f.j1-f.j0+1;f.mein=FS.land.includes(f.nr);f.uhr=FS.uhr[f.nr]||0;
     const alt=FS.felder&&FS.felder[f.nr],start=f.wiese?0:[4,3,1,2][f.nr%4];
     for(let j=f.j0;j<=f.j1;j++)for(let i=f.i0;i<=f.i1;i++){const k=j*N+i;fnr[k]=f.nr+1;if(f.wiese){fz[k]=Z_WIESE;ff[k]=5;fw[k]=f.mein?REIF:4}else if(f.mein){fz[k]=f.nr===10?Z_GRUBBER:Z_STOPPEL;if(f.nr===16){fz[k]=Z_SAAT;ff[k]=1;fw[k]=REIF}}else{fz[k]=Z_SAAT;ff[k]=start;fw[k]=2+f.nr%4}}
-    if(alt)laufLies(alt,(n,v)=>{const k=(f.j0+(n/f.w|0))*N+f.i0+n%f.w;if(n>=f.w*f.d)return;fz[k]=v&7;ff[k]=v>>3&7;fw[k]=v>>6&7;fd[k]=v>>9&3;lt[k]=v>>11&3;lm[k]=(v>>13&15)*17});
+    if(alt)feldLies(f,alt);
     for(let b=0;b*ZT<f.d;b++)for(let a=0;a*ZT<f.w;a++){const i0=f.i0+a*ZT,j0=f.j0+b*ZT,n=KACHEL.length;KACHEL.push({f,i0,j0,w:Math.min(ZT,f.i1-i0+1),d:Math.min(ZT,f.j1-j0+1),x:-H+(i0+ZT/2)*C,z:Z0+(j0+ZT/2)*C,pfl:0,lag:0,art:0,tex:null});for(let j=j0;j<Math.min(j0+ZT,f.j1+1);j++)for(let i=i0;i<Math.min(i0+ZT,f.i1+1);i++)kNr[j*N+i]=n}}
   KACHEL.forEach((t,n)=>{zaehl(t);for(let j=0;j<t.d;j++)for(let i=0;i<t.w;i++)texel((t.j0+j)*N+t.i0+i,FTD,((t.j0+j)*N+t.i0+i)*4)});FT.needsUpdate=true}
+const feldLies=(f,s)=>laufLies(s,(n,v)=>{const k=(f.j0+(n/f.w|0))*N+f.i0+n%f.w;if(n>=f.w*f.d)return;fz[k]=v&7;ff[k]=v>>3&7;fw[k]=v>>6&7;fd[k]=v>>9&3;lt[k]=v>>11&3;lm[k]=(v>>13&15)*17});
 const texel=(k,D,o)=>{D[o]=fz[k]|(FELDER[fnr[k]-1].dir<<4);D[o+1]=ff[k]|fw[k]<<3;D[o+2]=lm[k];D[o+3]=lt[k]|fd[k]<<2};
 const feldPack=f=>laufPack(f.w*f.d,n=>{const k=(f.j0+(n/f.w|0))*N+f.i0+n%f.w;return fz[k]|ff[k]<<3|fw[k]<<6|fd[k]<<9|lt[k]<<11|Math.round(lm[k]/17)<<13});
 function zaehl(t){let p=0,l=0;const art=[0,0,0,0,0,0];for(let j=t.j0;j<t.j0+t.d;j++)for(let i=t.i0;i<t.i0+t.w;i++){const k=j*N+i;if((fz[k]===Z_SAAT&&fw[k]>0)||fz[k]===Z_WIESE&&fw[k]>0){p++;art[ff[k]]++}if(lm[k]>8||fz[k]===Z_STOPPEL)l++}t.pfl=p;t.lag=l;t.art=art.indexOf(Math.max(...art))||1}
 /* Jede Änderung an einer Zelle meldet ihre Kachel an, einmal je Bild geht nur dieses Stück zur Grafikkarte */
-const merk=k=>{const n=kNr[k];if(n>=0)kNeu.add(n);changed=true};
+const merk=k=>{const n=kNr[k];if(n>=0)kNeu.add(n);changed=true;if(NET.an&&!NET.still)NET.zellen.add(k)};
 const ftOrt=new THREE.Vector2();
 function feldHoch(){let n=0;for(const q of kNeu){if(n++>14)break;kNeu.delete(q);const t=KACHEL[q];if(!t.tex){t.tex=new THREE.DataTexture(new Uint8Array(t.w*t.d*4),t.w,t.d,THREE.RGBAFormat)}const D=t.tex.image.data;for(let j=0;j<t.d;j++)for(let i=0;i<t.w;i++)texel((t.j0+j)*N+t.i0+i,D,(j*t.w+i)*4);R.copyTextureToTexture(ftOrt.set(t.i0,t.j0),t.tex,FT);zaehl(t)}}
 const feldBei=(x,z)=>{const k=cell(x,z);return k<0||!fnr[k]?null:FELDER[fnr[k]-1]};
@@ -32,8 +33,8 @@ function zellen(x,z,fx,fz2,l,b,fn){const r=Math.hypot(l,b)+C,i0=Math.max(3,Math.
   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=-H+i*C-x,dz2=Z0+j*C-z,a=dx*fx+dz2*fz2,s=dz2*fx-dx*fz2;if(Math.abs(a)<=l&&Math.abs(s)<=b){const k=j*N+i;if(fnr[k])fn(k,a,s)}}}
 /* Wachstum in Schüben wie beim Vorbild: alle paar Minuten eine Stufe weiter. Sehr viel läuft im Hintergrund, darum je Bild nur ein Feld */
 let wuchsN=0;const WUCHS=75; // Sekunden je Stufe bei Tempo 1
-function wachsen(dt){for(const f of FELDER)f.uhr=(f.uhr||0)+dt;const f=FELDER[wuchsN=(wuchsN+1)%FELDER.length];if(f.uhr<WUCHS*(f.wiese?1.3:1))return;f.uhr=0;
-  for(let j=f.j0;j<=f.j1;j++)for(let i=f.i0;i<=f.i1;i++){const k=j*N+i;if((fz[k]===Z_SAAT||fz[k]===Z_WIESE)&&fw[k]<(f.mein?REIF:4)){fw[k]++;merk(k)}}}
+function wachsen(dt){for(const f of FELDER)f.uhr=(f.uhr||0)+dt;const f=FELDER[wuchsN=(wuchsN+1)%FELDER.length];if(f.uhr<WUCHS*(f.wiese?1.3:1))return;f.uhr=0;netzWuchs(f);wuchsFeld(f,f.mein?REIF:4)}
+function wuchsFeld(f,max){NET.still=true;for(let j=f.j0;j<=f.j1;j++)for(let i=f.i0;i<=f.i1;i++){const k=j*N+i;if((fz[k]===Z_SAAT||fz[k]===Z_WIESE)&&fw[k]<max){fw[k]++;merk(k)}}NET.still=false}
 /* Wie steht es um ein Feld? Anteile für Karte, Anzeige und Helfer */
 function feldStand(f){const n=[0,0,0,0,0,0];let reif=0,w=0,d=0,q=0;const fr=[0,0,0,0,0,0];for(let j=f.j0;j<=f.j1;j+=3)for(let i=f.i0;i<=f.i1;i+=3){const k=j*N+i;q++;n[fz[k]]++;if(fz[k]>=4){fr[ff[k]]++;w+=fw[k];if(fw[k]===REIF)reif++}d+=fd[k]}
   const z=n.indexOf(Math.max(...n)),fu=fr.indexOf(Math.max(...fr)),g=n[z]||1;return{z,fr:fu,reif:reif/q,stufe:z>=4?Math.round(w/(n[4]+n[5]||1)):0,duenger:d/q/2,anteil:g/q,text:z===Z_STOPPEL?'Stoppeln':z===Z_PFLUG?'Gepflügt':z===Z_GRUBBER?'Gegrubbert, bereit zum Säen':z===Z_WIESE?(reif/q>.5?'Gras ist hoch, mähen':'Gras wächst'):fu?(reif/q>.5?FRUCHT[fu].name+', erntereif':FRUCHT[fu].name+', wächst '+Math.round(w/(n[4]||1)/REIF*100)+' %'):'Leer'}}

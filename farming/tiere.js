@@ -2,7 +2,7 @@
    Drei Ställe: Kühe geben Milch und Gülle, Schafe Wolle, Schweine werden von allein mehr. Futter kommt vom Feld, Stroh hält den Stall sauber.
    Ohne Futter gibt es nur ein Viertel, sterben tut hier keiner. Stand in FS.tiere[art] = {n, futter, stroh, mist, ware, wachs} */
 const TIERE={
- kuh:{name:'Kühe',einz:'Kuh',preis:1400,max:30,frisst:['gras','heu'],hunger:.42,futterMax:24000,strohMax:12000,ware:'Milch',je:.16,wert:.92,guelle:.5,ort:[78,168,99,182],s:1},
+ kuh:{name:'Kühe',einz:'Kuh',preis:1400,max:30,frisst:['gras','heu','haecksel'],hunger:.42,futterMax:24000,strohMax:12000,ware:'Milch',je:.16,wert:.92,guelle:.5,ort:[78,168,99,182],s:1},
  schaf:{name:'Schafe',einz:'Schaf',preis:420,max:40,frisst:['gras','heu'],hunger:.16,futterMax:14000,strohMax:6000,ware:'Wolle',je:.02,wert:3.1,guelle:0,ort:[160,-61,176,-24],s:.72},
  sau:{name:'Schweine',einz:'Schwein',preis:300,max:60,frisst:['mais','raps','weizen'],hunger:.2,futterMax:14000,strohMax:8000,ware:'',je:0,wert:0,guelle:.22,wachs:150,ort:[208,-298,237,-279],s:.66}};
 const TS=a=>FS.tiere[a];

@@ -17,3 +17,5 @@ body.hofseite:not(.touch) #hint{bottom:150px}
 @media(max-height:500px){.touch:not(.tablet) #feldinfo{left:max(14px,env(safe-area-inset-left));right:auto;top:94px;max-width:40vw}.touch.hofseite.play #ctx #tasten{flex-flow:row wrap;max-width:46vw;justify-content:flex-end}}
 @media(orientation:portrait){.touch.hofseite.play:not(.tablet) #gauge{position:fixed;left:14px;right:auto;transform:none;margin:0;bottom:calc(var(--un) + var(--j) + 14px);width:180px}}
 @media(max-width:480px){.hofseite #modusName{display:none}}
+
+#nCodeBox{bottom:168px}#chat{bottom:212px}#start #netzStart{margin-top:16px}#start .karte #nListe .mann{color:inherit}.hofseite #netzBox button{min-height:44px}

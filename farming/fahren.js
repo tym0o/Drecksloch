@@ -10,11 +10,11 @@ const ort=(v,a,b)=>{const [fx,fz]=fwd(v.yaw);return[v.x+fx*a-fz*b,v.z+fz*a+fx*b]
 /* ---- Boden: Haftung und Rollwiderstand ---- */
 const BOD={teer:[.95,.013],beton:[.9,.014],wiese:[.7,.035],weg:[.66,.04],matsch:[.46,.085],acker:[.62,.075],gepfluegt:[.54,.105],wasser:[.4,.2]};
 function bodenArt(x,z){if(deckY(x,z)>-50)return BOD.beton;const k=cell(x,z);if(k<0)return BOD.wiese;if(h[k]<WASSER)return BOD.wasser;if(road[k])return BOD.teer;if(fnr[k])return fz[k]===Z_PFLUG?BOD.gepfluegt:fz[k]===Z_WIESE?BOD.wiese:BOD.acker;if(bio[k]===4)return BOD.beton;return pfad[k]===2?BOD.matsch:pfad[k]?BOD.weg:BOD.wiese}
-const ladT=m=>(m.load||0)*(m.d.art==='ballenwagen'?250:m.ware==='gras'||m.ware==='heu'||m.ware==='stroh'?.16:m.ware==='guelle'?1:.75)/1000;
+const ladT=m=>(m.load||0)*(m.d.art==='ballenwagen'?250:m.ware==='gras'||m.ware==='heu'||m.ware==='stroh'?.16:m.ware==='haecksel'?.32:m.ware==='guelle'?1:.75)/1000;
 const ladTb=m=>m.d.art==='ballenwagen'?m.ballenA.length*.28:ladT(m);
 
 /* ---- Ein Schritt Fahren. e={gas -1..1, lenk -1..1 (1 rechts), bremse} ---- */
-function fahrStep(v,e,dt){const d=v.d,G=v.hinten,kopf=v.kopf,[mu,rollw]=bodenArt(v.x,v.z),zugG=G&&G.d.an==='zug',last=d.t+ladT(v)+(kopf?kopf.d.t:0)+(G?G.d.t+ladTb(G):0),trieb=d.t*.92+ladT(v)*.8+(kopf?kopf.d.t:0)+(G&&!zugG?G.d.t+ladTb(G):G?ladTb(G)*.12:0);
+function fahrStep(v,e,dt){const d=v.d,G=v.hinten,kopf=v.kopf,bd=bodenArt(v.x,v.z),mu=d.raupe?Math.max(.74,bd[0]):bd[0],rollw=d.raupe?.035+bd[1]*.3:bd[1],zugG=G&&G.d.an==='zug',last=d.t+ladT(v)+(kopf?kopf.d.t:0)+(G?G.d.t+ladTb(G):0),trieb=d.t*.92+ladT(v)*.8+(kopf?kopf.d.t:0)+(G&&!zugG?G.d.t+ladTb(G):G?ladTb(G)*.12:0);
   const acker=!!feldBei(v.x,v.z);let gas=v.tank>0&&!v.aus?e.gas:0,vmax=d.vmax/3.6;const A=arbeitet(v);if(A)vmax=Math.min(vmax,A/3.6);
   if(v.temp&&e.bremse)v.temp=0;if(v.temp){if(e.gas<-.2)v.temp=0;else if(gas<.1){const soll=Math.min(v.temp/3.6,vmax);gas=clamp((soll-v.v)*1.6+.12,0,1)}}
   const sp=Math.abs(v.v),fw=v.v>.15||v.v>-.15&&gas>=0,gegen=gas*v.v<0&&sp>.35;let P=d.ps*.735*.88*(d.kat==='drescher'&&v.kopf&&v.kopf.lauf?.8:1);
@@ -34,7 +34,7 @@ function fahrStep(v,e,dt){const d=v.d,G=v.hinten,kopf=v.kopf,[mu,rollw]=bodenArt
   const nx=v.x+(fx*v.v+fz*v.quer)*dt,nz=v.z+(fz*v.v-fx*v.quer)*dt,vor=v.v>=0?v.lang[1]*.9:v.lang[0]*.9,hv=hAt(nx+fx*vor,nz+fz*vor)-hAt(v.x,v.z);
   if(Math.abs(nx)>H-9||Math.abs(nz)>H-9||hv>Math.abs(vor)*.75+.35){if(sp>2)shake=Math.max(shake,sp*.1);v.v*=-.12}else{v.x=nx;v.z=nz}
   /* Motor: Drehzahl und Gänge für Ton, Verbrauch und Anzeige */
-  const g=d.id==='fe240'?[.5,1]:[.1,.17,.27,.42,.64,1],q=clamp(sp/(d.vmax/3.6),0,1);if(q>g[v.gang-1]*.97&&v.gang<g.length)v.gang++;else if(v.gang>1&&q<g[v.gang-2]*.72)v.gang--;const lo=v.gang>1?g[v.gang-2]*.55:0,soll=v.aus?0:.18+.72*clamp((q-lo)/(g[v.gang-1]-lo),0,1)*(d.id==='fe240'?.7:1)+.16*Math.abs(gas)+v.schl*.25+(G&&G.lauf||kopf&&kopf.lauf?.22:0);v.rpm=damp(v.rpm,clamp(soll,0,1.1),v.aus?2:5,dt);v.gas=gas;
+  const g=d.stufenlos?[.5,1]:[.1,.17,.27,.42,.64,1],q=clamp(sp/(d.vmax/3.6),0,1);if(q>g[v.gang-1]*.97&&v.gang<g.length)v.gang++;else if(v.gang>1&&q<g[v.gang-2]*.72)v.gang--;const lo=v.gang>1?g[v.gang-2]*.55:0,soll=v.aus?0:.18+.72*clamp((q-lo)/(g[v.gang-1]-lo),0,1)*(d.stufenlos?.7:1)+.16*Math.abs(gas)+v.schl*.25+(G&&G.lauf||kopf&&kopf.lauf?.22:0);v.rpm=damp(v.rpm,clamp(soll,0,1.1),v.aus?2:5,dt);v.gas=gas;
   if(!v.aus)v.tank=Math.max(0,v.tank-(.05+.95*Math.abs(F)*sp/Math.max(1,P)+(A?.35:0))*d.ps*dt/(d.tank*4200));if(v.tank<=0&&!v.aus){v.aus=true;if(v===drin)toast('Tank leer! Ruf den Tankwagen im Menü',3)}
   v.weg=(v.weg||0)+sp*dt;v.dreck=clamp(v.dreck+(mu<.7?sp*dt*.0012:0)-(v.nass>.3?dt*.2:0),0,.9)}
 
@@ -47,7 +47,7 @@ function federn(v,dt){const d=v.d,sp=d.sp,L=d.L,g=(a,b)=>{const [x,z]=ort(v,a,b)
   /* Räder stehen auf dem Boden, egal was der Aufbau macht */
   const eb=(a,b)=>v.y+Math.sin(v.pitch)*a+Math.sin(v.roll)*b;let i=0;const dreh=(v.v+v.schl*Math.sign(v.gas)*3.2)*dt;v.vachse.position.y=d.fr+clamp((vl+vr)/2-eb(L,0),-.22,.22);v.vachse.rotation.x=-clamp(Math.atan2(vr-vl,2*sp)-v.roll,-.2,.2);
   for(const w of v.wh){w.rotation.z-=(w.parent===v.root||w.parent.parent!==v.vachse?dreh:v.v*dt)/w.r;if(w.parent===v.root){const z=w.position.z;w.position.y=w.r+clamp((z<0?hl:hr)-eb(0,z),-.1,.1)}}
-  for(const l of v.lenk)l.rotation.y=L>0?v.steer:-v.steer;v.lr.rotation.x=v.steer*4;
+  if(v.band)v.band.offset.x-=dreh/.28;for(const l of v.lenk)l.rotation.y=L>0?v.steer:-v.steer;v.lr.rotation.x=v.steer*4;
   if(v.kanal){v.kanal.rotation.z=lerp(.04,-Math.asin(clamp((v.ky-.5)/v.kl,0,.9)),v.tief)}
   if(v.rohr){v.rohrAus=clamp(v.rohrAus+(v.rohrAn?1:-1)*dt*.45,0,1);v.rohr.rotation.y=-Math.PI/2*smooth(0,1,v.rohrAus)}
   if(v.heap)heapZeig(v.heap,v.load/v.d.cap,v.ware)}
@@ -67,18 +67,18 @@ function geraetOrt(G,dt){const v=G.an,d=G.d,r=G.root;G.tief=clamp(G.tief+(G.soll
   if(v&&d.an!=='zug'){const kopf=d.an==='kopf',x0=G.x,z0=G.z;let a,hub;
     if(kopf){const w=v.kanal.rotation.z;a=v.kx+Math.cos(w)*v.kl;hub=v.ky+Math.sin(w)*v.kl-.46;v.tief=G.tief}else{a=v.hh;hub=.58*(1-smooth(0,1,G.tief));v.hub.rotation.z=Math.asin(clamp((v.d.rr*.66-(.46+hub))/.74,-.85,.85))}
     gMit.set(a,hub,0);v.root.updateMatrix();gMit.applyMatrix4(v.root.matrix);const [wx,wz]=ort({x:gMit.x,z:gMit.z,yaw:v.yaw},d.xa,d.seite||0),eb=gMit.y-hub+Math.sin(v.pitch)*d.xa;G.x=gMit.x;G.z=gMit.z;G.yaw=v.yaw;r.position.set(gMit.x,gMit.y+(rhAt(wx,wz)-eb)*G.tief*.8,gMit.z);r.rotation.copy(v.root.rotation);weg=v.v*dt;G.y=r.position.y}
-  else{if(v){const x0=G.x,z0=G.z;gMit.set(v.kugel,v.d.rr*.62,0);v.root.updateMatrix();gMit.applyMatrix4(v.root.matrix);const dx=gMit.x-G.x,dz=gMit.z-G.z;G.yaw=Math.atan2(-dz,dx);const [fx,fz]=fwd(G.yaw);G.x=gMit.x-fx*d.L;G.z=gMit.z-fz*d.L;weg=(G.x-x0)*fx+(G.z-z0)*fz;
+  else{if(v){const x0=G.x,z0=G.z;gMit.set(v.kugel,v.hhy||v.d.rr*.62,0);v.root.updateMatrix();gMit.applyMatrix4(v.root.matrix);const dx=gMit.x-G.x,dz=gMit.z-G.z;G.yaw=Math.atan2(-dz,dx);const [fx,fz]=fwd(G.yaw);G.x=gMit.x-fx*d.L;G.z=gMit.z-fz*d.L;weg=(G.x-x0)*fx+(G.z-z0)*fz;
       const kn=wrap(v.yaw-G.yaw);if(Math.abs(kn)>1.25&&v.v*Math.cos(kn)<0&&v.v<0){v.v=Math.max(v.v,-.0);if(!G.quer&&v===drin)toast('Anhänger steht quer, fahr ein Stück vor');G.quer=true}else if(Math.abs(kn)<1)G.quer=false}
     const sp=d.an==='zug'?1.02:.6,g=(a,b)=>{const [x,z]=ort(G,a,b);return rhAt(x,z)},hl=g(0,-sp),hr=g(0,sp),ny=(hl+hr)/2,nr=Math.atan2(hr-hl,2*sp),np=d.an==='zug'?(v?Math.atan2(gMit.y-.58-ny,d.L):Math.atan2(g(d.L-.7,0)-ny,d.L-.7)):Math.atan2(g(.3,0)-g(-1.4,0),1.7);
     if(!G.fed){G.y=ny;G.pitch=np;G.roll3=nr;G.fed=true}G.y=damp(G.y,ny,18,dt);G.pitch=damp(G.pitch,np,14,dt);G.roll3=damp(G.roll3,nr,11,dt);r.position.set(G.x,G.y,G.z);r.rotation.set(-G.roll3,G.yaw,G.pitch)}
   G.vw=weg/Math.max(dt,.001);for(const w of G.wh)w.rotation.z-=weg/w.r;if(G.tief>.6||!v)for(const [o,q] of G.roll)o.rotation.z-=weg/q;
-  const an=G.lauf&&v&&!v.aus;G.dz=damp(G.dz||0,an?1:0,2.5,dt);if(G.dz>.02)for(const [o,ax,s] of G.dreh)o.rotation[ax]+=s*G.dz*dt;if(G.pick)G.pick.position.y=lerp(.55,.3,G.tief);if(G.balken)G.balken.rotation.x=lerp(-.0,0,G.tief);
+  const an=G.lauf&&v&&!v.aus;G.dz=damp(G.dz||0,an?1:0,2.5,dt);if(G.dz>.02)for(const [o,ax,s] of G.dreh)o.rotation[ax]+=s*G.dz*dt;if(G.pick)G.pick.position.y=lerp(.55,.3,G.tief);if(G.arme)armZeig(G);
   if(G.mulde)G.mulde.rotation.z=.82*smooth(0,1,G.kipp);if(G.klappe)G.klappe.rotation.z=d.art==='presse'?1.15*smooth(0,1,G.auf):-.95*smooth(0,.35,G.kipp);
   if(G.heap)heapZeig(G.heap,G.load/d.cap,G.ware);if(G.ballen)G.ballen.forEach((b,i)=>{const a=G.ballenA[i];b.visible=!!a;if(a&&b.material!==BALMAT[a])b.material=BALMAT[a]})}
 function koppelPunkt(G){return G.d.an==='zug'?ort(G,G.d.L,0):[G.x,G.z]}
-function koppelZiel(v){let b=null,bd=2.1;if(v.hinten&&v.d.kat!=='drescher')return null;for(const G of GL){if(G.an)continue;const kopf=G.d.an==='kopf';if(kopf!==(v.d.kat==='drescher'))continue;if(kopf&&v.kopf)continue;const [x,z]=koppelPunkt(G),[a,c]=ort(v,kopf?v.kx+v.kl:G.d.an==='zug'?v.kugel:v.hh,0),d=Math.hypot(x-a,z-c),w=Math.abs(wrap(G.yaw-v.yaw));if(d<bd&&w<(G.d.an==='zug'?1.3:.75)){bd=d;b=G}}return b}
+function koppelZiel(v){let b=null,bd=2.1;if(v.hinten&&v.d.kat!=='drescher')return null;for(const G of GL){if(G.an)continue;const kopf=G.d.an==='kopf';if(kopf!==(v.d.kat==='drescher'))continue;if(kopf&&(v.kopf||(G.d.werk==='hack')!==!!v.d.haeck)||v.d.nurZug&&G.d.an!=='zug')continue;const [x,z]=koppelPunkt(G),[a,c]=ort(v,kopf?v.kx+v.kl:G.d.an==='zug'?v.kugel:v.hh,0),d=Math.hypot(x-a,z-c),w=Math.abs(wrap(G.yaw-v.yaw));if(d<bd&&w<(G.d.an==='zug'?1.3:.75)){bd=d;b=G}}return b}
 function ankoppeln(v,G,still){G.an=v;if(G.d.an==='kopf'){v.kopf=G}else v.hinten=G;G.soll=false;G.lauf=false;G.kippt=false;if(!still){beep([240,180],.05,'square',.1);rausch(900,300,.12,.3);shake=.25;toast(G.d.marke+' '+G.d.name+' dran');if(G.d.ps&&G.d.ps>v.d.ps)hinweis(`${G.d.name} will ${G.d.ps} PS, dein Traktor hat ${v.d.ps}. Das wird zäh`,5)}}
-function abkoppeln(v){const G=v.kopf||v.hinten;if(!G)return;if(Math.abs(v.v)>.8)return toast('Erst anhalten');if(v.helfer)return toast('Da sitzt gerade ein Helfer drauf');if(v.kopf)v.kopf=null;else v.hinten=null;G.an=null;G.soll=false;G.tief=G.d.an==='zug'?0:1;G.lauf=false;G.kippt=false;G.fed=false;v.tief=0;if(v.hub)v.hub.rotation.z=.2;beep([180,120],.05,'square',.1);rausch(700,200,.15,.3)}
+function abkoppeln(v){const G=v.kopf||v.hinten;if(!G)return;if(Math.abs(v.v)>.8)return toast('Erst anhalten');if(v.helfer)return toast('Da sitzt gerade ein Helfer drauf');if(v.kopf)v.kopf=null;else v.hinten=null;G.an=null;G.soll=false;G.tief=G.d.an==='zug'?0:1;G.lauf=false;G.kippt=false;G.fed=false;v.tief=0;if(v.hub)v.hub.rotation.z=.2;if(NET.an){if(NET.gast)netzSag({t:'z',l:[vPack(v)]});netzSag({t:'ab',v:v.nr,g:gPack(G)})}beep([180,120],.05,'square',.1);rausch(700,200,.15,.3)}
 
 /* ---- Zusammenstöße: gedrehte Kästen wie im Hauptspiel (stoss.js) ---- */
 const BAUTEN=[],BAUMST=new Map(); // Bäume nach 8-m-Feldern
@@ -87,7 +87,7 @@ const bauKasten=o=>{if(o.k)return o.k;const [fx,fz]=fwd(o.yaw||0);return o.k={x:
 function kastenStoss(a,b){const dx=a.x-b.x,dz=a.z-b.z;if(dx*dx+dz*dz>(a.l+a.b+b.l+b.b)**2)return null;let best=1e9,nx=0,nz=0;
   for(const [x,z] of [[a.fx,a.fz],[-a.fz,a.fx],[b.fx,b.fz],[-b.fz,b.fx]]){const r=Math.abs(a.fx*x+a.fz*z)*a.l+Math.abs(-a.fz*x+a.fx*z)*a.b+Math.abs(b.fx*x+b.fz*z)*b.l+Math.abs(-b.fz*x+b.fx*z)*b.b,d=dx*x+dz*z,t=r-Math.abs(d);if(t<=0)return null;if(t<best){best=t;const s=d<0?-1:1;nx=x*s;nz=z*s}}return[best,nx,nz]}
 const drinK=(k,x,z,r=0)=>{const dx=x-k.x,dz=z-k.z;return Math.abs(dx*k.fx+dz*k.fz)<k.l+r&&Math.abs(dz*k.fx-dx*k.fz)<k.b+r};
-const fKasten=v=>kasten(v,v.lang[0],v.lang[1],v.breit),gKasten=G=>{const a=G.d.art;return a==='ballenwagen'?kasten(G,-4.2,3.1,1.2):a==='ladewagen'?kasten(G,-3.8,2.8,1.25):a==='presse'?kasten(G,-1.1,1.3,1.1):a==='fass'?kasten(G,-G.d.L*.75,G.d.L*.62,1.2):kasten(G,-G.d.L*.77,G.d.L*.6,1.2)};
+const fKasten=v=>kasten(v,v.lang[0],v.lang[1],v.breit),gKasten=G=>{const a=G.d.art;return a==='ballenwagen'?kasten(G,-4.2,3.1,1.2):a==='ladewagen'?kasten(G,2.4-(G.d.l||6.2),2.8,1.25):a==='presse'?kasten(G,-1.1,1.3,1.1):a==='fass'?kasten(G,-G.d.L*.75,G.d.L*.62,1.2):kasten(G,-G.d.L*.77,G.d.L*.6,1.2)};
 let stossT=0;
 function stossen(v){if(Math.abs(v.v)<.02&&!v.helfer)return;const l=[fKasten(v)];if(v.hinten&&v.hinten.d.an==='zug')l.push(gKasten(v.hinten));
   const weg=(d,nx,nz,hart)=>{const [fx,fz]=fwd(v.yaw),vn=-(fx*nx+fz*nz)*v.v;v.x+=nx*d;v.z+=nz*d;if(vn>0){if(vn>1.2&&time>stossT){stossT=time+.25;const s=clamp((vn-1)/9,.1,1);rausch(900,140,.28,.5*s,{q:.6});klang(220,70,.32,.4*s,{typ:'square'});if(v===drin)shake=Math.max(shake,s*1.2)}v.v*=1-Math.min(1,Math.abs(fx*nx+fz*nz)*hart)}};
@@ -109,11 +109,11 @@ function gehen(dt){if(!fuss.an)return;const f=fuss,t=(K.KeyW||K.ArrowUp?1:0)-(K.
 /* Figur auf den Sitz: Beine nach vorn, Hände ans Lenkrad */
 function setzen(g,v){const [x,y,z]=v.sitz;v.root.add(g);g.position.set(x,y-.82,z);g.rotation.set(0,0,0);const T=g.teile;T.koerper.position.y=0;T.koerper.rotation.x=0;T.rumpf.rotation.set(0,0,-.04);for(const i of [0,1]){T.beine[i].rotation.set(0,0,1.45);T.knie[i].rotation.z=-1.35;T.arme[i].rotation.set(0,0,.95);T.ellen[i].rotation.set(0,0,.55)}}
 const naechstes=()=>{let b=null,bd=3.6;for(const v of FL){const k=fKasten(v),dx=fuss.x-k.x,dz=fuss.z-k.z,d=Math.hypot(Math.max(0,Math.abs(dx*k.fx+dz*k.fz)-k.l),Math.max(0,Math.abs(dz*k.fx-dx*k.fz)-k.b));if(d<bd){bd=d;b=v}}return b};
-function einsteigen(v){if(drin&&drin!==v)sitzRaus();drin=v;fuss.an=false;v.aus=v.tank<=0;setzen(ich,v);ich.visible=!cab;cur=v.d.kat==='drescher'?1:0;ohr.m=v.m;orb.d=v.d.kat==='drescher'?15:11.5+v.d.ps*.005;orb.pitch=.34;orb.hold=0;hudNeu()}
-function sitzRaus(){if(!drin)return;const v=drin;scene.add(ich);drin=null;if(!v.helfer){v.aus=true;v.temp=0}}
-function aussteigen(){const v=drin;if(!v)return;if(Math.abs(v.v)>1.5&&!v.helfer)return toast('Erst anhalten');sitzRaus();if(cab)kabineUm();const [x,z]=ort(v,.6,-(v.breit+.9));Object.assign(fuss,{an:true,x,z,yaw:v.yaw,v:0,vx:0,vz:0,luft:0,vy:0});fuss.y=fuss.gy=rhAt(x,z);ich.visible=true;orb.d=6;orb.pitch=.28;hudNeu()}
+function einsteigen(v){const wer=besetzt(v);if(wer){if(!drin)fuss.an=true;return toast('Da sitzt schon '+wer)}if(drin&&drin!==v)sitzRaus();drin=v;fuss.an=false;v.aus=v.tank<=0;setzen(ich,v);ich.visible=!cab;cur=v.d.kat==='drescher'?1:0;ohr.m=v.m;orb.d=v.d.kat==='drescher'?15:v.d.kat==='auto'?9.5:11.5+v.d.ps*.005;orb.pitch=.34;orb.hold=0;netzSitz(v);hudNeu()}
+function sitzRaus(){if(!drin)return;const v=drin;scene.add(ich);drin=null;if(!v.helfer){v.aus=true;v.temp=0}netzRaus(v)}
+function aussteigen(egal){const v=drin;if(!v)return;if(egal!==true&&Math.abs(v.v)>1.5&&!v.helfer)return toast('Erst anhalten');sitzRaus();if(cab)kabineUm();const [x,z]=ort(v,.6,-(v.breit+.9));Object.assign(fuss,{an:true,x,z,yaw:v.yaw,v:0,vx:0,vz:0,luft:0,vy:0});fuss.y=fuss.gy=rhAt(x,z);ich.visible=true;orb.d=6;orb.pitch=.28;hudNeu()}
 function kabineUm(){if(!drin&&!cab)return;cab=!cab;ich.visible=!cab||!drin;hudNeu()}
-function wechselMaschine(r=1){const l=FL.filter(v=>v.d);if(!l.length)return;const i=l.indexOf(drin),v=l[(i+r+l.length)%l.length];if(v===drin)return;if(fuss.an)fuss.an=false;cab=false;einsteigen(v);look.set(v.x,v.y+1.5,v.z);orb.yaw=v.yaw;toast(v.d.marke+' '+v.d.name)}
+function wechselMaschine(r=1){const l=FL.filter(v=>v===drin||!besetzt(v));if(!l.length)return;const i=l.indexOf(drin),v=l[(i+r+l.length)%l.length];if(v===drin)return;if(fuss.an)fuss.an=false;cab=false;einsteigen(v);look.set(v.x,v.y+1.5,v.z);orb.yaw=v.yaw;toast(v.d.marke+' '+v.d.name)}
 
 /* ---- Eingaben vom Spieler ---- */
 const eing={gas:0,lenk:0,bremse:false};

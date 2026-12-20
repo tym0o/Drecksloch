@@ -144,9 +144,9 @@ Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäume
 - In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie. Nie direkt auf `V` anhängen.
 - `id` in `SRM` nie ändern (`S.kauf`, `S.srad`).
 
-## Farming DLC (Version 1.2, Beta 0.1)
+## Farming DLC (Version 1.3, Beta 0.2)
 
-Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel `#bald` im Hauptmenü. Das Hauptspiel weiß sonst nichts davon.
+Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel `#bald` im Hauptmenü. Mit dem Hauptspiel teilt es nur die Kasse und das Konto.
 
 | Datei | Inhalt |
 |---|---|
@@ -155,24 +155,29 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel `#b
 | `farming/bau.js` | Bauhelfer für Modelle: `klotz`, `box`, `ext`, `stab`, `bew`, `toast` |
 | `farming/feld.js` | Feldzellen (`fz` Zustand, `ff` Frucht, `fw` Wuchs, `fd` Dünger, `lm`/`lt` Liegendes), Wachstum, Halme auf der Grafikkarte |
 | `farming/maschinen.js`, `geraete.js` | Werte und Modelle (`FAHRZEUGE`, `GERAETE`), `fahrzeugNeu()`, `geraetNeu()` |
+| `farming/neue.js` | Maschinen aus 1.3, Muster für neue: hängt an `FAHRZEUGE`, `GERAETE`, `BAUF` und `BAUG` an |
 | `farming/fahren.js` | Eingaben, Fahrphysik, Federung, Anhänger, Zusammenstöße, Figur, Kamera |
 | `farming/hofbau.js` | Gebäude, Stationen `STAT`, Bäume, Güterzug |
 | `farming/arbeit.js` | Feldarbeit, Abladen, Befüllen, Tanken, Preise, Ballen |
 | `farming/tiere.js`, `helfer.js` | Ställe (`TIERE`), Helfer mit Wegplanung (`dubins`) |
 | `farming/anzeige.js`, `menue.js` | Anzeige, Karte, Ziele, Tasten, Menü, Landhandel |
+| `farming/netz.js` | Mehrspieler, erweitert das `NET` aus stand.js |
+| `farming/konto.js` | Cloud-Sicherung vom Hof aus, `KMUSTER` und `CLOUD` wie in `js/konto.js` |
 | `farming/start.js` | Aufbau, Hauptschleife, `window.hof` zum Testen |
 
 - Die Seite lädt `basis`, `erde`, `grafik`, `kacheln`, `baeume`, `szene`, `ton` und `figur` aus `js/` unverändert mit. Wer dort etwas ändert, muss auch `farming.html` starten. Namen auf oberster Ebene dürfen sich mit diesen Dateien nicht doppeln.
 - Gespeichert werden Nummern und Kürzel: `id` in `FAHRZEUGE` und `GERAETE`, Reihenfolge von `FELDER`, `FRUCHT`, `ZIELE` und die Werte `Z_*` nie ändern, Neues hinten anhängen. Neue Felder in `FS` brauchen einen Wert in `FSTART`.
 - Was E, R, Q, G, H und F gerade tun, steht nur in `aktionen()` (anzeige.js). Daraus entstehen Tastenleiste und Knöpfe.
 - Nach jeder Änderung an einer Feldzelle `merk(k)` rufen, sonst sieht man sie nicht.
-- Offen: `dreckspatz-hof` fehlt noch in `KMUSTER` (konto.js), Sicherungsdatei und Umzug nehmen den Hof also nicht mit.
+- Gemeinsame Kasse: Das Geld liegt in `cash` in `dreckspatz-s`. `FS.geld` ist eine Kopie, `kasseSchreiben()` und im Hauptspiel `kasseNeu` verrechnen nur Unterschiede. Nie absolut überschreiben. `nurHof:1` heißt: noch nie gebaggert.
+- `KMUSTER` und `CLOUD` stehen in `js/konto.js` und `farming/konto.js`, immer beide ändern.
+- Mehrspieler: `meins(v)` sagt, wer eine Maschine rechnet (Fahrer, sonst Gastgeber, Helfer immer Gastgeber). Kaufen, Verkaufen, Versetzen und Helfer laufen bei Gästen über `netzTu()`, Ballen über `balDazu()`/`balWeg()`, Geld, Lager und Tiere gleicht `flach()` von allein ab. Neue Felder in `FS`, die alle teilen, dort und in `pfadOk()` eintragen. Ändert sich eine Nachricht, `HV` hochzählen.
 - Felder sind fest (`fix`), gegraben wird im DLC nicht. Wege geben unter Reifen nach, aber nur begrenzt.
 
 ## Ideen für später
 
 - Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
-- Farming DLC ausbauen: Reparieren und Waschen, Mehrspieler, weitere Karten, Aufträge, Wetter. Das Skript des Nutzers liegt in `ideen/farming.md`.
+- Farming DLC ausbauen: Reparieren und Waschen, weitere Karten, Aufträge, Wetter. Das Skript des Nutzers liegt in `ideen/farming.md`.
 
 ## Testen
 

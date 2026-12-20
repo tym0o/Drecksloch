@@ -4,7 +4,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg)
 
-**Neu in 1.2, Farming DLC (erste Version, Beta 0.1):** ein eigener Hof auf einer eigenen großen Karte. Pflügen, säen, düngen, dreschen, Heu machen, Tiere füttern, Biogas, Helfer und ein Landhandel voller Parodie-Marken. Da kommt noch mehr.
+**Neu in 1.3, Farming DLC (Beta 0.2):** zusammen ackern mit bis zu fünf Leuten, eine Kasse für Baustelle und Hof und 29 neue Maschinen. Das DLC ist ein eigener Hof auf einer eigenen großen Karte. Pflügen, säen, düngen, dreschen, Heu machen, Tiere füttern, Biogas, Helfer und ein Landhandel voller Parodie-Marken. Da kommt noch mehr.
 
 ![Dreschen im Farming DLC](screenshots/10-farming-dreschen.jpg)
 
@@ -56,7 +56,7 @@ Wie alles geht, steht im [Guide](GUIDE.md). Was sich geändert hat, steht im [Ch
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
 - **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad, auf Wunsch mit zwei Hebeln für den Bagger
 
-**Farming DLC (Beta 0.1):** im Menü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Eigene Karte mit 22 Feldern und Wiesen, 6 Fahrzeuge, 21 Geräte, eigener Spielstand. Es ist die erste Version, Werkstatt, Mehrspieler und weitere Karten fehlen noch.
+**Farming DLC (Beta 0.2):** im Menü unter „Spielmodus und Welten“ auf „Landwirtschaft“. Eigene Karte mit 22 Feldern und Wiesen, 18 Fahrzeuge, 38 Geräte, Mehrspieler. Das Geld teilt sich der Hof mit der Karriere. Werkstatt und weitere Karten fehlen noch.
 
 ## Screenshots
 

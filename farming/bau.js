@@ -51,7 +51,8 @@ function entbuendeln(b){for(const o of b.neu){o.parent.remove(o);o.geometry.disp
 const fest=g=>{buendeln(g);g.updateMatrixWorld(true);g.traverse(o=>{o.matrixAutoUpdate=false})};
 const dt64=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,32);r.addColorStop(0,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';let tt=0;
-const toast=(t,s=1.7)=>{$('toast').textContent=t;$('toast').classList.add('on');tt=s};
+let umleit=null; // Gastgeber erledigt etwas für einen Gast: Dann gehen die Meldungen an den
+const toast=(t,s=1.7)=>{if(umleit)return umleit(t);$('toast').textContent=t;$('toast').classList.add('on');tt=s};
 
 /* ---- Eigene Bausteine fürs DLC ---- */
 const GLAS=new THREE.MeshStandardMaterial({color:0x9cc3d0,transparent:true,opacity:.24,roughness:.06,metalness:.35,envMapIntensity:1.4,depthWrite:false});
