@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10 Staudamm (20.12.2026)
+
+- Erstes großes Bauprojekt auf der Wiese: der Staudamm am Bach, westlich vom Start. Zum Bauschild fahren oder im Menü unter „Firma“ auf „Wo ist das?“ tippen, dann Enter
+- Fünf Schritte: Baugrube ausheben, Damm aufschütten, walzen, Kies drauf, teeren. Farben auf dem Boden zeigen, was noch fehlt: Rot muss weg, Blau braucht Erde, Grün passt. Oben links steht, wie viel Prozent geschafft sind
+- Danach wächst die Mauer in einer Minute hoch, mit Kran und Gerüst. Dann läuft der Stausee mit echtem Wasser voll. Wo die Krone zu niedrig ist, läuft er über, bis du nachschüttest
+- Zum Schluss gibt es Lohn, Ruf und eine Kamerafahrt. Der Damm bleibt für immer stehen
+- Alles freiwillig: Abbrechen geht jederzeit. In der Sandbox gibt es „Sofort fertig“
+- Mehrspieler: Alle brauchen die neue Version, einmal neu laden
+
 ## 0.9.3 (20.12.2026)
 
 - Leistung: Schatten werden nur noch in jedem zweiten Bild neu berechnet, weit entfernte Maschinen sparen sich die Kantenlinien

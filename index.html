@@ -13,7 +13,7 @@
 <canvas id="view" aria-label="3D-Baustelle"></canvas>
 
 <div class="hud" id="top">
-  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="auftrag" hidden></div><div id="ziel" hidden></div></div>
+  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="projekt" hidden><span></span><div><i></i></div></div><div id="auftrag" hidden></div><div id="ziel" hidden></div></div>
   <button id="bMenu" aria-label="Menü" title="Menü (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div class="hud num" id="lap"></div>
@@ -72,6 +72,8 @@
     <div class="row"><span><b>Schnee räumen</b><small>Auf dem Schneepass hat der Kipper einen Pflug. Losfahren reicht, auf den Wegen gibt es Geld dafür. Alle paar Minuten schneit es neu, auf Teer bleibt nichts liegen. Für hohe Wehen nimm die Raupe, für die Lawine Dynamit.</small></span></div>
     <div class="row"><span><b>Festgefahren?</b><small>Stell eine andere Maschine auf festen Boden in die Nähe und drück F (oder „Seilwinde“). Das Seil reicht 32 m. Das Bike kann nicht ziehen. Keiner da? R holt den Abschleppdienst, kostet was.</small></span></div></div>
 </div>
+
+<div class="panel" id="bauprojekt" hidden><div class="kopf"><h2 id="pjT"></h2><button id="pjZu">Zurück</button></div><div id="pjX"></div><div id="pjK" class="knopfreihe"></div></div>
 
 <div class="panel" id="figur" hidden><div class="kopf"><h2>Umkleide</h2><button id="figX" class="go">Passt so</button></div><div id="figPanel"></div></div>
 
@@ -155,6 +157,8 @@
 <script src="js/extras.js"></script>
 <script src="js/stoss.js"></script>
 <script src="js/bauhof.js"></script>
+<script src="js/projekt.js"></script>
+<script src="js/projekte.js"></script>
 <script src="js/kabine.js"></script>
 <script src="js/netz.js"></script>
 <script src="js/hauptmenue.js"></script>

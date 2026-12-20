@@ -41,7 +41,7 @@ function particles(dt){const eng=1+Math.max(0,cAct/CL-.35)*14;cAct=0;let n=0,ns=
       const t=p.v&&p.b<0&&!p.hit?bedOf(p.x,p.z):null,gy=bedCh(p.x,p.z);
       if(t&&t.load<t.cap+.5&&p.y<t.y+1.5+1.5*Math.min(1,t.load/t.cap)){ladeAuf(t,p.v,p.g,p.m,p.q);p.v=0;p.st=WEG;p.t=0}
       else if(p.y-p.s*.45<gy){
-        if(p.v&&aufKlumpen(p))p.v=0;if(p.v&&brKlumpen(p)){p.v=0;p.st=WEG;p.t=0;continue}
+        if(p.v&&(aufKlumpen(p)||pjL.length&&projKlumpen(p)))p.v=0;if(p.v&&brKlumpen(p)){p.v=0;p.st=WEG;p.t=0;continue}
         if(p.v&&Math.abs(p.x-ZONE.x)<3.9&&Math.abs(p.z-ZONE.z)<3.9){zoneV+=p.v;zoneT=.8;p.v=0}
         if(p.y<wlAt(p.x,p.z)){puff(p.x,p.y+.5,p.z,.7,0xbcd6cf,1.4);melt(p)}
         else{const e=.25,gx=(bedCh(p.x+e,p.z)-bedCh(p.x-e,p.z))/(2*e),gz=(bedCh(p.x,p.z+e)-bedCh(p.x,p.z-e))/(2*e),l=1/Math.sqrt(1+gx*gx+gz*gz),nx=-gx*l,nz=-gz*l,vn=p.a*nx+p.b*l+p.c*nz;

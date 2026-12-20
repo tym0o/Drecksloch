@@ -103,6 +103,7 @@ input{font:700 18px/1 Saira,"Segoe UI",sans-serif;color:var(--ink);background:va
 #cash{font-size:42px;color:var(--mach);white-space:nowrap}
 #goal{font-weight:700;font-size:15px;line-height:1.25;margin-top:5px;max-width:34ch}
 #ziel{font-weight:700;font-size:14px;margin-top:3px;color:#ffe3a1}
+#projekt{margin-top:5px;color:#c9ffad;font-weight:700;font-size:14px;line-height:1.3;max-width:36ch}#projekt div{height:6px;width:180px;margin-top:4px;background:rgba(255,255,255,.25);border-radius:3px;overflow:hidden}#projekt i{display:block;height:100%;background:#9cff7a}
 #auftrag{font-weight:700;font-size:14px;margin-top:3px;color:#9fe0ff;max-width:34ch}
 #bMenu,#bMehr{width:46px;height:46px;padding:0;display:grid;place-items:center;flex:none}
 #bottom{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:end}
@@ -180,3 +181,7 @@ body.mehr #karte:not(.gross){right:352px}.touch #karte:not(.gross){width:104px;h
 @media(max-width:640px){#figKiste{grid-template-columns:1fr;gap:12px}#figLinks{position:static}#figBild{height:240px}}
 @media(max-height:500px) and (orientation:landscape){#figKiste{grid-template-columns:170px 1fr}#figBild{height:190px}}
 .lw.lack{grid-template-columns:80px 1fr;margin-top:10px}.lw.lack .farben{gap:6px}.lw.lack .farben button{width:26px;height:26px;font-size:16px;line-height:1;color:#1f1a15}
+/* ---------- Bauprojekte ---------- */
+#bauprojekt{width:min(560px,calc(100% - 32px))}.schritte{margin:14px 0 4px;padding:0;list-style:none;counter-reset:s}.schritte li{counter-increment:s;position:relative;padding:9px 8px 9px 44px;border-top:2px solid var(--knopf)}.schritte li::before{content:counter(s);position:absolute;left:6px;top:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--knopf);font:700 14px/1 Saira,sans-serif}.schritte small{display:block;color:var(--leise);font-size:14px}.schritte .ok::before{content:'✓';background:#7cc96b;color:var(--tinte)}.schritte .jetzt{background:var(--ueber)}.schritte .jetzt::before{background:var(--mach);color:var(--tinte)}
+.knopfreihe{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}.knopfreihe button:not(.go){background:var(--knopf)}
+.kino .hud{visibility:hidden!important}.kino::before,.kino::after{content:'';position:fixed;left:0;right:0;height:9vh;background:#000;z-index:3;pointer-events:none}.kino::before{top:0}.kino::after{bottom:0}

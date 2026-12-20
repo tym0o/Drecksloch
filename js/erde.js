@@ -4,7 +4,7 @@ const wake=k=>{const i=k%N,j=k/N|0,c=(j/CH|0)*CN+(i/CH|0);live[c]=dirty[c]=netD[
   const a=i%CH,b=j%CH;if(!a&&i)dirty[c-1]=wAn[c-1]=1;if(a===CH-1&&i<N-1)dirty[c+1]=wAn[c+1]=1;if(!b&&j)dirty[c-CN]=wAn[c-CN]=1;if(b===CH-1&&j<N-1)dirty[c+CN]=wAn[c+CN]=1;
   // Kanten werden über 2 Zellen weichgezeichnet, deshalb auch die Nachbarblöcke neu malen
   if(a<3&&i>2)dirty[c-1]=1;if(a>CH-4&&i<N-3)dirty[c+1]=1;if(b<3&&j>2)dirty[c-CN]=1;if(b>CH-4&&j<N-3)dirty[c+CN]=1;changed=true};
-const floorOf=k=>fix[k]?h0[k]:Math.max(ROCK,grT[k]);
+const floorOf=k=>Math.max(fix[k]?h0[k]:ROCK,grT[k]);
 const CM=[0,0,0]; // Mischung des zuletzt abgetragenen Materials: Schotter, Matsch, Sand
 const KTIEF=3.6,kiesHier=k=>kies[k]>.12&&h[k]-loose[k]>h0[k]-KTIEF*kies[k];
 const base=k=>{const b=bio[k];CM[0]=b===3||kiesHier(k)?1:0;CM[1]=b===1&&h[k]-loose[k]>mb[k]?1:0;CM[2]=b===2||b===5?1:0};
