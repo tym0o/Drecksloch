@@ -15,6 +15,11 @@
 #appDownload{margin:0 0 12px}
 #appOffline{margin:0 0 5px;font-size:.82rem}
 #appProgress{display:block;width:min(100%,360px);height:10px;margin:auto;accent-color:var(--mach)}
+@media(max-width:640px){
+  #appDownload{position:fixed;z-index:20;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));margin:0;padding:7px 12px;border-radius:8px;background:rgba(31,26,21,.9);color:#fff}
+  #appOffline{margin:0 0 4px!important;font-size:12px}
+  #appProgress{height:8px}
+}
 </style>
 </head>
 <body>
@@ -200,7 +205,7 @@
 (()=>{
   const status=document.getElementById('appOffline');
   const bar=document.getElementById('appProgress');
-  const cacheName='drecksloch-app-v3';
+  const cacheName='drecksloch-app-v4';
   const threeUrl='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
   const progressUrl=new URL('./offline-progress.json',location.href).href;
   const say=text=>{status.textContent=text};
