@@ -1,4 +1,4 @@
-# Lizenz
+# Lizenz für Drecksloch
 
 Copyright (c) 2026 tym0o. Alle Rechte vorbehalten.
 
