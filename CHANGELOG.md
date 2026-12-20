@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.9.2 (20.12.2026)
+
+- Baggern mit richtigem Hub: einmal drücken, und der Löffel sticht tief rein, reißt einen vollen Löffel raus und kommt hoch. Langsam Schicht für Schicht geht weiter: L, der Knopf „Langsam graben“ oder Shift halten
+- Erde: Was auf der Schaufel liegt, fehlt auch im Boden, auf den Krümel genau. Es bleiben echte Löcher mit steilen Wänden, Wülste am Rand und grobe Brocken, die liegen bleiben. Lockere Erde ist jetzt klumpig
+- Kiesvorkommen: In jeder Welt liegen bis zu neun große Kiesflecken, zwei davon nah am Start
+- Zehn Riesen beim Händler: Katz 6090 Säbelzahn, Liebfrau R 9800 Urgroßmutti, Kommazu D 575, Harald Fette Elfriede, Katz 797 Tiger, Belatz 75 Zar, Hammel Planet Platt, Tigerkatz Waldschreck, Katz 994 Löwe und Le Turnix Goliath. Auf den Hof passen sie nicht, sie parken davor
+- Neuer Schalter in der Grafik: „Gras weht im Wind“. Ohne Wind hat die Grafikkarte etwas weniger zu rechnen
+- Die Serienmaschinen und der Bauhof heißen jetzt auch Drecksloch
+- Wer zu einer weit entfernten Maschine wechselt, sieht sie jetzt auch
+- Mehrspieler: Alle brauchen die neue Version, einmal neu laden
+
+## 0.9.1 (20.12.2026)
+
+- Feste Stellplätze auf dem Bauhof: Jede Maschine hat ihr eigenes Feld mit Namen auf dem Beton, keine steht mehr in einer anderen. Alte Spielstände: Beim ersten Laden fahren in jeder Welt einmal alle auf die neuen Plätze, danach bleibt wieder alles stehen, wo du es abstellst
+- Steckt beim Laden doch mal eine Maschine in einer anderen oder in einer Wand, kommt sie auf ihren Platz
+- Kies ist jetzt richtiger Kies: dicht gepackte kantige Steine, dünn gestreut liegen sie einzeln auf der Erde. Er fällt als Schwall kleiner Splitter, kullert den Hang runter, rieselt zu glatten Kegeln und rutscht beim Graben sofort nach
+- Erde klebt mehr: Haufen stehen steiler und rutschen in einem Schwung nach, die Klumpen haben Krümel, lockere Erde sieht krümelig aus
+- Zwischen den Gebäuden rückt die Kamera näher ran, statt hinter der Wand zu hängen
+- Geparkte Bagger ziehen den Arm ein
+
 ## 0.9 Bauhof-Update (20.12.2026)
 
 - Der Bauhof ist jetzt ein richtiger Hof: Werkstatt mit Hebebühne, Büro, Händler mit Verkaufsraum, Umkleide, Currywurstbude, Waschplatz, Weltenbus, Parkplätze und ein Tor zur Baustelle. Nachts gehen Laternen und Fenster an, auf dem Schneepass liegt Schnee auf den Dächern

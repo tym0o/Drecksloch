@@ -6,7 +6,8 @@ const wake=k=>{const i=k%N,j=k/N|0,c=(j/CH|0)*CN+(i/CH|0);live[c]=dirty[c]=netD[
   if(a<3&&i>2)dirty[c-1]=1;if(a>CH-4&&i<N-3)dirty[c+1]=1;if(b<3&&j>2)dirty[c-CN]=1;if(b>CH-4&&j<N-3)dirty[c+CN]=1;changed=true};
 const floorOf=k=>fix[k]?h0[k]:Math.max(ROCK,grT[k]);
 const CM=[0,0,0]; // Mischung des zuletzt abgetragenen Materials: Schotter, Matsch, Sand
-const base=k=>{const b=bio[k];CM[0]=b===3?1:0;CM[1]=b===1&&h[k]-loose[k]>mb[k]?1:0;CM[2]=b===2||b===5?1:0};
+const KTIEF=3.6,kiesHier=k=>kies[k]>.12&&h[k]-loose[k]>h0[k]-KTIEF*kies[k];
+const base=k=>{const b=bio[k];CM[0]=b===3||kiesHier(k)?1:0;CM[1]=b===1&&h[k]-loose[k]>mb[k]?1:0;CM[2]=b===2||b===5?1:0};
 function cut(k,y,max){ // traegt Material bis y ab, gibt Volumen zurueck
   const d=Math.min(h[k]-Math.max(y,floorOf(k)),max);if(d<=0)return 0;
   const l=Math.min(d,loose[k])/d;base(k);CM[0]=lerp(CM[0],gr[k],l);CM[1]=lerp(CM[1],mu[k],l);CM[2]=lerp(CM[2],sa[k],l);
@@ -29,15 +30,16 @@ function settle(){ // Ruhe haelt steiler als Bewegung, dadurch entstehen richtig
       for(let e=0;e<4;e++){const q=k+NBQ[e];let t=k,o=q,d=h[k]-h[q];if(d<0){t=q;o=k;d=-d}
         if(d<NBG[e])continue;const a=NBA[e],b=NBB[e],l=NBL[e];
         const lo=loose[t]>.02&&comp[t]<.5;let li;
-        if(lo)li=.66+.1*gr[t]+(map===4?.22:-.1)*sa[t]-.34*mu[t]+(mob[t]?-.04:.16);
-        else li=bio[t]===2||bio[t]===5?.66:bio[t]===3?6:bio[t]===1&&h[t]-loose[t]>mb[t]?1.1:2.5;
+        // Kies rieselt: kaum Unterschied zwischen Ruhe und Bewegung, Kegel mit gut 33 Grad. Erde klebt: hält fast 45 Grad und rutscht dann in einem Schwung nach
+        if(lo)li=lerp(mob[t]?.82:.97,.67+(mob[t]?-.02:.05),gr[t])+(map===4?.22:-.1)*sa[t]-.34*mu[t];
+        else li=bio[t]===2||bio[t]===5?.66:kies[t]>.12&&kiesHier(t)?.72:bio[t]===3?6:bio[t]===1&&h[t]-loose[t]>mb[t]?1.1:2.9;
         const ex=d-li*l;if(ex<(mob[t]?.01:.004))continue;
-        if(!lo){if(fix[t]&&loose[t]<.02)continue;act=true;const th=bio[t]===2||bio[t]===5?.15:.3+hash(i,j)*.35;
+        if(!lo){if(fix[t]&&loose[t]<.02)continue;act=true;const rieselt=bio[t]===2||bio[t]===5||li===.72,th=rieselt?.15:.3+hash(i,j)*.35;
           for(const [u,v] of KER){const w=t+u+v*N;if(fix[w])continue;comp[w]=0;road[w]=0;base(w);if(loose[w]<.02){gr[w]=CM[0];mu[w]=CM[1];sa[w]=CM[2]}loose[w]=Math.max(loose[w],th);wild[w]*=.4;mob[w]=30;wake(w)}
-          comp[t]=0;if(crumbs>0&&bio[t]!==2&&bio[t]!==5){crumbs--;let vol=0; // echte Scholle: das Material fehlt danach in der Wand
+          comp[t]=0;if(crumbs>0&&!rieselt){crumbs--;let vol=0; // echte Scholle: das Material fehlt danach in der Wand
             for(let n=0;n<5;n++){const w=t+KER[n][0]+KER[n][1]*N,m=Math.min(.16,loose[w]-.02,h[w]-h[o]);if(m>0&&!fix[w]){h[w]-=m;loose[w]-=m;vol+=m*C*C}}
             if(vol>.004){const s=t===k?1:-1;clump(-H+(t%N)*C,h[t]+.35,Z0+(t/N|0)*C,a*s*.6,.2,b*s*.6,vol,0,gr[t],mu[t],sa[t])}}continue}
-        act=true;const m=Math.min(ex*.22,loose[t]);h[t]-=m;loose[t]-=m;wild[t]=Math.max(0,wild[t]-m*25);road[t]=0;put(o,m,gr[t],mu[t],sa[t]);mob[t]=mob[o]=14;wake(t);rumble+=m;
+        act=true;const m=Math.min(ex*(.17+.13*gr[t]),loose[t]);h[t]-=m;loose[t]-=m;wild[t]=Math.max(0,wild[t]-m*25);road[t]=0;put(o,m,gr[t],mu[t],sa[t]);mob[t]=mob[o]=14;wake(t);rumble+=m;
         if(m>.01&&crumbs>0&&Math.random()<.008){crumbs--;const s=t===k?1:-1,v=Math.min(loose[t],.06+Math.random()*.12);h[t]-=v;loose[t]-=v;clump(-H+(t%N)*C,h[t]+.3,Z0+(t/N|0)*C,a*s*.6,.2,b*s*.6,v*C*C,0,gr[t],mu[t],sa[t])}}
       }
     if(!act)live[c]=0}}

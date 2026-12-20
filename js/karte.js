@@ -11,6 +11,7 @@ const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
   bio=U8(),                   // 0 Wiese, 1 Sumpf, 2 Sand, 3 Fels, 4 Beton, 5 Treibsand, 8 Eis (6 und 7 waren mal der Vulkan)
   uneb=F32(),                 // Buckel und Dellen obendrauf, gehoert nicht zu h und wird nicht gespeichert
   pfad=U8(),                  // 1 auf den Wegen vom Urgelände, da stehen keine Bäume und es schneit nach
+  kies=F32(),                 // Kiesvorkommen im Boden, 0 bis 1. Entsteht nach genesis(), wird nicht gespeichert (kiesLegen in erde.js)
   grT=F32(),                  // tiefer als hier gräbt niemand: Unterkante der Ausgrabung, sonst -99
   road=U8(),fix=U8(),mob=U8();
 const wd=F32(),trock=F32(); // Wassertiefe und wie trocken ein Bachbett ist, beides aus wasser.js
@@ -30,4 +31,4 @@ function wasserStart(){wdDa=false;for(let k=0;k<NN;k++)wd[k]=Math.max(0,wl[k]-h[
 let gel=1;
 function genesis(){gel=1;weltDaten(map);
   for(const a of [loose,tint,gr,mu,sa,comp,bio,road,fix,mob,pfad])a.fill(0);mb.fill(999);grT.fill(-99);
-  if(map===GROSSW)genesisGross();else genesisWelt(WD[map])}
+  if(map===GROSSW)genesisGross();else genesisWelt(WD[map]);kiesLegen()}

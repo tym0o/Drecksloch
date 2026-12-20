@@ -45,20 +45,27 @@ const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;co
   for(let i=0;i<5200;i++){const v=150+Math.random()*105|0,r=Math.random()**3*4+.6;g.fillStyle=`rgba(${v},${v},${v},.55)`;g.beginPath();g.arc(Math.random()*256,Math.random()*256,r,0,7);g.fill()}
   const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t})();
 /* Boden: eine grosse Rechenflaeche (P, NO, CO), gezeichnet in Kacheln von 32 mal 32 Feldern */
-const P=new Float32Array(NN*3),NO=new Float32Array(NN*3),CO=new Float32Array(NN*3),WG=new Float32Array(NN*3),TKB=4,TK=CH*TKB,TKR=TK*C*.7072,TN2=Math.ceil((N-1)/TK),boden=[],bodenNeu=new Uint8Array(TN2*TN2);
+const P=new Float32Array(NN*3),NO=new Float32Array(NN*3),CO=new Float32Array(NN*3),WG=new Float32Array(NN*4),TKB=4,TK=CH*TKB,TKR=TK*C*.7072,TN2=Math.ceil((N-1)/TK),boden=[],bodenNeu=new Uint8Array(TN2*TN2);
 for(let k=0;k<NN;k++){P[k*3]=-H+(k%N)*C;P[k*3+2]=Z0+(k/N|0)*C}
+/* Splitt: kantige Steine, dicht gepackt. Jeder Stein ist eine schräge Platte. R und G: Neigung, B: Höhe (zur Fuge hin tiefer), A: Helligkeit. Eine Kachel ist 4,2 m breit */
+const SPLITT=(()=>{const S=512,Q=24,d=new Uint8Array(S*S*4),px=[],w=(i,j)=>((j+Q)%Q)*Q+(i+Q)%Q;for(let j=0;j<Q;j++)for(let i=0;i<Q;i++)px.push([.08+hash(i+.3,j+51)*.84,.08+hash(i+77,j+.7)*.84,hash(i+5,j+133)*6.283,.35+.65*hash(i+201,j+9),hash(i+31,j+301),.75+.5*hash(i+400,j+12)]);
+  for(let y=0;y<S;y++)for(let x=0;x<S;x++){const u=x/S*Q,v=y/S*Q,ci=u|0,cj=v|0;let a=9,b=9,p=null,dx=0,dz=0;for(let j=-1;j<2;j++)for(let i=-1;i<2;i++){const q=px[w(ci+i,cj+j)],ex=u-ci-i-q[0],ez=v-cj-j-q[1],m=(Math.abs(ex*Math.cos(q[2])+ez*Math.sin(q[2]))*q[5]+Math.hypot(ex,ez))*.55;if(m<a){b=a;a=m;p=q;dx=ex;dz=ez}else if(m<b)b=m}
+    const c=Math.cos(p[2]),s=Math.sin(p[2]),knick=dx*s-dz*c>.1?-.55:1,rand=clamp((b-a)/.11,0,1),o=(y*S+x)*4,hoch=clamp(.3+.45*p[4]+(dx*c+dz*s)*p[3]*.5,0,1)*(.35+.65*rand);
+    d[o]=127.5+127*c*p[3]*knick;d[o+1]=127.5+127*s*p[3]*knick;d[o+2]=255*hoch;d[o+3]=255*(.25+.75*p[4])*(.55+.45*rand)}
+  const t=new THREE.DataTexture(d,S,S,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t})();
 const bodenMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tex,bumpScale:3,roughness:1,envMapIntensity:.35}),BELN={value:1};
 /* Belag (Teer, Schotter, Feldweg) wird im Shader ueber die Erde gemischt: scharfe Kanten, Koernung, Steine */
-bodenMat.onBeforeCompile=s=>{s.uniforms.beln=BELN;
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 belag;varying vec3 vBel;varying vec2 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBel=belag;vWp=position.xz;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vBel;varying vec2 vWp;uniform float beln;')
-   .replace('#include <color_fragment>','#include <color_fragment>\nfloat nzA=beln>.5?texture2D(map,vWp*1.7).r:.5;float nzB=beln>.5?texture2D(map,vWp*mix(2.6,4.6,vBel.z)+.37).r:.5;\nfloat mTe=smoothstep(.42,.58,vBel.x+(nzA-.5)*.5),mSc=smoothstep(.42,.58,vBel.y+(nzA-.5)*.5)*(1.-mTe),mFe=smoothstep(.55,.8,vBel.z)*(1.-mTe)*(1.-mSc)*(1.-smoothstep(.2,.6,vBel.y));\nvec3 cSc=vec3(.44,.44,.43)*mix(.55,.85,vBel.z)*(.55+1.1*nzB);\nvec3 cTe=vec3(.065,.068,.075)*(.8+.5*nzB);\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.03,.9),mFe*.7);diffuseColor.rgb=mix(diffuseColor.rgb,cSc,mSc);diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);')
+bodenMat.onBeforeCompile=s=>{s.uniforms.beln=BELN;s.uniforms.splitt={value:SPLITT};
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 belag;varying vec4 vBel;varying vec2 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBel=belag;vWp=position.xz;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vBel;varying vec2 vWp;uniform float beln;uniform sampler2D splitt;vec2 kipp=vec2(0.);')
+   .replace('#include <color_fragment>','#include <color_fragment>\nfloat nzA=beln>.5?texture2D(map,vWp*1.7).r:.5;float nzB=beln>.5?texture2D(map,vWp*mix(2.6,4.6,vBel.z)+.37).r:.5;\nfloat mTe=smoothstep(.42,.58,vBel.x+(nzA-.5)*.5),mSc=0.,mFe=smoothstep(.55,.8,vBel.z)*(1.-mTe)*(1.-mSc)*(1.-smoothstep(.2,.6,vBel.y));\nvec4 sp=texture2D(splitt,vWp*.238),sq=texture2D(splitt,vWp.yx*.091+.31);\nmSc=smoothstep(-.05,.05,vBel.y*1.3-.12-(1.-sp.b)*.95)*step(.03,vBel.y)*(1.-mTe);\nfloat lo=smoothstep(-.08,.08,vBel.w*1.35-.1-(1.-sq.b)*.95)*step(.03,vBel.w)*(1.-mSc)*(1.-mTe)*(1.-smoothstep(.45,.75,vBel.z));\nkipp=(sp.rg*2.-1.)*mSc*mix(.95,.2,smoothstep(.55,.95,vBel.z))+(sq.rg*2.-1.)*lo*.85+(sp.gr*2.-1.)*lo*.16;\ndiffuseColor.rgb*=1.-lo*(.5-.8*sq.a*(.55+.45*sq.b));\nvec3 cSc=mix(vec3(.36,.355,.345),vec3(.33,.33,.325),vBel.z)*(.45+.95*sp.a)*(.9+.2*nzB);\n\nvec3 cTe=vec3(.065,.068,.075)*(.8+.5*nzB);\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.03,.9),mFe*.7);diffuseColor.rgb=mix(diffuseColor.rgb,cSc,mSc);diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(kipp.x,0.,kipp.y,0.)).xyz);')
    .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.5,mTe);')};
 let bodenVoll=null; // volle Kacheln teilen sich eine Dreiecksliste
 for(let b=0;b<TN2;b++)for(let a=0;a<TN2;a++){const i0=a*TK,j0=b*TK,w=Math.min(TK,N-1-i0)+1,d=Math.min(TK,N-1-j0)+1,g=new THREE.BufferGeometry(),uv=new Float32Array(w*d*2),ix=[];
   for(let j=0;j<d;j++)for(let i=0;i<w;i++){const k=j*w+i;uv[k*2]=(i0+i)*C/3;uv[k*2+1]=(j0+j)*C/3;if(i<w-1&&j<d-1)ix.push(k,k+w,k+1,k+1,k+w,k+w+1)}
   if(w<=TK||d<=TK)g.setIndex(ix);else if(bodenVoll)g.setIndex(bodenVoll);else{g.setIndex(ix);bodenVoll=g.index}g.setAttribute('uv',new THREE.BufferAttribute(uv,2));const t={g,i0,j0,w,d,st:0,ix:[g.index]};
-  for(const n of ['position','normal','color','belag'])g.setAttribute(n,t[n]=new THREE.BufferAttribute(new Float32Array(w*d*3),3).setUsage(THREE.DynamicDrawUsage));
+  for(const n of ['position','normal','color','belag'])g.setAttribute(n,t[n]=new THREE.BufferAttribute(new Float32Array(w*d*(n==='belag'?4:3)),n==='belag'?4:3).setUsage(THREE.DynamicDrawUsage));
   g.boundingSphere=new THREE.Sphere(new THREE.Vector3(-H+(i0+w/2)*C,1,Z0+(j0+d/2)*C),TKR+6);const m=new THREE.Mesh(g,bodenMat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=false;scene.add(m);t.m=m;boden.push(t)}
 /* Ferne Kacheln mit weniger Dreiecken: innen ein groberes Raster, der Rand bleibt fein und passt deshalb immer an die Nachbarn. Die Eckpunkte bleiben dieselben, nur die Liste der Dreiecke wechselt */
 const BSTUFE=[2,4,8].map(s=>{const W=TK+1,ix=[],k=(i,j)=>j*W+i;for(let j=s;j<TK-s;j+=s)for(let i=s;i<TK-s;i+=s)ix.push(k(i,j),k(i,j+s),k(i+s,j),k(i+s,j),k(i,j+s),k(i+s,j+s));
@@ -67,34 +74,35 @@ const BSTUFE=[2,4,8].map(s=>{const W=TK+1,ix=[],k=(i,j)=>j*W+i;for(let j=s;j<TK-
 const BFERN=schwach?[34,70,135]:[52,105,200];
 function bodenStufen(){const weg=scene.fog.far+14;for(const t of boden){const c=t.g.boundingSphere.center,d=Math.hypot(c.x-cam.position.x,c.y-cam.position.y,c.z-cam.position.z)-TKR;t.m.visible=d<weg;if(t.w<=TK||t.d<=TK||!t.m.visible)continue;let s=0;while(s<3&&d>BFERN[s]+(t.st>s?-3:3))s++;if(s!==t.st){t.st=s;t.g.setIndex(s?BSTUFE[s-1]:t.ix[0])}}}
 function bodenKacheln(){for(let q=0;q<boden.length;q++){if(!bodenNeu[q])continue;bodenNeu[q]=0;const t=boden[q];let lo=1e9,hi=-1e9;
-    for(let j=0;j<t.d;j++){const s=((t.j0+j)*N+t.i0)*3,e=s+t.w*3,o=j*t.w*3;t.position.array.set(P.subarray(s,e),o);t.normal.array.set(NO.subarray(s,e),o);t.color.array.set(CO.subarray(s,e),o);t.belag.array.set(WG.subarray(s,e),o);for(let y=s+1;y<e;y+=3){if(P[y]<lo)lo=P[y];if(P[y]>hi)hi=P[y]}}
+    for(let j=0;j<t.d;j++){const s=((t.j0+j)*N+t.i0)*3,e=s+t.w*3,o=j*t.w*3;t.position.array.set(P.subarray(s,e),o);t.normal.array.set(NO.subarray(s,e),o);t.color.array.set(CO.subarray(s,e),o);t.belag.array.set(WG.subarray(s/3*4,e/3*4),o/3*4);for(let y=s+1;y<e;y+=3){if(P[y]<lo)lo=P[y];if(P[y]>hi)hi=P[y]}}
     t.position.needsUpdate=t.normal.needsUpdate=t.color.needsUpdate=t.belag.needsUpdate=true;const b=t.g.boundingSphere;b.center.y=(lo+hi)/2;b.radius=TKR+.15+(hi-lo)/2}}
 const col=x=>new THREE.Color(x);
 const SILO={x:30,z:-34.5};
 const G1=col(0x5c9a34),G2=col(0x93b94a),LAY=[[0,col(0x5c2c1b)],[.6,col(0x96492a)],[2,col(0xb25a2f)],[3.6,col(0xc2733f)],[4.8,col(0x8f8981)],[12,col(0x77726d)]],LO=col(0x9b6636),YD=col(0xb5a48c);
 const tmp=new THREE.Color();
-const GRAV=col(0xa9a59d),MUD=col(0x47291a),SAND=col(0xe0b970),STONE=col(0x98918a),STON2=col(0x746d68),CONC=col(0xb9b5ac),TAR=col(0x2f3033),ICE=col(0x9cc7dc),ICE2=col(0xd6ecf4),LINE=col(0xf6f2e6),SW1=col(0x646a2e),SW2=col(0x4d4526);
+const GRAV=col(0xa3a19c),MUD=col(0x47291a),SAND=col(0xe0b970),STONE=col(0x98918a),STON2=col(0x746d68),CONC=col(0xb9b5ac),TAR=col(0x2f3033),ICE=col(0x9cc7dc),ICE2=col(0xd6ecf4),LINE=col(0xf6f2e6),SW1=col(0x646a2e),SW2=col(0x4d4526);
 const mixCol=(o,g,m,s)=>o.copy(LO).lerp(GRAV,g).lerp(MUD,m).lerp(SAND,s);
 const tmp2=new THREE.Color(),FIRN=col(0xeef3f8);
 function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.5,b=bio[k],L=loose[k],o=k*3;
   if(b===4)tmp.copy(CONC);else if(b===2){tmp.copy(SAND);if(pfad[k]&&h[k]>h0[k]-.3)tmp.lerp(LO,.3+.3*g)}else if(b===5)tmp.copy(SAND).multiplyScalar(.62+.1*Math.sin(h0[k]*60+g*4));else if(b===8)tmp.copy(ICE).lerp(ICE2,smooth(.45,.7,g));else if(b===3)tmp.copy(STONE).lerp(STON2,.5+.5*Math.sin(h[k]*5+g*2.5));
   else{let a=LAY[0],q=LAY[1];for(let i=1;i<LAY.length-1&&d>LAY[i][0];i++){a=LAY[i];q=LAY[i+1]}
     tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85-.5*trock[k])}
-  if(L>.02)tmp.lerp(mixCol(tmp2,gr[k],mu[k],sa[k]),clamp(L*(gr[k]>.4?9:5),0,gr[k]+mu[k]+sa[k]>.3?.96:.65));
+  if(L>.02)tmp.lerp(mixCol(tmp2,gr[k]*.2,mu[k],sa[k]),clamp(L*(gr[k]>.4?9:5),0,gr[k]+mu[k]+sa[k]>.3?.96:.65));
   if(z<YARD+1)tmp.lerp(YD,smooth(YARD+1,YARD-.5,z+g)*clamp(1-L*5,0,1));
   const wv=(ww[k]*.7+wild[k]*.3)*(b===1?1:1-smooth(wl[k]+.25,wl[k]-.05,h[k])*.97); // unter Wasser kein Gras, sondern Erde oder Sand
   if(wv>.05&&b!==2&&b!==4){if(b===1)tmp2.copy(SW2).lerp(SW1,g);else tmp2.copy(G1).lerp(G2,g);tmp.lerp(tmp2,clamp(wv*1.2,0,1)*(b===3?smooth(.5,.62,g)*.8:1))}
   const wet=Math.max(smooth(0,.12,wd[k]),smooth(wl[k]+.55,wl[k]+.05,h[k])*(1-trock[k]));tmp.multiplyScalar((.8+g*.38)*(1-.35*tint[k]*(1-gr[k]*.7))*(1-.5*wet)*(1-.1*comp[k]));
   {const e=erzHier(k,h[k]);if(e&&L<.05)tmp.lerp(tmp2.setHex(ERZ[e].farbe),smooth(.3,.6,g)*.85+.1);else if(h[k]>33&&L<.3&&b!==1)tmp.lerp(FIRN,smooth(33,41,h[k]+g*7)*(h[k]>h0[k]-.15?.92:0))} // Erz schimmert durch, oben liegt Schnee
-  CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;WG[o]=rw[k];WG[o+1]=gw[k];WG[o+2]=cb[k]}
+  CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;const w=k*4;WG[w]=rw[k];WG[w+1]=gw[k];WG[w+2]=cb[k];WG[w+3]=b===4?0:clamp(L*6,0,1)*(1-.75*sa[k])*(1-.5*mu[k])}
 
 /* Grasbueschel */
 const TN0=isTouch?9000:15000,TN=(isTouch?85000:380800),tufts=Array.from({length:CN*CN},()=>[]),halme=[];
 const tuftGeo=(()=>{const v=[];for(let i=0;i<7;i++){const a=i*2.4,q=.05+i*.022,x=Math.cos(a)*q,z=Math.sin(a)*q;v.push(x-.04*Math.sin(a),0,z+.04*Math.cos(a),x+.04*Math.sin(a),0,z-.04*Math.cos(a),x*2.6,.4+.09*(i%3),z*2.6)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(v.map((_,i)=>i%3===1?1:0),3));return g})();
 const tuftMat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,envMapIntensity:.4});
 tuftMat.onBeforeCompile=s=>{s.uniforms.wind=WIND;s.uniforms.fahr=FAHR; // Halme wiegen im Wind und legen sich unter Maschinen flach
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float wind;uniform vec4 fahr[7];varying float vHo;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHo=position.y;vec2 ip=instanceMatrix[3].xz;float bo=position.y*position.y*1.6;transformed.x+=bo*(.22*sin(wind*1.7+ip.x*.35+ip.y*.2)+.07*sin(wind*4.3+ip.x*2.));transformed.z+=bo*.14*sin(wind*1.3+ip.y*.4);for(int i=0;i<7;i++){float d=distance(ip,fahr[i].xz);transformed.y*=mix(.25,1.,smoothstep(1.4,2.8,d));}');
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float wind;uniform vec4 fahr[7];varying float vHo;').replace('#include <begin_vertex>','#include <begin_vertex>\nvHo=position.y;vec2 ip=instanceMatrix[3].xz;float bo=position.y*position.y*1.6;'+(G.wehen?'transformed.x+=bo*(.22*sin(wind*1.7+ip.x*.35+ip.y*.2)+.07*sin(wind*4.3+ip.x*2.));transformed.z+=bo*.14*sin(wind*1.3+ip.y*.4);':'transformed.x+=bo*.12;')+'if(position.y>0.)for(int i=0;i<7;i++){vec2 d=ip-fahr[i].xz;transformed.y*=clamp(dot(d,d)*.13-.05,.25,1.);}');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vHo;').replace('#include <color_fragment>','#include <color_fragment>\ndiffuseColor.rgb*=.5+vHo*1.5;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')};
+tuftMat.customProgramCacheKey=()=>'halm'+G.wehen; // ohne Wind ein eigenes, kürzeres Programm
 const O=new THREE.Object3D();
 const blOrt=[]; // Blumen sitzen an jedem 12. Halm. Die Zufallszahl kommt aus hash(), damit rnd() in Reihe bleibt
 const halm=(x,z,s,r)=>{const k=cell(x,z);if(k<0)return;const nest=noise(x*.055+11,z*.055-7),bl=hash(halme.length,5.5)<(nest>.66?.5*smooth(.66,.74,nest):.012)?blOrt.length:-1; // Blumen wachsen in Nestern, dazwischen nur ganz vereinzelt
@@ -116,6 +124,7 @@ const blumeGeo=(()=>{const v=[],nv=[],T=6.283,tri=(a,b,c,n)=>{v.push(...a,...b,.
 const blumeMat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,envMapIntensity:.25});
 blumeMat.onBeforeCompile=s=>{tuftMat.onBeforeCompile(s);s.vertexShader=s.vertexShader.replace('varying float vHo;','varying float vHo;varying float vR;').replace('vHo=position.y;','vHo=position.y;vR=length(position.xz);');
   s.fragmentShader=s.fragmentShader.replace('varying float vHo;','varying float vHo;varying float vR;').replace('diffuseColor.rgb*=.5+vHo*1.5;','vec3 bl=diffuseColor.rgb*(.62+vHo*.5);diffuseColor.rgb=vHo<.37&&vR<.12?vec3(.09,.2,.045)*(.6+vHo*1.5):(vHo>.38&&vR<.022?vec3(.32,.2,.04):bl);')};
+blumeMat.customProgramCacheKey=()=>'blume'+G.wehen;
 const blume=new Kacheln(blumeGeo,blumeMat,blOrt.length?blOrt:[{x:0,z:0}],{weite:20,hoch:3,duenn:true});
 const BLUMEN=[0xd8d3c4,0xd8c05c,0xc9788f,0x9a88c4,0xb85a46,0x7490c8,0xe0d8b8].map(c=>new THREE.Color(c));
 
@@ -148,14 +157,14 @@ const rw=new Float32Array(NN),gw=new Float32Array(NN),cw=new Float32Array(NN),cb
 const WZ0=CH+6,wzQ=[0,1,2,3,4].map(()=>new Float32Array(WZ0*WZ0)),wzT=new Float32Array(WZ0*WZ0),wzZiel=[rw,gw,cw,cb,ww];
 function weichChunk(ci,cj){const j0=Math.max(0,cj*CH-1),j1=Math.min(N,cj*CH+CH+1),i0=Math.max(0,ci*CH-1),i1=Math.min(N,ci*CH+CH+1),B=i1-i0+4,D=j1-j0+4,[A,G,K,F,U]=wzQ;let sa0=0,sg=0,sk=0,sf=0,su=0;
   for(let j=0;j<D;j++){const jj=j0-2+j;for(let i=0;i<B;i++){const ii=i0-2+i,o=j*B+i;if(jj<0||ii<0||jj>=N||ii>=N){A[o]=G[o]=K[o]=F[o]=U[o]=0;continue}const q=jj*N+ii,r=road[q],c=comp[q],w=wild[q];
-    sa0+=A[o]=r?1:0;sg+=G[o]=!r&&gr[q]>.4&&(loose[q]>.02||c>.7)?Math.min(1,gr[q]*1.4):0;sk+=K[o]=!r&&c>.6&&w<.3?1:0;sf+=F[o]=c;su+=U[o]=w}}
+    sa0+=A[o]=r?1:0;sg+=G[o]=!r&&kies[q]>.12&&loose[q]*(map===4?sa[q]*.5:1)<.03+.22*(map===4)&&kiesHier(q)?Math.min(1,kies[q]*1.15):!r&&gr[q]>.12&&(loose[q]>.004||c>.7)?Math.min(1,gr[q]*1.4)*(c>.7?1:Math.min(1,.3+loose[q]*9)):0;sk+=K[o]=!r&&c>.6&&w<.3?1:0;sf+=F[o]=c;su+=U[o]=w}}
   const summe=[sa0,sg,sk,sf,su];
   for(let f=0;f<5;f++){const Q=wzQ[f],Z=wzZiel[f];if(!summe[f]){for(let j=j0;j<j1;j++)Z.fill(0,j*N+i0,j*N+i1);continue}
     for(let j=0;j<D;j++)for(let i=2;i<B-2;i++){const o=j*B+i;wzT[o]=Q[o-2]+Q[o+2]+4*(Q[o-1]+Q[o+1])+6*Q[o]}
     for(let j=2;j<D-2;j++)for(let i=2;i<B-2;i++){const o=j*B+i;Z[(j0+j-2)*N+i0+i-2]=(wzT[o-2*B]+wzT[o+2*B]+4*(wzT[o-B]+wzT[o+B])+6*wzT[o])/256}}}
 const dicke=k=>Math.max(TEER_DICK*smooth(.4,.62,rw[k]),SCHOT_DICK*smooth(.05,.8,gw[k]));
 const rh=k=>{const e=rw[k]>.02||gw[k]>.02?dicke(k):0;if(road[k]||fix[k]&&loose[k]<.01)return h[k]+e;return e+rh0(k)};
-const rh0=k=>{const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])};
+const rh0=k=>{const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])*(1-.6*gr[k])};
 const rhAt=(x,z)=>{const u=clamp((x+H)/C,0,N-1.001),v=clamp((z-Z0)/C,0,N-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*N+i;return lerp(lerp(rh(k),rh(k+1),a),lerp(rh(k+N),rh(k+N+1),a),b)};
 const nahStr=k=>road[k]||road[k-1]||road[k+1]||road[k-N]||road[k+N]; // Teer oder 40 cm daneben: nichts waechst, nichts liegt
 const RHB=CH+2,rhB=new Float32Array(RHB*RHB); // Hoehen des Blocks samt Rand, damit rh() je Feld nur einmal laeuft

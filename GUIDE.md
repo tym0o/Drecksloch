@@ -18,6 +18,7 @@
 | N / H / V | Motor, Handbremse, Licht |
 | O / Z | Bagger: Planierlöffel dran oder ab / Sollhöhe stecken |
 | Y / X | Planierlöffel neigen, mit Shift drehen |
+| L | Bagger: langsam graben an oder aus (Shift halten geht auch) |
 | 9 | Dynamit. Im Steinbruch zündet Shift mit 9 alle gelegten Ladungen |
 | 0 | Karte klein, groß, aus |
 | 8 | Pumpe ins Wasser stellen oder einpacken |
@@ -37,7 +38,8 @@ iPhone und iPad ohne Browserleiste: in Safari Teilen, „Zum Home-Bildschirm“,
 ### Bagger mit Maus
 
 - Maus zielt den Arm.
-- Linke Taste halten: graben. Der Löffel zieht eine dünne Schicht zu dir ran und füllt sich dabei langsam. Ziehst du die Maus mit zum Bagger, bestimmst du die Strecke selbst. Ist der Löffel voll, nochmal drücken: auskippen.
+- Linke Taste drücken: ein voller Hub. Der Löffel sticht tief rein, reißt einen ganzen Löffel Erde raus und kommt von allein wieder hoch. Ist der Löffel voll, nochmal drücken: auskippen.
+- Lieber vorsichtig? L oder der Knopf „Langsam graben“ schaltet um, Shift halten geht auch. Dann zieht der Löffel eine dünne Schicht zu dir ran, solange du drückst. Ziehst du die Maus mit zum Bagger, bestimmst du die Strecke selbst.
 - Leertaste: jederzeit auskippen.
 
 ### Bagger mit Hebeln (Menü, „Auf Hebel umstellen“)
@@ -123,6 +125,8 @@ Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück Enter 
 | Umkleide | Deine Figur anziehen |
 | Weltenbus | Welt wechseln |
 | Currywurst | 4 €, danach rennst du 90 Sekunden schneller |
+
+Jede Maschine hat ein eigenes Feld mit ihrem Namen auf dem Beton. Dort steht sie in neuen Welten, nach „Platt machen“ und nach dem Abschleppen.
 
 Auf dem blauen Waschplatz wird die Maschine sauber. Tanke, Schottersilo und Erzankauf stehen, wo sie immer standen.
 
@@ -332,20 +336,22 @@ Auf dem Bauhof in den Kreis vor dem Händler oder im Pausenmenü (Esc oder oben 
 - Für jede der sieben Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
 - „Hinstellen“ tauscht sofort, genau da, wo die alte Maschine steht.
 - Bagger sind das Teuerste: von 4.300 € (Kuhbota) bis 176.000 € (Liebfrau). Dafür schaffen sie härteres Erz.
-- Verkaufen bringt die Hälfte zurück. Die Dreckspatz-Serie gehört dir immer.
+- Verkaufen bringt die Hälfte zurück. Die Drecksloch-Serie gehört dir immer.
 - Werkstatt-Upgrades gelten für alle Modelle.
 - Lackieren kostet 400 €. Farbe antippen zeigt sie erst mal nur, „Lackieren“ macht sie fest. Das Kreuz ist die Farbe ab Werk. Im Mehrspieler lackiert der Gastgeber.
 - „Matsch: super“ heißt, es sinkt langsamer ein. Gut für Sumpf, Treibsand und Lava.
 
+Die Riesen sind so dick, dass sie nicht auf den Hof passen. Sie stehen auf der Wiese vor dem Tor. Schotter laden geht mit den großen Muldenkippern auch von vor dem Silo.
+
 | Platz | Modelle |
 |---|---|
-| Bagger | Kuhbota, Hatschi, Wolwo (Strom), Katz, Liebfrau |
-| Raupe | Kommazu, Liebfrau, Katz |
-| Bike | Hundi, Jammerha, Surrli (Strom), Kathi M |
-| Laster | Frau, Merzedich, Wolwo, Skandalia |
-| Walze | Dynapuck, Bommel, Hammel |
-| Holzfäller | Ponsel, John Reh |
-| Radlader | Weidefrau, Kommazu, Wolwo, Katz, Liebfrau |
+| Bagger | Kuhbota, Hatschi, Wolwo (Strom), Katz, Liebfrau. Riesen: Katz 6090 Säbelzahn, Liebfrau R 9800 Urgroßmutti |
+| Raupe | Kommazu, Liebfrau, Katz. Riese: Kommazu D 575 Ausrufezeichen |
+| Bike | Hundi, Jammerha, Surrli (Strom), Kathi M, Harald Fette Elfriede |
+| Laster | Frau, Merzedich, Wolwo, Skandalia. Riesen: Katz 797 Tiger, Belatz 75 Zar |
+| Walze | Dynapuck, Bommel, Hammel. Riese: Hammel HD 500 Planet Platt |
+| Holzfäller | Ponsel, John Reh. Riese: Tigerkatz X 900 Waldschreck |
+| Radlader | Weidefrau, Kommazu, Wolwo, Katz, Liebfrau. Riesen: Katz 994 Löwe, Le Turnix L 2350 Goliath |
 
 Alle Marken sind ausgedacht.
 

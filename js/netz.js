@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=11,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const netzWer=i=>{const s=NET.sitze[i];return s!=null&&s!==NET.nr?NET.leute.find(l=>l.nr===s):null};
@@ -53,7 +53,7 @@ function netzZeig(i,dt,sofort){const v=V[i],l=NET.stand[i];if(!l.length)return;c
   if(i===0){ex.slew=zahl(e[0])+wrap(zahl(f[0])-zahl(e[0]))*t;up.rotation.y=ex.slew;ex.a1=bm.rotation.z=n(1);ex.a2=stick.rotation.z=n(2);ex.a3=bucket.rotation.z=n(3);const r=L1*Math.cos(ex.a1)+L2*Math.cos(ex.a1+ex.a2);ex.r=r;ex.y2=L1*Math.sin(ex.a1)+L2*Math.sin(ex.a1+ex.a2);ex.phi=ex.a1+ex.a2+ex.a3;ex.tip=null;if((f[4]?1:0)!==ex.loe)loeffelUm(f[4]?1:0);ex.kipp=n(5);ex.ldreh=n(6);tiltSetzen();ex.spin(ex.tl/ex.g,ex.tr/ex.g);zeigLoeffel()}
   else if(i===1){dz.blade=n(0);dz.push=n(1);arm.rotation.z=Math.asin(clamp((dz.blade-.05)/3/dz.g,-.2,.5));dz.spin(dz.tl/dz.g,dz.tr/dz.g)}
   else if(i===2){bi.air=f[0];bi.st=n(1);bi.rot=f[2];bi.dead=f[3];bi.wh-=s/.38;for(const q of wheels)q.rotation.z=bi.wh;rider.rotation.x=bi.roll*-.25}
-  else if(i===3){kp.tilt=n(0);bed.rotation.z=kp.tilt;for(const q of kp.wh)q.rotation.z-=s/.7;zeigMulde();netzHolz(kp,'holz',f[1],3,30);pflug.visible=map===4;pflug.position.y=damp(pflug.position.y,kp.v>.25?.6:1.05,7,dt)}
+  else if(i===3){kp.tilt=n(0);bed.rotation.z=kp.tilt;for(const q of kp.wh)q.rotation.z-=s/(q.r0||.7)/kp.g;zeigMulde();netzHolz(kp,'holz',f[1],3,30);pflug.visible=map===4;pflug.position.y=damp(pflug.position.y,kp.v>.25?.6:1.05,7,dt)}
   else if(i===4){wz.cp=n(0);for(const q of drums)q.rotation.z-=s/.8/wz.g}
   else if(i===6){rl.arm=n(0);rl.tilt=n(1);rl.knick=n(2);rlLa.rotation.z=rl.arm;rlSch.rotation.z=rl.tilt-rl.arm;rlVw.rotation.y=rl.knick/2;rlHw.rotation.y=-rl.knick/2;for(const q of rl.wh)q.rotation.z-=s/.9/rl.g}
   else{hf.slew=zahl(e[0])+wrap(zahl(f[0])-zahl(e[0]))*t;hf.r=n(1);hf.y2=n(2);hf.kipp=n(3);hf.zu=n(4);hf.st=f[5]|0;hf.ziel=null;for(const q of hf.wh)q.rotation.z-=s/.74/hf.g;zeigHolzer();netzHolz(hf,'hat',f[8],2,3);const b=Number.isInteger(f[6])?f[6]:-1;hf.baum=b;const q=wald[b];if(q&&hf.st===2&&q.st!==2){q.st=3;q.zug=zahl(f[7]);if(!q.stumpf){q.stumpf=true;stuempfe()}stell(b)}}

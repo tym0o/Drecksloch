@@ -1,43 +1,53 @@
 /* ---------- Fahrzeuge vom Haendler ----------
-   Jeder der fuenf Plaetze (V) hat ein Serienmodell und mehrere Kaufmodelle. Alle Marken sind erfundene Parodien, keine echten Namen oder Logos verwenden.
+   Jeder der sieben Plaetze (V) hat ein Serienmodell und mehrere Kaufmodelle. Alle Marken sind erfundene Parodien, keine echten Namen oder Logos verwenden.
    g Groesse, cap Ladung oder Kraft (Kipper: m³), hyd Arm, fahr Tempo, bog Einsinken (kleiner ist besser), steig Steigung dazu, flip Drehung in der Luft, ton und laut Motor.
    Gespeichert wird nur `id`, die darf sich nie aendern. */
-const SERIE={id:'',marke:'Dreckspatz',preis:0,g:1,cap:1,hyd:1,fahr:1,bog:1,steig:0,flip:1,ton:1,laut:1};
+const SERIE={id:'',marke:'Drecksloch',preis:0,g:1,cap:1,hyd:1,fahr:1,bog:1,steig:0,flip:1,ton:1,laut:1};
 const MODELLE=[
 [{name:'Serie 20',text:'Dein treuer erster Bagger'},
  {id:'kuhbota',marke:'Kuhbota',name:'KU 8 Kälbchen',preis:1200,text:'Winzig, wuselig und sinkt kaum ein. Schaufelt halt wie ein Kälbchen',lack:0xf6f3ec,g:.72,cap:.65,hyd:1.6,fahr:1.35,bog:.5,ton:1.5,laut:.7},
  {id:'hatschi',marke:'Hatschi',name:'ZX 210 Nieser',preis:3800,text:'Kleine Nase, schneller Arm. Gesundheit!',lack:0xff6410,cap:1.2,hyd:1.5,fahr:1.1,ton:1.08},
  {id:'wolwo-e',marke:'Wolwo',name:'E 300 Steckdose',preis:6500,text:'Fährt mit Strom. Flüsterleise, aber flott',lack:0xf5c400,g:1.06,cap:1.35,hyd:1.45,fahr:1.4,ton:2.6,laut:.3},
  {id:'katz',marke:'Katz',name:'336 Schnurrer',preis:8500,text:'Schnurrt im Leerlauf, kratzt alles weg',lack:0xffc414,g:1.13,cap:1.7,hyd:1.15,bog:1.1,ton:.88},
- {id:'liebfrau',marke:'Liebfrau',name:'R 9000 Mutti',preis:16000,text:'Der dickste Löffel im Angebot. Mutti räumt auf',lack:0xe9e4d6,g:1.28,cap:2.5,fahr:.85,bog:1.2,ton:.68,laut:1.15}],
+ {id:'liebfrau',marke:'Liebfrau',name:'R 9000 Mutti',preis:16000,text:'Der dickste Löffel im Angebot. Mutti räumt auf',lack:0xe9e4d6,g:1.28,cap:2.5,fahr:.85,bog:1.2,ton:.68,laut:1.15},
+ {id:'katz-6090',marke:'Katz',name:'6090 Säbelzahn',preis:24000,text:'Bergbaubagger mit Zähnen. Ein Hub, und dein Garten ist weg',lack:0xffc414,g:1.7,cap:6,hyd:1.15,fahr:1,bog:1.3,ton:.6,laut:1.25},
+ {id:'liebfrau-9800',marke:'Liebfrau',name:'R 9800 Urgroßmutti',preis:32000,text:'Die größte Schaufel, die es gibt. Da passt ein Kuhbota rein',lack:0xe9e4d6,g:2.05,cap:10,hyd:1.15,fahr:.95,bog:1.35,ton:.52,laut:1.35}],
 [{name:'Schieber',text:'Schiebt, was du ihr vors Schild legst'},
  {id:'kommazu',marke:'Kommazu',name:'D 6,1',preis:2600,text:'Flotte Raupe mit Kabine ganz vorn. Komma schon',lack:0x2b66ad,cap:1.25,fahr:1.4,bog:.85,ton:1.15},
  {id:'liebfrau-pr',marke:'Liebfrau',name:'PR 7 Planierliesel',preis:5500,text:'Breites Schild, breite Ruhe, sinkt wenig ein',lack:0xe9e4d6,g:1.1,cap:1.7,fahr:1.15,bog:.6,steig:.05},
- {id:'kater',marke:'Katz',name:'D 11 Kater',preis:11000,text:'Riesenschild vorn, Krallen hinten',lack:0xffc414,g:1.25,cap:2.8,fahr:1.05,steig:.1,ton:.72,laut:1.15}],
+ {id:'kater',marke:'Katz',name:'D 11 Kater',preis:11000,text:'Riesenschild vorn, Krallen hinten',lack:0xffc414,g:1.25,cap:2.8,fahr:1.05,steig:.1,ton:.72,laut:1.15},
+ {id:'kommazu-575',marke:'Kommazu',name:'D 575 Ausrufezeichen',preis:30000,text:'Die fetteste Raupe der Welt. Schiebt ganze Hügel vor sich her',lack:0xf2b705,g:1.7,cap:7,fahr:1.1,bog:1.1,steig:.1,ton:.55,laut:1.3}],
 [{name:'Crosser',text:'Fliegt, wenn die Rampe stimmt'},
  {id:'hundi',marke:'Hundi',name:'CR 250 Wadenbeißer',preis:1500,text:'Zieht an der Leine wie verrückt',lack:0xd9231c,trikot:0xd9231c,cap:1.25,fahr:1.1,ton:1.08},
  {id:'jammerha',marke:'Jammerha',name:'YZ Heulsuse',preis:3000,text:'Heult laut und dreht sich am schnellsten in der Luft',lack:0x1746c8,trikot:0x1746c8,cap:1.3,fahr:1.12,flip:1.4,ton:1.35},
  {id:'surrli',marke:'Surrli',name:'E-Mücke',preis:4500,text:'Elektrisch. Viel Wumms ab Start, kaum Lärm',lack:0x2fbf71,trikot:0x23272b,cap:1.8,fahr:1.05,flip:1.2,bog:.8,ton:3,laut:.35},
- {id:'kathi',marke:'Kathi M',name:'500 Extrem',preis:7500,text:'Das schnellste Bike im Laden. Festhalten',lack:0xff6a00,trikot:0xff6a00,cap:1.65,fahr:1.32,flip:1.15,ton:.85,laut:1.2}],
+ {id:'kathi',marke:'Kathi M',name:'500 Extrem',preis:7500,text:'Das schnellste Bike im Laden. Festhalten',lack:0xff6a00,trikot:0xff6a00,cap:1.65,fahr:1.32,flip:1.15,ton:.85,laut:1.2},
+ {id:'harald',marke:'Harald',name:'Fette Elfriede',preis:15000,text:'Reifen wie Baumstämme. Dreht sich langsam, rollt aber über alles',lack:0x7a1420,trikot:0x1b1a19,g:1.35,cap:2,fahr:1.2,flip:.8,bog:.35,ton:.5,laut:1.5}],
 [{name:'Kipper',text:'12 m³ und kein Gramm Luxus',cap:12},
  {id:'frau',marke:'Frau',name:'TGS Löwin',preis:2800,text:'Das ist kein Mann, das ist eine Frau',lack:0xb9201d,cap:15,fahr:1.15,ton:.95},
  {id:'merzedich',marke:'Merzedich',name:'Arock 33',preis:5200,text:'Edle Schnauze für dreckige Arbeit',lack:0xc3c9ce,cap:18,fahr:1.2,bog:.9,ton:.9},
  {id:'elch',marke:'Wolwo',name:'A 40 Elch',preis:8500,text:'Dicke Reifen, Geweih vorn. Läuft durch Matsch und steile Rampen',lack:0xf5c400,g:1.08,cap:20,fahr:1.05,bog:.45,steig:.14,ton:.8},
- {id:'skandalia',marke:'Skandalia',name:'V8 Skandal',preis:12000,text:'Vier Achsen, acht Zylinder, null Rücksicht',lack:0x146b45,g:1.08,cap:24,fahr:1.5,ton:.65,laut:1.35}],
+ {id:'skandalia',marke:'Skandalia',name:'V8 Skandal',preis:12000,text:'Vier Achsen, acht Zylinder, null Rücksicht',lack:0x146b45,g:1.08,cap:24,fahr:1.5,ton:.65,laut:1.35},
+ {id:'katz-797',boden:.8,marke:'Katz',name:'797 Tiger',preis:38000,text:'Muldenkipper aus dem Tagebau. Die Reifen sind höher als du',lack:0xffc414,g:1.65,cap:60,fahr:1.15,bog:.8,steig:.12,ton:.5,laut:1.3},
+ {id:'belatz',boden:.8,marke:'Belatz',name:'75 Zar',preis:60000,text:'Acht Riesenräder, 100 m³. Mehr geht nicht, auch nicht in Sibirien',lack:0xf2d21a,g:1.95,cap:100,fahr:1.1,bog:.75,steig:.14,ton:.42,laut:1.4}],
 [{name:'Walze',text:'Walzt Boden und Schotter fest'},
  {id:'dynapuck',marke:'Dynapuck',name:'Flitzer 90',preis:1800,text:'Klein und schnell wie ein Puck auf Eis',lack:0xff8a00,g:.88,fahr:1.6,cap:1.1,bog:.8,ton:1.3,laut:.8},
  {id:'bommel',marke:'Bommel',name:'BW 213 Brummer',preis:4200,text:'Trommel vorn, dicke Reifen hinten. Kommt auch durch Matsch',lack:0xffd21a,g:1.08,cap:1.9,fahr:1.25,bog:.5,steig:.12,ton:.85},
- {id:'hammel',marke:'Hammel',name:'HD 140 Plattmacher',preis:7500,text:'Schwer, breit, stur. Einmal drüber reicht',lack:0x3f6b3a,g:1.22,cap:3,fahr:1.2,ton:.72,laut:1.1}],
+ {id:'hammel',marke:'Hammel',name:'HD 140 Plattmacher',preis:7500,text:'Schwer, breit, stur. Einmal drüber reicht',lack:0x3f6b3a,g:1.22,cap:3,fahr:1.2,ton:.72,laut:1.1},
+ {id:'planet',marke:'Hammel',name:'HD 500 Planet Platt',preis:22000,text:'Wo die war, ist die Erde wirklich eine Scheibe',lack:0x3f6b3a,g:1.65,cap:5,fahr:1.25,bog:.9,steig:.08,ton:.58,laut:1.2}],
 [{name:'Holzfäller',text:'Sägt Tannen um und stapelt die Stämme'},
  {id:'ponsel',marke:'Ponsel',name:'Skorpion 8',preis:3600,text:'Kommt aus dem tiefsten Finnland und redet nicht viel. Sägt dafür schnell',lack:0xd8b400,hyd:1.5,fahr:1.15,bog:.75,ton:.95},
- {id:'reh',marke:'John Reh',name:'1270 Bambi',preis:7800,text:'Scheu? Von wegen. Großer Kran, flotte Säge, läuft überall durch',lack:0x2f7d32,g:1.12,hyd:2,fahr:1.35,bog:.5,steig:.1,ton:.85}]
+ {id:'reh',marke:'John Reh',name:'1270 Bambi',preis:7800,text:'Scheu? Von wegen. Großer Kran, flotte Säge, läuft überall durch',lack:0x2f7d32,g:1.12,hyd:2,fahr:1.35,bog:.5,steig:.1,ton:.85},
+ {id:'tigerkatz',marke:'Tigerkatz',name:'X 900 Waldschreck',preis:26000,text:'Die Bäume fallen schon um, wenn er nur hupt',lack:0xf07a12,g:1.5,hyd:2.6,fahr:1.3,bog:.5,steig:.12,ton:.65,laut:1.2}]
 ,
 [{name:'Schaufler',text:'Knicklenker mit großer Schaufel. Nimmt Haufen auf und belädt Kipper und Laster'},
  {id:'weidefrau',marke:'Weidefrau',name:'1160 Hofkatze',preis:1600,text:'Winzig, wendig und sinkt kaum ein',lack:0xc9e0a0,g:.72,cap:.6,hyd:1.3,fahr:1.15,bog:.5,ton:1.4,laut:.7},
  {id:'kommazu-wa',marke:'Kommazu',name:'WA 47 Semikolon',preis:3900,text:'Flotter Allrounder, der nie ein Komma vergisst',lack:0xf2c200,g:1.02,cap:1.27,fahr:1.1,ton:1.05},
  {id:'wolwo-l',marke:'Wolwo',name:'L 120 Elchkuh',preis:6200,text:'Gut in Matsch und an Steigungen',lack:0xf5c400,g:1.08,cap:1.5,fahr:1.05,bog:.5,steig:.14,ton:.9},
  {id:'katz-966',marke:'Katz',name:'966 Kater',preis:9000,text:'Drückt am stärksten in den Haufen',lack:0xffc414,g:1.14,cap:1.83,hyd:1.2,fahr:1.05,ton:.85},
- {id:'liebfrau-l',marke:'Liebfrau',name:'L 586 Oma',preis:15000,text:'Riesig. Füllt den Serienkipper in zwei Schaufeln',lack:0xe9e4d6,g:1.28,cap:2.67,fahr:.9,bog:1.2,ton:.68,laut:1.15}]
+ {id:'liebfrau-l',marke:'Liebfrau',name:'L 586 Oma',preis:15000,text:'Riesig. Füllt den Serienkipper in zwei Schaufeln',lack:0xe9e4d6,g:1.28,cap:2.67,fahr:.9,bog:1.2,ton:.68,laut:1.15},
+ {id:'katz-994',marke:'Katz',name:'994 Löwe',preis:30000,text:'Brüllt. Macht den Serienkipper mit einer Schaufel voll',lack:0xffc414,g:1.6,cap:5,hyd:1.1,fahr:1,bog:1,steig:.06,ton:.58,laut:1.25},
+ {id:'leturnix',marke:'Le Turnix',name:'L 2350 Goliath',preis:48000,text:'Der größte Radlader der Welt. 27 m³ auf einmal',lack:0x1f5fa8,g:1.9,cap:9,hyd:1.15,fahr:1,bog:1.05,steig:.08,ton:.48,laut:1.4}]
 ].map(l=>l.map(m=>Object.assign({},SERIE,m)));
 /* Seit dem Erztal sind Fahrzeuge teurer, große Bagger am meisten: oben steht der alte Preis (alt), hier wird daraus der neue. S.bez merkt sich, was neu gekauft wurde, sonst brächte ein alter Bagger beim Verkauf mehr, als er gekostet hat */
 MODELLE.forEach((l,i)=>{for(const m of l){m.alt=m.preis;m.preis=Math.round(m.alt*(i?2.5:3+m.alt/2000)/100)*100}});
@@ -193,10 +203,10 @@ function zeig(i,m){ // nur das Aussehen
   for(const q of MODELLE[i])if(gebaut[q.id])for(const g of gebaut[q.id])g.visible=q===m;
   for(const o of SERIENTEILE[i])o.visible=!m.id;const c=i===2?m.stoff||M.bl:m.mat||M.y;for(const o of LACK[i])o.material=c;
   schilderRaus(V[i].root);V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;
-  if(i===3){const q=m.id==='elch'?1.09:1;for(const w of kpRad){w.scale.set(q,q,q>1?1.25:1);w.position.y=.7*q}kp.wh=m.achse?kpRad.concat(m.achse):kpRad}
+  if(i===2)for(const w of wheels)w.scale.z=m.id==='harald'?2.4:1;
+  if(i===3){const q=m.id==='elch'?1.09:1;for(const w of kpRad){w.scale.set(q,q,q>1?1.25:1);w.position.y=.7*q}for(const w of kpRad)w.visible=!m.boden;kp.wh=m.boden?m.achse:m.achse?kpRad.concat(m.achse):kpRad}
   if(i===4)drums[1].visible=m.id!=='bommel'}
 /* Ein Fahrzeug liegt gebuendelt in der Szene. Zum Umbauen kommt es kurz in Einzelteile */
 const BUND=[],roh=i=>{if(BUND[i])entbuendeln(BUND[i]);BUND[i]=null},bak=i=>{roh(i);BUND[i]=buendeln(V[i].root);if(cab&&i===cur)innenZeigen(true)};
 function nimm(i,id,netz){const m=MODELLE[i].find(q=>q.id===id&&(netz||hat(q)))||MODELLE[i][0],v=V[i],b=BASIS[i];S.wahl[i]=m.id;v.m=m;v.g=m.g;v.rad=b.rad*m.g;v.bog=b.bog*m.bog;v.wuehl=b.wuehl*m.bog;v.steig=b.steig+m.steig;
   if(i===3){v.cap=m.cap;v.load=Math.min(v.load,v.cap)}roh(i);zeig(i,m);bak(i);return m}
-V.forEach((v,i)=>nimm(i,S.wahl[i]));

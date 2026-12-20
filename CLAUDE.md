@@ -27,6 +27,7 @@
 | `js/steuerung.js` | Maus, Tastatur, Touch, Maschinenwechsel |
 | `js/details.js` | Feinheiten an den Serienmaschinen: `teil()`, `strebe()`, Schläuche, Lampen (`v.lv`, `v.lh`, `lichtSchein()`), Schriftzüge |
 | `js/modelle.js` | Kaufbare Fahrzeuge: Werte (`MODELLE`), Aufbauten (`BAU`), `nimm()` stellt eins auf einen Platz |
+| `js/riesen.js` | Aussehen der ganz großen Fahrzeuge, danach stellt es die gewählten Modelle hin |
 | `js/hud.js` | Anzeige, Ziele, Upgrades, Menüs, Kartenwechsel |
 | `js/schnee.js` | Schneepflug am Kipper, Eis, Schneeflocken |
 | `js/cheats.js` | Sandbox: Cheats, Pinsel, Hinbeamen, Fliegen |
@@ -38,6 +39,7 @@
 | `js/trasse.js` | Trasse: Pflöcke, Sollhöhe als Band, Linien, Bezahlung (`W.trassen`) |
 | `js/wasser.js` | Fließendes Wasser (`wd` Tiefe je Zelle), Pumpen (`W.pumpen`), trockenes Bachbett (`trock`), Wasserkacheln |
 | `js/loeffel.js` | Planierlöffel mit Tiltrotator (`ex.loe`, `ex.kipp`, `ex.ldreh`), Sollhöhe (`ex.soll`), Tiefenanzeige `profil()` |
+| `js/zug.js` | Voller Hub beim Baggern (`ex.hz`), `zugSchnitt()` nimmt genau das aus dem Boden, was im Löffel landet, langsam graben (`langsam()`) |
 | `js/gamepad.js` | Controller und Joysticks (`pad`) |
 | `js/auftraege.js` | Aufträge: feste und zufällige, Messen, Lohn, Sterne und Ruf (`W.auf`, `W.jetzt`, `S.ruf`) |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
@@ -64,7 +66,7 @@
 
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
-- Das Spiel hieß früher Dreckspatz. Schlüssel, Repository und die Maschinen-Marke heißen weiter so.
+- Das Spiel hieß früher Dreckspatz. Schlüssel und Repository heißen weiter so, alles Sichtbare im Spiel heißt Drecksloch.
 - **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch` und `-erztal` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-figur`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:4`). Wer die Formeln in `karte.js`, `erztal.js` oder `welten.js` ändert, verschiebt gespeichertes Gelände. `v:3` gilt nur noch fürs Erztal, andere alte Stände werden ignoriert, Kohle, Upgrades, Fahrzeuge, Ruf und freie Welten bleiben.
 - Alle Welten haben dasselbe Raster (`N` 1041, 416 mal 416 m). Wege, Adern, Seen und Brocken in den Weltdaten nicht ändern. Neue Erzsorten in `ERZ` nur hinten anhängen.
@@ -79,14 +81,17 @@
 - `h` ist das Höhenfeld zum Graben, `rh()`/`rhAt()` die sichtbare Oberfläche mit Buckeln (`uneb`, nicht gespeichert). Fahrwerke und Deko stehen auf `rhAt()`. `v.y`, `v.pitch`, `v.roll` federn, ruhige Werte sind `v.gy` und `v.hang`.
 - `N` und `C` (Rastergröße) nicht ändern, sonst passt gespeichertes Gelände nicht mehr. Reihenfolge von `KIND`, `GOALS` und Upgrades (`UPS`) auch nicht: Gespeichert werden nur Nummern.
 - Fahrzeuge vom Händler: `id` nie ändern, sie steht im Spielstand (`S.kauf`, `S.wahl`). Nur Parodie-Marken, keine echten Namen oder Logos.
+- Kiesvorkommen (`kies`, `KIESE`) legt `kiesLegen()` in welten.js am Ende von `genesis()`. Sie ändern keine Höhen und werden nicht gespeichert.
+- Maschinen mit `g` über 1.35 passen nicht auf `STELLE`, sie parken auf `RIESENPLATZ` vor dem Tor (hud.js). Räder mit anderem Radius tragen `r0`.
 - Aussehen der Figur und Lack sind gespeicherte Nummern: Werte in `FWAHL` (figur.js) und `LACKE` (modelle.js) nur hinten anhängen.
-- Neue feste Gebäude auch als Kasten in `BAUTEN` eintragen, sonst fährt man durch. Auf dem Bauhof bleiben die Spur vom Laster (z um -27.6) und die Plätze aus `HOME()` frei.
+- Neue feste Gebäude auch als Kasten in `BAUTEN` eintragen, sonst fährt man durch. Auf dem Bauhof bleiben die Spur vom Laster (z um -27.6) und die Stellplätze `STELLE` (hud.js, auch für `HOME()`) frei. Sie sind breit genug für das größte Fahrzeug vom Händler. `W.platz` heißt: Maschinen dieser Welt stehen schon auf den neuen Plätzen, `parken()` räumt beim Laden auf.
 - Schilder mit `schrift()` setzt `schilderRaus()` von allein aufs Blech. Serienschriftzüge gehören in `serienSchild`, sonst bleiben sie bei gekauften Fahrzeugen stehen.
 - Farben im Menü immer über die Variablen in `:root` und `:root.dunkel` (style.css), nie fest.
 - `fuss.auf` heißt: zu Fuß ausgestiegen und auf der Teermaschine.
 - Maschinen können größer oder kleiner sein (`v.g`). Feste Maße in der Simulation immer mit `v.g` malnehmen.
 - `wl` ist nur der Wasserstand beim Start. Wie hoch das Wasser gerade steht, sagen `wd[k]` und `wlAt(x,z)` (-99 heißt trocken). Wer `h` ändert, muss `wake(k)` rufen, sonst schläft das Wasser weiter.
 - Auf dem Schneepass (Karte 4) ist Sand (`sa`) Schnee.
+- Kies malt der Boden-Shader aus der Textur `SPLITT` (szene.js), gesteuert über `gw` im vierwertigen Attribut `belag` (Teer, Kies, fest, lockere Erde). `paint()` färbt darunter nur Erde. Fliegender Kies ist `schwall`, Erde `clumps` (partikel.js), Hangwinkel stehen in `settle()`.
 - Reihenfolge und Anzahl der Bäume im Tiefen Wald nicht ändern: `W.weg` speichert Nummern.
 - Neue bewegliche Teile an Maschinen in `BEWEGT` eintragen, sonst werden sie mit dem Rest verschmolzen. Teile erst nach `entbuendeln()` umbauen.
 - Mehrspieler: Der Gastgeber hat recht. Wer eine Maschine fährt, rechnet sie (`netzMein(v)`). Wirkt etwas auf eine fremde Maschine, muss es als Nachricht raus. Gäste speichern nie. Ändert sich ein Nachrichtenformat, `NV` hochzählen. Neue Nachrichten von Gästen auch in `netzVonGast()` eintragen, sonst kommen sie nicht an.

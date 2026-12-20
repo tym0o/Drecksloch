@@ -11,11 +11,12 @@ cv.addEventListener('pointerdown',e=>{audio();if(AC&&AC.state==='suspended')AC.r
   pts.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerType==='mouse'&&cur===0&&isPro()&&e.button!==1){K[e.button?'KeyL':'KeyJ']=true;return}if(e.pointerType==='mouse'&&e.button||touchHebel()&&pts.size===1){orb.drag=true;return}
   if(pts.size>=2){ptr.down=orb.drag=false;gest=null;return}setPtr(e);ptr.down=ptr.fresh=true});
 cv.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);
-  if(pts.size>=2&&o){pts.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;if(gest){orb.yaw-=(x-gest[1])*.007;orb.pitch=clamp(orb.pitch+(y-gest[2])*.005,.12,1.35);orb.d=clamp(orb.d*gest[0]/d,fuss.an?2.6:6,34);orb.hold=3}gest=[d,x,y];return}
+  if(pts.size>=2&&o){pts.set(e.pointerId,[e.clientX,e.clientY]);const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;if(gest){orb.yaw-=(x-gest[1])*.007;orb.pitch=clamp(orb.pitch+(y-gest[2])*.005,.12,1.35);orb.d=clamp(orb.d*gest[0]/d,fuss.an?2.6:6,fern());orb.hold=3}gest=[d,x,y];return}
   if(orb.drag&&o){orb.yaw-=(e.clientX-o[0])*.006;orb.pitch=clamp(orb.pitch+(e.clientY-o[1])*.005,.12,1.35);orb.hold=3;pts.set(e.pointerId,[e.clientX,e.clientY]);return}
   setPtr(e)});
 const upP=e=>{if(isPro()&&e.pointerType==='mouse')K.KeyL=K.KeyJ=false;pts.delete(e.pointerId);gest=null;orb.drag=false;if(!pts.size)ptr.down=false};cv.addEventListener('pointerup',upP);cv.addEventListener('pointercancel',upP);
-cv.addEventListener('wheel',e=>{e.preventDefault();orb.d=clamp(orb.d*(1+Math.sign(e.deltaY)*.1),fuss.an?2.6:6,34)},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();orb.d=clamp(orb.d*(1+Math.sign(e.deltaY)*.1),fuss.an?2.6:6,fern())},{passive:false});
+const fern=()=>34*Math.max(1,fuss.an?1:V[cur].g*.9); // so weit darf die Kamera weg, bei Riesen weiter
 const go=n=>{if(NET.an&&!netzSitz(n))return;if(cab)innenZeigen(false);cur=n;if(cab)innenZeigen(true);cabO.neu=true;ptr.down=false;orb.hold=0;document.querySelectorAll('#cars button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));$('bAct').textContent=['Kippen','Ebnen','Gas','Abkippen','Teeren','Ablegen','Auskippen'][n];$('bGate').hidden=$('bNoGate').hidden=n!==2&&!W.gates.length;orb.d=[15,15,9,17,13,17,17][n]*V[n].g;orb.pitch=n===2?.28:.5;einsteigen();knoepfe();hud(true)};
 addEventListener('keydown',()=>{if(AC&&AC.state==='suspended')AC.resume()});
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||!playing||/INPUT|TEXTAREA/.test(e.target.tagName))return;const c=e.code;

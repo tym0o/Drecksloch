@@ -43,7 +43,7 @@ function erzTakt(dt){erzG.visible=playing;
 
 /* ---- Tieflader: bringt die eigene Maschine zwischen Bauhof und Außenlager hin und her ---- */
 function tieflader(hoch){if(!playing)return;const v=V[cur];if(fuss.an)return toast('Erst einsteigen');if(v.fest)return toast('Die steckt fest. Erst rausziehen');if(hoch&&!W.lager&&!frei())return toast('Da muss erst mal einer hinfahren');const c=frei()?0:preis(TIEF_PREIS);if(S.cash<c&&!frei())return toast('Der Tieflader kostet '+eur(c));
-  const p=hoch?[LAGER.x-10+cur%4*6.5,LAGER.z-5+(cur>3?6:0),1.57]:HOME()[cur];if(V.some(o=>o!==v&&Math.hypot(o.x-p[0],o.z-p[1])<o.rad+v.rad*.6))return toast('Der Platz ist gerade besetzt');
+  const p=hoch?[LAGER.x-10+cur%4*6.5,LAGER.z-5+(cur>3?6:0),1.57]:HOME()[cur];const platz=kasten({x:p[0],z:p[1],yaw:p[2],g:v.g},STOSS[cur]);if(V.some((o,i)=>o!==v&&kastenStoss(platz,kasten(o,STOSS[i]))))return toast('Der Platz ist gerade besetzt');
   if(rope&&(rope.a===v||rope.b===v))rope=null;v.x=p[0];v.z=p[1];v.yaw=p[2];v.v=v.w=v.soft=v.sunk=0;v.gy=undefined;v.y=hAt(v.x,v.z)+.4;if(cur===2)v.air=v.vy=v.pitch=0;orb.yaw=v.yaw;look.set(v.x,v.y+1.4,v.z);cabO.neu=true;if(c)S.cash-=c;changed=true;panel(null);beep([180,180,240],.2,'sawtooth',.1);toast(hoch?'Abgeladen: '+LAGER.name:'Zurück auf dem Bauhof',2);hud(true)}
 
 /* ---- Liste im Menü ---- */

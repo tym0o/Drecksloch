@@ -113,3 +113,12 @@ function genesisWelt(w){const sand=!!w.sand;
   if(GRAB){let v=0;feld(GRAB.x,GRAB.z,GRAB.l+12,k=>{if(grT[k]>-50)v+=(h[k]-grT[k])*C*C});GRAB.v0=v}
   if(map===4)lawineVoll=lawVol();
   seenMessen();genesisEnde()}
+
+/* ---------- Kiesvorkommen: Flecken, in denen der Boden selbst Kies ist, bis KTIEF tief ----------
+   Höhen bleiben, wie sie sind, darum passen alte Spielstände. Die Orte hängen nur von hash() und dem Urgelände ab. KIESE: {x,z,r} der aktuellen Welt */
+let KIESE=[];const kZelle=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C);return i<3||j<3||i>N-4||j>N-4?-1:j*N+i};
+function kiesLegen(){kies.fill(0);KIESE=[];const weg=[[ZONE.x,ZONE.z,14],[PORTAL.x,PORTAL.z,20],[LAGER.x,LAGER.z,24],...ADERN.map(a=>[a.x,a.z,a.r+5]),...OEL.map(a=>[a[0],a[1],16]),...Object.values(SEEN).map(s=>[s.x,s.z,Math.max(s.rx,s.rz)*1.4]),...(GRAB?[[GRAB.x,GRAB.z,GRAB.l+16]]:[]),...(SAEGE?[[SAEGE.x,SAEGE.z,22]]:[])];
+  const gut=k=>k>=0&&!fix[k]&&!pfad[k]&&!ea[k]&&wl[k]<-50&&(bio[k]===0||bio[k]===2||bio[k]===3)&&Math.abs(h0[k+2]-h0[k-2])<.85&&Math.abs(h0[k+2*N]-h0[k-2*N])<.85;
+  for(let i=0;i<900&&KIESE.length<9;i++){const nah=KIESE.length<2,x=(hash(i+map*31,11.3)*2-1)*(nah?75:H-34),z=nah?4+hash(i+map*31,27.1)*70:20+hash(i+map*31,27.1)*(Z1-60),r=7+hash(i+map*31,5.9)*6;
+    if(KIESE.some(o=>Math.hypot(o.x-x,o.z-z)<(nah?30:46))||weg.some(o=>Math.hypot(o[0]-x,o[1]-z)<o[2]+r))continue;let n=0,g=0;for(let a=0;a<24;a++){const q=r*(a%3+1)/3,w=a*.82;n++;if(gut(kZelle(x+Math.cos(w)*q,z+Math.sin(w)*q)))g++}if(g<n*.86)continue;
+    KIESE.push({x,z,r});feld(x,z,r*1.5,(k,a,b)=>{const d=Math.hypot(a-x,b-z)/(r*(.7+.6*nz(a*.16+x,b*.16))),f=(1-smooth(.72,1.08,d))*(.82+.36*nz(a*1.1,b*1.1+9));if(f>.1&&gut(k))kies[k]=Math.max(kies[k],Math.min(1,f))})}}
