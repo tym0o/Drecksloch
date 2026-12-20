@@ -1,4 +1,6 @@
-const CACHE='drecksloch-app-v2';
+const CACHE='drecksloch-app-v3';
+const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
+const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
   './',
   './index.html',
@@ -92,14 +94,40 @@ const CORE=[
   '../farming/tiere.js'
 ];
 const OPTIONAL=[
-  'https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js',
   'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',
   'https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap'
 ];
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  await cache.addAll(CORE);
+  const total=CORE.length+1;
+  let done=0;
+  const report=async(state,error='')=>cache.put(PROGRESS_URL,new Response(JSON.stringify({done,total,state,error}),{headers:{'content-type':'application/json'}}));
+  await report('downloading');
+  for(let i=0;i<CORE.length;i+=5){
+    const batch=CORE.slice(i,i+5);
+    const results=await Promise.allSettled(batch.map(url=>cache.add(url)));
+    const failed=[];
+    for(let n=0;n<results.length;n++){
+      if(results[n].status==='fulfilled')done++;
+      else failed.push(batch[n]);
+    }
+    await report(failed.length?'failed':'downloading',failed.join(', '));
+    if(failed.length){
+      const error=new Error('App-Dateien konnten nicht gespeichert werden: '+failed.join(', '));
+      console.error(error);
+      throw error;
+    }
+  }
+  try{
+    await cache.add(THREE_URL);
+    done++;
+    await report('ready');
+  }catch(error){
+    await report('failed','three.js konnte nicht gespeichert werden');
+    console.error('three.js konnte nicht für den Offline-Start gespeichert werden:',error);
+    throw error;
+  }
   await Promise.all(OPTIONAL.map(url=>cache.add(url).catch(error=>console.warn('Offline-Datei konnte nicht vorgeladen werden:',url,error))));
   await self.skipWaiting();
 })()));

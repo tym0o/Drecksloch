@@ -11,6 +11,11 @@
 <link rel="apple-touch-icon" href="icon/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap">
 <link rel="stylesheet" href="../css/style.css">
+<style>
+#appDownload{margin:0 0 12px}
+#appOffline{margin:0 0 5px;font-size:.82rem}
+#appProgress{display:block;width:min(100%,360px);height:10px;margin:auto;accent-color:var(--mach)}
+</style>
 </head>
 <body>
 <canvas id="view" aria-label="3D-Baustelle"></canvas>
@@ -90,7 +95,10 @@
 <div id="laedt" role="status">Welt wird gebaut …</div>
 <div id="start"><div class="blatt">
   <h1>Drecksloch</h1>
-  <p id="appOffline" class="klein" role="status">Offline-Kopie wird geprüft …</p>
+  <div id="appDownload" role="status" aria-live="polite">
+    <p id="appOffline" class="klein">Offline-Kopie wird geprüft …</p>
+    <progress id="appProgress" max="100" value="0" aria-label="Offline-Dateien"></progress>
+  </div>
   <section data-s="haupt">
     <p id="standText"></p>
     <nav><button class="go" id="bStart" disabled>Lädt …</button></nav>
@@ -191,42 +199,45 @@
 <script>
 (()=>{
   const status=document.getElementById('appOffline');
-  const cacheName='drecksloch-app-v2';
+  const bar=document.getElementById('appProgress');
+  const cacheName='drecksloch-app-v3';
   const threeUrl='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
+  const progressUrl=new URL('./offline-progress.json',location.href).href;
   const say=text=>{status.textContent=text};
   window.addEventListener('load',async()=>{
     if(!('serviceWorker'in navigator)||!('caches'in window)){
       say('Offline-Speichern wird von diesem Browser nicht unterstützt.');
+      bar.hidden=true;
       return;
     }
+    const showProgress=data=>{
+      const percent=data.total?Math.floor(data.done*100/data.total):0;
+      bar.value=percent;
+      if(data.state==='ready')say(`Offline bereit · ${percent}%`);
+      else if(data.state==='failed')say(`Offline-Download fehlgeschlagen: ${data.error}`);
+      else say(`Offline-Dateien: ${percent}%`);
+    };
     try{
       await navigator.serviceWorker.register('./service-worker.js');
-      const end=Date.now()+15000;
-      let cache,three,core;
-      do{
-        if((await caches.keys()).includes(cacheName)){
-          cache=await caches.open(cacheName);
-          [three,core]=await Promise.all([
-            cache.match(threeUrl),
-            cache.match(new URL('../js/basis.js',location.href).href)
-          ]);
-          if(three&&core)break;
+      const end=Date.now()+90000;
+      while(Date.now()<end){
+        const cache=await caches.open(cacheName);
+        const response=await cache.match(progressUrl);
+        if(response){
+          const progress=await response.json();
+          showProgress(progress);
+          if(progress.state==='failed')return;
+          if(progress.state==='ready'){
+            if(!window.THREE){
+              say('3D-Bibliothek gespeichert. Lade die Seite neu, um sie zu starten.');
+              return;
+            }
+            return;
+          }
         }
-        await new Promise(resolve=>setTimeout(resolve,500));
-      }while(Date.now()<end);
-      if(!core){
-        say('Offline-Kopie unvollständig. Bleib online und lade die Seite neu.');
-        return;
+        await new Promise(resolve=>setTimeout(resolve,400));
       }
-      if(!three){
-        say('Offline nicht bereit: 3D-Bibliothek fehlt. Bleib online und lade die Seite neu.');
-        return;
-      }
-      if(!window.THREE){
-        say('3D-Bibliothek ist gespeichert. Lade die Seite neu, um sie zu starten.');
-        return;
-      }
-      say(`Offline bereit · ${(await cache.keys()).length} Dateien gespeichert.`);
+      say('Offline-Download noch nicht fertig. Lass die App online geöffnet und prüfe es später erneut.');
     }catch(error){
       console.warn('Offline-Status konnte nicht geprüft werden:',error);
       say('Offline-Status nicht verfügbar. Prüfe deine Internetverbindung.');
