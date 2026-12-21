@@ -319,3 +319,11 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 .offline :is(#bIdee){opacity:.45;filter:grayscale(1)}
 #bIdee{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:2;padding:6px 12px;font-size:13px;border-radius:20px;background:rgba(0,0,0,.45);color:#fff}
 #ideeZeile{display:grid;gap:8px;width:min(560px,100%)}#ideeZeile textarea,#ideeZeile input{box-sizing:border-box;width:100%;padding:10px;border:0;border-radius:10px;font:inherit;resize:vertical}
+/* Hauptmenü ruhiger: links nur Spielen, Neuigkeiten und Konto-Tipp als Karten am rechten unteren Rand */
+#rand{display:flex;flex-direction:column;gap:8px;width:min(600px,100%);margin-top:12px}
+#rand #neu,#rand #kTipp{width:auto;margin:0;border-left:0;border-radius:12px;background:rgba(20,12,6,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.25)}
+#rand #neu{padding:10px 14px}#rand #neuKopf{margin:0 0 4px;font-size:13px;opacity:.9}#rand #neuListe{margin:0 0 6px;padding-left:18px;font-size:13px;line-height:1.35}#rand .neuAlle{padding:4px 10px;font-size:12px}
+@media (min-width:900px) and (min-height:560px){#rand{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:44px;width:300px;margin:0;z-index:1}#rand #neuListe{display:block}#rand #neu{display:block}}
+@media (max-width:899px),(max-height:559px){#rand #neuListe{display:none}#rand #neu{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px}#rand #neuKopf{margin:0}}
+#rand #neu[hidden],#rand #kTipp[hidden]{display:none}
+#rand #kTipp.klein{flex-wrap:wrap;padding:8px 10px}#rand #kTipp.klein span{flex-basis:100%}#rand #kTipp.klein .lk{margin-left:auto}
