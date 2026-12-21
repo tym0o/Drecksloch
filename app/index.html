@@ -210,7 +210,6 @@
 (()=>{
   const status=document.getElementById('appOffline');
   const bar=document.getElementById('appProgress');
-  const cacheName='drecksloch-app-v4';
   const threeUrl='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
   const progressUrl=new URL('./offline-progress.json',location.href).href;
   const say=text=>{status.textContent=text};
@@ -231,8 +230,8 @@
       await navigator.serviceWorker.register('./service-worker.js');
       const end=Date.now()+90000;
       while(Date.now()<end){
-        const cache=await caches.open(cacheName);
-        const response=await cache.match(progressUrl);
+        const namen=(await caches.keys()).filter(n=>n.startsWith('drecksloch-app-v')).sort((a,b)=>parseInt(b.slice(16))-parseInt(a.slice(16)));
+        const response=namen.length?await (await caches.open(namen[0])).match(progressUrl):null;
         if(response){
           const progress=await response.json();
           showProgress(progress);
