@@ -24,9 +24,9 @@ jobs:
           OWNER: ${{ github.repository_owner }}
           REPO: ${{ github.repository }}
         run: |
-          [ -n "$KEY" ] || { echo "::error::Secret SUPABASE_SERVICE_KEY fehlt (siehe cloud/ANLEITUNG.md)"; exit 1; }
+          [ -n "$KEY" ] || { echo "::notice::Secret SUPABASE_SERVICE_KEY fehlt noch (siehe cloud/ANLEITUNG.md)"; exit 0; }
           url=$(grep -o "const CLOUD={url:'[^']*'" js/konto.js | cut -d"'" -f2)
-          curl -sf "$url/rest/v1/ideen?select=id,text,name,zeit&order=id" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" > ideen.json
+          curl -sf "$url/rest/v1/ideen?select=id,text,name,zeit&order=id" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" > ideen.json || { echo "::notice::Ideen-Tabelle nicht erreichbar (ideen.sql schon ausgeführt?)"; exit 0; }
           n=$(jq length ideen.json)
           echo "Neue Ideen: $n"
           for i in $(seq 0 $((n-1))); do
