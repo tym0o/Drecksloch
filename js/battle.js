@@ -22,21 +22,21 @@ function btAnbau(){const v=V[0];if(BAT.mods){BAT.mods.parent?.remove(BAT.mods);B
   for(let i=0;i<1+m[2];i++){const s=i%2?-1:1,z=s*(1.45+(i>>1)*.5),p=btKlotz(g,1.4,.5,.5,0x4a5a2a,-.6,2.75,z);for(let r=-1;r<=1;r+=2){const c=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.1,8).rotateZ(Math.PI/2),btMat(0xff5a1f));c.position.set(.71,r*.11,0);p.add(c)}}
   for(let i=0;i<m[0];i++)for(const s of [-1,1])btKlotz(g,1.6-i*.2,.7,.12,0x55595c,-.6+i*.3,1.3+i*.2,s*(1.25+i*.08));
   for(let i=0;i<m[4]*2;i++){const d=new THREE.Mesh(new THREE.ConeGeometry(.15,.6,6).rotateZ(-Math.PI/2),btMat(0xc9ccd0));d.position.set(2.1,.45,-.9+i*(1.8/Math.max(1,m[4]*2-1)));g.add(d)}
-  v.root.add(g);BAT.mods=g}
-function btStart(){if(NET.an)return toast('Bagger-Battle gibt es erst mal nur allein');if(!playing)return;if(fuss.an||smIch)return toast('Erst in eine Maschine steigen');if(cur!==0)go(0);BS=btStand();const w=btWert();arenaAuf();
+  v.root.add(g);btL1(g);BAT.mods=g}
+function btStart(){if(BAT.an)return;if(NET.an)return toast('Bagger-Battle gibt es erst mal nur allein');if(!playing)return;if(fuss.an||smIch)return toast('Erst in eine Maschine steigen');if(cur!==0)go(0);BS=btStand();const w=btWert();btKarte(true);arenaAuf();
   Object.assign(BAT,{an:true,ko:0,welle:0,hp:w.hp,max:w.hp,nach:0,schr:0,kills:0,pause:1.5,px:V[0].x,pz:V[0].z});btAnbau();$('battle').hidden=false;toast('Bagger-Battle (Beta)! E feuert Raketen, Rammen geht auch',3.5);beep([330,440,660,880],.08)}
-function btEnde(t){if(!BAT.an)return;BAT.an=false;arenaZu();for(const e of BAT.feinde)scene.remove(e.g);for(const r of BAT.rak)scene.remove(r.m);for(const f of BAT.fx)scene.remove(f.m);BAT.feinde=[];BAT.rak=[];BAT.fx=[];btAnbau();$('battle').hidden=true;
+function btEnde(t){if(!BAT.an)return;BAT.an=false;arenaZu();btKarte(false);for(const e of BAT.feinde)scene.remove(e.g);for(const r of BAT.rak)scene.remove(r.m);for(const f of BAT.fx)scene.remove(f.m);BAT.feinde=[];BAT.rak=[];BAT.fx=[];btAnbau();$('battle').hidden=true;
   BS.schr+=BAT.schr;BS.best=Math.max(BS.best,BAT.welle-(BAT.hp>0?1:0));btSpeichern();if(t)toast(t+(BAT.schr?' +'+BAT.schr+' Schrauben':''),4)}
 function btWelle(){const n=++BAT.welle,boss=n%5===0,anz=boss?1+(n/5|0):Math.min(6,1+Math.ceil(n*.6)),v=V[0];toast(boss?'Welle '+n+': Der Schrottkönig kommt! Verneigt euch nicht':'Welle '+n+': '+anz+' Schrottbagger. '+BT_ANSAGE[Math.random()*BT_ANSAGE.length|0],3.2);klang(220,110,.6,.25,{typ:'sawtooth'});
   for(let i=0;i<anz;i++){const b=boss&&i===0;let x=0,z=0;for(let k=0;k<12;k++){const a=Math.random()*6.283,d=34+Math.random()*12;if(ARENA.an){const o={x:v.x+Math.cos(a)*(d-12),z:v.z+Math.sin(a)*(d-12)};arenaHalt(o,3);x=o.x;z=o.z;if(Math.hypot(x-v.x,z-v.z)>16)break;continue}x=clamp(v.x+Math.cos(a)*d,-H+20,H-20);z=clamp(v.z+Math.sin(a)*d,Z0+20,Z1-20);if(wlAt(x,z)<-90)break}
-    const s=b?1.8:1,max=(55+14*n)*(b?4:1),g=btFeindBau(b,[0x8a3a20,0x6d5a2a,0x7a4a3a,0x5a6070][i%4]);g.scale.setScalar(s);scene.add(g);BAT.feinde.push({name:b?'Der Schrottkönig':BT_NAME[(n*3+i)%BT_NAME.length],x,z,yaw:Math.atan2(-(v.z-z),v.x-x),vx:0,vz:0,hp:max,max,s,boss:b,cd:2+Math.random()*2,g,tot:0,kreis:Math.random()<.5?1:-1})}}
+    const s=b?1.8:1,max=(55+14*n)*(b?4:1),g=btFeindBau(b,[0x8a3a20,0x6d5a2a,0x7a4a3a,0x5a6070][i%4]);g.scale.setScalar(s);btAdd(g);BAT.feinde.push({name:b?'Der Schrottkönig':BT_NAME[(n*3+i)%BT_NAME.length],x,z,yaw:Math.atan2(-(v.z-z),v.x-x),vx:0,vz:0,hp:max,max,s,boss:b,cd:2+Math.random()*2,g,tot:0,kreis:Math.random()<.5?1:-1})}}
 function btFeuer(){if(!BAT.an||BAT.nach>0)return;const w=btWert(),v=V[0],d=new THREE.Vector3();cam.getWorldDirection(d);let a=Math.atan2(d.z,d.x);
   /* Zielhilfe: liegt ein Gegner fast in Blickrichtung, geht die Rakete zu ihm */
   let best=.22;for(const e of BAT.feinde){if(e.tot)continue;const b=Math.atan2(e.z-v.z,e.x-v.x),q=Math.abs(wrap(b-a));if(q<best&&Math.hypot(e.x-v.x,e.z-v.z)<90){best=q;a=b}}
   for(let i=0;i<w.n;i++){const da=(i-(w.n-1)/2)*.07;btRakete(v.x,rhAt(v.x,v.z)+2.6*(v.g||1),v.z,a+da,42,.04,true,w.dmg,w.rad)}BAT.nach=w.nach;rausch(1400,300,.35,.3);shake=Math.max(shake,.15)}
-function btRakete(x,y,z,a,sp,auf,ich,dmg,rad){const m=new THREE.Group(),k=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.9,8).rotateZ(Math.PI/2),btMat(ich?0xeeeeee:0x553322)),s=new THREE.Mesh(new THREE.ConeGeometry(.14,.35,8).rotateZ(-Math.PI/2),btMat(ich?0xff5a1f:0xffd400));s.position.x=.6;m.add(k,s);m.position.set(x,y,z);scene.add(m);
+function btRakete(x,y,z,a,sp,auf,ich,dmg,rad){const m=new THREE.Group(),k=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.9,8).rotateZ(Math.PI/2),btMat(ich?0xeeeeee:0x553322)),s=new THREE.Mesh(new THREE.ConeGeometry(.14,.35,8).rotateZ(-Math.PI/2),btMat(ich?0xff5a1f:0xffd400));s.position.x=.6;m.add(k,s);m.position.set(x,y,z);btAdd(m);
   BAT.rak.push({m,x,y,z,vx:Math.cos(a)*sp,vy:sp*auf,vz:Math.sin(a)*sp,t:2.6,ich,dmg,rad,qt:0})}
-function btFx(x,y,z,r,c,t){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false}));m.position.set(x,y,z);scene.add(m);BAT.fx.push({m,r,t,t0:t})}
+function btFx(x,y,z,r,c,t){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false}));m.position.set(x,y,z);btAdd(m);BAT.fx.push({m,r,t,t0:t})}
 function btRumms(x,y,z,dmg,rad,ich){btFx(x,y,z,rad*1.1,0xffa020,.45);btFx(x,y,z,rad*.6,0xfff2a0,.25);for(let i=0;i<5;i++)puff(x+(Math.random()-.5)*rad,y,z+(Math.random()-.5)*rad,1.5);rausch(260,70,.5,.45);const v=V[0],dv=Math.hypot(v.x-x,v.z-z);shake=Math.max(shake,clamp(1-dv/40,0,1)*.6);
   if(ich){for(const e of BAT.feinde){if(e.tot)continue;const d=Math.hypot(e.x-x,e.z-z)-e.s;if(d<rad){const sch=dmg*(1-Math.max(0,d)/rad*.6);e.hp-=sch;if(sch>e.max*.3&&e.hp>0&&!e.kipp)btKipp(e);const k=4/e.s;e.vx+=(e.x-x)/(d+1.5)*k;e.vz+=(e.z-z)/(d+1.5)*k;if(Math.random()<.35)toast(BT_SPRUCH[Math.random()*BT_SPRUCH.length|0],1)}}}
   else if(dv<rad+1){BAT.hp-=dmg*(1-dv/(rad+1)*.5);v.kx=(v.kx||0)+(v.x-x)/(dv+1)*5;v.kz=(v.kz||0)+(v.z-z)/(dv+1)*5;beep([180,120],.06,'square');if(Math.random()<.4)toast(BT_AUA[Math.random()*BT_AUA.length|0],1.2)}}
@@ -83,7 +83,7 @@ function arenaAuf(){const v=V[0];ARENA.x=0;ARENA.z=(Z0+Z1)/2;const R=ARENA.r+4,k
   const cv=document.createElement('canvas');cv.width=64;cv.height=16;const cx=cv.getContext('2d');for(let i=0;i<8;i++){cx.fillStyle=i%2?'#1f1a15':'#ffb700';cx.beginPath();cx.moveTo(i*8,16);cx.lineTo(i*8+8,16);cx.lineTo(i*8+16,0);cx.lineTo(i*8+8,0);cx.fill()}const tx=new THREE.CanvasTexture(cv);tx.wrapS=THREE.RepeatWrapping;tx.repeat.set(12,1);
   for(const [wx,wz,w,d] of [[0,S,2*S,1],[0,-S,2*S,1],[S,0,1,2*S],[-S,0,1,2*S]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,6,d),[btMat(0x3a3632),btMat(0x3a3632),btMat(0x3a3632),btMat(0x3a3632),new THREE.MeshLambertMaterial({map:tx}),new THREE.MeshLambertMaterial({map:tx})]);m.position.set(wx,3,wz);g.add(m)}
   const farben=[0xb3402a,0x2c6fb3,0x37622b,0xc98a1e];ARENA.box.forEach(([bx,bz,w,d],i)=>{const c=btKlotz(g,w,2.6,d,farben[i%4],bx,1.3,bz);for(let r=-2;r<=2;r++)btKlotz(c,w>d?.06:w+.04,2.2,w>d?d+.04:.06,0x222222,w>d?r*w/5:0,0,w>d?0:r*d/5).scale.set(1,1,1)});
-  g.position.set(ARENA.x,ARENA.y,ARENA.z);scene.add(g);ARENA.g=g;ARENA.heim=[v.x,v.z,v.yaw];btSetz(v,ARENA.x-30,ARENA.z,0);ARENA.an=true}
+  g.position.set(ARENA.x,ARENA.y,ARENA.z);btAdd(g);ARENA.g=g;if(btUnten)btUnten.position.set(ARENA.x,ARENA.y-60,ARENA.z);ARENA.heim=[v.x,v.z,v.yaw];btSetz(v,ARENA.x-30,ARENA.z,0);ARENA.an=true}
 function btSetz(v,x,z,yaw){Object.assign(v,{x,z,yaw,v:0,w:0,kx:0,kz:0});v.y=v.gy=rhAt(x,z)}
 function arenaZu(){if(!ARENA.an)return;ARENA.an=false;const [d,g,n]=ARENA.alt;ARENA.k.forEach((k,i)=>{dk[k]=d[i];grT[k]=g[i]});dkN=n;scene.remove(ARENA.g);ARENA.g=null;const v=V[0];if(ARENA.heim)btSetz(v,...ARENA.heim)}
 /* Wände und Container halten alles drin oder draußen */
@@ -93,3 +93,13 @@ const arenaTrifft=(x,y,z)=>ARENA.an&&(Math.abs(x-ARENA.x)>ARENA.r+3.5||Math.abs(
 addEventListener('pagehide',()=>{if(BAT.an)btEnde('')},{capture:true});
 const BT_KIPP=['Liegt auf dem Rücken wie ein Käfer','Umgekippt! Peinlich','Räder nach oben, Würde weg','Der macht kurz Pause'];
 function btKipp(e){e.kipp=2.4;e.ks=Math.random()<.5?1:-1;e.cd=Math.max(e.cd,2.6);toast((e.name||'Der')+': '+BT_KIPP[Math.random()*BT_KIPP.length|0],1.6);rausch(180,60,.5,.4)}
+/* ---------- Eigene Battle-Karte ----------
+   Die Kamera sieht im Battle nur Ebene 1: Arena, Battle-Bagger, Gegner, Himmel, Licht, Staub und ein Boden tief unten. Die Baustelle bleibt unsichtbar stehen.
+   Gefahren wird ein schlichter Serienbagger, der eigene kommt danach samt Auswahl (S.wahl) zurück. Gespeichert wird im Battle nichts (save() fragt BAT.an) */
+const btL1=o=>o.traverse(q=>q.layers.enable(1));
+function btAdd(o){scene.add(o);btL1(o);return o}
+let btUnten=null;
+function btKarte(an){const v=V[0];
+  if(an){BAT.alt={id:v.m.id,wahl:S.wahl[0]};nimm(0,MODELLE[0][0].id,true);btL1(v.root);btL1(sky);scene.traverse(q=>{if(q.isLight)q.layers.enable(1)});for(const d of dust)btL1(d.s);
+    if(!btUnten){btUnten=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),btMat(0x3a332c));btUnten.layers.set(1)}btUnten.position.set(0,-9999,0);scene.add(btUnten);cam.layers.set(1)}
+  else{cam.layers.set(0);if(btUnten)scene.remove(btUnten);if(BAT.alt){nimm(0,BAT.alt.id,true);S.wahl[0]=BAT.alt.wahl;BAT.alt=null}}}
