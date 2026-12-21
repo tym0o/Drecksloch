@@ -443,6 +443,8 @@ Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen
 
 ## Landwirtschaft (DLC, Beta 0.2)
 
+Tankanhänger: Der „Durstlöscher 3000“ aus dem Landhandel kommt an jeden Traktor. An der Tankstelle macht R ihn voll, auf dem Feld tankt R jede Maschine bis 9 m daneben aus ihm. Den Vorrat siehst du beim Anhänger.
+
 Im Hauptmenü auf „Landwirtschaft“. Dort wählst du den Modus, jeder hat einen eigenen Hof. Zurück geht es im Pausenmenü unter „Hof“ und dann „Zum Hauptmenü“.
 
 | Modus | Was anders ist |
