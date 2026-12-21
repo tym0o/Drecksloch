@@ -89,6 +89,7 @@
 <div id="start"><div class="blatt">
   <h1>Drecksloch</h1>
   <section data-s="haupt">
+    <div id="neu" hidden><p id="neuKopf"></p><ul id="neuListe"></ul><button class="neuAlle" data-zu="neu">Alle Änderungen</button></div>
     <p id="standText"></p>
     <nav><button class="go" id="bStart" disabled>Lädt …</button></nav>
     <div class="wo"><button class="woBau" data-zu="spiel"><b>Baggern</b><small>Modus und Welt wählen</small></button><button class="woHof" data-zu="hof"><i>DLC · Beta</i><b>Landwirtschaft</b><small>Modus und Karte wählen</small></button></div>
@@ -117,6 +118,7 @@
     <p class="klein">Ohne Konto geht alles genauso. Dein Spielstand liegt dann nur in diesem Browser. Beim Umzug verbinden sich beide Geräte direkt.</p></div></section>
   <section data-s="figur" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Deine Figur</h2><div class="karte" id="figStart"><div id="figKiste"><div id="figLinks"><canvas id="figBild" aria-label="Deine Figur in 3D, ziehen zum Drehen"></canvas><button id="figZufall">Überrasch mich</button></div><div id="figReihen"></div></div></div></section>
   <section data-s="grafik" hidden><button class="zurueck" data-zu="einst">Zurück</button><h2>Grafik</h2><div class="karte grafik"></div></section>
+  <section data-s="neu" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Alle Änderungen</h2><div class="karte" id="neuAlles"></div></section>
   <section data-s="steuer" hidden><button class="zurueck" data-zu="einst">Zurück</button><h2>Steuerung</h2><dl id="keys"></dl></section>
 </div><p id="wer">dev: tym0o · art/sfx: LW Ventures · special thanks: Claude</p></div>
 

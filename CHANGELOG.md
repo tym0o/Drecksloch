@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2 Was ist neu? (21.12.2026)
+
+- **Neuigkeiten im Menü:** Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version, mit „Neu“, solange du sie noch nicht gesehen hast
+- **Alle Änderungen:** Ein Knopf darunter zeigt jede Version bis zurück zur 0.1, neueste zuerst, zum Aufklappen
+- Die App hat die Liste auch offline dabei. Ohne Netz bleibt das Menü einfach wie immer
+
 ## 1.3.1 Neues Hauptmenü (20.12.2026)
 
 - **Neues Hauptmenü:** Unter „Weiterspielen“ wählst du direkt Baggern oder Landwirtschaft. Konto, Grafik und Steuerung liegen jetzt unter „Einstellungen“. „Weiterspielen“ bringt dich dahin, wo du zuletzt warst, auch auf den Hof

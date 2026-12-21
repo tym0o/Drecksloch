@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v5';
+const CACHE='drecksloch-app-v6';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -9,6 +9,7 @@ const CORE=[
   './icon/icon-192.png',
   './icon/icon-512.png',
   './farming/hof.jpg',
+  '../CHANGELOG.md',
   '../css/style.css',
   '../farming/farming.css',
   '../js/aktionsrad.js',
@@ -145,7 +146,7 @@ self.addEventListener('fetch',event=>{
   const appPath=new URL(self.registration.scope).pathname;
   const inApp=url.origin===self.location.origin&&url.pathname.startsWith(appPath);
   const root=new URL('../',self.registration.scope).pathname;
-  const sharedAsset=url.origin===self.location.origin&&['js/','css/','farming/'].some(d=>url.pathname.startsWith(root+d));
+  const sharedAsset=url.origin===self.location.origin&&(['js/','css/','farming/'].some(d=>url.pathname.startsWith(root+d))||url.pathname===root+'CHANGELOG.md');
   const externalAsset=url.hostname==='cdn.jsdelivr.net'||url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com';
   if(!inApp&&!sharedAsset&&!externalAsset)return;
 
@@ -153,7 +154,7 @@ self.addEventListener('fetch',event=>{
     const cache=await caches.open(CACHE);
     try{
       const response=await fetch(request);
-      if(response.ok||response.type==='opaque'){
+      if((response.ok&&response.status!==206)||response.type==='opaque'){
         event.waitUntil(cache.put(request,response.clone()).catch(error=>console.warn('App-Datei konnte nicht gespeichert werden:',error)));
       }
       return response;

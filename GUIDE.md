@@ -97,6 +97,10 @@ In der Kabine lenkt die Maus den Arm wie ein Hebel: Maus nach rechts schwenkt na
 
 Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „Baggern“.
 
+### Was ist neu?
+
+Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version. Ein gelbes „Neu“ heißt: Die hast du noch nicht gesehen. „Alle Änderungen“ zeigt jede Version bis zurück zur 0.1, zum Aufklappen. In der installierten App geht das auch offline.
+
 ### Cheats in der Sandbox
 
 Im Menü unter „Cheats“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mondschwerkraft und Fliegen ein.
