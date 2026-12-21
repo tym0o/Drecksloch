@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v4';
+const CACHE='drecksloch-app-v5';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -144,7 +144,8 @@ self.addEventListener('fetch',event=>{
   const url=new URL(request.url);
   const appPath=new URL(self.registration.scope).pathname;
   const inApp=url.origin===self.location.origin&&url.pathname.startsWith(appPath);
-  const sharedAsset=url.origin===self.location.origin&&/^\/(?:js|css|farming)\//.test(url.pathname);
+  const root=new URL('../',self.registration.scope).pathname;
+  const sharedAsset=url.origin===self.location.origin&&['js/','css/','farming/'].some(d=>url.pathname.startsWith(root+d));
   const externalAsset=url.hostname==='cdn.jsdelivr.net'||url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com';
   if(!inApp&&!sharedAsset&&!externalAsset)return;
 
