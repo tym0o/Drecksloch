@@ -15,3 +15,4 @@
 -zu dritt gespielt, nichtmehr joinenn möglich-> beheben
 -damage zu npcs, also schubsen und schlagen, timeout und kippen um
 -viele spieler, 10 oder mehr möglich, emoterad, fahrzeuge können emoten, global chat, für jeden im spiel
+-neue versionen bzw updates im hauptmenü anzeigen
