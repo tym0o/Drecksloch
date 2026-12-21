@@ -206,7 +206,7 @@ Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). V
 
 ### Ideen einschicken
 
-Im Hauptmenü oben rechts auf „💡 Idee?“ tippen, Idee reinschreiben, Name ist freiwillig, Abschicken.
+Im Hauptmenü auf die Karte „💡 Hast du eine Idee?“ tippen, Idee reinschreiben, Name ist freiwillig, Abschicken.
 
 ### Offline spielen
 
