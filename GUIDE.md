@@ -200,9 +200,9 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
 
-### Schubs-Duell
+### Bagger-Battle
 
-Im Aktionsrad (Q, am Handy die drei Punkte) auf „Schubs-Duell“. Vor dir erscheint ein orangener Ring mit dem Rüpel. Schieb ihn raus, bevor er dich rausschiebt, du hast 60 Sekunden. Mit Anlauf kippt er um und rappelt sich wieder auf. Nochmal drücken bricht ab. Geht nur allein.
+Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Vorher kannst du mit Schrauben ausbauen: Panzerung (mehr Leben), Nachlader, Doppelrohr (mehr Raketen pro Schuss), Sprengkraft und Rammschaufel, je dreimal. Im Kampf feuert E (am Handy der Knopf „Rakete“) in Blickrichtung, liegt ein Gegner fast davor, zielt die Rakete selbst. Weich den langsamen Raketen der Gegner aus. Nach jeder Welle gibt es ein Viertel Leben zurück. Ist dein Bagger Schrott, landest du wieder in der Werkstatt.
 
 ### Eskalation
 

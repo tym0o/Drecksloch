@@ -71,7 +71,7 @@
 | `js/schaufelrad.js` | Schaufelradbagger (`srb`), Modelle `SRM`, nachbrechende Wand (`raBruch`), Förderband im Tagebau (`RBAND`) |
 | `js/fuhrpark.js` | Mehrere Maschinen je Art: abgestellte Kopien (`PARK`), tauschen (`pkTausch`), kaufen und verkaufen |
 | `js/aktionsrad.js` | Tastenbelegung F (`nutzTaste`), E (`extraTaste`), Aktionsrad auf Q (`AR_IN`, `AR_OUT`), Tastenleiste, Tastenkappen in Tipps (`kappen`) |
-| `js/duell.js` | Schubs-Duell (`DU`, `duellStart()`, `duellTakt()`), erster Schritt zum Bagger-Battle, speichert nichts |
+| `js/battle.js` | Bagger-Battle (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`), Ausbau in `dreckspatz-battle` (`BT_MOD` nur hinten anhängen) |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -113,7 +113,7 @@
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
-- Aus `CHANGELOG.md` baut das Hauptmenü die Neuigkeiten, eine zweite Liste gibt es nicht. Neueste Version oben als `## 1.2.3 Name (Datum)`, Punkte mit `- `. Fett am Anfang eines Punkts (`**Stichwort:**`) wird zum Highlight im Menü, ab zwei davon zählen nur die fetten. Gelesen werden dafür nur die ersten 8 KB. `dreckspatz-neu` merkt die zuletzt gesehene Version.
+- Aus `CHANGELOG.md` baut das Hauptmenü die Neuigkeiten, eine zweite Liste gibt es nicht. Neueste Version oben als `## 1.2.3 Name (Datum)`, Punkte mit `- `. Fett am Anfang eines Punkts (`**Stichwort:**`) wird zum Highlight im Menü, ab zwei davon zählen nur die fetten. Gelesen werden dafür nur die ersten 8 KB. `dreckspatz-neu` merkt die zuletzt gesehene Version, `dreckspatz-battle` den Ausbau im Bagger-Battle.
 
 ## Stand von 1.0 „Die eigene Baufirma“ (Branch `v1`)
 
