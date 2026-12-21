@@ -1,0 +1,37 @@
+# Holt einmal pro Woche die neuen Ideen aus der Ideen-Box (Supabase, cloud/ideen.sql) und macht daraus ein Issue.
+# GitHub schickt dir dazu eine Benachrichtigung an deine GitHub-Adresse, die Adresse bleibt privat.
+# Braucht das Secret SUPABASE_SERVICE_KEY (Supabase: Project Settings, API Keys, service_role / secret).
+name: Ideen der Woche
+on:
+  schedule:
+    - cron: '0 17 * * 0'
+  workflow_dispatch:
+permissions:
+  issues: write
+  contents: read
+jobs:
+  ideen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: js/konto.js
+      - name: Ideen holen und als Issue anlegen
+        env:
+          KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -n "$KEY" ] || { echo "::error::Secret SUPABASE_SERVICE_KEY fehlt (siehe cloud/ANLEITUNG.md)"; exit 1; }
+          url=$(grep -o "const CLOUD={url:'[^']*'" js/konto.js | cut -d"'" -f2)
+          curl -sf "$url/rest/v1/ideen?select=id,text,name,zeit&order=id" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" > ideen.json
+          n=$(jq length ideen.json)
+          echo "Neue Ideen: $n"
+          [ "$n" -gt 0 ] || exit 0
+          {
+            echo "@${{ github.repository_owner }} $n neue Ideen aus dem Spiel:"
+            echo
+            jq -r '.[] | "- **\(.name // "ohne Namen")** (\(.zeit[0:10])): \(.text | gsub("[\r\n]+"; " "))"' ideen.json
+          } > text.md
+          gh issue create -R "${{ github.repository }}" --title "Ideen der Woche ($(date +%d.%m.%Y))" --body-file text.md
+          max=$(jq '[.[].id] | max' ideen.json)
+          curl -sf -X DELETE "$url/rest/v1/ideen?id=lte.$max" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"

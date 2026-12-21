@@ -317,3 +317,5 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 #start{bottom:calc(-1*var(--luft,0px))}
 .offline :is([data-zu="netz"],[data-zu="chat"],[data-tab="netz"],#hofNetz,#nHost,#nJoin,#kcRein,#kcNeu,#kcHoch,#kcRunter){opacity:.45;filter:grayscale(1)}
 .offline :is(#bIdee){opacity:.45;filter:grayscale(1)}
+#bIdee{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:2;padding:6px 12px;font-size:13px;border-radius:20px;background:rgba(0,0,0,.45);color:#fff}
+#ideeZeile{display:grid;gap:8px;width:min(560px,100%)}#ideeZeile textarea,#ideeZeile input{box-sizing:border-box;width:100%;padding:10px;border:0;border-radius:10px;font:inherit;resize:vertical}

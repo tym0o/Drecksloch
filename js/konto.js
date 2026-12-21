@@ -99,3 +99,8 @@ function kTipp(){const b=$('kTipp');if(!b)return;b.textContent='';b.className=''
   if(!rd('dreckspatz-s')||(+localStorage.getItem('dreckspatz-kontotipp')||0)>Date.now())return;
   b.classList.add('klein');b.append(kEl('span','☁️ Mit Konto ist dein Spielstand sicher und auf jedem Gerät.'));const j=kEl('button','Konto anlegen'),n=kEl('button','×');n.title='Später';j.onclick=()=>zeigSeite('konto');n.onclick=()=>{try{localStorage.setItem('dreckspatz-kontotipp',Date.now()+3*864e5)}catch(e){}kTipp()};r.append(j,n);b.append(r);b.hidden=false}
 setTimeout(()=>{if(seite==='haupt')kTipp()},50);
+/* ---------- Ideen-Box: einschicken über die Cloud (cloud/ideen.sql), abgeholt wird wöchentlich auf GitHub ---------- */
+$('ideeZeile').onsubmit=async e=>{e.preventDefault();const t=$('ideeText').value.trim(),n=$('ideeName').value.trim();if(t.length<5)return toast('Schreib ein bisschen mehr');const b=e.target.querySelector('button');b.disabled=true;
+  try{await cloudRuf('idee_senden',{p_text:t,p_name:n});$('ideeText').value='';toast('Danke! Deine Idee ist angekommen 💡',3);zeigSeite('haupt')}catch(x){toast(/antwortet/.test(x.message)?'Die Ideen-Box ist noch nicht eingerichtet':x.message,3)}b.disabled=false};
+$('ideeText').onkeydown=e=>e.stopPropagation();$('ideeName').onkeydown=e=>e.stopPropagation();
+{const k=gcKonto?.();if(k)$('ideeName').value=k.name}

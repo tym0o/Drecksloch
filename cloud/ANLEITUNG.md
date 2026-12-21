@@ -36,3 +36,11 @@ Kostenlos sind 500 MB. Kommen die Spielstände über 350 MB, löscht die Cloud v
 ## Cloud wach halten
 
 Kostenlose Supabase-Projekte schlafen nach einer Woche ohne Anfragen ein. Gelöscht wird dabei nichts, im Dashboard holt **Restore project** sie zurück. Damit es gar nicht so weit kommt, fragt `.github/workflows/cloud-wach.yml` alle drei Tage den Chat ab. Antwortet die Cloud nicht, schlägt der Lauf fehl und GitHub schickt dir eine Mail. Von Hand starten: auf GitHub unter **Actions**, **Cloud wach halten**, **Run workflow**. GitHub stellt solche Zeitpläne nach 60 Tagen ohne Commit ab und warnt vorher per Mail, dann dort einmal **Enable workflow** klicken.
+
+## Ideen-Box
+
+1. Im Supabase-Dashboard im **SQL Editor** den ganzen Inhalt von `cloud/ideen.sql` einfügen und **Run** drücken.
+2. In Supabase unter **Project Settings**, **API Keys** den geheimen Schlüssel kopieren (`service_role`, bei neuen Projekten **Secret key**). Der darf nie ins Spiel oder ins Repository.
+3. Auf GitHub im Repository **Settings**, **Secrets and variables**, **Actions**, **New repository secret**: Name `SUPABASE_SERVICE_KEY`, Wert der kopierte Schlüssel.
+
+Danach holt `.github/workflows/ideen-woche.yml` jeden Sonntag um 17 Uhr (UTC) die neuen Ideen ab, legt sie als Issue „Ideen der Woche“ an und löscht sie aus der Cloud. Über das Issue schickt GitHub dir eine Benachrichtigung, deine Adresse bleibt privat. Gab es keine neuen Ideen, passiert nichts. Von Hand: **Actions**, **Ideen der Woche**, **Run workflow**.
