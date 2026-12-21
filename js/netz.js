@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=14,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=15,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const netzWer=i=>{const s=NET.sitze[i];return s!=null&&s!==NET.nr?NET.leute.find(l=>l.nr===s):null};
@@ -122,7 +122,7 @@ function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
      if(f[0]===8){if(LG[f[1]]&&!kp.holz.includes(f[1])&&kp.holz.length<holzMax()){LG[f[1]].st=3;kp.holz.push(f[1])}}else if(o.mx&&f[1]>0)fillUp(o,Math.min(f[1],10),clamp(f[2],0,1),clamp(f[3],0,1),clamp(f[4],0,1))}break;
    case'teer':if(!NET.gast&&Array.isArray(m.o)&&m.o.length===3&&m.o.every(Number.isFinite))teerRuf({x:m.o[0],z:m.o[1],yaw:m.o[2],rad:m.nah?-3.4:2,nah:m.nah?1:0});break;
    case'geh':netzGeh(von??m.nr,m);break;
-   case'text':netzChat(von??m.nr,m.x);break;
+   case'text':netzChat(von??m.nr,m.x);break;case'emo':netzEmo(m.nr,m.e);break;
    case'toast':toast(String(m.x).slice(0,60),2.4);break}
   return true}
 /* Gastgeber bekommt Post von Gast nr */
@@ -134,7 +134,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
    case'sitz':{const i=m.i,alt=NET.sitze.indexOf(nr);if(alt>=0){if(Array.isArray(m.l)&&m.l[0]===alt)netzStand(m.l);NET.sitze[alt]=null;netzUeber(alt)}if(V[i]&&NET.sitze[i]==null){NET.sitze[i]=nr;NET.stand[i]=[]}netzSag({t:'sitze',l:NET.sitze});netzMalen();return}
    case'boden':NET.ack[nr]=zahl(m.nr);if(m.d)bodenLesen(m.d,false);return;
    case'plus':return netzPlus(m);
-   case'text':m={t:'text',nr,x:String(m.x).slice(0,120)};netzSag(m,nr);return netzChat(nr,m.x);
+   case'text':m={t:'text',nr,x:String(m.x).slice(0,120)};netzSag(m,nr);return netzChat(nr,m.x);case'emo':if(!EMO[m.e|0]||emoZeit(nr))return;m={t:'emo',nr,e:m.e|0};netzSag(m,nr);return netzEmo(nr,m.e);
    case'schub':if(V[m.i]&&!netzMein(V[m.i]))return schick(NET.verb.get(NET.sitze[m.i]),m);return void netzAlle(m,nr);
    case'fuell':case'teer':return void netzAlle(m,nr);
    case'proj':return projVonGast(m);
@@ -202,12 +202,12 @@ let takt=null;function taktAn(){if(takt)return;try{takt=new Worker(URL.createObj
 
 /* ---------- Namen, Liste, Chat ---------- */
 const nSchild=Array.from({length:V.length},()=>{const c=document.createElement('canvas');c.width=256;c.height=56;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,fog:false,toneMapped:false}));s.visible=false;s.renderOrder=8;scene.add(s);return{c,t,s,x:''}});
-function schildchen(){nSchild.forEach((q,nr)=>{const l=nr!==NET.nr&&NET.leute.find(a=>a.nr===nr),f=l&&NET.zuf.get(nr),i=l&&!f?NET.sitze.indexOf(nr):-1,v=f||V[i];q.s.visible=!!(l&&v);if(!l||!v)return;const x=l.name+l.nr;if(q.x!==x){q.x=x;const g=q.c.getContext('2d');g.clearRect(0,0,256,56);g.font='700 30px Saira,sans-serif';const w=Math.min(250,g.measureText(l.name).width+34);g.fillStyle=NFARBE[l.nr]||'#fff';g.beginPath();g.roundRect(128-w/2,4,w,46,10);g.fill();g.fillStyle='#1f1a15';g.textAlign='center';g.textBaseline='middle';g.fillText(l.name,128,28,230);q.t.needsUpdate=true}
+function schildchen(){nSchild.forEach((q,nr)=>{const l=nr!==NET.nr&&NET.leute.find(a=>a.nr===nr),f=l&&NET.zuf.get(nr),i=l&&!f?NET.sitze.indexOf(nr):-1,v=f||V[i];q.s.visible=!!(l&&v);if(!l||!v)return;const em=emoJetzt.get(nr),et=em&&em.bis>performance.now()?EMO[em.e]:l.name,x=et+l.nr;if(q.x!==x){q.x=x;const g=q.c.getContext('2d');g.clearRect(0,0,256,56);g.font='700 30px Saira,sans-serif';const w=Math.min(250,g.measureText(et).width+34);g.fillStyle=NFARBE[l.nr]||'#fff';g.beginPath();g.roundRect(128-w/2,4,w,46,10);g.fill();g.fillStyle='#1f1a15';g.textAlign='center';g.textBaseline='middle';g.fillText(et,128,28,230);q.t.needsUpdate=true}
     const d=Math.hypot(cam.position.x-v.x,cam.position.y-v.y,cam.position.z-v.z),k=clamp(d*.11,f?.45:1,9);q.s.scale.set(k*2.3,k*.5,1);q.s.position.set(v.x,v.y+(f?(f.auf?4.2:2.15)+k*.25:i===2?3:5),v.z)})}
 const netzStatus=t=>{$('nStatus').textContent=t};
 function netzMalen(){const an=NET.an;eskMalen();$('nAus').hidden=an;$('nAn').hidden=!an;$('nCode').textContent=NET.code;$('nCodeBox').hidden=!an;
   $('nListe').replaceChildren(...NET.leute.map(l=>{const d=document.createElement('div'),i=NET.sitze.indexOf(l.nr);d.className='mann';const p=document.createElement('i');p.style.background=NFARBE[l.nr]||'#fff';const b=document.createElement('b');b.textContent=l.name+(l.nr===NET.nr?' (du)':'');const s=document.createElement('span');s.textContent=i<0?'schaut zu':NAME[i];d.append(p,b,s);return d}));
-  $('nEnde').textContent=NET.gast?'Baustelle verlassen':'Baustelle schließen';$('bLeute').hidden=!an;$('bLeute').textContent=NET.leute.length+(NET.leute.length===1?' Spieler':' Spieler');if(an)weltListe()}
+  $('nEnde').textContent=NET.gast?'Baustelle verlassen':'Baustelle schließen';$('bEmo').hidden=!an;if(!an)$('emoWahl').hidden=true;$('bLeute').hidden=!an;$('bLeute').textContent=NET.leute.length+(NET.leute.length===1?' Spieler':' Spieler');if(an)weltListe()}
 function netzChat(nr,x){const l=NET.leute.find(q=>q.nr===nr),d=document.createElement('div'),b=document.createElement('b');b.style.color=NFARBE[nr]||'#fff';b.textContent=(l?l.name:'?')+': ';d.append(b,String(x).slice(0,120));$('chat').append(d);while($('chat').children.length>6)$('chat').firstChild.remove();setTimeout(()=>d.remove(),12000);beep([720],.04)}
 function chatAuf(){$('chatZeile').hidden=false;for(const k in K)K[k]=false;$('chatText').focus()}
 $('chatZeile').onsubmit=e=>{e.preventDefault();const x=$('chatText').value.trim().slice(0,120);$('chatText').value='';$('chatZeile').hidden=true;if(x&&NET.an){netzSag({t:'text',nr:NET.nr,x});netzChat(NET.nr,x)}$('chatText').blur()};
@@ -227,3 +227,10 @@ $('nEskB').onclick=()=>{if(!NET.an||NET.gast)return;if(ESK.an)ESK.an=false;else{
 function eskTakt(dt){if(!ESK.an)return;if((ESK.t+=dt)<1)return;ESK.t=0;const d=ESK.m;ESK.m=0;
   if(NET.gast){if(d>0)netzSag({t:'eskD',m:Math.min(d,200)});return}
   ESK.i+=d+ESK.gm;ESK.gm=0;if(ESK.i>=ESK.z){earn(150*ESK.n,'Stufe '+ESK.n+' geschafft!');ESK.n++;ESK.i=0;ESK.z=eskZiel(ESK.n);toast('Eskalation! Stufe '+ESK.n+': '+ESK.z+' m³',3.5)}eskSag();eskMalen()}
+/* Emotes: kurz statt des Namens über der Maschine, dazu eine Zeile im Chat. Höchstens eins pro Sekunde je Spieler */
+const EMO=['👋 Moin!','😂 Haha','👍 Läuft','😤 Grrr','🎉 Juhu','📯 Tröööt','🙈 Ups','🍺 Feierabend'],emoJetzt=new Map(),emoLetzt=new Map();
+const emoZeit=nr=>{const t=performance.now(),a=emoLetzt.get(nr)||0;if(t-a<1000)return true;emoLetzt.set(nr,t);return false};
+function netzEmo(nr,e){e=e|0;if(!EMO[e])return;emoJetzt.set(nr,{e,bis:performance.now()+3500});netzChat(nr,EMO[e])}
+function emoSchick(e){if(!NET.an||emoZeit(NET.nr))return;$('emoWahl').hidden=true;netzSag({t:'emo',nr:NET.nr,e});netzEmo(NET.nr,e)}
+$('emoWahl').innerHTML=EMO.map((t,i)=>`<button data-emo="${i}">${t}</button>`).join('');$('emoWahl').onclick=e=>{const b=e.target.closest('[data-emo]');if(b)emoSchick(+b.dataset.emo)};
+$('bEmo').onclick=()=>{panel(null);$('emoWahl').hidden=!$('emoWahl').hidden};

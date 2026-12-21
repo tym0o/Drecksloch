@@ -38,20 +38,21 @@ function btRakete(x,y,z,a,sp,auf,ich,dmg,rad){const m=new THREE.Group(),k=new TH
   BAT.rak.push({m,x,y,z,vx:Math.cos(a)*sp,vy:sp*auf,vz:Math.sin(a)*sp,t:2.6,ich,dmg,rad,qt:0})}
 function btFx(x,y,z,r,c,t){const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthWrite:false}));m.position.set(x,y,z);scene.add(m);BAT.fx.push({m,r,t,t0:t})}
 function btRumms(x,y,z,dmg,rad,ich){btFx(x,y,z,rad*1.1,0xffa020,.45);btFx(x,y,z,rad*.6,0xfff2a0,.25);for(let i=0;i<5;i++)puff(x+(Math.random()-.5)*rad,y,z+(Math.random()-.5)*rad,1.5);rausch(260,70,.5,.45);const v=V[0],dv=Math.hypot(v.x-x,v.z-z);shake=Math.max(shake,clamp(1-dv/40,0,1)*.6);
-  if(ich){for(const e of BAT.feinde){if(e.tot)continue;const d=Math.hypot(e.x-x,e.z-z)-e.s;if(d<rad){e.hp-=dmg*(1-Math.max(0,d)/rad*.6);const k=4/e.s;e.vx+=(e.x-x)/(d+1.5)*k;e.vz+=(e.z-z)/(d+1.5)*k;if(Math.random()<.35)toast(BT_SPRUCH[Math.random()*BT_SPRUCH.length|0],1)}}}
+  if(ich){for(const e of BAT.feinde){if(e.tot)continue;const d=Math.hypot(e.x-x,e.z-z)-e.s;if(d<rad){const sch=dmg*(1-Math.max(0,d)/rad*.6);e.hp-=sch;if(sch>e.max*.3&&e.hp>0&&!e.kipp)btKipp(e);const k=4/e.s;e.vx+=(e.x-x)/(d+1.5)*k;e.vz+=(e.z-z)/(d+1.5)*k;if(Math.random()<.35)toast(BT_SPRUCH[Math.random()*BT_SPRUCH.length|0],1)}}}
   else if(dv<rad+1){BAT.hp-=dmg*(1-dv/(rad+1)*.5);v.kx=(v.kx||0)+(v.x-x)/(dv+1)*5;v.kz=(v.kz||0)+(v.z-z)/(dv+1)*5;beep([180,120],.06,'square');if(Math.random()<.4)toast(BT_AUA[Math.random()*BT_AUA.length|0],1.2)}}
 function btTakt(dt){if(!BAT.an)return;if(!playing||NET.an)return btEnde('Battle abgebrochen.');if(paused||BAT.ko)return;const v=V[0],w=btWert();
   if(cur!==0||fuss.an){if(cur!==0)go(0)}const pvx=(v.x-BAT.px)/dt,pvz=(v.z-BAT.pz)/dt;BAT.px=v.x;BAT.pz=v.z;BAT.nach=Math.max(0,BAT.nach-dt);arenaHalt(v,2*(v.g||1));
   if(BAT.pause>0&&(BAT.pause-=dt)<=0)btWelle();
   for(const e of BAT.feinde){const g=e.g;
     if(e.tot){e.tot-=dt;g.rotation.set(Math.min(1.5,(1.4-e.tot)*3),e.yaw,0,'YXZ');g.position.y-=dt*.6;if(e.tot<=0){btRumms(e.x,rhAt(e.x,e.z)+1,e.z,0,3.5*e.s,true);scene.remove(g)}continue}
+    if(e.kipp>0){e.kipp-=dt;const q=e.kipp>.6?Math.min(1,(2.4-e.kipp)*4):e.kipp/.6;e.x+=e.vx*dt;e.z+=e.vz*dt;e.vx*=.95;e.vz*=.95;arenaHalt(e,1.6*e.s);g.position.set(e.x,rhAt(e.x,e.z)+q*.8*e.s,e.z);g.rotation.set(q*1.75*e.ks,e.yaw,0,'YXZ');if(e.kipp<=0){e.kipp=0;puff(e.x,rhAt(e.x,e.z),e.z,2)}continue}
     /* Abstand halten und kreisen, aus der Ferne schießen. Der König kommt näher */
     const dx=v.x-e.x,dz=v.z-e.z,d=Math.hypot(dx,dz)||1,soll=e.boss?10:16,an=Math.atan2(dz,dx),ziel=d>soll+6?an:d<soll-4?an+Math.PI:an+e.kreis*1.4,sp=(3+.25*BAT.welle)/(e.boss?1.3:1);
     const yw=Math.atan2(-Math.sin(ziel),Math.cos(ziel));e.yaw+=clamp(wrap(yw-e.yaw),-1.6*dt,1.6*dt);if(Math.hypot(e.vx,e.vz)<sp){e.vx+=Math.cos(e.yaw)*5*dt;e.vz-=Math.sin(e.yaw)*5*dt}
     const rb=Math.exp(-1.4*dt);e.vx*=rb;e.vz*=rb;e.x=clamp(e.x+e.vx*dt,-H+5,H-5);e.z=clamp(e.z+e.vz*dt,Z0+5,Z1-5);if(arenaHalt(e,1.6*e.s))e.kreis=-e.kreis;
     if((e.cd-=dt)<=0&&d<60){e.cd=Math.max(1.4,4.2-.22*BAT.welle)*(e.boss?.6:1)+Math.random();const t=d/24,ax=v.x+pvx*t*.6,az=v.z+pvz*t*.6;btRakete(e.x,rhAt(e.x,e.z)+2.4*e.s,e.z,Math.atan2(az-e.z,ax-e.x),24,.02+d*.0012,false,(8+2*BAT.welle)*(e.boss?2:1),3)}
     /* Rammen: zwei Kreise, wer schneller kommt, schiebt */
-    const rp=2*(v.g||1),rr=rp+1.5*e.s;if(d<rr){const nx=-dx/d,nz=-dz/d;e.x+=nx*(rr-d);e.z+=nz*(rr-d);const st=pvx*nx+pvz*nz-(e.vx*nx+e.vz*nz);if(st>1.5){e.hp-=w.ram*st/3;e.vx+=nx*st/e.s;e.vz+=nz*st/e.s;shake=Math.max(shake,.3);rausch(300,120,.2,.3);if(st>4)toast(BT_SPRUCH[Math.random()*BT_SPRUCH.length|0],1)}}
+    const rp=2*(v.g||1),rr=rp+1.5*e.s;if(d<rr){const nx=-dx/d,nz=-dz/d;e.x+=nx*(rr-d);e.z+=nz*(rr-d);const st=pvx*nx+pvz*nz-(e.vx*nx+e.vz*nz);if(st>1.5){e.hp-=w.ram*st/3;if(st>5&&e.hp>0&&!e.kipp)btKipp(e);e.vx+=nx*st/e.s;e.vz+=nz*st/e.s;shake=Math.max(shake,.3);rausch(300,120,.2,.3);if(st>4)toast(BT_SPRUCH[Math.random()*BT_SPRUCH.length|0],1)}}
     if(e.hp<=0){e.tot=1.4;BAT.kills++;const s=e.boss?60:8+2*BAT.welle;BAT.schr+=s;toast((e.boss?'Der Schrottkönig ist Schrott! Lang lebe der Bagger':e.name+' ist Schrott!')+' +'+s+' Schrauben',1.8);klang(660,330,.35,.2,{typ:'square'})}
     g.position.set(e.x,rhAt(e.x,e.z),e.z);g.rotation.set(0,e.yaw,0);const u=g.userData;u.bar.quaternion.copy(g.quaternion).invert().multiply(cam.quaternion);u.vg.scale.x=Math.max(.01,e.hp/e.max);u.vg.position.x=-1.15*(1-u.vg.scale.x)}
   BAT.feinde=BAT.feinde.filter(e=>!(e.tot<0));
@@ -90,3 +91,5 @@ function arenaHalt(o,r){if(!ARENA.an)return false;const m=ARENA.r-r,lx=o.x-ARENA
   for(const [bx,bz,w,d] of ARENA.box){const qx=o.x-ARENA.x-bx,qz=o.z-ARENA.z-bz,ex=w/2+r-Math.abs(qx),ez=d/2+r-Math.abs(qz);if(ex>0&&ez>0){if(ex<ez)o.x+=Math.sign(qx)*ex;else o.z+=Math.sign(qz)*ez;hit=true}}return hit}
 const arenaTrifft=(x,y,z)=>ARENA.an&&(Math.abs(x-ARENA.x)>ARENA.r+3.5||Math.abs(z-ARENA.z)>ARENA.r+3.5||y<ARENA.y+6&&Math.abs(x-ARENA.x)>ARENA.r+.5||y<ARENA.y+6&&Math.abs(z-ARENA.z)>ARENA.r+.5||y<ARENA.y+2.6&&ARENA.box.some(([bx,bz,w,d])=>Math.abs(x-ARENA.x-bx)<w/2&&Math.abs(z-ARENA.z-bz)<d/2));
 addEventListener('pagehide',()=>{if(BAT.an)btEnde('')},{capture:true});
+const BT_KIPP=['Liegt auf dem Rücken wie ein Käfer','Umgekippt! Peinlich','Räder nach oben, Würde weg','Der macht kurz Pause'];
+function btKipp(e){e.kipp=2.4;e.ks=Math.random()<.5?1:-1;e.cd=Math.max(e.cd,2.6);toast((e.name||'Der')+': '+BT_KIPP[Math.random()*BT_KIPP.length|0],1.6);rausch(180,60,.5,.4)}

@@ -33,7 +33,7 @@
 <div class="hud" id="fps" hidden></div>
 <div class="hud" id="nCodeBox" hidden>Code <b id="nCode"></b></div>
 <div class="hud" id="chat" role="log"></div>
-<form class="hud" id="chatZeile" hidden><input id="chatText" maxlength="120" placeholder="Nachricht, dann Enter" autocomplete="off" aria-label="Nachricht"></form>
+<div id="emoWahl" hidden></div><form class="hud" id="chatZeile" hidden><input id="chatText" maxlength="120" placeholder="Nachricht, dann Enter" autocomplete="off" aria-label="Nachricht"></form>
 <div class="hud" id="pinsel" hidden></div>
 <canvas class="hud" id="karte" aria-label="Übersichtskarte" hidden></canvas>
 <canvas class="hud" id="tiefe" width="480" height="300" aria-label="Tiefenanzeige" hidden></canvas>
@@ -66,7 +66,7 @@
     <h3>Welt</h3><div id="welten"></div>
     <button id="bHaupt">Zum Hauptmenü</button></div>
   <div data-blatt="cheats" hidden><div id="cheats"></div></div>
-  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd" aria-pressed="true">Ton an</button><button id="bBattle">Bagger-Battle</button></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd" aria-pressed="true">Ton an</button><button id="bBattle">Bagger-Battle</button><button id="bEmo" hidden>Emote</button></div>
     <div class="row" id="ctlRow"><span><b>Baggersteuerung</b><small id="ctlNow"></small></span><button id="bCtl"></button></div>
     <div class="row"><span><b>Neues Gelände</b><small>Nur diese Karte wird zurückgesetzt, Kohle und Upgrades bleiben</small></span><button id="bReset">Platt machen</button></div>
     <div class="row"><span><b>Alles zurücksetzen</b><small>Kohle, Upgrades, Fahrzeuge, Bauhof, Gelände: alles dieses Spielmodus fängt von vorn an</small></span><button id="bAlles">Alles löschen</button></div>
