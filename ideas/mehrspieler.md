@@ -18,6 +18,8 @@ Vor Umsetzung: exakte Zielzahl festlegen (Empfehlung: erst zehn insgesamt testen
 
 **Fertig, wenn:** die vereinbarte Zahl stabil beitreten, Namen/Belegung korrekt sehen, Maschinen ohne Besitzkonflikt nutzen und nach dem Trennen sauber verschwinden kann; Host-Speicherung und Besucherspielstände bleiben korrekt.
 
+Mehrere Spieler brauchen auch mehrere gleichzeitig fahrbare Exemplare derselben Fahrzeugart. Das ist eine eigene Architekturaufgabe, nicht automatisch durch höhere Teilnehmerzahl gelöst; siehe [fuhrpark-mehrspieler.md](fuhrpark-mehrspieler.md).
+
 ## 3. Chat und Emotes
 
 Textchat gibt es bereits: `js/netz.js` und `farming/netz.js` senden im jeweiligen Mehrspieler-Spiel an die verbundenen Teilnehmer; Enter öffnet ihn. Erst konkretes fehlendes Verhalten benennen (z. B. Sichtbarkeit, Verlauf oder Meldungen), statt einen zweiten Chat zu bauen.
