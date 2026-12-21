@@ -13,3 +13,4 @@
 -mehr motorräder
 -bessere helfer, vorallem landwirtschaft
 -zu dritt gespielt, nichtmehr joinenn möglich-> beheben
+-damage zu npcs, also schubsen und schlagen, timeout und kippen um
