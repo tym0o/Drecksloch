@@ -27,7 +27,7 @@ function ladeStand(m){modus=MODI[m]?m:'karriere';
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
   if(!S.lack||typeof S.lack!=='object')S.lack={};
   S.park=Array.isArray(S.park)?S.park.filter(p=>p&&Number.isInteger(p.i)&&p.i>=0&&p.i<7&&typeof p.id==='string'&&Number.isInteger(p.n)).slice(0,12):[];if(!S.mehr||typeof S.mehr!=='object')S.mehr={};
-  S.hof=Array.isArray(S.hof)?S.hof.filter((x,i,l)=>HOFIDS.includes(x)&&l.indexOf(x)===i):known?[...HOFALT]:[];if(frei())for(const x of HOFALT)if(!S.hof.includes(x))S.hof.push(x); // alte Stände behalten den ganzen Hof
+  S.hof=Array.isArray(S.hof)?S.hof.filter((x,i,l)=>HOFIDS.includes(x)&&l.indexOf(x)===i):[];for(const x of HOFALT)if(!S.hof.includes(x))S.hof.push(x); // Werkstatt, Händler und Co. stehen immer, gebaut wird nur noch die Riesenhalle
   if(!Array.isArray(S.kauf))S.kauf=[];if(!Array.isArray(S.wahl))S.wahl=[];while(S.wahl.length<7)S.wahl.push(''); // gekaufte Fahrzeuge (Kuerzel) und was je Platz gerade dasteht
   S.tank=[0,1,2,3,4,5,6].map(i=>Array.isArray(S.tank)&&Number.isFinite(S.tank[i])?clamp(S.tank[i],0,1):1); // alte Spielstaende starten vollgetankt
   for(const i of REIHE)if(weltOf(i).fertig)S.frei=Math.max(S.frei,naechsteWelt(i)||0);

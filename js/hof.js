@@ -1,5 +1,5 @@
 /* ---------- Bauhof zum Ausbauen ----------
-   S.hof: Liste der Gebäude, die stehen. Stände von vor 0.13 und die Sandbox haben alle (HOFALT, spielstand.js), neue Spieler fangen mit dem Container an.
+   S.hof: Liste der Gebäude, die stehen. Die Gebäude aus HOFALT stehen immer (spielstand.js), bauen kann man nur noch die Riesenhalle.
    Gebaut wird alles in bauhof.js, hofTeilen() sortiert es nach der Lage in eigene Gruppen (HOFT). Die Riesenhalle kommt für alle erst durchs Bauen dazu */
 const HOF=[{id:'bude',n:'Currywurstbude',c:1500,t:'Mit voller Wampe rennst du schneller',x:-49,z:-38,w:13,d:5},
   {id:'umkleide',n:'Umkleide',c:2500,t:'Helm, Weste, Bart: alles nach Wunsch',x:39,z:-39.4,w:7.4,d:4.5},
