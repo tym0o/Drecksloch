@@ -179,6 +179,7 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 
 ## Ideen für später
 
+- Bagger-Battle: NPCs als Gegner auswählen oder im Mehrspieler gegeneinander antreten; Bagger und Ausrüstung/Modifikationen wählen, zum Beispiel Raketen.
 - Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
 - Farming DLC ausbauen: Reparieren und Waschen, weitere Karten, Aufträge, Wetter.
 
