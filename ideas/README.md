@@ -7,7 +7,8 @@ Diese Dateien sind kurze, umsetzungsnahe Briefings für einzelne Arbeiten am Spi
 | Blatt | Thema |
 |---|---|
 | [bagger-battle.md](bagger-battle.md) | Kampfmodus, Gegner, Modifikationen und Fortschritt |
-| [mehrspieler.md](mehrspieler.md) | Beitritt/Abbruch, mehr Spieler, Chat und Emotes |
+| [mehrspieler.md](mehrspieler.md) | Stabilität, viele Spieler, Performance, Chat und Emotes |
+| [eskalationsmodus.md](eskalationsmodus.md) | Gemeinsamer Mehrspieler-Modus mit wachsender Herausforderung |
 | [fuhrpark-mehrspieler.md](fuhrpark-mehrspieler.md) | Gleiche Fahrzeuge mehrfach fahren, Spawn- und Auswahlpunkt |
 | [farming-helfer.md](farming-helfer.md) | Helfer im Landwirtschafts-DLC |
 | [fahrzeuge.md](fahrzeuge.md) | Fahrbarer Tanklaster |
@@ -15,7 +16,7 @@ Diese Dateien sind kurze, umsetzungsnahe Briefings für einzelne Arbeiten am Spi
 
 ## So arbeiten
 
-Pro Claude-Auftrag genau **ein klar abgegrenztes Ergebnis** aus einem Blatt wählen. Erst den Ist-Zustand der genannten Dateien lesen; die Hinweise hier sind Orientierung, kein Ersatz für den aktuellen Code. Bei offenen Entscheidungen erst eine kurze Rückfrage stellen, nicht stillschweigend eine große Spielmechanik festlegen. Änderungen klein halten und direkt im bestehenden Stil umsetzen.
+Pro Claude-Auftrag genau **ein klar abgegrenztes Ergebnis** aus einem Blatt wählen. Erst den Ist-Zustand der genannten Dateien lesen; die Hinweise hier sind Orientierung, kein Ersatz für den aktuellen Code. Die Ideen sind absichtlich nicht vollständig festgelegt: Wenn Claude beim Lesen eine bessere, einfachere Lösung oder Spielidee findet, soll es diese kurz begründen und darf sie innerhalb des Auftrags umsetzen. Bei großen Design- oder Speicherentscheidungen erst rückfragen. Änderungen klein halten und direkt im bestehenden Stil umsetzen.
 
 ## Gemeinsame Projektregeln
 
@@ -28,4 +29,4 @@ Pro Claude-Auftrag genau **ein klar abgegrenztes Ergebnis** aus einem Blatt wäh
 
 ## Kurzer Auftrag an Claude
 
-> Lies `ideas/README.md` und `ideas/<AUFGABENBLATT>.md`. Setze nur den dort genannten **MVP/ersten Schritt** um. Prüfe zuerst die genannten Stellen im aktuellen Code, beachte die Projektregeln und halte die Änderung klein. Bei einer als offen markierten Designentscheidung frag mich zuerst. Ergänze nötige Tests/Doku und nenne am Ende geänderte Dateien sowie ausgeführte Prüfungen.
+> Lies `ideas/README.md` und `ideas/<AUFGABENBLATT>.md`. Prüfe zuerst den aktuellen Code und setze nur den ersten sinnvollen Schritt um. Die Idee ist ein Ausgangspunkt: Wenn du eine bessere, kleinere Lösung findest, nimm sie und erkläre kurz warum. Bei großen Design- oder Speicherentscheidungen frag mich zuerst. Beachte die Projektregeln, ergänze nötige Tests/Doku und nenne am Ende geänderte Dateien sowie ausgeführte Prüfungen.
