@@ -113,7 +113,7 @@
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
-- Aus `CHANGELOG.md` baut das Hauptmenü die Neuigkeiten, eine zweite Liste gibt es nicht. Neueste Version oben als `## 1.2.3 Name (Datum)`, Punkte mit `- `. Fett am Anfang eines Punkts (`**Stichwort:**`) wird zum Highlight im Menü, ab zwei davon zählen nur die fetten. Gelesen werden dafür nur die ersten 8 KB. `dreckspatz-neu` merkt die zuletzt gesehene Version, `dreckspatz-battle` den Ausbau im Bagger-Battle, `dreckspatz-gc` die zuletzt gelesene Nachricht im Chat für alle (`GC` in konto.js, Server in `cloud/chat.sql`).
+- Aus `CHANGELOG.md` baut das Hauptmenü die Neuigkeiten, eine zweite Liste gibt es nicht. Neueste Version oben als `## 1.2.3 Name (Datum)`, Punkte mit `- `. Fett am Anfang eines Punkts (`**Stichwort:**`) wird zum Highlight im Menü, ab zwei davon zählen nur die fetten. Gelesen werden dafür nur die ersten 8 KB. `dreckspatz-neu` merkt die zuletzt gesehene Version, `dreckspatz-battle` den Ausbau im Bagger-Battle, `dreckspatz-gc` die zuletzt gelesene Nachricht im Chat für alle (`GC` in konto.js, Server in `cloud/chat.sql`, schreiben nur mit Cloud-Konto, `.github/workflows/cloud-wach.yml` hält die Cloud wach).
 
 ## Stand von 1.0 „Die eigene Baufirma“ (Branch `v1`)
 

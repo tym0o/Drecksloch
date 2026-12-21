@@ -1,0 +1,26 @@
+# Hält die Supabase-Cloud (Konten, Chat) wach: Kostenlose Projekte schlafen nach einer Woche ohne Anfragen ein.
+# Läuft alle drei Tage und fragt den Chat ab. Klappt das nicht, schlägt der Lauf fehl und GitHub schickt eine Mail.
+name: Cloud wach halten
+on:
+  schedule:
+    - cron: '17 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  wach:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: js/konto.js
+      - name: Cloud anfragen
+        run: |
+          url=$(grep -o "const CLOUD={url:'[^']*'" js/konto.js | cut -d"'" -f2)
+          key=$(grep -o "const CLOUD={url:'[^']*',key:'[^']*'" js/konto.js | cut -d"'" -f4)
+          [ -n "$url" ] && [ -n "$key" ] || { echo "Keine Cloud in js/konto.js eingetragen"; exit 0; }
+          code=$(curl -s -o antwort.txt -w '%{http_code}' -X POST "$url/rest/v1/rpc/chat_lesen" \
+            -H "apikey: $key" -H 'content-type: application/json' -d '{"p_nach":999999999}')
+          echo "Antwort $code: $(head -c 200 antwort.txt)"
+          if [ "$code" != 200 ]; then
+            echo "::error::Die Cloud antwortet nicht (HTTP $code). Im Supabase-Dashboard nachsehen, ob das Projekt pausiert ist, und dort auf Restore klicken."
+            exit 1
+          fi

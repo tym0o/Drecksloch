@@ -27,4 +27,8 @@ Für echte Konten braucht das Spiel eine kleine Datenbank im Netz. GitHub Pages 
 
 ## Chat für alle
 
-Der globale Chat im Hauptmenü braucht zusätzlich `chat.sql`: Im Supabase-Dashboard links **SQL Editor**, **New query**, den ganzen Inhalt von `cloud/chat.sql` einfügen und **Run** drücken. Einmal reicht. Bis dahin zeigt die Chat-Seite „Der Chat ist auf dem Server noch nicht eingerichtet“.
+Der globale Chat braucht zusätzlich `chat.sql` (nach `einrichten.sql`): Im Supabase-Dashboard links **SQL Editor**, **New query**, den ganzen Inhalt von `cloud/chat.sql` einfügen und **Run** drücken. Wurde `chat.sql` schon einmal ausgeführt, einfach nochmal ausführen: Seitdem darf nur schreiben, wer ein Konto hat.
+
+## Cloud wach halten
+
+Kostenlose Supabase-Projekte schlafen nach einer Woche ohne Anfragen ein. Gelöscht wird dabei nichts, im Dashboard holt **Restore project** sie zurück. Damit es gar nicht so weit kommt, fragt `.github/workflows/cloud-wach.yml` alle drei Tage den Chat ab. Antwortet die Cloud nicht, schlägt der Lauf fehl und GitHub schickt dir eine Mail. Von Hand starten: auf GitHub unter **Actions**, **Cloud wach halten**, **Run workflow**. GitHub stellt solche Zeitpläne nach 60 Tagen ohne Commit ab und warnt vorher per Mail, dann dort einmal **Enable workflow** klicken.
