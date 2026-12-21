@@ -200,7 +200,7 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
 
-### Bagger-Battle
+### Bagger-Battle (Beta)
 
 Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Vorher kannst du mit Schrauben ausbauen: Panzerung (mehr Leben), Nachlader, Doppelrohr (mehr Raketen pro Schuss), Sprengkraft und Rammschaufel, je dreimal. Im Kampf feuert E (am Handy der Knopf „Rakete“) in Blickrichtung, liegt ein Gegner fast davor, zielt die Rakete selbst. Weich den langsamen Raketen der Gegner aus. Nach jeder Welle gibt es ein Viertel Leben zurück. Gekämpft wird in einer eigenen Arena mit Containern zum Verstecken und zwei Rampen. Ist dein Bagger Schrott, landest du wieder in der Werkstatt, und der Bagger steht wieder auf deiner Baustelle. Ein harter Treffer oder Rammen mit Schwung kippt Gegner kurz um, dann können sie nicht schießen.
 

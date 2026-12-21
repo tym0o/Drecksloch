@@ -24,7 +24,7 @@ function btAnbau(){const v=V[0];if(BAT.mods){BAT.mods.parent?.remove(BAT.mods);B
   for(let i=0;i<m[4]*2;i++){const d=new THREE.Mesh(new THREE.ConeGeometry(.15,.6,6).rotateZ(-Math.PI/2),btMat(0xc9ccd0));d.position.set(2.1,.45,-.9+i*(1.8/Math.max(1,m[4]*2-1)));g.add(d)}
   v.root.add(g);BAT.mods=g}
 function btStart(){if(NET.an)return toast('Bagger-Battle gibt es erst mal nur allein');if(!playing)return;if(fuss.an||smIch)return toast('Erst in eine Maschine steigen');if(cur!==0)go(0);BS=btStand();const w=btWert();arenaAuf();
-  Object.assign(BAT,{an:true,ko:0,welle:0,hp:w.hp,max:w.hp,nach:0,schr:0,kills:0,pause:1.5,px:V[0].x,pz:V[0].z});btAnbau();$('battle').hidden=false;toast('Bagger-Battle! E feuert Raketen, Rammen geht auch',3.5);beep([330,440,660,880],.08)}
+  Object.assign(BAT,{an:true,ko:0,welle:0,hp:w.hp,max:w.hp,nach:0,schr:0,kills:0,pause:1.5,px:V[0].x,pz:V[0].z});btAnbau();$('battle').hidden=false;toast('Bagger-Battle (Beta)! E feuert Raketen, Rammen geht auch',3.5);beep([330,440,660,880],.08)}
 function btEnde(t){if(!BAT.an)return;BAT.an=false;arenaZu();for(const e of BAT.feinde)scene.remove(e.g);for(const r of BAT.rak)scene.remove(r.m);for(const f of BAT.fx)scene.remove(f.m);BAT.feinde=[];BAT.rak=[];BAT.fx=[];btAnbau();$('battle').hidden=true;
   BS.schr+=BAT.schr;BS.best=Math.max(BS.best,BAT.welle-(BAT.hp>0?1:0));btSpeichern();if(t)toast(t+(BAT.schr?' +'+BAT.schr+' Schrauben':''),4)}
 function btWelle(){const n=++BAT.welle,boss=n%5===0,anz=boss?1+(n/5|0):Math.min(6,1+Math.ceil(n*.6)),v=V[0];toast(boss?'Welle '+n+': Der Schrottkönig kommt! Verneigt euch nicht':'Welle '+n+': '+anz+' Schrottbagger. '+BT_ANSAGE[Math.random()*BT_ANSAGE.length|0],3.2);klang(220,110,.6,.25,{typ:'sawtooth'});
