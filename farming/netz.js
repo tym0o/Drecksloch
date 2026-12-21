@@ -135,7 +135,9 @@ async function netzHosten(){if(NET.an)return;netzStatus('Hof wird aufgemacht …
   try{await netzLaden();const p=await peerAuf(HPRE+code);Object.assign(NET,{an:true,gast:false,nr:0,code,leute:[{nr:0,name:nName(),fig:meinAus}],ack:{},fuell:[]});NET.zellen.clear();for(const v of FL)v.wer=v===drin?0:null;
     p.on('connection',c=>{let nr=1;while(NET.verb.has(nr))nr++;if(nr>4){c.on('open',()=>{schick(c,{t:'nein',x:'Der Hof ist voll'});setTimeout(()=>c.close(),500)});return}
       NET.verb.set(nr,c);c.on('data',m=>{try{netzVonGast(nr,m,c)}catch(e){console.warn('Netz',e)}});const weg=()=>{if(NET.verb.get(nr)!==c)return;NET.verb.delete(nr);const l=NET.leute.find(q=>q.nr===nr);NET.leute=NET.leute.filter(q=>q.nr!==nr);gastSitz(nr,0);netzSag({t:'leute',l:NET.leute});netzMalen();if(l)toast(l.name+' ist weg')};
-      c.on('close',weg);c.on('error',weg);c.on('iceStateChanged',s=>{if(s==='failed'||s==='closed')weg()})});
+      c.on('close',weg);c.on('error',weg);c.on('iceStateChanged',s=>{if(s==='failed'||s==='closed')weg()});
+      /* Geister raus: Wer nie richtig ankommt oder ohne Abschied verschwindet (Tab zu, Handy gesperrt), hielt sonst den Platz für immer */
+      const seit=performance.now();let lose=0;const iv=setInterval(()=>{if(NET.verb.get(nr)!==c)return clearInterval(iv);const s=c.peerConnection?.iceConnectionState;if(!c.open?performance.now()-seit>20000:s==='disconnected'?(lose+=5)>=20:(lose=0,false)){clearInterval(iv);weg();try{c.close()}catch(e){}}},5000)});
     p.on('disconnected',()=>{if(NET.an&&!p.destroyed)p.reconnect()});netzStatus('');if(!playing)losAckern();netzMalen();taktAn();toast('Code: '+code,4)}
   catch(e){NET.peer?.destroy();NET.peer=null;netzStatus(netzText(e))}}
 async function netzBeitreten(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return netzStatus('Der Code hat fünf Zeichen');if(NET.an)return;netzStatus('Verbinde …');
