@@ -26,7 +26,7 @@
 <canvas id="view" aria-label="3D-Baustelle"></canvas>
 
 <div class="hud" id="top">
-  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="lern" hidden><b>Erste Schritte</b><button id="lernZu" aria-label="Erste Schritte schließen">×</button><ol id="lernL"></ol></div><div id="projekt" hidden><span></span><div><i></i></div></div><div id="auftrag" hidden></div><div id="teamruf" hidden></div><div id="ziel" hidden></div></div>
+  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="lern" hidden><b>Erste Schritte</b><button id="lernZu" aria-label="Erste Schritte schließen">×</button><ol id="lernL"></ol></div><div id="esk" hidden></div><div id="projekt" hidden><span></span><div><i></i></div></div><div id="auftrag" hidden></div><div id="teamruf" hidden></div><div id="ziel" hidden></div></div>
   <button id="bMenu" aria-label="Menü" title="Menü (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div class="hud num" id="lap"></div>
@@ -117,7 +117,7 @@
     <div id="nAus"><label class="feld">Dein Name<input id="nName" maxlength="16" placeholder="Baggerfahrer" autocomplete="off"></label>
       <div class="row"><span><b>Baustelle aufmachen</b><small>Deine aktuelle Welt, bis zu vier Leute können dazukommen</small></span><button class="go" id="nHost">Aufmachen</button></div>
       <div class="row"><span><b>Mitmachen</b><small>Code vom Gastgeber eingeben</small></span><span class="code"><input id="nText" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code"><button class="go" id="nJoin">Rein da</button></span></div></div>
-    <div id="nAn" hidden><div id="nListe"></div><div class="lk"><button class="go" id="nKopie">Einladung kopieren</button><button id="nEnde"></button></div><p class="klein">Jeder fährt eine Maschine, Kohle und Aufgaben teilt ihr euch. Enter öffnet den Chat.</p></div>
+    <div id="nAn" hidden><div id="nListe"></div><div class="row" id="nEsk" hidden><span><b>Eskalation</b><small>Gemeinsame Aufgabe, jede Stufe will doppelt so viel Dreck. Nur für diese Runde</small></span><button id="nEskB">Starten</button></div><div class="lk"><button class="go" id="nKopie">Einladung kopieren</button><button id="nEnde"></button></div><p class="klein">Jeder fährt eine Maschine, Kohle und Aufgaben teilt ihr euch. Enter öffnet den Chat.</p></div>
     <p id="nStatus" role="status"></p><p class="klein">Eure Browser verbinden sich direkt, dabei sehen die Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.</p></div></div></section>
   <section data-s="einst" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Einstellungen</h2><nav><button data-zu="konto">Konto und Sicherung</button><button data-zu="grafik">Grafik</button></nav></section>
   <section data-s="konto" hidden><button class="zurueck" data-zu="einst">Zurück</button><h2>Konto und Sicherung</h2><div class="karte" id="konto">

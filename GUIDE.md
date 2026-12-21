@@ -200,6 +200,10 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
 
+### Eskalation
+
+Nur im Mehrspieler: Der Gastgeber drückt im Mehrspieler-Fenster bei „Eskalation“ auf „Starten“. Oben links steht dann für alle, wie viel ihr zusammen bewegen müsst. Jede Stufe will doppelt so viel und bringt Lohn. „Beenden“ hört auf, gespeichert wird die Runde nicht.
+
 ## Konto und Sicherung
 
 Alles freiwillig, zu finden im Hauptmenü unter „Einstellungen“. Ohne liegt dein Spielstand wie immer nur in diesem Browser.

@@ -9,6 +9,7 @@
 - **Hilfe im Hauptmenü:** Steuerung und alle Hilfethemen stehen jetzt direkt unter „Hilfe“ statt versteckt in den Einstellungen
 - **Farming-Helfer:** Steht eine Maschine im Feld, gibt der Helfer nicht mehr das ganze Feld auf. Er sagt Bescheid, setzt zurück, lässt die Bahn aus und macht den Rest fertig
 - **Mehrspieler:** Wer ohne Abschied verschwindet (Tab zu, Handy gesperrt) oder beim Beitreten hängen bleibt, gibt seinen Platz nach spätestens 20 Sekunden frei. Vorher war die Baustelle nach ein paar Wiederbeitritten fälschlich „voll“
+- **Eskalation:** Neue Runde im Mehrspieler. Der Gastgeber startet sie im Mehrspieler-Fenster, dann bewegt ihr zusammen Dreck: 25 m³, dann 50, 100 und immer so weiter, mit Lohn und frechem Spruch je Stufe. Endet, wenn ihr aufhört. Ganz ohne neuen Spielstand. Alle brauchen die neue Version
 
 ## 1.3.1 Neues Hauptmenü (20.12.2026)
 
