@@ -113,7 +113,7 @@
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
-- Aus `CHANGELOG.md` baut das Hauptmenü die Neuigkeiten, eine zweite Liste gibt es nicht. Neueste Version oben als `## 1.2.3 Name (Datum)`, Punkte mit `- `. Fett am Anfang eines Punkts (`**Stichwort:**`) wird zum Highlight im Menü, ab zwei davon zählen nur die fetten. Gelesen werden dafür nur die ersten 8 KB. `dreckspatz-neu` merkt die zuletzt gesehene Version, `dreckspatz-battle` den Ausbau im Bagger-Battle, `dreckspatz-gc` die zuletzt gelesene Nachricht im Chat für alle (`GC` in konto.js, Server in `cloud/chat.sql`).
+- Aus `CHANGELOG.md` baut das Hauptmenü die Neuigkeiten, eine zweite Liste gibt es nicht. Neueste Version oben als `## 1.2.3 Name (Datum)`, Punkte mit `- `. Fett am Anfang eines Punkts (`**Stichwort:**`) wird zum Highlight im Menü, ab zwei davon zählen nur die fetten. Gelesen werden dafür nur die ersten 8 KB. `dreckspatz-neu` merkt die zuletzt gesehene Version, `dreckspatz-battle` den Ausbau im Bagger-Battle, `dreckspatz-kontotipp` bis wann der Konto-Tipp weggeklickt ist, `dreckspatz-gc` die zuletzt gelesene Nachricht im Chat für alle (`GC` in konto.js, Server in `cloud/chat.sql`, schreiben nur mit Cloud-Konto, `.github/workflows/cloud-wach.yml` hält die Cloud wach).
 
 ## Stand von 1.0 „Die eigene Baufirma“ (Branch `v1`)
 
@@ -188,6 +188,6 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 
 `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
 
-Die installierbare App liegt unter `app/`. Ihre HTML-Gerüste laden `js/`, `css/` und `farming/` gemeinsam mit der Website; Änderungen an diesen Dateien gelten automatisch auch in der App. Änderungen an den HTML-Gerüsten oder neue für den Start nötige Dateien müssen zusätzlich in `app/index.html`, `app/farming.html` und der `CORE`-Liste in `app/service-worker.js` nachgezogen werden. Der Fortschrittsbalken muss bis 100 % laufen, bevor der Offline-Start geprüft wird.
+Die installierbare App liegt unter `app/`. Ihre HTML-Gerüste laden `js/`, `css/` und `farming/` gemeinsam mit der Website; Änderungen an diesen Dateien gelten automatisch auch in der App. Änderungen an den HTML-Gerüsten oder neue für den Start nötige Dateien müssen zusätzlich in `app/index.html`, `app/farming.html` und der `CORE`-Liste in `app/service-worker.js` nachgezogen werden. Der Fortschrittsbalken muss bis 100 % laufen, bevor der Offline-Start geprüft wird. Die Seite sucht den Fortschritt im neuesten Speicher `drecksloch-app-v…`, darum reicht es, `CACHE` im Service Worker hochzuzählen.
 
 GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Drecksloch/.

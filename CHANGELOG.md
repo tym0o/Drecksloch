@@ -13,7 +13,9 @@
 - **Tankanhänger im Farming:** Der „Durstlöscher 3000“ vom Landhandel fasst 3.000 l Diesel. An der Tankstelle füllt R ihn, draußen tankt R jede Maschine daneben voll. Zusammen ackern geht nur, wenn alle die neue Version haben
 - **Bagger-Battle (Beta):** Eigener Modus mit eigener Kachel im Hauptmenü. Schrottbagger mit Namen wie Rostige Rita oder Opa Hydraulik kommen in Wellen und schießen zurück, jede fünfte Welle bringt den Schrottkönig. E feuert Raketen, Rammen mit der Schaufel geht auch. Für Schrott gibt es Schrauben, damit baust du Panzerung, Nachlader, Doppelrohr, Sprengkraft und Rammschaufel aus, sichtbar am Bagger. Gekämpft wird in einer eigenen Arena mit Wänden, Containern als Deckung und Rampen, deine Baustelle bleibt, wie sie ist. Nur allein. Harte Treffer und Rammen kippen Gegner kurz auf den Rücken
 - **Emotes:** Im Mehrspieler zeigt „Emote“ (Aktionsrad oder Pausenmenü) kurz einen Spruch über deiner Maschine, statt deines Namens, und im Chat
-- **Chat für alle:** Im Hauptmenü unter „Chat“ schreiben alle, die gerade spielen, egal wo. Neue Nachrichten zählt ein Punkt am Knopf
+- **App:** Der Balken für den Offline-Download läuft wieder bis 100 %
+- **Konto:** Gesichert wird jetzt auch beim Verlassen oder App-Wechsel. Wurde auf einem anderen Gerät weitergespielt, fragt das Hauptmenü, ob du den neueren Stand holen willst. Ohne Konto erinnert eine kleine Zeile daran, dass es eins gibt
+- **Chat für alle:** Im Hauptmenü unter „Chat“. Lesen kann jeder, schreiben nur mit Konto, dann steht dein Kontoname dran. Neue Nachrichten zählt ein Punkt am Knopf
 - **Hauptmenü aufgeräumt:** Baggern, Landwirtschaft und Bagger-Battle stehen nebeneinander, darunter eine kleine Leiste mit Mehrspieler, Chat, Figur, Hilfe und Optionen. Alles passt auf einen Bildschirm
 
 ## 1.3.1 Neues Hauptmenü (20.12.2026)

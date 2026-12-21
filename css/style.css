@@ -308,5 +308,10 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 @media (max-height:820px){#neuListe{display:none}#neu{display:flex;align-items:center;justify-content:space-between;gap:8px}#neu p{margin:0}}
 @media (max-width:560px){#start .wo{grid-template-columns:1fr 1fr}#start .woBat{grid-column:1/-1;min-height:70px}#start .wo button{min-height:96px}#start nav.neben{grid-template-columns:repeat(5,1fr)}#start nav.neben button{font-size:11px}}
 #gcListe{max-height:min(48vh,420px);overflow:auto;display:flex;flex-direction:column;gap:6px;padding:10px 12px}#gcListe div{line-height:1.3;overflow-wrap:anywhere}#gcListe b{color:var(--mach)}#gcListe small{opacity:.6;font-size:11px}
-#gcZeile{display:grid;grid-template-columns:minmax(90px,1fr) 3fr auto;gap:6px;margin-top:8px}#gcZeile input{min-width:0;padding:10px;border-radius:10px;border:0;font:inherit}
+#gcZeile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;margin-top:8px}#gcZeile input{min-width:0;padding:10px;border-radius:10px;border:0;font:inherit}
 #start [data-s="haupt"]>nav:not(.neben),#standText{width:min(600px,100%)}
+#gcZeile[hidden]{display:none}#gcIch{color:var(--mach);max-width:9em;overflow:hidden;text-overflow:ellipsis}#gcOhne button{margin-top:6px}
+#kTipp{box-sizing:border-box;width:min(600px,100%);margin:0 0 8px;padding:8px 12px;border-left:4px solid var(--hot);border-radius:8px;background:rgba(0,0,0,.4)}#kTipp p{margin:2px 0 6px;font-size:13px}#kTipp .lk{display:flex;gap:6px}#kTipp button{padding:6px 12px}
+#kTipp.klein{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border-left-width:3px;background:rgba(0,0,0,.3);font-size:13px}#kTipp.klein span{flex:1}#kTipp.klein .lk{gap:4px}#kTipp.klein button{padding:4px 10px;font-size:12px;min-height:0}#kTipp.klein button:last-child{padding:4px 8px}
+.kcHinweis{opacity:.75;margin-top:8px}
+#start{bottom:calc(-1*var(--luft,0px))}

@@ -1,4 +1,4 @@
--- Globaler Chat für Drecksloch. Einmal komplett im SQL-Editor von Supabase ausführen (wie einrichten.sql).
+-- Globaler Chat für Drecksloch. Braucht vorher einrichten.sql (Konten). Einmal komplett im SQL-Editor von Supabase ausführen (wie einrichten.sql).
 -- Niemand kommt direkt an die Tabelle, alles läuft über die zwei Funktionen. Es bleiben nur die letzten 300 Nachrichten.
 create table if not exists public.chat (
   id bigserial primary key,
@@ -9,10 +9,13 @@ create table if not exists public.chat (
 alter table public.chat enable row level security;
 revoke all on public.chat from anon, authenticated;
 
-create or replace function public.chat_schreiben(p_name text, p_text text) returns json
-language plpgsql security definer set search_path = public as $$
+-- Schreiben nur mit Konto: Name und Schlüssel wie bei konto_laden. Die alte Fassung ohne Konto fliegt raus.
+drop function if exists public.chat_schreiben(text, text);
+create or replace function public.chat_schreiben(p_name text, p_schluessel text, p_text text) returns json
+language plpgsql security definer set search_path = public, extensions as $$
 declare n text := trim(p_name); t text := trim(regexp_replace(p_text, '\s+', ' ', 'g')); i bigint;
 begin
+  if not exists(select 1 from konten where name = lower(n) and encode(digest(coalesce(p_schluessel, ''), 'sha256'), 'hex') = any(schluessel)) then raise exception 'Zum Chatten brauchst du ein Konto. Bitte neu anmelden'; end if;
   if n is null or length(n) < 2 or length(n) > 16 then raise exception 'Der Name braucht 2 bis 16 Zeichen'; end if;
   if t is null or length(t) < 1 then raise exception 'Schreib erst was'; end if;
   if length(t) > 120 then t := left(t, 120); end if;
@@ -29,5 +32,5 @@ language sql security definer set search_path = public as $$
   from (select * from chat where id > coalesce(p_nach, 0) order by id desc limit 50) x;
 $$;
 
-grant execute on function public.chat_schreiben(text, text) to anon, authenticated;
+grant execute on function public.chat_schreiben(text, text, text) to anon, authenticated;
 grant execute on function public.chat_lesen(bigint) to anon, authenticated;

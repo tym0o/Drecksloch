@@ -206,7 +206,7 @@ Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). V
 
 ### Chat für alle
 
-Im Hauptmenü auf „Chat“ tippen, Namen und Nachricht eingeben, Senden. Alle, die gerade Drecksloch spielen, sehen es. Der Name ist derselbe wie im Mehrspieler.
+Im Hauptmenü auf „Chat“ tippen. Lesen kann jeder. Zum Schreiben erst unter „Konto und Sicherung“ ein Konto anlegen oder anmelden, dann steht dein Kontoname an jeder Nachricht.
 
 ### Emotes
 

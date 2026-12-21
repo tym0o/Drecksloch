@@ -2,7 +2,7 @@
    Vier Dinge: Profile auf diesem Gerät, Sicherung als Datei, Umzug auf ein anderes Gerät per Code (direkt von Browser zu Browser) und ein Cloud-Konto.
    Das Cloud-Konto braucht einen eigenen kostenlosen Server bei Supabase. Solange CLOUD leer ist, bleibt der Teil im Menü unsichtbar. Einrichten: siehe cloud/ANLEITUNG.md */
 const CLOUD={url:'https://qnfpslzvktbvhxxymnza.supabase.co',key:'sb_publishable_t--Fkjex0Vq_pSZ9XF7bdw_TBS9O6tM'}; // url: https://xxxx.supabase.co, key: der öffentliche Schlüssel (sb_publishable_…). Beides darf jeder sehen
-const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|gc)$/;
+const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|gc|kontotipp)$/;
 const kEl=(tag,txt,kl)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(kl)e.className=kl;return e};
 const kRoh=k=>{try{return localStorage.getItem(k)}catch(e){return null}},kLies=(k,d)=>{try{return JSON.parse(kRoh(k))??d}catch(e){return d}};
 
@@ -69,20 +69,33 @@ $('kNeu').onclick=()=>profilNeu($('kName').value);$('kRaus').onclick=kontoDatei;
 $('kSenden').onclick=umzugRaus;$('kHolen').onclick=()=>umzugRein($('kEingabe').value);
 $('kcNeu').onclick=()=>cloudRein($('kcName').value,$('kcPw').value,true);$('kcRein').onclick=()=>cloudRein($('kcName').value,$('kcPw').value,false);$('kcHoch').onclick=()=>cloudHoch(true);$('kcRunter').onclick=cloudRunter;$('kcRaus').onclick=()=>{localStorage.removeItem(cKey());kontoMalen();kontoText('Abgemeldet. Der Spielstand hier bleibt')};sicher($('kcWeg'),'Wirklich löschen?',cloudWeg);
 /* ---------- Globaler Chat für alle, über die Cloud (cloud/chat.sql). Gelesen wird nur, solange die Seite offen ist, auf der Startseite alle 30 s für den Zähler.
-   dreckspatz-gc merkt die letzte gelesene Nummer, der Name kommt aus dreckspatz-name wie im Mehrspieler */
+   dreckspatz-gc merkt die letzte gelesene Nummer. Lesen darf jeder, schreiben nur mit Cloud-Konto, der Name ist der Kontoname */
 const GC={zu:0,last:0,liste:[],fehl:'',hol:0,warte:false};
-const gcName=()=>{try{return(localStorage.getItem('dreckspatz-name')||'').trim().slice(0,16)}catch(e){return''}};
+const gcKonto=()=>{const k=kLies(cKey(),null);return k&&k.name&&k.schluessel?k:null};
 const gcGesehen=()=>{try{return+localStorage.getItem('dreckspatz-gc')||0}catch(e){return 0}};
 function gcMalen(){const l=$('gcListe');if(!l)return;const unten=l.scrollHeight-l.scrollTop-l.clientHeight<40;
   l.replaceChildren(...GC.liste.map(m=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=m.name+' ';s.textContent=new Date(m.zeit).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});d.append(b,s,document.createElement('br'),m.text);return d}));
   if(!GC.liste.length){const d=document.createElement('p');d.className='klein';d.textContent=GC.fehl||'Noch ist es still hier. Schreib als Erstes was!';l.append(d)}
-  if(unten||GC.neu)l.scrollTop=l.scrollHeight;GC.neu=0;$('gcName').value||($('gcName').value=gcName())}
+  if(unten||GC.neu)l.scrollTop=l.scrollHeight;GC.neu=0;const k=gcKonto();$('gcZeile').hidden=!k;$('gcOhne').hidden=!!k;if(k)$('gcIch').textContent=k.name}
 async function gcHol(){if(GC.warte||!CLOUD.url)return;GC.warte=true;try{const n=await cloudRuf('chat_lesen',{p_nach:GC.last});if(n&&n.length){GC.liste=GC.liste.concat(n).slice(-80);GC.last=n[n.length-1].id;GC.neu=1}GC.fehl=''}
   catch(e){GC.fehl=/antwortet/.test(e.message)?'Der Chat ist auf dem Server noch nicht eingerichtet.':'Keine Verbindung zum Chat.'}GC.warte=false;GC.hol=performance.now();
   if(seite==='chat'){try{localStorage.setItem('dreckspatz-gc',GC.last)}catch(e){}gcMalen()}gcZaehler()}
 function gcZaehler(){const b=$('bChat');if(!b)return;const n=seite==='chat'?0:GC.liste.filter(m=>m.id>gcGesehen()).length;b.dataset.n=n?n>9?'9+':n:'';}
-$('gcZeile').onsubmit=async e=>{e.preventDefault();const name=$('gcName').value.trim().slice(0,16),t=$('gcText').value.trim().slice(0,120);if(!t)return;
-  if(name.length<2){$('gcName').focus();return toast('Erst einen Namen eingeben (2 bis 16 Zeichen)')}try{localStorage.setItem('dreckspatz-name',name)}catch(e){}if($('nName'))$('nName').value=name;
-  $('gcText').disabled=true;try{await cloudRuf('chat_schreiben',{p_name:name,p_text:t});$('gcText').value='';GC.neu=1;await gcHol()}catch(x){toast(x.message)}$('gcText').disabled=false;$('gcText').focus()};
-$('gcText').onkeydown=e=>e.stopPropagation();$('gcName').onkeydown=e=>e.stopPropagation();
+$('gcZeile').onsubmit=async e=>{e.preventDefault();const k=gcKonto(),t=$('gcText').value.trim().slice(0,120);if(!t)return;if(!k)return gcMalen();  $('gcText').disabled=true;try{await cloudRuf('chat_schreiben',{p_name:k.name,p_schluessel:k.schluessel,p_text:t});$('gcText').value='';GC.neu=1;await gcHol()}catch(x){toast(x.message)}$('gcText').disabled=false;$('gcText').focus()};
+$('gcText').onkeydown=e=>e.stopPropagation();
 setInterval(()=>{if(document.hidden||!$('start')||$('start').hidden&&seite!=='chat')return;const t=performance.now()-GC.hol;if(seite==='chat'&&!$('start').hidden?t>4000:seite==='haupt'&&t>30000)gcHol()},1000);
+/* ---------- Konto bequemer: beim Verlassen sichern, neueren Stand anbieten, Tipp im Hauptmenü ----------
+   dreckspatz-kontotipp: bis wann der Tipp „Konto anlegen“ weggeklickt ist (ms) */
+let kGespielt=false;setInterval(()=>{if(playing)kGespielt=true},5000);
+const kWegSichern=()=>{if(kGespielt&&cloudDa()&&kRoh(cKey())&&!NET.gast){kGespielt=false;try{flushClods();save()}catch(e){}cloudHoch(false)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)kWegSichern()});addEventListener('pagehide',kWegSichern);
+{const alt=$('bHaupt').onclick;$('bHaupt').onclick=e=>{alt?.(e);setTimeout(kWegSichern,300)}}
+const kVor=z=>{const m=Math.round((Date.now()-z)/60000);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'am '+new Date(z).toLocaleDateString('de-DE')};
+let kTippNeuer=null,kTippGeprueft=false;
+function kTipp(){const b=$('kTipp');if(!b)return;b.textContent='';b.className='';b.hidden=true;if(!cloudDa()||NET.an)return;const k=kLies(cKey(),null),r=kEl('div',undefined,'lk');
+  if(k){if(kTippNeuer){b.append(kEl('b','☁️ Neuerer Stand in der Cloud'),kEl('p','Auf einem anderen Gerät ging es weiter ('+kVor(kTippNeuer)+'). Holen?'));const j=kEl('button','Ansehen','go'),n=kEl('button','Nein, hier weiter');j.onclick=()=>{kTippNeuer=null;zeigSeite('konto');cloudRunter()};n.onclick=()=>{kTippNeuer=null;kTipp()};r.append(j,n);b.append(r);b.hidden=false}
+    else if(k.zeit){const s=$('standText');if(s&&!/☁️/.test(s.textContent))s.append(' · ☁️ gesichert '+kVor(k.zeit))}
+    if(!kTippGeprueft){kTippGeprueft=true;cloudRuf('konto_laden',{p_name:k.name,p_schluessel:k.schluessel}).then(j=>{if(j&&j.daten&&j.zeit>(k.zeit||0)+5000){kTippNeuer=j.zeit;if(seite==='haupt')kTipp()}}).catch(()=>{})}return}
+  if(!rd('dreckspatz-s')||(+localStorage.getItem('dreckspatz-kontotipp')||0)>Date.now())return;
+  b.classList.add('klein');b.append(kEl('span','☁️ Mit Konto ist dein Spielstand sicher und auf jedem Gerät.'));const j=kEl('button','Konto anlegen'),n=kEl('button','×');n.title='Später';j.onclick=()=>zeigSeite('konto');n.onclick=()=>{try{localStorage.setItem('dreckspatz-kontotipp',Date.now()+3*864e5)}catch(e){}kTipp()};r.append(j,n);b.append(r);b.hidden=false}
+setTimeout(()=>{if(seite==='haupt')kTipp()},50);
