@@ -20,7 +20,7 @@ function camera(dt){if(kinoBild(dt))return;const v=fuss.an?fuss:V[cur];orb.hold-
 const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   if(!paused&&!hochkant()||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.sitze[cur]===NET.nr);
-    for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
+    duellTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
     stossen();tanken(dt);trasse(dt);auftrag(dt);gehen(dt);wachsen(dt);lorry(dt);pullRope(dt);leben(dt);baeume(dt);staemme(dt);brecher(dt);sprengen(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt);particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
     if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*45,'Geliefert!');zoneV=0}stats(9000);
     if(cur!==0&&cur!==5)ring.visible=false;

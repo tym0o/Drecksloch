@@ -11,6 +11,7 @@
 - **Mehrspieler:** Wer ohne Abschied verschwindet (Tab zu, Handy gesperrt) oder beim Beitreten hängen bleibt, gibt seinen Platz nach spätestens 20 Sekunden frei. Vorher war die Baustelle nach ein paar Wiederbeitritten fälschlich „voll“
 - **Eskalation:** Neue Runde im Mehrspieler. Der Gastgeber startet sie im Mehrspieler-Fenster, dann bewegt ihr zusammen Dreck: 25 m³, dann 50, 100 und immer so weiter, mit Lohn und frechem Spruch je Stufe. Endet, wenn ihr aufhört. Ganz ohne neuen Spielstand. Alle brauchen die neue Version
 - **Tankanhänger im Farming:** Der „Durstlöscher 3000“ vom Landhandel fasst 3.000 l Diesel. An der Tankstelle füllt R ihn, draußen tankt R jede Maschine daneben voll. Zusammen ackern geht nur, wenn alle die neue Version haben
+- **Schubs-Duell:** Der erste Schritt zum Bagger-Battle. Im Aktionsrad (Q) „Schubs-Duell“: Ein Ring erscheint vor dir, darin der Rüpel. Schieb ihn in 60 Sekunden raus, bevor er dich rausschiebt. Gewinnen bringt 400 €. Nur allein, gespeichert wird nichts
 
 ## 1.3.1 Neues Hauptmenü (20.12.2026)
 

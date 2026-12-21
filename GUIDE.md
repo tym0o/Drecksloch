@@ -200,6 +200,10 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
 
+### Schubs-Duell
+
+Im Aktionsrad (Q, am Handy die drei Punkte) auf „Schubs-Duell“. Vor dir erscheint ein orangener Ring mit dem Rüpel. Schieb ihn raus, bevor er dich rausschiebt, du hast 60 Sekunden. Mit Anlauf kippt er um und rappelt sich wieder auf. Nochmal drücken bricht ab. Geht nur allein.
+
 ### Eskalation
 
 Nur im Mehrspieler: Der Gastgeber drückt im Mehrspieler-Fenster bei „Eskalation“ auf „Starten“. Oben links steht dann für alle, wie viel ihr zusammen bewegen müsst. Jede Stufe will doppelt so viel und bringt Lohn. „Beenden“ hört auf, gespeichert wird die Runde nicht.

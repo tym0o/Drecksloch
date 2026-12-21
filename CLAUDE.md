@@ -71,6 +71,7 @@
 | `js/schaufelrad.js` | Schaufelradbagger (`srb`), Modelle `SRM`, nachbrechende Wand (`raBruch`), Förderband im Tagebau (`RBAND`) |
 | `js/fuhrpark.js` | Mehrere Maschinen je Art: abgestellte Kopien (`PARK`), tauschen (`pkTausch`), kaufen und verkaufen |
 | `js/aktionsrad.js` | Tastenbelegung F (`nutzTaste`), E (`extraTaste`), Aktionsrad auf Q (`AR_IN`, `AR_OUT`), Tastenleiste, Tastenkappen in Tipps (`kappen`) |
+| `js/duell.js` | Schubs-Duell (`DU`, `duellStart()`, `duellTakt()`), erster Schritt zum Bagger-Battle, speichert nichts |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
