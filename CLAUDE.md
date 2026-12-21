@@ -186,4 +186,6 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 
 `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
 
+Die installierbare App liegt unter `app/`. Ihre HTML-Gerüste laden `js/`, `css/` und `farming/` gemeinsam mit der Website; Änderungen an diesen Dateien gelten automatisch auch in der App. Änderungen an den HTML-Gerüsten oder neue für den Start nötige Dateien müssen zusätzlich in `app/index.html`, `app/farming.html` und der `CORE`-Liste in `app/service-worker.js` nachgezogen werden. Der Fortschrittsbalken muss bis 100 % laufen, bevor der Offline-Start geprüft wird.
+
 GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Drecksloch/.

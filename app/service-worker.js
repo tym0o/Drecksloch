@@ -1,0 +1,166 @@
+const CACHE='drecksloch-app-v4';
+const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
+const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
+const CORE=[
+  './',
+  './index.html',
+  './farming.html',
+  './manifest.webmanifest',
+  './icon/icon-192.png',
+  './icon/icon-512.png',
+  './farming/hof.jpg',
+  '../css/style.css',
+  '../farming/farming.css',
+  '../js/aktionsrad.js',
+  '../js/auftraege.js',
+  '../js/baeume.js',
+  '../js/basis.js',
+  '../js/bauhof.js',
+  '../js/bauteile.js',
+  '../js/brecher.js',
+  '../js/buendel.js',
+  '../js/cheats.js',
+  '../js/details.js',
+  '../js/erde.js',
+  '../js/erztal.js',
+  '../js/erz.js',
+  '../js/extras.js',
+  '../js/fahrer.js',
+  '../js/figur.js',
+  '../js/finale.js',
+  '../js/firma.js',
+  '../js/fuhrpark.js',
+  '../js/gamepad.js',
+  '../js/grafik.js',
+  '../js/haendler.js',
+  '../js/hauptmenue.js',
+  '../js/hof.js',
+  '../js/holz.js',
+  '../js/holzer.js',
+  '../js/hud.js',
+  '../js/kabine.js',
+  '../js/kacheln.js',
+  '../js/karte.js',
+  '../js/konto.js',
+  '../js/kran.js',
+  '../js/laden.js',
+  '../js/lader.js',
+  '../js/loeffel.js',
+  '../js/maschinen.js',
+  '../js/mitarbeiter.js',
+  '../js/modelle.js',
+  '../js/netz.js',
+  '../js/objekte.js',
+  '../js/partikel.js',
+  '../js/projekt.js',
+  '../js/projekte.js',
+  '../js/projekte2.js',
+  '../js/riesen.js',
+  '../js/schaufelrad.js',
+  '../js/schnee.js',
+  '../js/simulation.js',
+  '../js/spielstand.js',
+  '../js/sprengen.js',
+  '../js/sprit.js',
+  '../js/start.js',
+  '../js/steuerung.js',
+  '../js/stoss.js',
+  '../js/szene.js',
+  '../js/teerer.js',
+  '../js/ton.js',
+  '../js/trasse.js',
+  '../js/wald.js',
+  '../js/wasser.js',
+  '../js/welten.js',
+  '../js/winde.js',
+  '../js/ziel.js',
+  '../js/zug.js',
+  '../farming/anzeige.js',
+  '../farming/arbeit.js',
+  '../farming/bau.js',
+  '../farming/fahren.js',
+  '../farming/feld.js',
+  '../farming/geraete.js',
+  '../farming/helfer.js',
+  '../farming/hofbau.js',
+  '../farming/karte.js',
+  '../farming/konto.js',
+  '../farming/maschinen.js',
+  '../farming/menue.js',
+  '../farming/netz.js',
+  '../farming/neue.js',
+  '../farming/stand.js',
+  '../farming/start.js',
+  '../farming/tiere.js'
+];
+const OPTIONAL=[
+  'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',
+  'https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap'
+];
+
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  const total=CORE.length+1;
+  let done=0;
+  const report=async(state,error='')=>cache.put(PROGRESS_URL,new Response(JSON.stringify({done,total,state,error}),{headers:{'content-type':'application/json'}}));
+  await report('downloading');
+  for(let i=0;i<CORE.length;i+=5){
+    const batch=CORE.slice(i,i+5);
+    const results=await Promise.allSettled(batch.map(url=>cache.add(url)));
+    const failed=[];
+    for(let n=0;n<results.length;n++){
+      if(results[n].status==='fulfilled')done++;
+      else failed.push(batch[n]);
+    }
+    await report(failed.length?'failed':'downloading',failed.join(', '));
+    if(failed.length){
+      const error=new Error('App-Dateien konnten nicht gespeichert werden: '+failed.join(', '));
+      console.error(error);
+      throw error;
+    }
+  }
+  try{
+    await cache.add(THREE_URL);
+    done++;
+    await report('ready');
+  }catch(error){
+    await report('failed','three.js konnte nicht gespeichert werden');
+    console.error('three.js konnte nicht für den Offline-Start gespeichert werden:',error);
+    throw error;
+  }
+  await Promise.all(OPTIONAL.map(url=>cache.add(url).catch(error=>console.warn('Offline-Datei konnte nicht vorgeladen werden:',url,error))));
+  await self.skipWaiting();
+})()));
+
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  for(const name of await caches.keys())if(name.startsWith('drecksloch-app-')&&name!==CACHE)await caches.delete(name);
+  await self.clients.claim();
+})()));
+
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+
+  const url=new URL(request.url);
+  const appPath=new URL(self.registration.scope).pathname;
+  const inApp=url.origin===self.location.origin&&url.pathname.startsWith(appPath);
+  const sharedAsset=url.origin===self.location.origin&&/^\/(?:js|css|farming)\//.test(url.pathname);
+  const externalAsset=url.hostname==='cdn.jsdelivr.net'||url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com';
+  if(!inApp&&!sharedAsset&&!externalAsset)return;
+
+  event.respondWith((async()=>{
+    const cache=await caches.open(CACHE);
+    try{
+      const response=await fetch(request);
+      if(response.ok||response.type==='opaque'){
+        event.waitUntil(cache.put(request,response.clone()).catch(error=>console.warn('App-Datei konnte nicht gespeichert werden:',error)));
+      }
+      return response;
+    }catch(error){
+      const saved=await cache.match(request);
+      if(saved)return saved;
+      if(request.mode==='navigate')return cache.match('./index.html');
+      throw error;
+    }
+  })());
+});
