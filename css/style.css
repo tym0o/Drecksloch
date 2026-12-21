@@ -341,3 +341,21 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 #rand #bNews{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 14px;text-align:left;border-radius:12px;background:rgba(20,12,6,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.25);color:#fff;font-size:14px}#rand #bNews small{opacity:.75;font-size:12px;font-weight:500}
 @media (max-width:899px),(max-height:559px){#rand #bNews{flex-direction:row;align-items:center;padding:6px 10px}#rand #bNews small{display:none}}
 #newsZeile{display:grid;grid-template-columns:1fr auto;gap:8px;width:min(520px,100%)}#newsZeile input{min-width:0;padding:10px;border:0;border-radius:10px;font:inherit}
+@media(max-width:899px) and (max-height:500px) and (orientation:landscape){
+ #start>.blatt{width:min(660px,100%);padding:8px max(14px,env(safe-area-inset-right)) 8px max(14px,env(safe-area-inset-left));justify-content:center}
+ #start h1{font-size:44px;margin-bottom:4px}
+ #start #standText{margin-bottom:6px;font-size:13px}
+ #start .wo{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0;width:100%}
+ #start .wo button{min-height:58px;padding:6px}
+ #start .wo b{font-size:20px}
+ #start .wo small{display:none}
+ #start .woBat{grid-column:auto;min-height:58px}
+ #start [data-s="haupt"]>nav:not(.neben){display:block;width:100%}
+ #start [data-s="haupt"]>nav:not(.neben) .go{min-height:38px;font-size:17px}
+ #start nav.neben{grid-template-columns:repeat(5,minmax(0,1fr));width:100%;gap:4px}
+ #start nav.neben button{min-height:36px;padding:4px 2px;font-size:10px}
+ #start nav.neben i{font-size:16px}
+ #rand{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin-top:5px;gap:4px}
+ #rand #neu,#rand #kTipp{padding:5px 8px}
+ #rand #bNews,#rand #bIdee{justify-content:center;padding:5px 8px;font-size:11px}
+}

@@ -25,6 +25,7 @@
 - **Konto:** Gesichert wird jetzt auch beim Verlassen oder App-Wechsel. Wurde auf einem anderen Gerät weitergespielt, fragt das Hauptmenü, ob du den neueren Stand holen willst. Ohne Konto erinnert eine kleine Zeile daran, dass es eins gibt
 - **Chat für alle:** Im Hauptmenü unter „Chat“. Lesen kann jeder, schreiben nur mit Konto, dann steht dein Kontoname dran. Neue Nachrichten zählt ein Punkt am Knopf
 - **Hauptmenü aufgeräumt:** Baggern, Landwirtschaft und Bagger-Battle stehen nebeneinander, darunter eine kleine Leiste mit Mehrspieler, Chat, Figur, Hilfe und Optionen. Alles passt auf einen Bildschirm
+- **Hauptmenü auf dem Handy:** Im Querformat sind die Kacheln und Knöpfe kompakter angeordnet, damit die Startseite ohne Scrollen auskommt
 
 ## 1.3.1 Neues Hauptmenü (20.12.2026)
 
