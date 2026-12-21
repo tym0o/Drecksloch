@@ -202,7 +202,7 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 
 ### Bagger-Battle
 
-Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Vorher kannst du mit Schrauben ausbauen: Panzerung (mehr Leben), Nachlader, Doppelrohr (mehr Raketen pro Schuss), Sprengkraft und Rammschaufel, je dreimal. Im Kampf feuert E (am Handy der Knopf „Rakete“) in Blickrichtung, liegt ein Gegner fast davor, zielt die Rakete selbst. Weich den langsamen Raketen der Gegner aus. Nach jeder Welle gibt es ein Viertel Leben zurück. Ist dein Bagger Schrott, landest du wieder in der Werkstatt.
+Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Vorher kannst du mit Schrauben ausbauen: Panzerung (mehr Leben), Nachlader, Doppelrohr (mehr Raketen pro Schuss), Sprengkraft und Rammschaufel, je dreimal. Im Kampf feuert E (am Handy der Knopf „Rakete“) in Blickrichtung, liegt ein Gegner fast davor, zielt die Rakete selbst. Weich den langsamen Raketen der Gegner aus. Nach jeder Welle gibt es ein Viertel Leben zurück. Gekämpft wird in einer eigenen Arena mit Containern zum Verstecken und zwei Rampen. Ist dein Bagger Schrott, landest du wieder in der Werkstatt, und der Bagger steht wieder auf deiner Baustelle.
 
 ### Eskalation
 

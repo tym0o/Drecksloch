@@ -23,12 +23,12 @@ function btAnbau(){const v=V[0];if(BAT.mods){BAT.mods.parent?.remove(BAT.mods);B
   for(let i=0;i<m[0];i++)for(const s of [-1,1])btKlotz(g,1.6-i*.2,.7,.12,0x55595c,-.6+i*.3,1.3+i*.2,s*(1.25+i*.08));
   for(let i=0;i<m[4]*2;i++){const d=new THREE.Mesh(new THREE.ConeGeometry(.15,.6,6).rotateZ(-Math.PI/2),btMat(0xc9ccd0));d.position.set(2.1,.45,-.9+i*(1.8/Math.max(1,m[4]*2-1)));g.add(d)}
   v.root.add(g);BAT.mods=g}
-function btStart(){if(NET.an)return toast('Bagger-Battle gibt es erst mal nur allein');if(!playing)return;if(fuss.an||smIch)return toast('Erst in eine Maschine steigen');if(cur!==0)go(0);BS=btStand();const w=btWert();
+function btStart(){if(NET.an)return toast('Bagger-Battle gibt es erst mal nur allein');if(!playing)return;if(fuss.an||smIch)return toast('Erst in eine Maschine steigen');if(cur!==0)go(0);BS=btStand();const w=btWert();arenaAuf();
   Object.assign(BAT,{an:true,ko:0,welle:0,hp:w.hp,max:w.hp,nach:0,schr:0,kills:0,pause:1.5,px:V[0].x,pz:V[0].z});btAnbau();$('battle').hidden=false;toast('Bagger-Battle! E feuert Raketen, Rammen geht auch',3.5);beep([330,440,660,880],.08)}
-function btEnde(t){if(!BAT.an)return;BAT.an=false;for(const e of BAT.feinde)scene.remove(e.g);for(const r of BAT.rak)scene.remove(r.m);for(const f of BAT.fx)scene.remove(f.m);BAT.feinde=[];BAT.rak=[];BAT.fx=[];btAnbau();$('battle').hidden=true;
+function btEnde(t){if(!BAT.an)return;BAT.an=false;arenaZu();for(const e of BAT.feinde)scene.remove(e.g);for(const r of BAT.rak)scene.remove(r.m);for(const f of BAT.fx)scene.remove(f.m);BAT.feinde=[];BAT.rak=[];BAT.fx=[];btAnbau();$('battle').hidden=true;
   BS.schr+=BAT.schr;BS.best=Math.max(BS.best,BAT.welle-(BAT.hp>0?1:0));btSpeichern();if(t)toast(t+(BAT.schr?' +'+BAT.schr+' Schrauben':''),4)}
 function btWelle(){const n=++BAT.welle,boss=n%5===0,anz=boss?1+(n/5|0):Math.min(6,1+Math.ceil(n*.6)),v=V[0];toast(boss?'Welle '+n+': Der Schrottkönig kommt! Verneigt euch nicht':'Welle '+n+': '+anz+' Schrottbagger. '+BT_ANSAGE[Math.random()*BT_ANSAGE.length|0],3.2);klang(220,110,.6,.25,{typ:'sawtooth'});
-  for(let i=0;i<anz;i++){const b=boss&&i===0;let x=0,z=0;for(let k=0;k<12;k++){const a=Math.random()*6.283,d=34+Math.random()*12;x=clamp(v.x+Math.cos(a)*d,-H+20,H-20);z=clamp(v.z+Math.sin(a)*d,Z0+20,Z1-20);if(wlAt(x,z)<-90)break}
+  for(let i=0;i<anz;i++){const b=boss&&i===0;let x=0,z=0;for(let k=0;k<12;k++){const a=Math.random()*6.283,d=34+Math.random()*12;if(ARENA.an){const o={x:v.x+Math.cos(a)*(d-12),z:v.z+Math.sin(a)*(d-12)};arenaHalt(o,3);x=o.x;z=o.z;if(Math.hypot(x-v.x,z-v.z)>16)break;continue}x=clamp(v.x+Math.cos(a)*d,-H+20,H-20);z=clamp(v.z+Math.sin(a)*d,Z0+20,Z1-20);if(wlAt(x,z)<-90)break}
     const s=b?1.8:1,max=(55+14*n)*(b?4:1),g=btFeindBau(b,[0x8a3a20,0x6d5a2a,0x7a4a3a,0x5a6070][i%4]);g.scale.setScalar(s);scene.add(g);BAT.feinde.push({name:b?'Der Schrottkönig':BT_NAME[(n*3+i)%BT_NAME.length],x,z,yaw:Math.atan2(-(v.z-z),v.x-x),vx:0,vz:0,hp:max,max,s,boss:b,cd:2+Math.random()*2,g,tot:0,kreis:Math.random()<.5?1:-1})}}
 function btFeuer(){if(!BAT.an||BAT.nach>0)return;const w=btWert(),v=V[0],d=new THREE.Vector3();cam.getWorldDirection(d);let a=Math.atan2(d.z,d.x);
   /* Zielhilfe: liegt ein Gegner fast in Blickrichtung, geht die Rakete zu ihm */
@@ -41,14 +41,14 @@ function btRumms(x,y,z,dmg,rad,ich){btFx(x,y,z,rad*1.1,0xffa020,.45);btFx(x,y,z,
   if(ich){for(const e of BAT.feinde){if(e.tot)continue;const d=Math.hypot(e.x-x,e.z-z)-e.s;if(d<rad){e.hp-=dmg*(1-Math.max(0,d)/rad*.6);const k=4/e.s;e.vx+=(e.x-x)/(d+1.5)*k;e.vz+=(e.z-z)/(d+1.5)*k;if(Math.random()<.35)toast(BT_SPRUCH[Math.random()*BT_SPRUCH.length|0],1)}}}
   else if(dv<rad+1){BAT.hp-=dmg*(1-dv/(rad+1)*.5);v.kx=(v.kx||0)+(v.x-x)/(dv+1)*5;v.kz=(v.kz||0)+(v.z-z)/(dv+1)*5;beep([180,120],.06,'square');if(Math.random()<.4)toast(BT_AUA[Math.random()*BT_AUA.length|0],1.2)}}
 function btTakt(dt){if(!BAT.an)return;if(!playing||NET.an)return btEnde('Battle abgebrochen.');if(paused||BAT.ko)return;const v=V[0],w=btWert();
-  if(cur!==0||fuss.an){if(cur!==0)go(0)}const pvx=(v.x-BAT.px)/dt,pvz=(v.z-BAT.pz)/dt;BAT.px=v.x;BAT.pz=v.z;BAT.nach=Math.max(0,BAT.nach-dt);
+  if(cur!==0||fuss.an){if(cur!==0)go(0)}const pvx=(v.x-BAT.px)/dt,pvz=(v.z-BAT.pz)/dt;BAT.px=v.x;BAT.pz=v.z;BAT.nach=Math.max(0,BAT.nach-dt);arenaHalt(v,2*(v.g||1));
   if(BAT.pause>0&&(BAT.pause-=dt)<=0)btWelle();
   for(const e of BAT.feinde){const g=e.g;
     if(e.tot){e.tot-=dt;g.rotation.set(Math.min(1.5,(1.4-e.tot)*3),e.yaw,0,'YXZ');g.position.y-=dt*.6;if(e.tot<=0){btRumms(e.x,rhAt(e.x,e.z)+1,e.z,0,3.5*e.s,true);scene.remove(g)}continue}
     /* Abstand halten und kreisen, aus der Ferne schießen. Der König kommt näher */
     const dx=v.x-e.x,dz=v.z-e.z,d=Math.hypot(dx,dz)||1,soll=e.boss?10:16,an=Math.atan2(dz,dx),ziel=d>soll+6?an:d<soll-4?an+Math.PI:an+e.kreis*1.4,sp=(3+.25*BAT.welle)/(e.boss?1.3:1);
     const yw=Math.atan2(-Math.sin(ziel),Math.cos(ziel));e.yaw+=clamp(wrap(yw-e.yaw),-1.6*dt,1.6*dt);if(Math.hypot(e.vx,e.vz)<sp){e.vx+=Math.cos(e.yaw)*5*dt;e.vz-=Math.sin(e.yaw)*5*dt}
-    const rb=Math.exp(-1.4*dt);e.vx*=rb;e.vz*=rb;e.x=clamp(e.x+e.vx*dt,-H+5,H-5);e.z=clamp(e.z+e.vz*dt,Z0+5,Z1-5);
+    const rb=Math.exp(-1.4*dt);e.vx*=rb;e.vz*=rb;e.x=clamp(e.x+e.vx*dt,-H+5,H-5);e.z=clamp(e.z+e.vz*dt,Z0+5,Z1-5);if(arenaHalt(e,1.6*e.s))e.kreis=-e.kreis;
     if((e.cd-=dt)<=0&&d<60){e.cd=Math.max(1.4,4.2-.22*BAT.welle)*(e.boss?.6:1)+Math.random();const t=d/24,ax=v.x+pvx*t*.6,az=v.z+pvz*t*.6;btRakete(e.x,rhAt(e.x,e.z)+2.4*e.s,e.z,Math.atan2(az-e.z,ax-e.x),24,.02+d*.0012,false,(8+2*BAT.welle)*(e.boss?2:1),3)}
     /* Rammen: zwei Kreise, wer schneller kommt, schiebt */
     const rp=2*(v.g||1),rr=rp+1.5*e.s;if(d<rr){const nx=-dx/d,nz=-dz/d;e.x+=nx*(rr-d);e.z+=nz*(rr-d);const st=pvx*nx+pvz*nz-(e.vx*nx+e.vz*nz);if(st>1.5){e.hp-=w.ram*st/3;e.vx+=nx*st/e.s;e.vz+=nz*st/e.s;shake=Math.max(shake,.3);rausch(300,120,.2,.3);if(st>4)toast(BT_SPRUCH[Math.random()*BT_SPRUCH.length|0],1)}}
@@ -57,7 +57,7 @@ function btTakt(dt){if(!BAT.an)return;if(!playing||NET.an)return btEnde('Battle 
   BAT.feinde=BAT.feinde.filter(e=>!(e.tot<0));
   if(!BAT.feinde.some(e=>e.hp>0)&&BAT.pause<=0&&BAT.welle){BAT.feinde=BAT.feinde.filter(e=>e.tot>0);if(!BAT.feinde.length){const s=15*BAT.welle;BAT.schr+=s;toast('Welle '+BAT.welle+' geschafft! '+['Feierabendbier verdient','Der Schrottplatz dankt','Sauber weggeräumt'][BAT.welle%3]+' +'+s+' Schrauben',2.8);klang(520,1040,.5,.2);BAT.hp=Math.min(BAT.max,BAT.hp+BAT.max*.25);BAT.pause=3.5}}
   for(const r of BAT.rak){r.t-=dt;r.vy-=3.2*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;r.z+=r.vz*dt;r.m.position.set(r.x,r.y,r.z);r.m.rotation.set(0,Math.atan2(-r.vz,r.vx),Math.atan2(r.vy,Math.hypot(r.vx,r.vz)),'YZX');if((r.qt-=dt)<=0){r.qt=.05;puff(r.x,r.y,r.z,.5)}
-    let platt=r.t<=0||r.y<rhAt(r.x,r.z)+.2;if(!platt)if(r.ich){for(const e of BAT.feinde)if(!e.tot&&Math.hypot(e.x-r.x,e.z-r.z)<2.3*e.s&&r.y<rhAt(e.x,e.z)+4.5*e.s){platt=true;break}}else if(Math.hypot(v.x-r.x,v.z-r.z)<2.4*(v.g||1)&&r.y<rhAt(v.x,v.z)+4*(v.g||1))platt=true;
+    let platt=r.t<=0||r.y<rhAt(r.x,r.z)+.2||arenaTrifft(r.x,r.y,r.z);if(!platt)if(r.ich){for(const e of BAT.feinde)if(!e.tot&&Math.hypot(e.x-r.x,e.z-r.z)<2.3*e.s&&r.y<rhAt(e.x,e.z)+4.5*e.s){platt=true;break}}else if(Math.hypot(v.x-r.x,v.z-r.z)<2.4*(v.g||1)&&r.y<rhAt(v.x,v.z)+4*(v.g||1))platt=true;
     if(platt){r.t=-1;scene.remove(r.m);btRumms(r.x,r.y,r.z,r.dmg,r.rad,r.ich)}}BAT.rak=BAT.rak.filter(r=>r.t>=0);
   for(const f of BAT.fx){f.t-=dt;const q=1-f.t/f.t0;f.m.scale.setScalar(f.r*(.3+q*.9));f.m.material.opacity=.9*(1-q);if(f.t<=0)scene.remove(f.m)}BAT.fx=BAT.fx.filter(f=>f.t>0);
   const lebt=BAT.feinde.filter(e=>!e.tot).length;$('battle').innerHTML=`<b>Bagger-Battle · Welle ${BAT.welle}</b><small>${lebt?lebt+' Gegner':'Gleich geht’s weiter'} · ${BAT.schr} Schrauben${BAT.nach>0?' · lädt':''}</small><div><i style="width:${Math.max(0,BAT.hp/BAT.max*100)}%"></i></div>`;
@@ -68,3 +68,25 @@ function btMalen(){BS=btStand();const w=btWert();$('btStand').textContent=`${BS.
 $('btMods').onclick=e=>{const b=e.target.closest('[data-mod]');if(!b)return;const i=+b.dataset.mod,s=BS.mod[i],p=BT_PREIS[s];if(s>=3||BS.schr<p)return;BS.schr-=p;BS.mod[i]++;btSpeichern();beep([520,780],.06);btMalen()};
 $('btLos').onclick=()=>{if(NET.an)return toast('Bagger-Battle gibt es erst mal nur allein');begin();setTimeout(btStart,300)};
 $('bBattle').onclick=()=>{panel(null);BAT.an?btEnde('Battle beendet.'):btStart()};
+/* ---------- Arena: Plattform hoch über der Kartenmitte ----------
+   Läuft über die Brücken-Fahrbahn dk (hAt/rhAt liefern dort die Plattform). Vorher werden dk und grT gemerkt und danach zurückgelegt,
+   grT=h sperrt das Graben, damit die Welt darunter heil bleibt. Der Bagger kommt hinterher an seinen alten Platz */
+const ARENA={an:false,x:0,z:0,r:48,y:0,g:null,alt:null,k:null,box:[[-14,8,6,2.4,0],[14,-8,6,2.4,0],[0,22,2.4,6,0],[0,-22,2.4,6,0],[-30,-6,6,2.4,0],[30,6,6,2.4,0],[-22,-30,2.4,6,0],[22,30,2.4,6,0]],ramp:[[-28,26,1],[28,-26,-1]],heim:null};
+function arenaHoehe(x,z){let y=0;for(const [rx,rz,s] of ARENA.ramp){const lx=(x-rx)*s,lz=Math.abs(z-rz);if(lz<5){if(lx>-6&&lx<6)y=Math.max(y,3.2);else if(lx>=6&&lx<14)y=Math.max(y,3.2*(14-lx)/8)}}return y}
+function arenaAuf(){const v=V[0];ARENA.x=0;ARENA.z=(Z0+Z1)/2;const R=ARENA.r+4,ks=[];let top=-99;for(let z=ARENA.z-R;z<=ARENA.z+R;z+=C)for(let x=-R;x<=R;x+=C){const k=cell(x,z);if(k<0)continue;ks.push(k);top=Math.max(top,h[k])}
+  ARENA.y=top+35;ARENA.k=ks;ARENA.alt=[Float32Array.from(ks,k=>dk[k]),Float32Array.from(ks,k=>grT[k]),dkN];
+  for(const k of ks){const i=k%N,j=k/N|0,x=i*C-H,z=j*C+Z0;dk[k]=ARENA.y+arenaHoehe(x-ARENA.x,z-ARENA.z);grT[k]=Math.max(grT[k],h[k])}dkN=1;
+  /* Bild: Boden mit Rampen, Wände mit Warnstreifen, Container als Deckung */
+  const g=new THREE.Group(),S=ARENA.r+4,pg=new THREE.PlaneGeometry(2*S,2*S,96,96).rotateX(-Math.PI/2),p=pg.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,arenaHoehe(p.getX(i),p.getZ(i))+.03);pg.computeVertexNormals();
+  const boden=new THREE.Mesh(pg,btMat(0x5f5a53));boden.receiveShadow=true;g.add(boden);const ring=new THREE.Mesh(new THREE.RingGeometry(7,7.6,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffb700}));ring.position.y=.06;g.add(ring);
+  const cv=document.createElement('canvas');cv.width=64;cv.height=16;const cx=cv.getContext('2d');for(let i=0;i<8;i++){cx.fillStyle=i%2?'#1f1a15':'#ffb700';cx.beginPath();cx.moveTo(i*8,16);cx.lineTo(i*8+8,16);cx.lineTo(i*8+16,0);cx.lineTo(i*8+8,0);cx.fill()}const tx=new THREE.CanvasTexture(cv);tx.wrapS=THREE.RepeatWrapping;tx.repeat.set(12,1);
+  for(const [wx,wz,w,d] of [[0,S,2*S,1],[0,-S,2*S,1],[S,0,1,2*S],[-S,0,1,2*S]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,6,d),[btMat(0x3a3632),btMat(0x3a3632),btMat(0x3a3632),btMat(0x3a3632),new THREE.MeshLambertMaterial({map:tx}),new THREE.MeshLambertMaterial({map:tx})]);m.position.set(wx,3,wz);g.add(m)}
+  const farben=[0xb3402a,0x2c6fb3,0x37622b,0xc98a1e];ARENA.box.forEach(([bx,bz,w,d],i)=>{const c=btKlotz(g,w,2.6,d,farben[i%4],bx,1.3,bz);for(let r=-2;r<=2;r++)btKlotz(c,w>d?.06:w+.04,2.2,w>d?d+.04:.06,0x222222,w>d?r*w/5:0,0,w>d?0:r*d/5).scale.set(1,1,1)});
+  g.position.set(ARENA.x,ARENA.y,ARENA.z);scene.add(g);ARENA.g=g;ARENA.heim=[v.x,v.z,v.yaw];btSetz(v,ARENA.x-30,ARENA.z,0);ARENA.an=true}
+function btSetz(v,x,z,yaw){Object.assign(v,{x,z,yaw,v:0,w:0,kx:0,kz:0});v.y=v.gy=rhAt(x,z)}
+function arenaZu(){if(!ARENA.an)return;ARENA.an=false;const [d,g,n]=ARENA.alt;ARENA.k.forEach((k,i)=>{dk[k]=d[i];grT[k]=g[i]});dkN=n;scene.remove(ARENA.g);ARENA.g=null;const v=V[0];if(ARENA.heim)btSetz(v,...ARENA.heim)}
+/* Wände und Container halten alles drin oder draußen */
+function arenaHalt(o,r){if(!ARENA.an)return false;const m=ARENA.r-r,lx=o.x-ARENA.x,lz=o.z-ARENA.z;let hit=false;if(Math.abs(lx)>m){o.x=ARENA.x+Math.sign(lx)*m;hit=true}if(Math.abs(lz)>m){o.z=ARENA.z+Math.sign(lz)*m;hit=true}
+  for(const [bx,bz,w,d] of ARENA.box){const qx=o.x-ARENA.x-bx,qz=o.z-ARENA.z-bz,ex=w/2+r-Math.abs(qx),ez=d/2+r-Math.abs(qz);if(ex>0&&ez>0){if(ex<ez)o.x+=Math.sign(qx)*ex;else o.z+=Math.sign(qz)*ez;hit=true}}return hit}
+const arenaTrifft=(x,y,z)=>ARENA.an&&(Math.abs(x-ARENA.x)>ARENA.r+3.5||Math.abs(z-ARENA.z)>ARENA.r+3.5||y<ARENA.y+6&&Math.abs(x-ARENA.x)>ARENA.r+.5||y<ARENA.y+6&&Math.abs(z-ARENA.z)>ARENA.r+.5||y<ARENA.y+2.6&&ARENA.box.some(([bx,bz,w,d])=>Math.abs(x-ARENA.x-bx)<w/2&&Math.abs(z-ARENA.z-bz)<d/2));
+addEventListener('pagehide',()=>{if(BAT.an)btEnde('')},{capture:true});
