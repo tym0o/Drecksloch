@@ -44,3 +44,7 @@ Kostenlose Supabase-Projekte schlafen nach einer Woche ohne Anfragen ein. Gelös
 3. Auf GitHub im Repository **Settings**, **Secrets and variables**, **Actions**, **New repository secret**: Name `SUPABASE_SERVICE_KEY`, Wert der kopierte Schlüssel.
 
 Danach schaut `.github/workflows/ideen-woche.yml` alle 5 Minuten nach, macht aus jeder neuen Idee ein eigenes Issue und löscht sie aus der Cloud. Über jedes Issue schickt GitHub dir eine Benachrichtigung, deine Adresse bleibt privat. Von Hand: **Actions**, **Neue Ideen**, **Run workflow**.
+
+## Newsletter
+
+`cloud/newsletter.sql` einmal im SQL Editor ausführen. Die Adressen stehen dann in Supabase unter **Table Editor**, `newsletter`. Von außen kann sie niemand lesen. Verschickt wird nichts automatisch: Bei einem Update die Liste kopieren und selbst eine Mail schreiben, Adressen dabei ins BCC.
