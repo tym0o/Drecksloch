@@ -9,6 +9,7 @@ Diese Dateien sind kurze, umsetzungsnahe Briefings für einzelne Arbeiten am Spi
 | [bagger-battle.md](bagger-battle.md) | Kampfmodus, Gegner, Modifikationen und Fortschritt |
 | [mehrspieler.md](mehrspieler.md) | Stabilität, viele Spieler, Performance, Chat und Emotes |
 | [eskalationsmodus.md](eskalationsmodus.md) | Gemeinsamer Mehrspieler-Modus mit wachsender Herausforderung |
+| [einstieg-und-menue.md](einstieg-und-menue.md) | Übersichtliches Hauptmenü und spielerisches Lernen |
 | [fuhrpark-mehrspieler.md](fuhrpark-mehrspieler.md) | Gleiche Fahrzeuge mehrfach fahren, Spawn- und Auswahlpunkt |
 | [farming-helfer.md](farming-helfer.md) | Helfer im Landwirtschafts-DLC |
 | [fahrzeuge.md](fahrzeuge.md) | Fahrbarer Tanklaster |
