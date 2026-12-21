@@ -3,3 +3,6 @@
 - NPCs als Gegner auswählen oder im Mehrspieler gegeneinander antreten.
 - Bagger und Ausrüstung beziehungsweise Modifikationen vor dem Battle auswählen, zum Beispiel Raketen.
 - Der Humor des Spiels soll dabei erhalten bleiben.
+- grindfaktor, viele verschiedene modifikationen und sehr viele verschiedene gegner mit aufsteigendem leveln, dass,einem nicht langweilig wird
+- humorvolle einblendungen bei bspw. schaden
+- geile animationen
