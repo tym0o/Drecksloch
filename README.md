@@ -92,6 +92,21 @@ Entwicklung: [tym0o](https://github.com/tym0o). Art und Sound: [LW Ventures](htt
 
 Ideen und Wünsche: im Spiel über „💡 Hast du eine Idee?“ im Hauptmenü oder als [Issue](https://github.com/tym0o/Drecksloch/issues).
 
+## Mitbauen: wo was liegt
+
+| Ordner / Datei | Inhalt |
+|---|---|
+| `index.html`, `js/`, `css/` | Das Baggerspiel. Welche Datei was macht, steht als Tabelle in [CLAUDE.md](CLAUDE.md) |
+| `farming.html`, `farming/` | Der Hof (Farming DLC) |
+| `app/` | Die installierbare App mit Offline-Speicher. Neue Startdateien auch in `app/service-worker.js` eintragen |
+| `cloud/` | Server-Teil in Supabase: Konten, Chat, Ideen-Box. Einrichten steht in [cloud/ANLEITUNG.md](cloud/ANLEITUNG.md) |
+| `.github/workflows/` | Hält die Cloud wach, leitet Ideen als Issues weiter |
+| `ideas/` | Arbeitsblätter für neue Updates, mit Stand in [ideas/README.md](ideas/README.md) |
+| [CHANGELOG.md](CHANGELOG.md) | Was sich geändert hat. Daraus baut das Hauptmenü „Was ist neu?“ |
+| [GUIDE.md](GUIDE.md) | Wie alles im Spiel geht |
+
+Regeln für Änderungen (Spielstände, Namen, Mehrspieler) stehen in [CLAUDE.md](CLAUDE.md). Kein Build nötig: `index.html` doppelklicken.
+
 ## Lizenz
 
 Du darfst den Code ansehen und das Spiel spielen. Kopieren, woanders hochladen oder verkaufen nur mit Erlaubnis, Details in der [Lizenz](LICENSE.md).

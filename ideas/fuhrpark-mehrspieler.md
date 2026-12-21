@@ -33,3 +33,18 @@ Erst wenn dieser Fall stabil ist, den festen Mehrspieler-Startplatz bauen: Beitr
 - Kauf und Fahrzeugauswahl bleiben Gastgeber-authoritativ; Gäste speichern nie.
 - Alte Spielstände, vorhandene Fuhrpark-Kopien und normale Einzelspieler-Fahrzeuge funktionieren weiter.
 - Erst danach Spawn-/Auswahlpunkt ergänzen und in beiden Fällen auf Touch und Desktop testen. Neue Bedienung in `GUIDE.md`, spielbare Änderung in `CHANGELOG.md`.
+
+## Stand nach Analyse (21.12.2026)
+
+Nicht umgesetzt, weil der erste Schritt ein großer Umbau ist:
+
+- Die Simulation rechnet jede Art über ein festes Objekt: `ex` (Bagger, 533 Stellen in 19 Dateien), `kp` (Kipper, 255 Stellen in 19 Dateien), `dz` (121), `rl` (118). `FAHRT[i]` und viele Extras (Löffel, Zug, Fuhren, Holz, Steine) lesen diese Globals direkt. Zwei aktive Bagger gleichzeitig gehen erst, wenn diese Funktionen die Maschine als Parameter bekommen.
+- `netzPack()`, `NET.sitze` und `netzMein(V[i])` hängen an den sieben festen Nummern in `V`.
+
+Vorschlag für die Umsetzung, in dieser Reihenfolge und je als eigener Auftrag:
+
+1. **Eine Art umbauen, zuerst die Walze (`wz`)**, weil sie am wenigsten Sonderzustand hat: Ihre Fahr- und Arbeitsfunktion bekommt das Fahrzeug als Parameter, `wz` bleibt als Verweis auf die Maschine des lokalen Spielers. Danach mit Raupe und Radlader dasselbe, Bagger und Kipper zuletzt.
+2. **Zweite aktive Instanz:** Eine `PARK`-Kopie wird für einen Gast „aktiv“ statt getauscht. Sie bekommt eine Netz-ID `p.n` (gibt es schon, eindeutig) und einen Fahrer. Positionen laufen über eine neue Nachricht neben `z`, `NV` hochzählen. Der Gastgeber vergibt die Kopie, Gäste fragen an.
+3. **Startplatz am Bauhof**, erst wenn 2 stabil ist.
+
+Was schon geht: Der Gastgeber kann mehrere Exemplare kaufen und tauschen (`pkTausch()`), Gäste fahren die sieben festen Maschinen.

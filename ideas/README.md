@@ -4,16 +4,18 @@ Diese Dateien sind kurze, umsetzungsnahe Briefings für einzelne Arbeiten am Spi
 
 ## Aufgaben
 
-| Blatt | Thema |
-|---|---|
-| [bagger-battle.md](bagger-battle.md) | Kampfmodus, Gegner, Modifikationen und Fortschritt |
-| [mehrspieler.md](mehrspieler.md) | Stabilität, viele Spieler, Performance, Chat und Emotes |
-| [eskalationsmodus.md](eskalationsmodus.md) | Gemeinsamer Mehrspieler-Modus mit wachsender Herausforderung |
-| [einstieg-und-menue.md](einstieg-und-menue.md) | Übersichtliches Hauptmenü und spielerisches Lernen |
-| [fuhrpark-mehrspieler.md](fuhrpark-mehrspieler.md) | Gleiche Fahrzeuge mehrfach fahren, Spawn- und Auswahlpunkt |
-| [farming-helfer.md](farming-helfer.md) | Helfer im Landwirtschafts-DLC |
-| [fahrzeuge.md](fahrzeuge.md) | Fahrbarer Tanklaster |
-| [updates.md](updates.md) | Neue Versionen im Hauptmenü anzeigen |
+| Blatt | Thema | Stand (1.3.2) |
+|---|---|---|
+| [fuhrpark-mehrspieler.md](fuhrpark-mehrspieler.md) | Gleiche Fahrzeuge mehrfach fahren, Spawn- und Auswahlpunkt | **Offen.** Umbauplan steht im Blatt |
+| [mehrspieler.md](mehrspieler.md) | Stabilität, viele Spieler, Performance, Chat und Emotes | Beitritt, Chat, Emotes fertig. **Offen:** Leistung bei vielen Spielern, erst mit echten Leuten messen |
+| [bagger-battle.md](bagger-battle.md) | Kampfmodus, Gegner, Modifikationen und Fortschritt | Fertig (Beta) mit eigener Arena. **Offen:** PvP im Mehrspieler |
+| [fahrzeuge.md](fahrzeuge.md) | Fahrbarer Tanklaster | Im Farming als Tankanhänger fertig. **Offen:** Hauptspiel |
+| [eskalationsmodus.md](eskalationsmodus.md) | Gemeinsamer Mehrspieler-Modus mit wachsender Herausforderung | Erste Stufe fertig |
+| [einstieg-und-menue.md](einstieg-und-menue.md) | Übersichtliches Hauptmenü und spielerisches Lernen | Fertig |
+| [farming-helfer.md](farming-helfer.md) | Helfer im Landwirtschafts-DLC | Fertig |
+| [updates.md](updates.md) | Neue Versionen im Hauptmenü anzeigen | Fertig |
+
+Neue Ideen von Spielern kommen als Issues mit dem Titel „Idee: …“ (Ideen-Box im Hauptmenü). Gute davon als neues Blatt hier anlegen und in die Tabelle eintragen.
 
 ## So arbeiten
 
