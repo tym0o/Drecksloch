@@ -101,7 +101,7 @@ Ideen und Wünsche: im Spiel über „💡 Hast du eine Idee?“ im Hauptmenü o
 | `app/` | Die installierbare App mit Offline-Speicher. Neue Startdateien auch in `app/service-worker.js` eintragen |
 | `cloud/` | Server-Teil in Supabase: Konten, Chat, Ideen-Box. Einrichten steht in [cloud/ANLEITUNG.md](cloud/ANLEITUNG.md) |
 | `.github/workflows/` | Hält die Cloud wach, leitet Ideen als Issues weiter |
-| `ideas/` | Arbeitsblätter für neue Updates, mit Stand in [ideas/README.md](ideas/README.md) |
+| [ideas/OFFEN.md](ideas/OFFEN.md) | Was noch offen ist, in einer Datei |
 | [CHANGELOG.md](CHANGELOG.md) | Was sich geändert hat. Daraus baut das Hauptmenü „Was ist neu?“ |
 | [GUIDE.md](GUIDE.md) | Wie alles im Spiel geht |
 
