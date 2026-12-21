@@ -1,10 +1,10 @@
-# Holt einmal pro Woche die neuen Ideen aus der Ideen-Box (Supabase, cloud/ideen.sql) und macht daraus ein Issue.
+# Holt jeden Tag die neuen Ideen aus der Ideen-Box (Supabase, cloud/ideen.sql) und macht daraus ein Issue.
 # GitHub schickt dir dazu eine Benachrichtigung an deine GitHub-Adresse, die Adresse bleibt privat.
 # Braucht das Secret SUPABASE_SERVICE_KEY (Supabase: Project Settings, API Keys, service_role / secret).
-name: Ideen der Woche
+name: Neue Ideen
 on:
   schedule:
-    - cron: '0 17 * * 0'
+    - cron: '0 17 * * *'
   workflow_dispatch:
 permissions:
   issues: write
@@ -32,6 +32,6 @@ jobs:
             echo
             jq -r '.[] | "- **\(.name // "ohne Namen")** (\(.zeit[0:10])): \(.text | gsub("[\r\n]+"; " "))"' ideen.json
           } > text.md
-          gh issue create -R "${{ github.repository }}" --title "Ideen der Woche ($(date +%d.%m.%Y))" --body-file text.md
+          gh issue create -R "${{ github.repository }}" --title "Neue Ideen ($(date +%d.%m.%Y))" --body-file text.md
           max=$(jq '[.[].id] | max' ideen.json)
           curl -sf -X DELETE "$url/rest/v1/ideen?id=lte.$max" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
