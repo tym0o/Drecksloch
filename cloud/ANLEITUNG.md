@@ -47,4 +47,4 @@ Danach schaut `.github/workflows/ideen-woche.yml` alle 5 Minuten nach, macht aus
 
 ## Newsletter
 
-`cloud/newsletter.sql` einmal im SQL Editor ausführen. Die Adressen stehen dann in Supabase unter **Table Editor**, `newsletter`. Von außen kann sie niemand lesen. Verschickt wird nichts automatisch: Bei einem Update die Liste kopieren und selbst eine Mail schreiben, Adressen dabei ins BCC.
+`cloud/newsletter.sql` einmal im SQL Editor ausführen. (Wer die Datei schon ausgeführt hat: nochmal ausführen, dann meldet GitHub jede neue Anmeldung als Issue, mit gekürzter Adresse, weil das Repository öffentlich ist.) Die Adressen stehen dann in Supabase unter **Table Editor**, `newsletter`. Von außen kann sie niemand lesen. Verschickt wird nichts automatisch: Bei einem Update die Liste kopieren und selbst eine Mail schreiben, Adressen dabei ins BCC.

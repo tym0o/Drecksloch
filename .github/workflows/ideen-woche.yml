@@ -36,3 +36,24 @@ jobs:
             id=$(jq -r --arg i "$i" '.[$i|tonumber].id' ideen.json)
             curl -sf -X DELETE "$url/rest/v1/ideen?id=eq.$id" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
           done
+      - name: Neue Newsletter-Anmeldungen melden (Adresse gekürzt, das Repo ist öffentlich)
+        env:
+          KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -n "$KEY" ] || exit 0
+          url=$(grep -o "const CLOUD={url:'[^']*'" js/konto.js | cut -d"'" -f2)
+          curl -sf "$url/rest/v1/newsletter?select=mail,zeit&gemeldet=eq.false&order=zeit" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" > neu.json || { echo "::notice::Newsletter-Tabelle nicht erreichbar (newsletter.sql neu ausgeführt?)"; exit 0; }
+          n=$(jq length neu.json); echo "Neue Anmeldungen: $n"; [ "$n" -gt 0 ] || exit 0
+          alle=$(curl -sf -I "$url/rest/v1/newsletter?select=mail" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H "Prefer: count=exact" | grep -io 'content-range: [^ ]*' | sed 's#.*/##' | tr -d '\r')
+          {
+            echo "@$OWNER $n neue Anmeldung(en) für Updates per Mail, jetzt ${alle:-?} insgesamt:"
+            echo
+            jq -r '.[] | "- \(.mail[0:1])•••@\(.mail | split("@")[1]) (\(.zeit[0:16]) UTC)"' neu.json
+            echo
+            echo "Die vollen Adressen stehen in Supabase unter Table Editor, newsletter."
+          } > text.md
+          gh issue create -R "$REPO" --title "Newsletter: $n neue Anmeldung(en)" --body-file text.md
+          curl -sf -X PATCH "$url/rest/v1/newsletter?gemeldet=eq.false" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" -H 'content-type: application/json' -d '{"gemeldet":true}'
