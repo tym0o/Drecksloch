@@ -43,4 +43,4 @@ Kostenlose Supabase-Projekte schlafen nach einer Woche ohne Anfragen ein. Gelös
 2. In Supabase unter **Project Settings**, **API Keys** den geheimen Schlüssel kopieren (`service_role`, bei neuen Projekten **Secret key**). Der darf nie ins Spiel oder ins Repository.
 3. Auf GitHub im Repository **Settings**, **Secrets and variables**, **Actions**, **New repository secret**: Name `SUPABASE_SERVICE_KEY`, Wert der kopierte Schlüssel.
 
-Danach holt `.github/workflows/ideen-woche.yml` jeden Tag um 17 Uhr (UTC) die neuen Ideen ab, legt sie als Issue „Neue Ideen“ an und löscht sie aus der Cloud. Über das Issue schickt GitHub dir eine Benachrichtigung, deine Adresse bleibt privat. Gab es keine neuen Ideen, passiert nichts. Von Hand: **Actions**, **Neue Ideen**, **Run workflow**.
+Danach schaut `.github/workflows/ideen-woche.yml` alle 5 Minuten nach, macht aus jeder neuen Idee ein eigenes Issue und löscht sie aus der Cloud. Über jedes Issue schickt GitHub dir eine Benachrichtigung, deine Adresse bleibt privat. Von Hand: **Actions**, **Neue Ideen**, **Run workflow**.
