@@ -311,3 +311,7 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 #gcZeile{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;margin-top:8px}#gcZeile input{min-width:0;padding:10px;border-radius:10px;border:0;font:inherit}
 #start [data-s="haupt"]>nav:not(.neben),#standText{width:min(600px,100%)}
 #gcZeile[hidden]{display:none}#gcIch{color:var(--mach);max-width:9em;overflow:hidden;text-overflow:ellipsis}#gcOhne button{margin-top:6px}
+#kTipp{box-sizing:border-box;width:min(600px,100%);margin:0 0 8px;padding:8px 12px;border-left:4px solid var(--hot);border-radius:8px;background:rgba(0,0,0,.4)}#kTipp p{margin:2px 0 6px;font-size:13px}#kTipp .lk{display:flex;gap:6px}#kTipp button{padding:6px 12px}
+#kTipp.klein{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border-left-width:3px;background:rgba(0,0,0,.3);font-size:13px}#kTipp.klein span{flex:1}#kTipp.klein .lk{gap:4px}#kTipp.klein button{padding:4px 10px;font-size:12px;min-height:0}#kTipp.klein button:last-child{padding:4px 8px}
+.kcHinweis{opacity:.75;margin-top:8px}
+#start{bottom:calc(-1*var(--luft,0px))}

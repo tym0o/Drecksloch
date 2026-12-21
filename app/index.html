@@ -105,7 +105,7 @@
     <progress id="appProgress" max="100" value="0" aria-label="Offline-Dateien"></progress>
   </div>
   <section data-s="haupt">
-    <div id="neu" hidden><p id="neuKopf"></p><ul id="neuListe"></ul><button class="neuAlle" data-zu="neu">Alle Änderungen</button></div>
+    <div id="neu" hidden><p id="neuKopf"></p><ul id="neuListe"></ul><button class="neuAlle" data-zu="neu">Alle Änderungen</button></div><div id="kTipp" hidden></div>
     <p id="standText"></p>
     <nav><button class="go" id="bStart" disabled>Lädt …</button></nav>
     <div class="wo"><button class="woBau" data-zu="spiel"><b>Baggern</b><small>Modus und Welt wählen</small></button><button class="woHof" data-zu="hof"><i>DLC · Beta</i><b>Landwirtschaft</b><small>Modus und Karte wählen</small></button><button class="woBat" data-zu="battle"><i>Beta</i><b>Bagger-Battle</b><small>Raketen, Schrottbagger, Ausbau</small></button></div>
@@ -130,7 +130,7 @@
     <div class="row"><span><b>Code eingeben</b><small>Holt den Spielstand vom anderen Gerät</small></span><span class="code"><input id="kEingabe" maxlength="9" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code vom anderen Gerät"><button id="kHolen">Holen</button></span></div>
     <div class="row"><span><b>Sicherung als Datei</b><small>Alles aus diesem Profil in einer Datei</small></span><span class="kn"><button id="kRaus">Speichern</button><button id="kRein">Laden</button></span><input type="file" id="kDatei" hidden></div>
     <div id="kCloud" hidden><div class="row"><span><b>Cloud</b><small>Speichert alle drei Minuten von allein. Anmelden geht an jedem Gerät. Merk dir das Passwort, zurücksetzen geht nicht von allein</small></span></div>
-      <div id="kcAus"><label class="feld">Name<input id="kcName" maxlength="16" autocomplete="username"></label><label class="feld">Passwort<input id="kcPw" type="password" maxlength="72" autocomplete="current-password"></label><div class="lk"><button class="go" id="kcRein">Anmelden</button><button id="kcNeu">Konto anlegen</button></div></div>
+      <div id="kcAus"><label class="feld">Name<input id="kcName" maxlength="16" autocomplete="username"></label><label class="feld">Passwort<input id="kcPw" type="password" maxlength="72" autocomplete="current-password"></label><div class="lk"><button class="go" id="kcRein">Anmelden</button><button id="kcNeu">Konto anlegen</button></div><p class="klein kcHinweis">Gut zu wissen: Wird die Cloud mal voll, werden Konten gelöscht, die 4 Wochen nicht benutzt wurden. Wer spielt, sichert von allein und bleibt drin.</p></div>
       <div id="kcAn" hidden><p id="kcWer"></p><div class="lk"><button class="go" id="kcHoch">Jetzt sichern</button><button id="kcRunter">Aus der Cloud laden</button><button id="kcRaus">Abmelden</button><button id="kcWeg">Konto löschen</button></div></div>
       <p class="klein">In der Cloud liegen nur dein Name, das Passwort (verschlüsselt) und dein Spielstand, auf einem Server von Supabase in Irland. Nimm nicht deinen echten Namen und kein Passwort, das du woanders benutzt. „Konto löschen“ löscht alles davon sofort.</p></div>
     <p class="klein">Ohne Konto geht alles genauso. Dein Spielstand liegt dann nur in diesem Browser. Beim Umzug verbinden sich beide Geräte direkt.</p></div></section>

@@ -20,6 +20,8 @@ jobs:
           code=$(curl -s -o antwort.txt -w '%{http_code}' -X POST "$url/rest/v1/rpc/chat_lesen" \
             -H "apikey: $key" -H 'content-type: application/json' -d '{"p_nach":999999999}')
           echo "Antwort $code: $(head -c 200 antwort.txt)"
+          weg=$(curl -s -X POST "$url/rest/v1/rpc/konto_aufraeumen" -H "apikey: $key" -H 'content-type: application/json' -d '{}')
+          echo "Aufgeräumt (Konten): $weg"
           if [ "$code" != 200 ]; then
             echo "::error::Die Cloud antwortet nicht (HTTP $code). Im Supabase-Dashboard nachsehen, ob das Projekt pausiert ist, und dort auf Restore klicken."
             exit 1

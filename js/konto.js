@@ -2,7 +2,7 @@
    Vier Dinge: Profile auf diesem Gerät, Sicherung als Datei, Umzug auf ein anderes Gerät per Code (direkt von Browser zu Browser) und ein Cloud-Konto.
    Das Cloud-Konto braucht einen eigenen kostenlosen Server bei Supabase. Solange CLOUD leer ist, bleibt der Teil im Menü unsichtbar. Einrichten: siehe cloud/ANLEITUNG.md */
 const CLOUD={url:'https://qnfpslzvktbvhxxymnza.supabase.co',key:'sb_publishable_t--Fkjex0Vq_pSZ9XF7bdw_TBS9O6tM'}; // url: https://xxxx.supabase.co, key: der öffentliche Schlüssel (sb_publishable_…). Beides darf jeder sehen
-const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|gc)$/;
+const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|gc|kontotipp)$/;
 const kEl=(tag,txt,kl)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(kl)e.className=kl;return e};
 const kRoh=k=>{try{return localStorage.getItem(k)}catch(e){return null}},kLies=(k,d)=>{try{return JSON.parse(kRoh(k))??d}catch(e){return d}};
 
@@ -84,3 +84,18 @@ function gcZaehler(){const b=$('bChat');if(!b)return;const n=seite==='chat'?0:GC
 $('gcZeile').onsubmit=async e=>{e.preventDefault();const k=gcKonto(),t=$('gcText').value.trim().slice(0,120);if(!t)return;if(!k)return gcMalen();  $('gcText').disabled=true;try{await cloudRuf('chat_schreiben',{p_name:k.name,p_schluessel:k.schluessel,p_text:t});$('gcText').value='';GC.neu=1;await gcHol()}catch(x){toast(x.message)}$('gcText').disabled=false;$('gcText').focus()};
 $('gcText').onkeydown=e=>e.stopPropagation();
 setInterval(()=>{if(document.hidden||!$('start')||$('start').hidden&&seite!=='chat')return;const t=performance.now()-GC.hol;if(seite==='chat'&&!$('start').hidden?t>4000:seite==='haupt'&&t>30000)gcHol()},1000);
+/* ---------- Konto bequemer: beim Verlassen sichern, neueren Stand anbieten, Tipp im Hauptmenü ----------
+   dreckspatz-kontotipp: bis wann der Tipp „Konto anlegen“ weggeklickt ist (ms) */
+let kGespielt=false;setInterval(()=>{if(playing)kGespielt=true},5000);
+const kWegSichern=()=>{if(kGespielt&&cloudDa()&&kRoh(cKey())&&!NET.gast){kGespielt=false;try{flushClods();save()}catch(e){}cloudHoch(false)}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)kWegSichern()});addEventListener('pagehide',kWegSichern);
+{const alt=$('bHaupt').onclick;$('bHaupt').onclick=e=>{alt?.(e);setTimeout(kWegSichern,300)}}
+const kVor=z=>{const m=Math.round((Date.now()-z)/60000);return m<1?'gerade eben':m<60?'vor '+m+' Min.':m<1440?'vor '+Math.round(m/60)+' Std.':'am '+new Date(z).toLocaleDateString('de-DE')};
+let kTippNeuer=null,kTippGeprueft=false;
+function kTipp(){const b=$('kTipp');if(!b)return;b.textContent='';b.className='';b.hidden=true;if(!cloudDa()||NET.an)return;const k=kLies(cKey(),null),r=kEl('div',undefined,'lk');
+  if(k){if(kTippNeuer){b.append(kEl('b','☁️ Neuerer Stand in der Cloud'),kEl('p','Auf einem anderen Gerät ging es weiter ('+kVor(kTippNeuer)+'). Holen?'));const j=kEl('button','Ansehen','go'),n=kEl('button','Nein, hier weiter');j.onclick=()=>{kTippNeuer=null;zeigSeite('konto');cloudRunter()};n.onclick=()=>{kTippNeuer=null;kTipp()};r.append(j,n);b.append(r);b.hidden=false}
+    else if(k.zeit){const s=$('standText');if(s&&!/☁️/.test(s.textContent))s.append(' · ☁️ gesichert '+kVor(k.zeit))}
+    if(!kTippGeprueft){kTippGeprueft=true;cloudRuf('konto_laden',{p_name:k.name,p_schluessel:k.schluessel}).then(j=>{if(j&&j.daten&&j.zeit>(k.zeit||0)+5000){kTippNeuer=j.zeit;if(seite==='haupt')kTipp()}}).catch(()=>{})}return}
+  if(!rd('dreckspatz-s')||(+localStorage.getItem('dreckspatz-kontotipp')||0)>Date.now())return;
+  b.classList.add('klein');b.append(kEl('span','☁️ Mit Konto ist dein Spielstand sicher und auf jedem Gerät.'));const j=kEl('button','Konto anlegen'),n=kEl('button','×');n.title='Später';j.onclick=()=>zeigSeite('konto');n.onclick=()=>{try{localStorage.setItem('dreckspatz-kontotipp',Date.now()+3*864e5)}catch(e){}kTipp()};r.append(j,n);b.append(r);b.hidden=false}
+setTimeout(()=>{if(seite==='haupt')kTipp()},50);
