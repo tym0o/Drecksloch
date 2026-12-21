@@ -17,7 +17,15 @@ Diese Dateien sind kurze, umsetzungsnahe Briefings für einzelne Arbeiten am Spi
 
 ## So arbeiten
 
-Pro Claude-Auftrag genau **ein klar abgegrenztes Ergebnis** aus einem Blatt wählen. Erst den Ist-Zustand der genannten Dateien lesen; die Hinweise hier sind Orientierung, kein Ersatz für den aktuellen Code. Die Ideen sind absichtlich nicht vollständig festgelegt: Wenn Claude beim Lesen eine bessere, einfachere Lösung oder Spielidee findet, soll es diese kurz begründen und darf sie innerhalb des Auftrags umsetzen. Bei großen Design- oder Speicherentscheidungen erst rückfragen. Änderungen klein halten und direkt im bestehenden Stil umsetzen.
+Pro Claude-Auftrag genau **ein klar abgegrenztes Ergebnis** aus einem Blatt wählen. Erst den Ist-Zustand der genannten Dateien lesen; die Hinweise hier sind Orientierung, kein Ersatz für den aktuellen Code. Die Ideen sind absichtlich nicht vollständig festgelegt: Wenn Claude beim Lesen eine bessere, einfachere Lösung oder Spielidee findet, soll es diese kurz begründen und darf sie innerhalb des Auftrags umsetzen.
+
+## Autonom und gründlich arbeiten
+
+- Den ausgewählten Auftrag end-to-end erledigen: untersuchen, umsetzen, nötige Doku aktualisieren und prüfen. Nicht nach einer Analyse oder einem Plan aufhören.
+- Tokens sparen, ohne die Arbeit oberflächlich zu machen: nur die relevanten Dateien und Codepfade lesen, keine großen unabhängigen Bereiche vorsorglich laden, Wiederholungen und lange Zwischenberichte vermeiden.
+- Kleine, reversible Entscheidungen selbst mit einer naheliegenden Lösung treffen. Nur anhalten/nachfragen, wenn eine grundlegende, nicht sicher ableitbare Entscheidung die Umsetzung blockiert oder Spielstände/Netzwerkverhalten riskant verändern würde; sonst die gewählte Annahme kurz nennen.
+- Nur Prüfungen ausführen, die die Änderung sinnvoll absichern: bei kleinem, klar begrenztem Umfang die gezielten Tests/Checks; bei größeren, riskanteren oder bereichsübergreifenden Änderungen die Abdeckung passend erweitern. Keine unbeteiligten Volltests, Benchmarks oder mehrfachen Läufe ohne konkreten Grund. Wenn kein passender automatischer Test existiert, eine gezielte manuelle Prüfung machen und das ehrlich angeben.
+- Fehler aus relevanten Prüfungen beheben und erneut gezielt prüfen. Keine sachfremden Verbesserungen anhängen.
 
 ## Gemeinsame Projektregeln
 
@@ -30,4 +38,4 @@ Pro Claude-Auftrag genau **ein klar abgegrenztes Ergebnis** aus einem Blatt wäh
 
 ## Kurzer Auftrag an Claude
 
-> Lies `ideas/README.md` und `ideas/<AUFGABENBLATT>.md`. Prüfe zuerst den aktuellen Code und setze nur den ersten sinnvollen Schritt um. Die Idee ist ein Ausgangspunkt: Wenn du eine bessere, kleinere Lösung findest, nimm sie und erkläre kurz warum. Bei großen Design- oder Speicherentscheidungen frag mich zuerst. Beachte die Projektregeln, ergänze nötige Tests/Doku und nenne am Ende geänderte Dateien sowie ausgeführte Prüfungen.
+> Lies `ideas/README.md` und `ideas/<AUFGABENBLATT>.md` [sowie `<ABSCHNITT>`, falls angegeben]. Erledige den ausgewählten Umfang autonom und end-to-end, nicht nur als Plan. Prüfe den relevanten Code, halte den Kontext knapp und die Umsetzung gründlich. Die Idee ist ein Ausgangspunkt: Wenn du eine bessere, kleinere Lösung findest, nimm sie und erkläre kurz warum. Triff sichere, reversible Entscheidungen selbst; frag nur bei einer wirklich blockierenden Grundsatzentscheidung. Führe nur die nötigen, gezielten Prüfungen aus und erweitere sie, falls Risiko oder Umfang es verlangen. Beachte die Projektregeln, ergänze nötige Tests/Doku und nenne am Ende geänderte Dateien sowie ausgeführte Prüfungen.
