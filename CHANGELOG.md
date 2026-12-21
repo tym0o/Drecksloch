@@ -17,6 +17,7 @@
 - **Bagger-Battle auf eigener Karte:** Gekämpft wird in einer eigenen Arena ohne Baustelle drumherum, mit einem eigenen schlichten Battle-Bagger. Geld, Ziele und Karte der Baustelle sind dort weg, F heißt Aufgeben. Dein Spielstand und dein Bagger bleiben unberührt
 - **Battle-Arena schicker:** Erdboden mit Reifenspuren und Ölflecken, Stahlrampen, Betonwände mit Banner, Flutlicht an den Ecken, draußen ein Schrottplatz mit Haufen, Reifenstapeln, Wracks und Kränen
 - **Landwirtschaft im Hauptmenü:** Das Hofbild blendet weich über, ohne Ruckeln, Rotbachtal hat ein Vorschaubild, die leeren Platzhalter-Karten sind weg
+- **Credits:** Die Namen unten rechts im Menü führen zu den GitHub-Seiten von tym0o und LW Ventures
 - **Hauptmenü ruhiger:** Links stehen nur noch Spielen und die Knöpfe, Neuigkeiten und Konto-Hinweis liegen als kleine Karten am Rand
 - **Ideen-Box:** Im Hauptmenü die Karte „💡 Hast du eine Idee?“, dort kannst du Wünsche und Ideen direkt an den Entwickler schicken
 - **Offline:** Ohne Internet sind Mehrspieler, Chat und Cloud gedimmt, ein Tipp sagt warum, statt ewig zu laden. Alles andere läuft weiter

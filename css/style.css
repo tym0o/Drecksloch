@@ -337,3 +337,4 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 .hofBald{margin:0 0 4px;font-size:13px;opacity:.7;max-width:9em;line-height:1.3}
 [data-s="hof"] .modi{width:min(600px,100%)}[data-s="hof"] h2{margin:14px 0 8px}#dlcZeile{margin-bottom:8px}
 @media(max-width:640px){[data-s="hof"] .karten{grid-template-columns:1fr}.hofBald{max-width:none}}
+#wer a{color:inherit;text-decoration:underline;text-underline-offset:2px;pointer-events:auto}#wer a:hover{color:var(--mach)}

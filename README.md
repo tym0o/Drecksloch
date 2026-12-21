@@ -1,11 +1,12 @@
 # Drecksloch
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Acht große Welten, eine Sandbox und Mehrspieler mit bis zu vier Freunden.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Acht große Welten, eine Sandbox, Mehrspieler mit bis zu vier Freunden, ein Bagger-Battle mit Raketen und ein Hof zum Ackern.
 
 ![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg)
 
 ## Neu
 
+- **1.3.2 „Was ist neu?“:** Bagger-Battle (Beta) mit eigener Arena, Raketen, Gegnerwellen und Ausbau, Chat für alle im Hauptmenü, Ideen-Box, Emotes und Eskalation im Mehrspieler, Konto sichert von allein, Erste Schritte für Neue, aufgeräumtes Hauptmenü, Offline-Hinweis in der App
 - **1.3.1:** neues Hauptmenü, in dem du direkt zwischen Baggern und Landwirtschaft wählst, drei Modi auf dem Hof, getrennte Pedale und Lenkung am Handy und iPad
 - **1.3 „Zusammen ackern“:** Mehrspieler auf dem Hof mit bis zu fünf Leuten, eine Kasse für Baustelle und Hof, 29 neue Maschinen
 - **1.1 „Tagebau“:** neue Welt, Schaufelradbagger, Mobilkran und mehrere Maschinen von jeder Art
@@ -16,7 +17,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 **[Drecksloch als App öffnen](https://tym0o.github.io/Drecksloch/app/)**
 
-Auf **Windows** installierst du die App im Menü von Chrome oder Edge. Auf **iPhone und iPad** öffnest du den Link in Safari, tippst auf „Teilen“ und wählst „Zum Home-Bildschirm“. Beim ersten Online-Aufruf zeigt ein Balken den Download-Fortschritt der Offline-Dateien von 0 bis 100 Prozent. Bei 100 Prozent sind App, Spielcode und 3D-Bibliothek gespeichert. Mehrspieler und Cloud brauchen weiterhin Internet. Für ein neues App-Symbol entferne das alte Home-Bildschirm-Symbol und füge die App erneut hinzu.
+Auf **Windows** installierst du die App im Menü von Chrome oder Edge. Auf **iPhone und iPad** öffnest du den Link in Safari, tippst auf „Teilen“ und wählst „Zum Home-Bildschirm“. Beim ersten Online-Aufruf zeigt ein Balken den Download-Fortschritt der Offline-Dateien von 0 bis 100 Prozent. Bei 100 Prozent sind App, Spielcode und 3D-Bibliothek gespeichert. Mehrspieler, Chat, Ideen-Box und Cloud brauchen weiterhin Internet, offline sind sie ausgegraut. Für ein neues App-Symbol entferne das alte Home-Bildschirm-Symbol und füge die App erneut hinzu.
 
 Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Alles andere aus der ZIP muss daneben liegen bleiben. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden. Für den Mehrspieler kommt PeerJS dazu, das die Spieler über einen öffentlichen Server zusammenbringt.
 
@@ -49,16 +50,19 @@ Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0
 - **Ausgrabungen:** vom T-Rex bis zum Ufo
 - **Erz:** dreizehn Sorten von Ton bis Smaragd, je wertvoller, desto schwerer zu erreichen
 - **Großaufträge:** Seen leeren, Dämme aufschütten, Straßen über den ganzen Pass
-- **Konto, wenn du willst:** Profile, Sicherungsdatei und Umzug auf ein anderes Gerät
+- **Konto, wenn du willst:** Profile, Sicherungsdatei, Umzug auf ein anderes Gerät und Cloud-Sicherung, die von allein speichert, auch beim Verlassen
 - **Bauhof** mit Werkstatt, Händler, Umkleide, Waschplatz und Currywurstbude
 - **Deine Figur** zum Anziehen, vom Helm bis zum Wikinger
 - **Sieben Maschinen:** Bagger, Raupe, Crossbike, Kipper, Walze, Holzfäller und Radlader, dazu die Teermaschine. Schwer, durstig und mit eigenem Cockpit
 - **Drei Modi:** Karriere, Sandbox mit Cheats und Geländepinsel, Knallhart
-- **Mehrspieler** mit Code oder Link, samt Chat. Auch zu Fuß sieht man sich
+- **Mehrspieler** mit Code oder Link, samt Chat, Emotes und Eskalation: eine gemeinsame Runde, deren Ziele sich jede Stufe verdoppeln. Auch zu Fuß sieht man sich
 - **Sprit und Tanke**, Motor, Handbremse, Licht, Aussteigen, Tag und Nacht
 - **Boden, der sich merkt, was du tust:** Er rutscht, verdichtet sich, und Gras wächst nur langsam nach
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
 - **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad
+- **Bagger-Battle (Beta):** eigener Modus in einer Schrottplatz-Arena. Schrottbagger mit Namen wie Rostige Rita kommen in Wellen, jede fünfte bringt den Schrottkönig. Raketen, Rammen, Umkippen und Ausbau mit Schrauben
+- **Chat für alle** direkt im Hauptmenü, schreiben mit Konto
+- **Ideen-Box:** Wünsche und Ideen landen direkt bei uns
 
 ## Farming DLC (Beta 0.2)
 
@@ -68,7 +72,7 @@ Im Hauptmenü auf „Landwirtschaft“. Ein eigener Hof auf einer eigenen große
 
 - **Ackern:** pflügen, säen, düngen, dreschen, Heu machen, Ballen pressen
 - **Viecher und Biogas:** Kühe, Schafe und Schweine füttern, Reste in die Biogasanlage
-- **Maschinen:** 18 Fahrzeuge und 38 Geräte von garantiert erfundenen Marken, dazu Helfer, die allein weiterackern
+- **Maschinen:** 18 Fahrzeuge und 39 Geräte von garantiert erfundenen Marken, darunter der Tankanhänger fürs Feld, dazu Helfer, die allein weiterackern und Hindernisse umfahren
 - **Drei Modi:** Karriere mit derselben Kasse wie beim Baggern, Sandbox und Knallhart
 - **Mehrspieler** mit bis zu fünf Leuten
 
@@ -84,7 +88,9 @@ Werkstatt und weitere Karten fehlen noch.
 
 ## Wer dahintersteckt
 
-Entwicklung: [tym0o](https://github.com/tym0o). Art und Sound: LW Ventures.
+Entwicklung: [tym0o](https://github.com/tym0o). Art und Sound: [LW Ventures](https://github.com/LW-ventures). Mit Hilfe von Claude.
+
+Ideen und Wünsche: im Spiel über „💡 Hast du eine Idee?“ im Hauptmenü oder als [Issue](https://github.com/tym0o/Drecksloch/issues).
 
 ## Lizenz
 
