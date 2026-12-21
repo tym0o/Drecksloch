@@ -14,6 +14,7 @@
 - **Bagger-Battle (Beta):** Eigener Modus mit eigener Kachel im Hauptmenü. Schrottbagger mit Namen wie Rostige Rita oder Opa Hydraulik kommen in Wellen und schießen zurück, jede fünfte Welle bringt den Schrottkönig. E feuert Raketen, Rammen mit der Schaufel geht auch. Für Schrott gibt es Schrauben, damit baust du Panzerung, Nachlader, Doppelrohr, Sprengkraft und Rammschaufel aus, sichtbar am Bagger. Gekämpft wird in einer eigenen Arena mit Wänden, Containern als Deckung und Rampen, deine Baustelle bleibt, wie sie ist. Nur allein. Harte Treffer und Rammen kippen Gegner kurz auf den Rücken
 - **Emotes:** Im Mehrspieler zeigt „Emote“ (Aktionsrad oder Pausenmenü) kurz einen Spruch über deiner Maschine, statt deines Namens, und im Chat
 - **App:** Der Balken für den Offline-Download läuft wieder bis 100 %
+- **Bagger-Battle auf eigener Karte:** Gekämpft wird in einer eigenen Arena ohne Baustelle drumherum, mit einem eigenen schlichten Battle-Bagger. Geld, Ziele und Karte der Baustelle sind dort weg, F heißt Aufgeben. Dein Spielstand und dein Bagger bleiben unberührt
 - **Hauptmenü ruhiger:** Links stehen nur noch Spielen und die Knöpfe, Neuigkeiten und Konto-Hinweis liegen als kleine Karten am Rand
 - **Ideen-Box:** Im Hauptmenü die Karte „💡 Hast du eine Idee?“, dort kannst du Wünsche und Ideen direkt an den Entwickler schicken
 - **Offline:** Ohne Internet sind Mehrspieler, Chat und Cloud gedimmt, ein Tipp sagt warum, statt ewig zu laden. Alles andere läuft weiter
