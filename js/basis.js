@@ -29,3 +29,10 @@ const SM=[];let smIch=null; // Sondermaschinen (kran.js, schaufelrad.js) und auf
 const PARK=[]; // zusätzliche Maschinen, die gerade abgestellt sind (fuhrpark.js)
 /* Per Zurück-Taste wieder da: „wird gebaut“ muss weg */
 addEventListener('pageshow',()=>document.body.classList.remove('laedt'));
+/* Offline: Mehrspieler, Chat und Cloud brauchen Internet. Ohne Netz sind die Knöpfe gedimmt, ein Tipp sagt warum, nichts lädt ins Leere.
+   Gilt auch auf der Hofseite (farming.html lädt basis.js mit) */
+const OFFLINE_ZU='[data-zu="netz"],[data-zu="chat"],[data-tab="netz"],#hofNetz,#nHost,#nJoin,#kcRein,#kcNeu,#kcHoch,#kcRunter,#gcZeile button,#kTipp button:first-child,#bIdee,#ideeZeile button';
+const offlineMalen=()=>document.documentElement.classList.toggle('offline',!navigator.onLine);
+addEventListener('online',offlineMalen);addEventListener('offline',offlineMalen);offlineMalen();
+document.addEventListener('click',e=>{if(navigator.onLine||!e.target.closest||!e.target.closest(OFFLINE_ZU))return;e.preventDefault();e.stopImmediatePropagation();
+  const t='Du bist offline. Mehrspieler, Chat und Cloud gehen nur mit Internet, alles andere läuft weiter';if(typeof toast==='function')toast(t,3);else alert(t)},true);

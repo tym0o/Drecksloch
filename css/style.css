@@ -315,3 +315,5 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 #kTipp.klein{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 10px;border-left-width:3px;background:rgba(0,0,0,.3);font-size:13px}#kTipp.klein span{flex:1}#kTipp.klein .lk{gap:4px}#kTipp.klein button{padding:4px 10px;font-size:12px;min-height:0}#kTipp.klein button:last-child{padding:4px 8px}
 .kcHinweis{opacity:.75;margin-top:8px}
 #start{bottom:calc(-1*var(--luft,0px))}
+.offline :is([data-zu="netz"],[data-zu="chat"],[data-tab="netz"],#hofNetz,#nHost,#nJoin,#kcRein,#kcNeu,#kcHoch,#kcRunter){opacity:.45;filter:grayscale(1)}
+.offline :is(#bIdee){opacity:.45;filter:grayscale(1)}
