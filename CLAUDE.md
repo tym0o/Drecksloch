@@ -65,12 +65,13 @@
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
-| `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü |
+| `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü, Neuigkeiten aus `CHANGELOG.md` (`neuMalen()`, `neuAllesMalen()`), Erste Schritte (`LERN`, `lernStart()`, nichts gespeichert) |
 | `js/konto.js` | Freiwilliges Konto: Profile, Sicherungsdatei, Umzug per Code, Cloud (`CLOUD`, leer heißt aus, siehe `cloud/`) |
 | `js/kran.js` | Sondermaschinen (`SM`, `smIch`, Stand in `W.sm`) und der Mobilkran (`kran`) |
 | `js/schaufelrad.js` | Schaufelradbagger (`srb`), Modelle `SRM`, nachbrechende Wand (`raBruch`), Förderband im Tagebau (`RBAND`) |
 | `js/fuhrpark.js` | Mehrere Maschinen je Art: abgestellte Kopien (`PARK`), tauschen (`pkTausch`), kaufen und verkaufen |
 | `js/aktionsrad.js` | Tastenbelegung F (`nutzTaste`), E (`extraTaste`), Aktionsrad auf Q (`AR_IN`, `AR_OUT`), Tastenleiste, Tastenkappen in Tipps (`kappen`) |
+| `js/battle.js` | Bagger-Battle (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`), Ausbau in `dreckspatz-battle` (`BT_MOD` nur hinten anhängen) |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -112,6 +113,7 @@
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
+- Aus `CHANGELOG.md` baut das Hauptmenü die Neuigkeiten, eine zweite Liste gibt es nicht. Neueste Version oben als `## 1.2.3 Name (Datum)`, Punkte mit `- `. Fett am Anfang eines Punkts (`**Stichwort:**`) wird zum Highlight im Menü, ab zwei davon zählen nur die fetten. Gelesen werden dafür nur die ersten 8 KB. `dreckspatz-neu` merkt die zuletzt gesehene Version, `dreckspatz-battle` den Ausbau im Bagger-Battle, `dreckspatz-gc` die zuletzt gelesene Nachricht im Chat für alle (`GC` in konto.js, Server in `cloud/chat.sql`).
 
 ## Stand von 1.0 „Die eigene Baufirma“ (Branch `v1`)
 

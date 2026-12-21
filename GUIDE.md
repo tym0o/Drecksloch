@@ -97,6 +97,14 @@ In der Kabine lenkt die Maus den Arm wie ein Hebel: Maus nach rechts schwenkt na
 
 Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „Baggern“.
 
+### Erste Schritte und Hilfe
+
+Beim allerersten Start zeigt oben links eine kleine Liste, wie du fährst, gräbst und die Hilfe findest. Sie hakt sich von allein ab, das × macht sie weg. Im Pausenmenü unter „Hilfe“ holt „Erste Schritte zeigen“ sie zurück. Steuerung und alle Hilfethemen gibt es auch im Hauptmenü unter „Hilfe“.
+
+### Was ist neu?
+
+Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version. Ein gelbes „Neu“ heißt: Die hast du noch nicht gesehen. „Alle Änderungen“ zeigt jede Version bis zurück zur 0.1, zum Aufklappen. In der installierten App geht das auch offline.
+
 ### Cheats in der Sandbox
 
 Im Menü unter „Cheats“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mondschwerkraft und Fliegen ein.
@@ -191,6 +199,22 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 - Nur der Gastgeber wechselt die Welt. Schließt er, ist für alle Schluss.
 - Die Browser verbinden sich direkt, deshalb sehen Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.
 - In manchen Schul- und Firmennetzen klappt die Verbindung nicht.
+
+### Bagger-Battle (Beta)
+
+Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Vorher kannst du mit Schrauben ausbauen: Panzerung (mehr Leben), Nachlader, Doppelrohr (mehr Raketen pro Schuss), Sprengkraft und Rammschaufel, je dreimal. Im Kampf feuert E (am Handy der Knopf „Rakete“) in Blickrichtung, liegt ein Gegner fast davor, zielt die Rakete selbst. Weich den langsamen Raketen der Gegner aus. Nach jeder Welle gibt es ein Viertel Leben zurück. Gekämpft wird in einer eigenen Arena mit Containern zum Verstecken und zwei Rampen. Ist dein Bagger Schrott, landest du wieder in der Werkstatt, und der Bagger steht wieder auf deiner Baustelle. Ein harter Treffer oder Rammen mit Schwung kippt Gegner kurz um, dann können sie nicht schießen.
+
+### Chat für alle
+
+Im Hauptmenü auf „Chat“ tippen, Namen und Nachricht eingeben, Senden. Alle, die gerade Drecksloch spielen, sehen es. Der Name ist derselbe wie im Mehrspieler.
+
+### Emotes
+
+Im Mehrspieler unter Q (Aktionsrad) oder im Pausenmenü „Emote“ wählen, dann einen Spruch antippen. Alle sehen ihn kurz über deiner Maschine und im Chat.
+
+### Eskalation
+
+Nur im Mehrspieler: Der Gastgeber drückt im Mehrspieler-Fenster bei „Eskalation“ auf „Starten“. Oben links steht dann für alle, wie viel ihr zusammen bewegen müsst. Jede Stufe will doppelt so viel und bringt Lohn. „Beenden“ hört auf, gespeichert wird die Runde nicht.
 
 ## Konto und Sicherung
 
@@ -430,6 +454,8 @@ Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: i
 Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 
 ## Landwirtschaft (DLC, Beta 0.2)
+
+Tankanhänger: Der „Durstlöscher 3000“ aus dem Landhandel kommt an jeden Traktor. An der Tankstelle macht R ihn voll, auf dem Feld tankt R jede Maschine bis 9 m daneben aus ihm. Den Vorrat siehst du beim Anhänger.
 
 Im Hauptmenü auf „Landwirtschaft“. Dort wählst du den Modus, jeder hat einen eigenen Hof. Zurück geht es im Pausenmenü unter „Hof“ und dann „Zum Hauptmenü“.
 

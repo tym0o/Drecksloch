@@ -24,3 +24,7 @@ Für echte Konten braucht das Spiel eine kleine Datenbank im Netz. GitHub Pages 
 - Nach einer Woche ohne Zugriffe legt Supabase kostenlose Projekte schlafen. Im Dashboard weckt man sie mit einem Klick.
 - Sobald andere Leute Konten anlegen, speicherst du ihre Daten. Unter „Konto“ steht, was gespeichert wird und wo (Irland). Ziehst du um, pass den Text in `index.html` an. Löschen kann im Spiel jeder selbst.
 - Ab 420 MB nimmt die Cloud nichts mehr an, kostenlos sind 500 MB. Ein Spielstand darf rund 3,7 MB groß sein.
+
+## Chat für alle
+
+Der globale Chat im Hauptmenü braucht zusätzlich `chat.sql`: Im Supabase-Dashboard links **SQL Editor**, **New query**, den ganzen Inhalt von `cloud/chat.sql` einfügen und **Run** drücken. Einmal reicht. Bis dahin zeigt die Chat-Seite „Der Chat ist auf dem Server noch nicht eingerichtet“.

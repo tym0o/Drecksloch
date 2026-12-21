@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=13,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=15,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const netzWer=i=>{const s=NET.sitze[i];return s!=null&&s!==NET.nr?NET.leute.find(l=>l.nr===s):null};
@@ -122,7 +122,7 @@ function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
      if(f[0]===8){if(LG[f[1]]&&!kp.holz.includes(f[1])&&kp.holz.length<holzMax()){LG[f[1]].st=3;kp.holz.push(f[1])}}else if(o.mx&&f[1]>0)fillUp(o,Math.min(f[1],10),clamp(f[2],0,1),clamp(f[3],0,1),clamp(f[4],0,1))}break;
    case'teer':if(!NET.gast&&Array.isArray(m.o)&&m.o.length===3&&m.o.every(Number.isFinite))teerRuf({x:m.o[0],z:m.o[1],yaw:m.o[2],rad:m.nah?-3.4:2,nah:m.nah?1:0});break;
    case'geh':netzGeh(von??m.nr,m);break;
-   case'text':netzChat(von??m.nr,m.x);break;
+   case'text':netzChat(von??m.nr,m.x);break;case'emo':netzEmo(m.nr,m.e);break;
    case'toast':toast(String(m.x).slice(0,60),2.4);break}
   return true}
 /* Gastgeber bekommt Post von Gast nr */
@@ -130,10 +130,11 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
   if(m.t==='hallo'){if(ich||m.v!==NV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
   if(!ich)return;
   switch(m.t){
+   case'eskD':{const d=Number(m.m);if(ESK.an&&d>0&&d<=200)ESK.gm+=d;return}
    case'sitz':{const i=m.i,alt=NET.sitze.indexOf(nr);if(alt>=0){if(Array.isArray(m.l)&&m.l[0]===alt)netzStand(m.l);NET.sitze[alt]=null;netzUeber(alt)}if(V[i]&&NET.sitze[i]==null){NET.sitze[i]=nr;NET.stand[i]=[]}netzSag({t:'sitze',l:NET.sitze});netzMalen();return}
    case'boden':NET.ack[nr]=zahl(m.nr);if(m.d)bodenLesen(m.d,false);return;
    case'plus':return netzPlus(m);
-   case'text':m={t:'text',nr,x:String(m.x).slice(0,120)};netzSag(m,nr);return netzChat(nr,m.x);
+   case'text':m={t:'text',nr,x:String(m.x).slice(0,120)};netzSag(m,nr);return netzChat(nr,m.x);case'emo':if(!EMO[m.e|0]||emoZeit(nr))return;m={t:'emo',nr,e:m.e|0};netzSag(m,nr);return netzEmo(nr,m.e);
    case'schub':if(V[m.i]&&!netzMein(V[m.i]))return schick(NET.verb.get(NET.sitze[m.i]),m);return void netzAlle(m,nr);
    case'fuell':case'teer':return void netzAlle(m,nr);
    case'proj':return projVonGast(m);
@@ -146,6 +147,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
 /* Gast bekommt Post vom Gastgeber */
 function netzVonChef(m){if(!m||typeof m!=='object')return;
   switch(m.t){
+   case'esk':{const n=m.n|0;if(n>1&&ESK.an&&n>ESK.n)toast('Eskalation! Stufe '+n+': '+(m.z|0)+' m³',3.5);ESK.an=n>0;if(ESK.an){ESK.n=n;ESK.z=Math.max(1,Number(m.z)||1);ESK.i=Math.max(0,Number(m.i)||0)}eskMalen();return}
    case'nein':return netzEnde(String(m.x).slice(0,80));
    case'welt':return netzWeltLesen(m);
    case'boden':if(!NET.bereit)return;{const a=zahl(m.a?.[NET.nr]);NET.offen=NET.offen.filter(o=>o.nr>a);if(m.d)bodenLesen(m.d,true)}return;
@@ -172,7 +174,9 @@ async function netzHosten(){if(NET.an)return;netzStatus('Baustelle wird aufgemac
   try{await netzLaden();const p=await peerAuf(NPRE+code);Object.assign(NET,{an:true,gast:false,nr:0,code,leute:[{nr:0,name:nName(),fig:meinAus}],sitze:V.map((_,i)=>i===cur?0:null),ack:{},fuell:[],klumpen:[],seil:null});netzRef();
     p.on('connection',c=>{let nr=1;while(NET.verb.has(nr))nr++;if(nr>4){c.on('open',()=>{schick(c,{t:'nein',x:'Die Baustelle ist voll'});setTimeout(()=>c.close(),500)});return}
       NET.verb.set(nr,c);c.on('data',m=>{try{netzVonGast(nr,m,c)}catch(e){console.warn('Netz',e)}});const weg=()=>{if(NET.verb.get(nr)!==c)return;NET.verb.delete(nr);const l=NET.leute.find(q=>q.nr===nr);NET.leute=NET.leute.filter(q=>q.nr!==nr);NET.sitze.forEach((s,i)=>{if(s===nr){NET.sitze[i]=null;netzUeber(i)}});NET.seil=null;netzSag({t:'sitze',l:NET.sitze});netzSag({t:'leute',l:NET.leute});netzMalen();if(l)toast(l.name+' ist weg')};
-      c.on('close',weg);c.on('error',weg);c.on('iceStateChanged',s=>{if(s==='failed'||s==='closed')weg()})});
+      c.on('close',weg);c.on('error',weg);c.on('iceStateChanged',s=>{if(s==='failed'||s==='closed')weg()});
+      /* Geister raus: Wer nie richtig ankommt oder ohne Abschied verschwindet (Tab zu, Handy gesperrt), hielt sonst den Platz für immer */
+      const seit=performance.now();let lose=0;const iv=setInterval(()=>{if(NET.verb.get(nr)!==c)return clearInterval(iv);const s=c.peerConnection?.iceConnectionState;if(!c.open?performance.now()-seit>20000:s==='disconnected'?(lose+=5)>=20:(lose=0,false)){clearInterval(iv);weg();try{c.close()}catch(e){}}},5000)});
     p.on('disconnected',()=>{if(NET.an&&!p.destroyed)p.reconnect()});netzStatus('');if(!playing)begin();netzMalen();taktAn();toast('Code: '+code,4)}
   catch(e){NET.peer?.destroy();NET.peer=null;netzStatus(netzText(e))}}
 async function netzBeitreten(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return netzStatus('Der Code hat fünf Zeichen');if(NET.an)return;netzStatus('Verbinde …');
@@ -186,7 +190,7 @@ function netzEnde(grund){if(!NET.an)return;const gast=NET.gast;if(gast){NET.an=f
   NET.an=false;NET.peer?.destroy();NET.peer=null;NET.verb.clear();NET.sitze=V.map(()=>null);NET.leute=[];NET.seil=null;NET.klumpen=[];zufWeg();NET.stand=V.map(()=>[]);netzMalen();if(grund)toast(grund)}
 
 /* ---------- Takt ---------- */
-function netz(dt){if(!NET.an)return;if((NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(netzPack(i))}
+function netz(dt){if(!NET.an)return;eskTakt(dt);if((NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(netzPack(i))}
     if(l.length||rope)netzSag({t:'z',l,...(rope?{seil:[V.indexOf(rope.a),V.indexOf(rope.b),auf3(rope.len)]}:NET.hatte?{seil:null}:{})});NET.hatte=!!rope;
     if(NET.klumpen.length){netzSag({t:'k',d:new Float32Array(NET.klumpen)});NET.klumpen=[]}if(NET.fuell.length){const f=NET.fuell;NET.fuell=[];if(NET.gast)netzSag({t:'fuell',l:f});else netzAlle({t:'fuell',l:f})}
     const s=[];LG.forEach((q,i)=>{if(q.neu&&q.st===1){q.neu=false;s.push([i,1,auf3(q.x),auf3(q.y),auf3(q.z),auf3(q.yaw)])}});if(s.length)netzSag({t:'stamm',l:s})}
@@ -198,12 +202,12 @@ let takt=null;function taktAn(){if(takt)return;try{takt=new Worker(URL.createObj
 
 /* ---------- Namen, Liste, Chat ---------- */
 const nSchild=Array.from({length:V.length},()=>{const c=document.createElement('canvas');c.width=256;c.height=56;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,fog:false,toneMapped:false}));s.visible=false;s.renderOrder=8;scene.add(s);return{c,t,s,x:''}});
-function schildchen(){nSchild.forEach((q,nr)=>{const l=nr!==NET.nr&&NET.leute.find(a=>a.nr===nr),f=l&&NET.zuf.get(nr),i=l&&!f?NET.sitze.indexOf(nr):-1,v=f||V[i];q.s.visible=!!(l&&v);if(!l||!v)return;const x=l.name+l.nr;if(q.x!==x){q.x=x;const g=q.c.getContext('2d');g.clearRect(0,0,256,56);g.font='700 30px Saira,sans-serif';const w=Math.min(250,g.measureText(l.name).width+34);g.fillStyle=NFARBE[l.nr]||'#fff';g.beginPath();g.roundRect(128-w/2,4,w,46,10);g.fill();g.fillStyle='#1f1a15';g.textAlign='center';g.textBaseline='middle';g.fillText(l.name,128,28,230);q.t.needsUpdate=true}
+function schildchen(){nSchild.forEach((q,nr)=>{const l=nr!==NET.nr&&NET.leute.find(a=>a.nr===nr),f=l&&NET.zuf.get(nr),i=l&&!f?NET.sitze.indexOf(nr):-1,v=f||V[i];q.s.visible=!!(l&&v);if(!l||!v)return;const em=emoJetzt.get(nr),et=em&&em.bis>performance.now()?EMO[em.e]:l.name,x=et+l.nr;if(q.x!==x){q.x=x;const g=q.c.getContext('2d');g.clearRect(0,0,256,56);g.font='700 30px Saira,sans-serif';const w=Math.min(250,g.measureText(et).width+34);g.fillStyle=NFARBE[l.nr]||'#fff';g.beginPath();g.roundRect(128-w/2,4,w,46,10);g.fill();g.fillStyle='#1f1a15';g.textAlign='center';g.textBaseline='middle';g.fillText(et,128,28,230);q.t.needsUpdate=true}
     const d=Math.hypot(cam.position.x-v.x,cam.position.y-v.y,cam.position.z-v.z),k=clamp(d*.11,f?.45:1,9);q.s.scale.set(k*2.3,k*.5,1);q.s.position.set(v.x,v.y+(f?(f.auf?4.2:2.15)+k*.25:i===2?3:5),v.z)})}
 const netzStatus=t=>{$('nStatus').textContent=t};
-function netzMalen(){const an=NET.an;$('nAus').hidden=an;$('nAn').hidden=!an;$('nCode').textContent=NET.code;$('nCodeBox').hidden=!an;
+function netzMalen(){const an=NET.an;eskMalen();$('nAus').hidden=an;$('nAn').hidden=!an;$('nCode').textContent=NET.code;$('nCodeBox').hidden=!an;
   $('nListe').replaceChildren(...NET.leute.map(l=>{const d=document.createElement('div'),i=NET.sitze.indexOf(l.nr);d.className='mann';const p=document.createElement('i');p.style.background=NFARBE[l.nr]||'#fff';const b=document.createElement('b');b.textContent=l.name+(l.nr===NET.nr?' (du)':'');const s=document.createElement('span');s.textContent=i<0?'schaut zu':NAME[i];d.append(p,b,s);return d}));
-  $('nEnde').textContent=NET.gast?'Baustelle verlassen':'Baustelle schließen';$('bLeute').hidden=!an;$('bLeute').textContent=NET.leute.length+(NET.leute.length===1?' Spieler':' Spieler');if(an)weltListe()}
+  $('nEnde').textContent=NET.gast?'Baustelle verlassen':'Baustelle schließen';$('bEmo').hidden=!an;if(!an)$('emoWahl').hidden=true;$('bLeute').hidden=!an;$('bLeute').textContent=NET.leute.length+(NET.leute.length===1?' Spieler':' Spieler');if(an)weltListe()}
 function netzChat(nr,x){const l=NET.leute.find(q=>q.nr===nr),d=document.createElement('div'),b=document.createElement('b');b.style.color=NFARBE[nr]||'#fff';b.textContent=(l?l.name:'?')+': ';d.append(b,String(x).slice(0,120));$('chat').append(d);while($('chat').children.length>6)$('chat').firstChild.remove();setTimeout(()=>d.remove(),12000);beep([720],.04)}
 function chatAuf(){$('chatZeile').hidden=false;for(const k in K)K[k]=false;$('chatText').focus()}
 $('chatZeile').onsubmit=e=>{e.preventDefault();const x=$('chatText').value.trim().slice(0,120);$('chatText').value='';$('chatZeile').hidden=true;if(x&&NET.an){netzSag({t:'text',nr:NET.nr,x});netzChat(NET.nr,x)}$('chatText').blur()};
@@ -212,3 +216,21 @@ $('nHost').onclick=()=>netzHosten();$('nJoin').onclick=()=>netzBeitreten($('nTex
 $('nKopie').onclick=async e=>{const l=/^http/.test(location.protocol)?location.origin+location.pathname+'#'+NET.code:NET.code;try{await navigator.clipboard.writeText(l);e.target.textContent='Kopiert!'}catch(_){e.target.textContent=NET.code}setTimeout(()=>{e.target.textContent='Einladung kopieren'},1500)};
 try{$('nName').value=localStorage.getItem('dreckspatz-name')||''}catch(e){}$('nName').onchange=()=>{try{localStorage.setItem('dreckspatz-name',nName())}catch(e){}};
 addEventListener('beforeunload',()=>{NET.peer?.destroy()});
+/* ---------- Eskalation: gemeinsame Runde, jede Stufe will doppelt so viel Dreck ----------
+   Nur für diese Sitzung, nichts wird gespeichert. Der Gastgeber zählt und sagt den Stand jede Sekunde an,
+   Gäste melden ihre bewegten m³ (eskD). ESK.m zählt, was man selbst bewegt (simulation, laden, schaufelrad) */
+const ESK={an:false,n:0,z:0,i:0,t:0,m:0,gm:0},ESK_TXT=['Zum Warmwerden','Jetzt wird’s ernst','Der Bauleiter guckt zu','Das Amt ruft an','Der Boden zittert','Die Nachbarn packen','Geologen sind besorgt','Man sieht euch vom All','Der Planet beschwert sich','Ihr seid nicht mehr aufzuhalten'];
+const eskZiel=n=>25*2**(n-1),eskSag=()=>netzSag({t:'esk',n:ESK.an?ESK.n:0,z:ESK.z,i:Math.round(ESK.i)});
+function eskMalen(){if(!NET.an)ESK.an=false;const e=$('esk');e.hidden=!ESK.an;if(ESK.an)e.innerHTML=`<b>Eskalation, Stufe ${ESK.n}</b><small>${ESK_TXT[Math.min(ESK.n,ESK_TXT.length)-1]}. Bewegt zusammen ${Math.round(ESK.i)} von ${ESK.z} m³</small><div><i style="width:${Math.min(100,ESK.i/ESK.z*100)}%"></i></div>`;
+  $('nEsk').hidden=!NET.an||NET.gast;$('nEskB').textContent=ESK.an?'Beenden':'Starten'}
+$('nEskB').onclick=()=>{if(!NET.an||NET.gast)return;if(ESK.an)ESK.an=false;else{Object.assign(ESK,{an:true,n:1,z:eskZiel(1),i:0,gm:0,m:0});toast('Eskalation! Stufe 1: '+eskZiel(1)+' m³ zusammen bewegen',3.5)}eskSag();eskMalen()};
+function eskTakt(dt){if(!ESK.an)return;if((ESK.t+=dt)<1)return;ESK.t=0;const d=ESK.m;ESK.m=0;
+  if(NET.gast){if(d>0)netzSag({t:'eskD',m:Math.min(d,200)});return}
+  ESK.i+=d+ESK.gm;ESK.gm=0;if(ESK.i>=ESK.z){earn(150*ESK.n,'Stufe '+ESK.n+' geschafft!');ESK.n++;ESK.i=0;ESK.z=eskZiel(ESK.n);toast('Eskalation! Stufe '+ESK.n+': '+ESK.z+' m³',3.5)}eskSag();eskMalen()}
+/* Emotes: kurz statt des Namens über der Maschine, dazu eine Zeile im Chat. Höchstens eins pro Sekunde je Spieler */
+const EMO=['👋 Moin!','😂 Haha','👍 Läuft','😤 Grrr','🎉 Juhu','📯 Tröööt','🙈 Ups','🍺 Feierabend'],emoJetzt=new Map(),emoLetzt=new Map();
+const emoZeit=nr=>{const t=performance.now(),a=emoLetzt.get(nr)||0;if(t-a<1000)return true;emoLetzt.set(nr,t);return false};
+function netzEmo(nr,e){e=e|0;if(!EMO[e])return;emoJetzt.set(nr,{e,bis:performance.now()+3500});netzChat(nr,EMO[e])}
+function emoSchick(e){if(!NET.an||emoZeit(NET.nr))return;$('emoWahl').hidden=true;netzSag({t:'emo',nr:NET.nr,e});netzEmo(NET.nr,e)}
+$('emoWahl').innerHTML=EMO.map((t,i)=>`<button data-emo="${i}">${t}</button>`).join('');$('emoWahl').onclick=e=>{const b=e.target.closest('[data-emo]');if(b)emoSchick(+b.dataset.emo)};
+$('bEmo').onclick=()=>{panel(null);$('emoWahl').hidden=!$('emoWahl').hidden};

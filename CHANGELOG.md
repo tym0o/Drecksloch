@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.2 Was ist neu? (21.12.2026)
+
+- **Neuigkeiten im Menü:** Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version, mit „Neu“, solange du sie noch nicht gesehen hast
+- **Alle Änderungen:** Ein Knopf darunter zeigt jede Version bis zurück zur 0.1, neueste zuerst, zum Aufklappen
+- Die App hat die Liste auch offline dabei. Ohne Netz bleibt das Menü einfach wie immer
+- **Erste Schritte:** Beim allerersten Start zeigt eine kleine Liste, wie du fährst, gräbst und die Hilfe findest. Was du gemacht hast, hakt sich von allein ab, das × macht sie gleich weg. Unter Hilfe im Pausenmenü kommt sie wieder
+- **Hilfe im Hauptmenü:** Steuerung und alle Hilfethemen stehen jetzt direkt unter „Hilfe“ statt versteckt in den Einstellungen
+- **Farming-Helfer:** Steht eine Maschine im Feld, gibt der Helfer nicht mehr das ganze Feld auf. Er sagt Bescheid, setzt zurück, lässt die Bahn aus und macht den Rest fertig
+- **Mehrspieler:** Wer ohne Abschied verschwindet (Tab zu, Handy gesperrt) oder beim Beitreten hängen bleibt, gibt seinen Platz nach spätestens 20 Sekunden frei. Vorher war die Baustelle nach ein paar Wiederbeitritten fälschlich „voll“
+- **Eskalation:** Neue Runde im Mehrspieler. Der Gastgeber startet sie im Mehrspieler-Fenster, dann bewegt ihr zusammen Dreck: 25 m³, dann 50, 100 und immer so weiter, mit Lohn und frechem Spruch je Stufe. Endet, wenn ihr aufhört. Ganz ohne neuen Spielstand. Alle brauchen die neue Version
+- **Tankanhänger im Farming:** Der „Durstlöscher 3000“ vom Landhandel fasst 3.000 l Diesel. An der Tankstelle füllt R ihn, draußen tankt R jede Maschine daneben voll. Zusammen ackern geht nur, wenn alle die neue Version haben
+- **Bagger-Battle (Beta):** Eigener Modus mit eigener Kachel im Hauptmenü. Schrottbagger mit Namen wie Rostige Rita oder Opa Hydraulik kommen in Wellen und schießen zurück, jede fünfte Welle bringt den Schrottkönig. E feuert Raketen, Rammen mit der Schaufel geht auch. Für Schrott gibt es Schrauben, damit baust du Panzerung, Nachlader, Doppelrohr, Sprengkraft und Rammschaufel aus, sichtbar am Bagger. Gekämpft wird in einer eigenen Arena mit Wänden, Containern als Deckung und Rampen, deine Baustelle bleibt, wie sie ist. Nur allein. Harte Treffer und Rammen kippen Gegner kurz auf den Rücken
+- **Emotes:** Im Mehrspieler zeigt „Emote“ (Aktionsrad oder Pausenmenü) kurz einen Spruch über deiner Maschine, statt deines Namens, und im Chat
+- **Chat für alle:** Im Hauptmenü unter „Chat“ schreiben alle, die gerade spielen, egal wo. Neue Nachrichten zählt ein Punkt am Knopf
+- **Hauptmenü aufgeräumt:** Baggern, Landwirtschaft und Bagger-Battle stehen nebeneinander, darunter eine kleine Leiste mit Mehrspieler, Chat, Figur, Hilfe und Optionen. Alles passt auf einen Bildschirm
+
 ## 1.3.1 Neues Hauptmenü (20.12.2026)
 
 - **Neues Hauptmenü:** Unter „Weiterspielen“ wählst du direkt Baggern oder Landwirtschaft. Konto, Grafik und Steuerung liegen jetzt unter „Einstellungen“. „Weiterspielen“ bringt dich dahin, wo du zuletzt warst, auch auf den Hof

@@ -3,7 +3,7 @@
    Der Gastgeber hat recht. Ihm gehören Wachstum, Tiere, Uhr, Ziele, Helfer und alles, worin keiner sitzt. Wer in einer Maschine sitzt, rechnet sie samt Gerät (meins(v)).
    Felder: merk(k) sammelt geänderte Zellen, sie gehen mit ihrem echten Wert raus. Geld, Lager, Tiere: Gäste schicken nur Unterschiede, der Gastgeber schickt den Stand zurück.
    Kaufen, Verkaufen, Abholen und Helfer macht immer der Gastgeber (netzTu). Gäste speichern nie. Ändert sich eine Nachricht, HV hochzählen */
-const HV=2,HPRE='dreckspatz-hof'+HV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const HV=3,HPRE='dreckspatz-hof'+HV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 Object.assign(NET,{nr:0,code:'',peer:null,bereit:false,leute:[],verb:new Map(),ack:{},seq:0,offen:[],alt:{},zellen:new Set(),still:false,fuell:[],zuf:new Map(),t:0,tz:0,ti:0,gT:0,gAn:false});
 const vonNr=(l,nr)=>l.find(m=>m.nr===nr),r3=v=>Math.round((Number.isFinite(v)?v:0)*1000)/1000,gut=(l,a,b)=>{for(let i=a;i<=b;i++)if(!Number.isFinite(l[i]))return false;return true};
 const meins=v=>!NET.an||(v.helfer||v.wer==null?!NET.gast:v.wer===NET.nr),meinsG=G=>G.an?meins(G.an):!NET.gast;
@@ -77,7 +77,8 @@ const NTU={
  weg(nr,q){const m=vonNr([...FL,...GL],q);if(!m)return;const v=m.d.kat?m:m.an;if(v&&(v===drin||v.wer!=null))return toast('Da sitzt gerade jemand drin');if(FL.length<2&&m.d.kat)return toast('Eine Maschine brauchst du noch');verkaufen(m)},
  tank(){MTU.tankwagen()},
  helf(nr,q){const v=vonNr(FL,q);if(v&&v.wer===nr&&!v.helfer){ueber(v);helferStart(v);if(!v.helfer)v.nach=2}},
- helfweg(nr,q){const v=vonNr(FL,q);if(v&&v.helfer)helferWeg(v,'Danke, reicht')}};
+ helfweg(nr,q){const v=vonNr(FL,q);if(v&&v.helfer)helferWeg(v,'Danke, reicht')},
+ tankA(nr,q,m){const T=vonNr(GL,q);if(T&&T.d.art==='tank')T.load=Math.max(0,T.load-Math.min(Math.max(0,Number(m)||0),500))}};
 
 /* ---------- Nachrichten ---------- */
 const leuteLies=l=>Array.isArray(l)?l.slice(0,6).map(q=>({nr:q.nr|0,name:String(q.name).slice(0,16),fig:figLies(q.fig)})):[];
@@ -135,7 +136,9 @@ async function netzHosten(){if(NET.an)return;netzStatus('Hof wird aufgemacht …
   try{await netzLaden();const p=await peerAuf(HPRE+code);Object.assign(NET,{an:true,gast:false,nr:0,code,leute:[{nr:0,name:nName(),fig:meinAus}],ack:{},fuell:[]});NET.zellen.clear();for(const v of FL)v.wer=v===drin?0:null;
     p.on('connection',c=>{let nr=1;while(NET.verb.has(nr))nr++;if(nr>4){c.on('open',()=>{schick(c,{t:'nein',x:'Der Hof ist voll'});setTimeout(()=>c.close(),500)});return}
       NET.verb.set(nr,c);c.on('data',m=>{try{netzVonGast(nr,m,c)}catch(e){console.warn('Netz',e)}});const weg=()=>{if(NET.verb.get(nr)!==c)return;NET.verb.delete(nr);const l=NET.leute.find(q=>q.nr===nr);NET.leute=NET.leute.filter(q=>q.nr!==nr);gastSitz(nr,0);netzSag({t:'leute',l:NET.leute});netzMalen();if(l)toast(l.name+' ist weg')};
-      c.on('close',weg);c.on('error',weg);c.on('iceStateChanged',s=>{if(s==='failed'||s==='closed')weg()})});
+      c.on('close',weg);c.on('error',weg);c.on('iceStateChanged',s=>{if(s==='failed'||s==='closed')weg()});
+      /* Geister raus: Wer nie richtig ankommt oder ohne Abschied verschwindet (Tab zu, Handy gesperrt), hielt sonst den Platz für immer */
+      const seit=performance.now();let lose=0;const iv=setInterval(()=>{if(NET.verb.get(nr)!==c)return clearInterval(iv);const s=c.peerConnection?.iceConnectionState;if(!c.open?performance.now()-seit>20000:s==='disconnected'?(lose+=5)>=20:(lose=0,false)){clearInterval(iv);weg();try{c.close()}catch(e){}}},5000)});
     p.on('disconnected',()=>{if(NET.an&&!p.destroyed)p.reconnect()});netzStatus('');if(!playing)losAckern();netzMalen();taktAn();toast('Code: '+code,4)}
   catch(e){NET.peer?.destroy();NET.peer=null;netzStatus(netzText(e))}}
 async function netzBeitreten(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==5)return netzStatus('Der Code hat fünf Zeichen');if(NET.an)return;netzStatus('Verbinde …');
