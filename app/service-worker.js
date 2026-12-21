@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v9';
+const CACHE='drecksloch-app-v10';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -9,6 +9,7 @@ const CORE=[
   './icon/icon-192.png',
   './icon/icon-512.png',
   './farming/hof.jpg',
+  '../farming/hof.jpg',
   '../CHANGELOG.md',
   '../css/style.css',
   '../farming/farming.css',

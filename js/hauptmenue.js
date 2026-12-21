@@ -62,3 +62,5 @@ function lernTick(){if(!lern)return;if(!playing)return lernAus();if(!$('menu').h
 $('lernZu').onclick=e=>{e.stopPropagation();lernAus()};$('lernNochmal').onclick=()=>{panel(null);lernStart();lern.menu=true};
 /* Hilfe im Hauptmenü: dieselben Themen wie im Pausenmenü */
 function hilfeStartMalen(){const h=$('hilfeStart');if(!h.children.length)h.append(...[...document.querySelectorAll('[data-blatt=hilfe] details')].map(d=>d.cloneNode(true)))}
+/* Hofbild für die Landwirtschaft-Seite vorab laden, damit das Überblenden nicht ruckelt */
+{const l=document.querySelector('link[href*="style.css"]');if(l){const b=new Image();b.src=new URL('../farming/hof.jpg',l.href).href;b.decode?.().catch(()=>{})}}
