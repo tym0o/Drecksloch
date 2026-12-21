@@ -435,6 +435,12 @@ Beim Händler stellt „Noch eine“ eine weitere Maschine vor den Bauhof, bis z
 
 Aussteigen (F), hinlaufen, wieder F: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler gibt es den Fuhrpark nicht.
 
+## Tankwagen
+
+An der Tanke steht hinter der Zapfsäule ein Ring „Tankwagen kaufen“ (F). Hast du ihn, holt derselbe Ring ihn zu dir, oder der Knopf „Tankwagen“ im Aktionsrad. Einsteigen mit F wie bei jeder Sondermaschine.
+
+Fahr ihn an die Zapfsäule und bleib stehen: Er füllt sich (bis 3000 Liter), der Sprit wird dabei bezahlt. Stell ihn dann irgendwo hin, zum Beispiel an eine Baustelle. Fährt eine Maschine hinten an den Tankwagen heran und bleibt stehen, tankt sie gratis daraus, bis er leer ist. Der Füllstand bleibt gespeichert. Gibt es nur beim Gastgeber.
+
 ## Schaufelradbagger
 
 Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in anderen Welten holst du ihn über die drei Punkte, „Schaufelrad holen“. Hinlaufen, F steigt ein.

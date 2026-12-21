@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3 (in Arbeit)
+
+- **Tankwagen zum Selberfahren:** An der Tanke gibt es hinter der Zapfsäule einen neuen Ring, dort kaufst du ihn (9.000 €) und holst ihn danach in jeder Welt. An der Zapfsäule füllst du ihn (bis 3000 Liter, bezahlt wird beim Füllen). Stell ihn irgendwo ab: Fährt eine Maschine hinten ran, tankt sie gratis daraus
+- Wege schlängeln sich, haben unebeneren Boden und kleine Steine am Rand. Neuer Hintergrund mit vier Bergketten und mehr Bäumen rundherum. Neuer Knopf „Alles löschen“ in den Einstellungen
+
 ## 1.3.2 Was ist neu? (21.12.2026)
 
 - **Neuigkeiten im Menü:** Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version, mit „Neu“, solange du sie noch nicht gesehen hast

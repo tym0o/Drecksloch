@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v10';
+const CACHE='drecksloch-app-v11';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -32,6 +32,7 @@ const CORE=[
   '../js/finale.js',
   '../js/firma.js',
   '../js/fuhrpark.js',
+  '../js/tankwagen.js',
   '../js/gamepad.js',
   '../js/grafik.js',
   '../js/haendler.js',
