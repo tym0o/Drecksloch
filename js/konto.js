@@ -104,3 +104,6 @@ $('ideeZeile').onsubmit=async e=>{e.preventDefault();const t=$('ideeText').value
   try{await cloudRuf('idee_senden',{p_text:t,p_name:n});$('ideeText').value='';toast('Danke! Deine Idee ist angekommen 💡',3);zeigSeite('haupt')}catch(x){toast(/antwortet/.test(x.message)?'Die Ideen-Box ist noch nicht eingerichtet':x.message,3)}b.disabled=false};
 $('ideeText').onkeydown=e=>e.stopPropagation();$('ideeName').onkeydown=e=>e.stopPropagation();
 {const k=gcKonto?.();if(k)$('ideeName').value=k.name}
+/* Newsletter: Mail eintragen (cloud/newsletter.sql), nur über die Cloud, nichts im Spielstand */
+$('newsZeile').onsubmit=async e=>{e.preventDefault();const m=$('newsMail').value.trim();if(!m)return;try{await cloudRuf('newsletter_rein',{p_mail:m});$('newsMail').value='';toast('Eingetragen! Du hörst von uns, wenn es was Neues gibt 📬',3);zeigSeite('haupt')}catch(x){toast(/antwortet/.test(x.message)?'Der Newsletter ist noch nicht eingerichtet':x.message,3)}};
+$('newsMail').onkeydown=e=>e.stopPropagation();
