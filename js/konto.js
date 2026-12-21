@@ -2,7 +2,7 @@
    Vier Dinge: Profile auf diesem Gerät, Sicherung als Datei, Umzug auf ein anderes Gerät per Code (direkt von Browser zu Browser) und ein Cloud-Konto.
    Das Cloud-Konto braucht einen eigenen kostenlosen Server bei Supabase. Solange CLOUD leer ist, bleibt der Teil im Menü unsichtbar. Einrichten: siehe cloud/ANLEITUNG.md */
 const CLOUD={url:'https://qnfpslzvktbvhxxymnza.supabase.co',key:'sb_publishable_t--Fkjex0Vq_pSZ9XF7bdw_TBS9O6tM'}; // url: https://xxxx.supabase.co, key: der öffentliche Schlüssel (sb_publishable_…). Beides darf jeder sehen
-const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle)$/;
+const KPRE='dreckspatz-umzug1-',KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|gc)$/;
 const kEl=(tag,txt,kl)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(kl)e.className=kl;return e};
 const kRoh=k=>{try{return localStorage.getItem(k)}catch(e){return null}},kLies=(k,d)=>{try{return JSON.parse(kRoh(k))??d}catch(e){return d}};
 
@@ -68,3 +68,21 @@ function kontoMalen(){const l=$('kProfile');l.textContent='';$('kFrage').hidden=
 $('kNeu').onclick=()=>profilNeu($('kName').value);$('kRaus').onclick=kontoDatei;$('kRein').onclick=()=>$('kDatei').click();$('kDatei').onchange=e=>{kontoLesen(e.target.files[0]);e.target.value=''};
 $('kSenden').onclick=umzugRaus;$('kHolen').onclick=()=>umzugRein($('kEingabe').value);
 $('kcNeu').onclick=()=>cloudRein($('kcName').value,$('kcPw').value,true);$('kcRein').onclick=()=>cloudRein($('kcName').value,$('kcPw').value,false);$('kcHoch').onclick=()=>cloudHoch(true);$('kcRunter').onclick=cloudRunter;$('kcRaus').onclick=()=>{localStorage.removeItem(cKey());kontoMalen();kontoText('Abgemeldet. Der Spielstand hier bleibt')};sicher($('kcWeg'),'Wirklich löschen?',cloudWeg);
+/* ---------- Globaler Chat für alle, über die Cloud (cloud/chat.sql). Gelesen wird nur, solange die Seite offen ist, auf der Startseite alle 30 s für den Zähler.
+   dreckspatz-gc merkt die letzte gelesene Nummer, der Name kommt aus dreckspatz-name wie im Mehrspieler */
+const GC={zu:0,last:0,liste:[],fehl:'',hol:0,warte:false};
+const gcName=()=>{try{return(localStorage.getItem('dreckspatz-name')||'').trim().slice(0,16)}catch(e){return''}};
+const gcGesehen=()=>{try{return+localStorage.getItem('dreckspatz-gc')||0}catch(e){return 0}};
+function gcMalen(){const l=$('gcListe');if(!l)return;const unten=l.scrollHeight-l.scrollTop-l.clientHeight<40;
+  l.replaceChildren(...GC.liste.map(m=>{const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('small');b.textContent=m.name+' ';s.textContent=new Date(m.zeit).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});d.append(b,s,document.createElement('br'),m.text);return d}));
+  if(!GC.liste.length){const d=document.createElement('p');d.className='klein';d.textContent=GC.fehl||'Noch ist es still hier. Schreib als Erstes was!';l.append(d)}
+  if(unten||GC.neu)l.scrollTop=l.scrollHeight;GC.neu=0;$('gcName').value||($('gcName').value=gcName())}
+async function gcHol(){if(GC.warte||!CLOUD.url)return;GC.warte=true;try{const n=await cloudRuf('chat_lesen',{p_nach:GC.last});if(n&&n.length){GC.liste=GC.liste.concat(n).slice(-80);GC.last=n[n.length-1].id;GC.neu=1}GC.fehl=''}
+  catch(e){GC.fehl=/antwortet/.test(e.message)?'Der Chat ist auf dem Server noch nicht eingerichtet.':'Keine Verbindung zum Chat.'}GC.warte=false;GC.hol=performance.now();
+  if(seite==='chat'){try{localStorage.setItem('dreckspatz-gc',GC.last)}catch(e){}gcMalen()}gcZaehler()}
+function gcZaehler(){const b=$('bChat');if(!b)return;const n=seite==='chat'?0:GC.liste.filter(m=>m.id>gcGesehen()).length;b.dataset.n=n?n>9?'9+':n:'';}
+$('gcZeile').onsubmit=async e=>{e.preventDefault();const name=$('gcName').value.trim().slice(0,16),t=$('gcText').value.trim().slice(0,120);if(!t)return;
+  if(name.length<2){$('gcName').focus();return toast('Erst einen Namen eingeben (2 bis 16 Zeichen)')}try{localStorage.setItem('dreckspatz-name',name)}catch(e){}if($('nName'))$('nName').value=name;
+  $('gcText').disabled=true;try{await cloudRuf('chat_schreiben',{p_name:name,p_text:t});$('gcText').value='';GC.neu=1;await gcHol()}catch(x){toast(x.message)}$('gcText').disabled=false;$('gcText').focus()};
+$('gcText').onkeydown=e=>e.stopPropagation();$('gcName').onkeydown=e=>e.stopPropagation();
+setInterval(()=>{if(document.hidden||!$('start')||$('start').hidden&&seite!=='chat')return;const t=performance.now()-GC.hol;if(seite==='chat'&&!$('start').hidden?t>4000:seite==='haupt'&&t>30000)gcHol()},1000);
