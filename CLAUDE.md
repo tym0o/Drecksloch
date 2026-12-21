@@ -71,7 +71,7 @@
 | `js/schaufelrad.js` | Schaufelradbagger (`srb`), Modelle `SRM`, nachbrechende Wand (`raBruch`), Förderband im Tagebau (`RBAND`) |
 | `js/fuhrpark.js` | Mehrere Maschinen je Art: abgestellte Kopien (`PARK`), tauschen (`pkTausch`), kaufen und verkaufen |
 | `js/aktionsrad.js` | Tastenbelegung F (`nutzTaste`), E (`extraTaste`), Aktionsrad auf Q (`AR_IN`, `AR_OUT`), Tastenleiste, Tastenkappen in Tipps (`kappen`) |
-| `js/battle.js` | Bagger-Battle (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`), Ausbau in `dreckspatz-battle` (`BT_MOD` nur hinten anhängen) |
+| `js/battle.js` | Bagger-Battle (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`), eigene Karte über Kamera-Ebene 1 (`btKarte()`, alles Battle-Sichtbare mit `btAdd()`), speichert im Battle nichts, Ausbau in `dreckspatz-battle` (`BT_MOD` nur hinten anhängen) |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.

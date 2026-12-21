@@ -6,7 +6,7 @@ const AR={an:false,t:0,x:0,y:0,x0:0,y0:0,weit:false,l:[],w:null};
 /* Was E gerade tut: [Name, Funktion] */
 function extraTaste(){if(BAT.an&&cur===0&&!fuss.an)return['Rakete',()=>btFeuer()];if(smIch)return smIch.hand2?[smIch.handK,()=>handbremse()]:null;if(fuss.an)return fuss.auf?null:['Winken',()=>winken()];if(rope)return['Seil ab',()=>winde()];if(cur===0)return[ex.loe?'Baggerlöffel':'Planierlöffel',()=>loeffelTaste()];if(cur===2)return['Tor setzen',()=>gate()];return['Seilwinde',()=>winde()]}
 /* Was F gerade tut */
-function nutzTaste(){if(smIch||fuss.auf)return['Absteigen',()=>ausEin()];if(hubDa)return[$('bHub').textContent||'Öffnen',()=>hubTaste()];if(fuss.an)return naechste()>=0||teFern(fuss)<4.4||pkNah(fuss)||smFern(fuss)?['Einsteigen',()=>ausEin()]:null;const v=V[cur];if(v.fest&&seilPartner())return['Rausziehen',()=>winde()];if(leer0(v)&&!v.fest)return['Tankwagen rufen',()=>right()];return['Aussteigen',()=>ausEin()]}
+function nutzTaste(){if(BAT.an)return['Aufgeben',()=>btEnde('Aufgegeben. Der Schrottplatz lacht')];if(smIch||fuss.auf)return['Absteigen',()=>ausEin()];if(hubDa)return[$('bHub').textContent||'Öffnen',()=>hubTaste()];if(fuss.an)return naechste()>=0||teFern(fuss)<4.4||pkNah(fuss)||smFern(fuss)?['Einsteigen',()=>ausEin()]:null;const v=V[cur];if(v.fest&&seilPartner())return['Rausziehen',()=>winde()];if(leer0(v)&&!v.fest)return['Tankwagen rufen',()=>right()];return['Aussteigen',()=>ausEin()]}
 /* Alles Seltene im Rad: innen die Maschine, außen die Baustelle */
 /* Diese darf man mehrmals hintereinander antippen */
 const AR_OFT=['bPflHoch','bPflTief'];
