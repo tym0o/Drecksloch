@@ -327,3 +327,6 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 @media (max-width:899px),(max-height:559px){#rand #neuListe{display:none}#rand #neu{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px}#rand #neuKopf{margin:0}}
 #rand #neu[hidden],#rand #kTipp[hidden]{display:none}
 #rand #kTipp.klein{flex-wrap:wrap;padding:8px 10px}#rand #kTipp.klein span{flex-basis:100%}#rand #kTipp.klein .lk{margin-left:auto}
+#rand #bIdee{position:static;display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:auto;padding:9px 14px;text-align:left;border-radius:12px;background:rgba(20,12,6,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 18px rgba(0,0,0,.25);color:#fff;font-size:14px}#rand #bIdee small{opacity:.75;font-size:12px;font-weight:500}#rand #bIdee:hover{background:rgba(40,24,10,.75)}
+@media (max-width:899px),(max-height:559px){#rand #bIdee{flex-direction:row;align-items:center;gap:8px;padding:6px 10px}#rand #bIdee small{display:none}}
+@media (min-width:900px) and (min-height:560px){#rand{bottom:64px}}

@@ -15,7 +15,7 @@
 - **Emotes:** Im Mehrspieler zeigt „Emote“ (Aktionsrad oder Pausenmenü) kurz einen Spruch über deiner Maschine, statt deines Namens, und im Chat
 - **App:** Der Balken für den Offline-Download läuft wieder bis 100 %
 - **Hauptmenü ruhiger:** Links stehen nur noch Spielen und die Knöpfe, Neuigkeiten und Konto-Hinweis liegen als kleine Karten am Rand
-- **Ideen-Box:** Oben rechts im Hauptmenü „💡 Idee?“, dort kannst du Wünsche und Ideen direkt an den Entwickler schicken
+- **Ideen-Box:** Im Hauptmenü die Karte „💡 Hast du eine Idee?“, dort kannst du Wünsche und Ideen direkt an den Entwickler schicken
 - **Offline:** Ohne Internet sind Mehrspieler, Chat und Cloud gedimmt, ein Tipp sagt warum, statt ewig zu laden. Alles andere läuft weiter
 - **Konto:** Gesichert wird jetzt auch beim Verlassen oder App-Wechsel. Wurde auf einem anderen Gerät weitergespielt, fragt das Hauptmenü, ob du den neueren Stand holen willst. Ohne Konto erinnert eine kleine Zeile daran, dass es eins gibt
 - **Chat für alle:** Im Hauptmenü unter „Chat“. Lesen kann jeder, schreiben nur mit Konto, dann steht dein Kontoname dran. Neue Nachrichten zählt ein Punkt am Knopf
