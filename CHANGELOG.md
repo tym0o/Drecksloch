@@ -5,6 +5,8 @@
 - **Neuigkeiten im Menü:** Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version, mit „Neu“, solange du sie noch nicht gesehen hast
 - **Alle Änderungen:** Ein Knopf darunter zeigt jede Version bis zurück zur 0.1, neueste zuerst, zum Aufklappen
 - Die App hat die Liste auch offline dabei. Ohne Netz bleibt das Menü einfach wie immer
+- **Erste Schritte:** Beim allerersten Start zeigt eine kleine Liste, wie du fährst, gräbst und die Hilfe findest. Was du gemacht hast, hakt sich von allein ab, das × macht sie gleich weg. Unter Hilfe im Pausenmenü kommt sie wieder
+- **Hilfe im Hauptmenü:** Steuerung und alle Hilfethemen stehen jetzt direkt unter „Hilfe“ statt versteckt in den Einstellungen
 
 ## 1.3.1 Neues Hauptmenü (20.12.2026)
 

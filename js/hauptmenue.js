@@ -1,7 +1,7 @@
 /* ---------- Hauptmenue: links die Seiten, dahinter dreht sich die echte Welt ---------- */
 const WTEXT=['Bach, Mühlteich, Windberg und eine echte Crossstrecke mit Bestzeiten','Drei Moorbänder, Torf und Bernstein, dazu Unwetter, die alles aufweichen','Treibsand, eine tiefe Schlucht, Tafelberge, Ölquellen und Sandstürme','','Passstraße zwischen zwei Gipfeln, Neuschnee und eine Lawine auf Abruf','Riesiger Wald mit Sägewerk, Fluss und Urwaldriesen','Kessel mit Stufen, Marmorberg, Sprengungen in Reihe und ein Dorf hoch oben','Tal, Klamm, zwei Berge, Bergsee und Erz von Kohle bis Smaragd. Von Anfang an offen','Ein Berg, der weg muss, Kohle in Stufen und ein Schaufelrad so groß wie ein Haus'];
 let seite='haupt',wahlM=modus,wahlW=map;
-const zeigSeite=s=>{seite=s;for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='spiel')spielMalen();$('start').classList.toggle('hofbild',s==='hof');if(s==='hof')hofMalen();if(s==='netz')netzMalen();if(s==='haupt')hauptMalen();if(s==='konto')kontoMalen();if(s==='neu')neuAllesMalen();if(s==='figur')$('figStart').append($('figKiste'));umkAuf(s==='figur');$('start').scrollTop=0};
+const zeigSeite=s=>{seite=s;for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='spiel')spielMalen();$('start').classList.toggle('hofbild',s==='hof');if(s==='hof')hofMalen();if(s==='netz')netzMalen();if(s==='haupt')hauptMalen();if(s==='konto')kontoMalen();if(s==='neu')neuAllesMalen();if(s==='steuer')hilfeStartMalen();if(s==='figur')$('figStart').append($('figKiste'));umkAuf(s==='figur');$('start').scrollTop=0};
 /* Zuletzt auf dem Hof gewesen? Dann geht „Weiterspielen“ dorthin */
 const hofZuletzt=()=>{if(rd('dreckspatz-zuletzt')!=='hof')return null;const m=rd('dreckspatz-hofmodus'),f=rd('dreckspatz-hof'+(m==='frei'||m==='hart'?'-'+m:''));return f&&f.maschinen?{m:m==='frei'||m==='hart'?m:'karriere',tag:f.tag|0}:null};
 function hauptMalen(){neuMalen();const f=hofZuletzt();if(f){$('bStart').textContent='Weiterspielen';$('standText').textContent='Landwirtschaft, '+MODI[f.m].name+', Tag '+f.tag+(profilId?' · '+profilName():'');return}$('bStart').textContent=known?'Weiterspielen':'Losbaggern';$('standText').textContent=known?MODI[modus].name+', '+WELT[map]+(frei()?'':', '+eur(S.cash))+(profilId?' · '+profilName():''):'Neuer Spielstand in der Karriere'}
@@ -48,3 +48,17 @@ function neuMalen(){if(neuKopfP)return;neuKopfP=neuHol(false).then(s=>{const a=n
 function neuAllesMalen(){const d=$('neuAlles');if(neuAllesP)return;d.innerHTML='<p class="klein">Lädt …</p>';
   neuAllesP=neuHol(true).then(s=>{const t=neuTeile(s);if(!t.length)throw Error('Leer');d.innerHTML=t.map((a,i)=>`<details${i?'':' open'}><summary><b>${neuInline(a.v?a.v+(a.name?' '+a.name:''):a.k)}</b>${a.datum?' <small>'+neuInline(a.datum)+'</small>':''}</summary>${neuHtml(a.z)}</details>`).join('')})
   .catch(e=>{neuAllesP=null;d.innerHTML=location.protocol==='file:'?'<p class="klein">Direkt aus dem Ordner geöffnet kann der Browser die Liste nicht lesen. Online steht sie in <a href="https://github.com/tym0o/Drecksloch/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>.</p>':'<p class="klein">Gerade nicht erreichbar. Mit Internet klappt’s.</p>'})}
+/* ---------- Erste Schritte: nur beim allerersten Start, haken sich von allein ab ----------
+   Nichts wird gespeichert: Wer schon einen Spielstand hat, sieht sie nicht mehr. Unter Hilfe holt man sie zurück */
+const LERN=[{t:()=>isTouch?'Fahren: linker Hebel':'Fahren: W A S D',ok:l=>V.some((v,i)=>Math.hypot(v.x-l.p[i][0],v.z-l.p[i][1])>4)},
+  {t:()=>isTouch?'Graben: im Bagger der rechte Hebel':'Graben: im Bagger Maus auf den Boden und halten',ok:()=>ex.load>.1},
+  {t:()=>isTouch?'Hilfe: ≡ oben rechts':'Hilfe: Esc oder ≡ oben rechts',ok:l=>l.menu}];
+let lern=null;
+function lernStart(){clearInterval(lern?.iv);lern={p:V.map(v=>[v.x,v.z]),ok:LERN.map(()=>false),menu:false,iv:setInterval(lernTick,400)};$('lern').classList.remove('fertig');lernMalen()}
+function lernMalen(){if(!lern)return;$('lernL').innerHTML=LERN.map((s,i)=>`<li class="${lern.ok[i]?'ok':''}">${kappen(s.t())}</li>`).join('');$('lern').hidden=false}
+function lernAus(){if(!lern)return;clearInterval(lern.iv);lern=null;$('lern').hidden=true}
+function lernTick(){if(!lern)return;if(!playing)return lernAus();if(!$('menu').hidden)lern.menu=true;let neu=false;LERN.forEach((s,i)=>{if(!lern.ok[i]&&s.ok(lern)){lern.ok[i]=true;neu=true}});if(!neu)return;lernMalen();
+  if(lern.ok.every(Boolean)){clearInterval(lern.iv);$('lern').classList.add('fertig');setTimeout(()=>{if(lern&&lern.ok.every(Boolean))lernAus()},4000)}}
+$('lernZu').onclick=e=>{e.stopPropagation();lernAus()};$('lernNochmal').onclick=()=>{panel(null);lernStart();lern.menu=true};
+/* Hilfe im Hauptmenü: dieselben Themen wie im Pausenmenü */
+function hilfeStartMalen(){const h=$('hilfeStart');if(!h.children.length)h.append(...[...document.querySelectorAll('[data-blatt=hilfe] details')].map(d=>d.cloneNode(true)))}

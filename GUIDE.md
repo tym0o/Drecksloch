@@ -97,6 +97,10 @@ In der Kabine lenkt die Maus den Arm wie ein Hebel: Maus nach rechts schwenkt na
 
 Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „Baggern“.
 
+### Erste Schritte und Hilfe
+
+Beim allerersten Start zeigt oben links eine kleine Liste, wie du fährst, gräbst und die Hilfe findest. Sie hakt sich von allein ab, das × macht sie weg. Im Pausenmenü unter „Hilfe“ holt „Erste Schritte zeigen“ sie zurück. Steuerung und alle Hilfethemen gibt es auch im Hauptmenü unter „Hilfe“.
+
 ### Was ist neu?
 
 Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version. Ein gelbes „Neu“ heißt: Die hast du noch nicht gesehen. „Alle Änderungen“ zeigt jede Version bis zurück zur 0.1, zum Aufklappen. In der installierten App geht das auch offline.
