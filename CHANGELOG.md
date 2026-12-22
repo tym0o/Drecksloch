@@ -6,6 +6,7 @@
 - **Karten nach jeder Welle:** Du suchst dir eine von drei aus, zum Beispiel Kreiselsäge, Blechbiene, Heißes Öl oder Zweiter TÜV. 19 Karten, die für den Lauf gelten und sich stapeln
 - **Battle-Steuerung:** W A S D fährt jetzt zur Blickrichtung, die Maus zielt und feuert, Leertaste ist der Turbo, R lässt Autowracks regnen. Am Handy fährt der linke Stick, der rechte zielt und feuert. Controller geht auch
 - **Neue Anzeige unten:** Mit Bild vom Fahrzeug und dem, was bei ihm zählt: Löffel, Schild, Tempo, Mulde, Greifer oder Füllstand vom Tankwagen. Zu Fuß verschwindet sie, und die Walze hat keinen Knopf „Teeren“ mehr, der nichts tat
+- Nach dem Battle sitzt du wieder im selben Fahrzeug wie vorher, auch in der Kabine. Der Arenaboden ist ruhiger, Gegner sieht man besser. Tipps am Holzfäller sagen am Handy „Tipp“ statt „Klick“
 - **Passende Knöpfe:** Am Handy und iPad sehen alle Knöpfe jetzt aus wie die Joysticks. Im Battle liegen Turbo und Schrottregen rund direkt am Daumen, ihr Rand füllt sich beim Laden
 - **Battle-Werkstatt:** Acht Ausbauten bis Stufe fünf, vier Bagger zur Wahl, drei Schwierigkeiten und zwölf Abzeichen. Dein alter Ausbau und deine Schrauben bleiben
 - Im Battle gibt es Kombos, Beute, Sprengfässer zum Anschießen, Sonderwellen wie Nachtschicht oder Goldrausch, Radar, Musik und ein Publikum, das mitgeht. Die Baustelle ruht solange, vorher konnte die Arena dort Ziele auslösen
