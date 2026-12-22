@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v33';
+const CACHE='drecksloch-app-v34';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[

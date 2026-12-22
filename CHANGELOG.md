@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.2 Abgemeldet heißt abgemeldet (22.12.2026)
+
+- Wer sich abmeldet, während das Spiel gerade in die Cloud sichert, wird nicht mehr von allein wieder angemeldet
+
 ## 2.1.1 Was bremst? (22.12.2026)
 
 - **Flüssiger in die Ferne schauen:** Am Handy und iPad wurden Bäume auch dann komplett gerechnet, wenn sie verdeckt waren. Das ist weg

@@ -35,6 +35,6 @@ $('devSchnell').onclick=e=>{const b=e.target.closest('[data-dev]');if(b)devTu(b.
 $('devZeile').onsubmit=e=>{e.preventDefault();const z=$('devText').value;$('devText').value='';devTu(z)};$('devZu').onclick=()=>panel(null);
 $('devText').onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'||e.code==='Backquote'){e.preventDefault();panel(null)}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();devI=clamp(devI+(e.key==='ArrowUp'?-1:1),0,DEV_VOR.length);e.target.value=DEV_VOR[devI]||''}};
 addEventListener('keydown',e=>{if(e.code==='Backquote'&&!e.repeat&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&devDa()&&playing){e.preventDefault();devAuf()}});
-$('bDev').onclick=e=>{e.currentTarget.blur();devAuf()};const devKnopf=()=>{const da=devDa();$('bDev').hidden=!da;$('bDevS').hidden=!da||!playing||BAT.an};
+$('bDev').onclick=e=>{e.currentTarget.blur();devAuf()};let devWar=false;const devKnopf=()=>{const da=devDa();if(devWar&&!da){/* abgemeldet: Konsole zu, Cheats aus */if(!$('dev').hidden)panel(null);DEV_L.length=0;$('devAus').textContent='';if(!NET.gast&&!frei())Object.assign(cheat,OHNE)}devWar=da;$('bDev').hidden=!da;$('bDevS').hidden=!da||!playing||BAT.an};
 /* Eigener Knopf oben im Bild, nur wenn „Dev“ angemeldet ist */
 $('bDevS').onclick=e=>{e.currentTarget.blur();devAuf()};setInterval(devKnopf,1000);
