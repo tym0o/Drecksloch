@@ -2,6 +2,9 @@
 
 ## 1.3.3 (in Arbeit)
 
+- **Bagger-Duell:** Im Mehrspieler alle gegen alle in der Battle-Arena. Der Gastgeber startet es im Mehrspieler-Fenster und wählt Arena und Punkte. Alle fahren den gleichen Bagger mit allen sechs Waffen, dazu Fässer, Beute und Schrottregen. Danach steht jeder wieder da, wo er vorher war
+- **Gleiche Fahrzeuge für alle:** Im Mehrspieler können mehrere Leute gleichzeitig Bagger oder Kipper fahren. Ist keiner frei, kommt ein Leihgerät. Auch der Fuhrpark vom Gastgeber steht jetzt für alle bereit
+- **Bis zu zehn Leute auf einer Baustelle:** vorher waren es fünf. Wer dazukommt, startet zu Fuß vorm Bauhof und sucht sich eine Maschine aus. Der Gastgeber schickt dabei weniger Daten. Alle brauchen die neue Version
 - **Bagger-Battle komplett neu aufgebohrt:** Sechs Waffen von der Nietenschleuder bis zum Blitzschweißer, sieben Gegnerarten, vier Bosse mit eigenen Angriffen und drei Arenen (Schrottplatz, Hochofen mit Glutbecken, Containerhafen)
 - **Karten nach jeder Welle:** Du suchst dir eine von drei aus, zum Beispiel Kreiselsäge, Blechbiene, Heißes Öl oder Zweiter TÜV. 19 Karten, die für den Lauf gelten und sich stapeln
 - **Battle-Steuerung:** W A S D fährt jetzt zur Blickrichtung, die Maus zielt und feuert, Leertaste ist der Turbo, R lässt Autowracks regnen. Am Handy fährt der linke Stick, der rechte zielt und feuert. Controller geht auch

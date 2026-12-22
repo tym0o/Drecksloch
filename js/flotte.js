@@ -14,6 +14,8 @@ const flSag=()=>netzSag({t:'sitze',l:Object.entries(NET.wer).map(([m,n])=>[+m,n]
 const flPack=p=>{const L=p.stand;if(L&&L.length&&(NET.gast||flFahrer(p)!==null))return L[L.length-1].a;return[p.mid,p.x,p.y,p.z,p.yaw,p.p,p.r,0,0,p.sunk||0,p.soft||0,p.load,...p.mx,0].map(auf3).concat([p.id,p.zus||FL_ZUS[p.i],auf3(p.tank)])};
 const flStaemme=(p,z)=>{const l=p.i===3?nListe(z[1],30):p.i===5?nListe(z[8],3):null;if(!l)return;const st=p.i===3?3:2;for(const j of p.holz||[])if(!l.includes(j)&&LG[j].st===st)LG[j].st=0;for(const j of l)LG[j].st=st;p.holz=l};
 function flSetz(p,a){if(p.id!==a[16]&&MODELLE[p.i].some(m=>m.id===a[16])){p.id=a[16];pkBild(p)}Object.assign(p,{x:clamp(a[1],-H,H),y:a[2],z:clamp(a[3],Z0,Z1),yaw:a[4],p:a[5],r:a[6],v:0,w:0,sunk:a[9],soft:a[10],load:a[11],mx:a.slice(12,15),zus:a[17],tank:clamp(zahl(a[18],1),0,1),neu:true});p.tilt=p.i===3?zahl(a[17][0]):0;flStaemme(p,a[17]);geistPose(p,a[17])}
+/* Für die Leitung: Tausendstel als ganze Zahlen, die packt PeerJS halb so groß wie Kommazahlen */
+const flEin=a=>a.map((q,n)=>n===17?q.map(w=>typeof w==='number'?Math.round(w*1000):w):n&&typeof q==='number'?Math.round(q*1000):q),flAus=a=>Array.isArray(a)&&Array.isArray(a[17])?a.map((q,n)=>n===17?q.map(w=>typeof w==='number'?w/1000:w):n&&typeof q==='number'?q/1000:q):null;
 /* Kopie stellt jemand ab: letzten Stand behalten */
 const flRuhe=p=>{const L=p.stand;if(L.length)flSetz(p,L[L.length-1].a);p.stand=[]};
 /* ---- Arme und Räder einer Kopie ----

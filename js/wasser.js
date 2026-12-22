@@ -85,7 +85,8 @@ function wasser(dt){wZeit+=dt;let n=0;while(wZeit>=WDT){wZeit-=WDT;if(n++<2){pum
   if(trListe.length&&bachWelt())for(let i=0;i<2;i++){trBlock=(trBlock+1)%trListe.length;trocknen(trListe[trBlock],false)}wasserBild()}
 
 /* ---------- Netz: der Gastgeber schickt bewegte Bloecke, 1 mm genau ---------- */
-let wNetz=0;const wOffen=new Uint8Array(CN*CN);
-function wasserPacken(){for(let c=0;c<CN*CN;c++)if(wAn[c])wOffen[c]=1;const l=[];for(let z=0;z<CN*CN&&l.length<24;z++){const c=wNetz;wNetz=(wNetz+1)%(CN*CN);if(wOffen[c]){wOffen[c]=0;l.push(c)}}if(!l.length)return null;
+let wNetz=0;const wOffen=new Uint8Array(CN*CN),wGesagt=new Float32Array(NN).fill(-1); // wGesagt: was die Gäste schon wissen. Unter 4 mm Unterschied lohnt kein Paket, sonst schickt ein ruhiger Fluss pausenlos
+function wasserNeu(c){let neu=false;const ci=c%CN*CH,cj=(c/CN|0)*CH;for(let j=cj;j<Math.min(N,cj+CH)&&!neu;j++)for(let i=ci;i<Math.min(N,ci+CH);i++)if(Math.abs(wd[j*N+i]-wGesagt[j*N+i])>.004){neu=true;break}if(neu)for(let j=cj;j<Math.min(N,cj+CH);j++)for(let i=ci;i<Math.min(N,ci+CH);i++)wGesagt[j*N+i]=wd[j*N+i];return neu}
+function wasserPacken(){for(let c=0;c<CN*CN;c++)if(wAn[c])wOffen[c]=1;const l=[];for(let z=0;z<CN*CN&&l.length<24;z++){const c=wNetz;wNetz=(wNetz+1)%(CN*CN);if(wOffen[c]){wOffen[c]=0;if(wasserNeu(c))l.push(c)}}if(!l.length)return null;
   const u=new Uint16Array(l.length*(1+CH*CH));let p=0;for(const c of l){u[p++]=c;for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const a=c%CN*CH+i,b=(c/CN|0)*CH+j;u[p++]=a<N&&b<N?Math.min(65535,wd[b*N+a]*1000+.5):0}}return new Uint8Array(u.buffer)}
 function wasserLesen(d){const r=d instanceof ArrayBuffer?d.slice(0):d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength);if(r.byteLength%514)return;const u=new Uint16Array(r);let p=0;while(p<u.length){const c=u[p++];if(c>=CN*CN)return;for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const a=c%CN*CH+i,b=(c/CN|0)*CH+j,v=u[p++]/1000;if(a<N&&b<N)wd[b*N+a]=v}wAn[c]=1;wZeigen(c)}}

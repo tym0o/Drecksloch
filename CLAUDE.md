@@ -65,6 +65,7 @@
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
+| `js/flotte.js` | Gleiche Maschinen mehrfach im Mehrspieler: Nummern (`NET.mid`, `p.mid`), wer wo sitzt (`NET.wer`, `netzSitz()`), Kopien mit Fahrer (`flZeig`, `geistPose`), Leihgeräte |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü, Neuigkeiten aus `CHANGELOG.md` (`neuMalen()`, `neuAllesMalen()`), Erste Schritte (`LERN`, `lernStart()`, nichts gespeichert) |
 | `js/konto.js` | Freiwilliges Konto: Profile, Sicherungsdatei, Umzug per Code, Cloud (`CLOUD`, leer heißt aus, siehe `cloud/`) |
 | `js/kran.js` | Sondermaschinen (`SM`, `smIch`, Stand in `W.sm`) und der Mobilkran (`kran`) |
@@ -75,6 +76,7 @@
 | `js/battlebau.js` | Bagger-Battle, Aussehen: Gegner (`BT_MODELL`), Geschosse und Beute (`BT_DING`), Arenen (`BT_ARENA`), Funken, Publikum. `btGiessen()` verschmilzt feste Teile. Wird vor battle.js geladen |
 | `js/battle.js` | Bagger-Battle, Regeln (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`, `btFeind()`, `btBoss()`), Tasten (`btTaste()`), Controller (`btPad()`), eigene Karte über Kamera-Ebene 1 (`btKarte()`, alles Battle-Sichtbare mit `btAdd()`). Speichert im Battle nichts, Ausbau in `dreckspatz-battle` (`btStand()`): `BT_MOD`, `BT_WAFFE`, `BT_BAGGER`, `BT_ARENA` nur hinten anhängen, `id` in `BT_ABZ` nie ändern. `imBattle()` (steuerung.js) fragt, ob gekämpft wird, dann ruht die Baustelle in `step()` |
 | `js/battlehud.js` | Bagger-Battle, Anzeige: `#btHud`, Zahlen und Radar auf einer Leinwand, Karten, Menüseite (`btMalen()`), Musik (`btMusik()`) |
+| `js/duell.js` | Bagger-Duell im Mehrspieler (`DU`, `NET.duell`), nutzt Arena, Waffen und Anzeige vom Battle. Nachrichten fangen mit `du` an und laufen über `duPost()` |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.
@@ -113,6 +115,7 @@
 - Reihenfolge und Anzahl der Bäume im Tiefen Wald nicht ändern: `W.weg` speichert Nummern.
 - Neue bewegliche Teile an Maschinen in `BEWEGT` eintragen, sonst werden sie mit dem Rest verschmolzen. Teile erst nach `entbuendeln()` umbauen.
 - Mehrspieler: Der Gastgeber hat recht. Wer eine Maschine fährt, rechnet sie (`netzMein(v)`). Wirkt etwas auf eine fremde Maschine, muss es als Nachricht raus. Gäste speichern nie. Ändert sich ein Nachrichtenformat, `NV` hochzählen. Neue Nachrichten von Gästen auch in `netzVonGast()` eintragen, sonst kommen sie nicht an.
+- Mehrspieler: Über die Leitung gehen Maschinennummern (`flMid(o)`, `flObj(nr)`), nie der Platz in `V`: In `V[i]` kann bei jedem eine andere Maschine derselben Art stehen. Ob man eine Maschine oder Kopie selbst rechnet, sagt `flMein(o)`. Plätze gibt es `NPLATZ`, nichts fest auf fünf Leute bauen.
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.
@@ -146,7 +149,7 @@ Regeln dazu:
 Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäumen: nicht anfassen, vorher `origin/main` holen.
 
 - Sondermaschinen stehen nicht in `V`, sondern in `SM`. Wer drin sitzt, ist zu Fuß (`fuss.auf`), `smIch` sagt in welcher. Gibt es nur beim Gastgeber.
-- In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie. Nie direkt auf `V` anhängen.
+- In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie, im Mehrspieler bei jedem für sich. Nie direkt auf `V` anhängen.
 - `id` in `SRM` nie ändern (`S.kauf`, `S.srad`).
 
 ## Farming DLC (Version 1.3, Beta 0.2)

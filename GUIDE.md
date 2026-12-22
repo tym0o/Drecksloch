@@ -190,7 +190,8 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 
 1. Einer geht im Hauptmenü auf „Mehrspieler“ und dann „Aufmachen“. Es erscheint ein Code mit fünf Zeichen.
 2. Die anderen geben den Code ein oder öffnen den Link aus „Einladung kopieren“.
-3. Jeder nimmt sich eine Maschine. Besetzte sind ausgegraut.
+3. Wer dazukommt, steht zu Fuß vorm Bauhof und sucht sich eine Maschine aus: hinlaufen und F, oder direkt 1 bis 7. Bis zu zehn Leute passen auf eine Baustelle.
+4. Auch zwei Bagger oder drei Kipper gehen gleichzeitig. Ist keine Maschine der Art frei, stellt der Bauhof ein Leihgerät hin. Leihgeräte werden nicht gespeichert und verschwinden, wenn sie eine Weile keiner fährt.
 
 - Gespielt wird die Welt vom Gastgeber, gespeichert wird nur bei ihm. Deinen eigenen Spielstand bekommst du danach zurück.
 - Wer aussteigt, läuft für alle sichtbar herum. Seine Maschine bleibt für ihn reserviert.
@@ -213,6 +214,15 @@ Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). G
 | Waffe | 1 bis 6 oder Q | antippen | LB, RB |
 | Karte wählen | 1 bis 3 oder anklicken | antippen | X, A, B |
 | Aufgeben | zweimal F | Menü, Bagger-Battle | Menü |
+
+### Bagger-Duell gegen Freunde
+
+Im Mehrspieler öffnet der Gastgeber das Mehrspieler-Fenster, wählt bei „Bagger-Duell“ Arena und Punkte (bis 3, 5 oder 10) und drückt „Starten“. Alle auf der Baustelle sind dabei, ab zwei Leuten.
+
+- Jeder fährt den gleichen Bagger mit gleich viel Leben und allen sechs Waffen. Dein Ausbau aus der Werkstatt zählt hier nicht, Schrauben gibt es keine.
+- Wer dich zuletzt getroffen hat, bekommt den Punkt. Nach kurzer Pause geht es für dich an einer anderen Stelle weiter, am Anfang blinkst du und bist geschützt.
+- Fässer und Beute gelten für alle. Rammen mit Turbo tut weh, im Turbo bist du kurz unverwundbar.
+- Beenden kann nur der Gastgeber (zweimal F oder im Fenster). Während eines Duells kann niemand dazukommen.
 
 - **Waffen:** Jede lädt für sich nach, durchwechseln lohnt sich also. Rakete und Nietenschleuder hast du von Anfang an, den Rest gibt es für Schrauben oder für einen Lauf aus der Wundertüte.
 - **Turbo:** Macht kurz unverwundbar und rammt doppelt. Damit kommst du auch durch die Druckwelle von Professor Presse.
@@ -450,7 +460,7 @@ Alle Marken sind ausgedacht.
 
 Beim Händler stellt „Noch eine“ eine weitere Maschine vor den Bauhof, bis zu zwölf insgesamt. „Eine verkaufen“ bringt den halben Preis. Deine Serienmaschinen behältst du immer.
 
-Aussteigen (F), hinlaufen, wieder F: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler gibt es den Fuhrpark nicht.
+Aussteigen (F), hinlaufen, wieder F: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler dürfen alle mit den Maschinen vom Gastgeber fahren, kaufen und verkaufen kann nur er.
 
 ## Tankwagen
 

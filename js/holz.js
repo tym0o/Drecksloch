@@ -1,11 +1,11 @@
 /* ---------- Holz machen: Saegekopf, Staemme, Verladen ----------
    Ein Klick auf einen Baum faellt ihn und saegt ihn in Stuecke. Ein Klick auf Staemme nimmt bis zu drei, der naechste legt sie ab, auch auf den Kipper */
-const LGN=120,LG=Array.from({length:LGN},()=>({st:0,x:0,y:0,z:0,yaw:0,vy:0,rest:false,hoch:0})); // st: 0 frei, 1 liegt oder faellt, 2 im Kopf, 3 auf dem Kipper
+const LGN=240,LG=Array.from({length:LGN},()=>({st:0,x:0,y:0,z:0,yaw:0,vy:0,rest:false,hoch:0})); // st: 0 frei, 1 liegt oder faellt, 2 im Kopf, 3 auf dem Kipper
 const stammM=(()=>{const g=new THREE.CylinderGeometry(.19,.2,2.6,10).rotateZ(Math.PI/2).toNonIndexed(),p=g.attributes.normal,c=[],f=new THREE.Color();for(let i=0;i<p.count;i++){f.setHex(Math.abs(p.getX(i))>.5?0xd9ac72:0x6a4229);c.push(f.r,f.g,f.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
   const m=new THREE.InstancedMesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,envMapIntensity:.4}),LGN);m.castShadow=m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);return m})();
 const stammListe=()=>{const a=[];LG.forEach(l=>{if(l.st===1)a.push([+l.x.toFixed(1),+l.z.toFixed(1),+l.yaw.toFixed(2)]);else if(l.st===3)a.push([+(kp.x+Math.random()*5-2.5).toFixed(1),+(kp.z+4).toFixed(1),+kp.yaw.toFixed(2)])});return a};
 function dressHolz(){for(const l of LG)l.st=0;hf.hat=[];kp.holz=[];hf.st=0;hf.ziel=null;hf.baum=-1;for(const [x,z,y] of W.staemme||[])if([x,z,y].every(Number.isFinite)&&inMap(x,z,-2))neuStamm(x,hAt(x,z)+.5,z,y,true)}
-function neuStamm(x,y,z,yaw,still){const p=NET.an?LGN/5|0:LGN,a=NET.an?NET.nr*p:0;let n=-1;for(let i=a;i<a+p;i++)if(!LG[i].st){n=i;break}if(n<0)for(let i=a;i<a+p;i++)if(LG[i].st===1){n=i;break}if(n<0)return-1; // alles belegt: ein alter Stamm verschwindet
+function neuStamm(x,y,z,yaw,still){const p=NET.an?LGN/NPLATZ|0:LGN,a=NET.an?NET.nr*p:0;let n=-1;for(let i=a;i<a+p;i++)if(!LG[i].st){n=i;break}if(n<0)for(let i=a;i<a+p;i++)if(LG[i].st===1){n=i;break}if(n<0)return-1; // alles belegt: ein alter Stamm verschwindet
   Object.assign(LG[n],{st:1,x,y,z,yaw,vy:0,rest:false,neu:!still});return n}
 const kopfOrt=o=>o.set(.42,-1.2,0).applyMatrix4(kf.matrixWorld);
 function staemme(dt){let n=0;const M4=waM,leg=m=>stammM.setMatrixAt(n++,m);O.scale.setScalar(1);

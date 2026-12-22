@@ -19,7 +19,7 @@ function ziel(dt){tor.visible=!frei()&&REIHE.includes(map);if(!tor.visible)retur
   if(n===so&&!W.fertig&&playing&&!NET.gast){W.fertig=true;const neu=naechsteWelt(map);if(neu)S.frei=Math.max(S.frei,neu);earn(1000*(map+1),'Welt geschafft!');beep([523,659,784,1047,1319],.14);save();if(NET.an)netzSag({t:'toast',x:WELT[map]+' geschafft!'});
     $('wonT').textContent=WELT[map]+' geschafft!';$('wonP').textContent=neu?'Alle Maschinen sind am Tor. '+(hart()?'Der Weg '+NACH[neu]+' ist frei, da wird es schwerer.':'Weiter geht es zum Beispiel '+NACH[neu]+'.'):'Alle Maschinen durch alle Welten. Mehr Dreck gibt es nicht, Respekt!';
     $('bNext').hidden=!neu;if(neu)$('bNext').textContent='Ab '+NACH[neu];panel('won')}}
-function zielHud(){const v=V[cur];document.querySelectorAll('#cars button').forEach((b,i)=>{b.classList.toggle('da',!frei()&&amZiel(V[i]));b.classList.toggle('fest',!!V[i].fest);b.classList.toggle('besetzt',NET.an&&!!netzWer(i))});
+function zielHud(){const v=V[cur];document.querySelectorAll('#cars button').forEach((b,i)=>{b.classList.toggle('da',!frei()&&amZiel(V[i]));b.classList.toggle('fest',!!V[i].fest)});
   if(frei()||!REIHE.includes(map)){$("ziel").hidden=true;return}const d=Math.max(0,Math.hypot(PORTAL.x-v.x,PORTAL.z-v.z)-8);
   const t=W.fertig?(naechsteWelt(map)?(hart()?'Weg frei: ':'Geschafft! Weiter: ')+WELT[naechsteWelt(map)]+' im Menü':'Alle Welten geschafft'):'Tor: '+daN+' von '+soll()+' Maschinen'+(amZiel(v)?'':', noch '+Math.round(d)+' m');
   $('ziel').hidden=!daN&&d>45&&!W.fertig;if($('ziel').textContent!==t)$('ziel').textContent=t}

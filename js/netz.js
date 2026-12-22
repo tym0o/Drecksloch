@@ -4,9 +4,8 @@
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
 const NV=16,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
+const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
-const netzWer=i=>{const s=NET.sitze[i];return s!=null&&s!==NET.nr?NET.leute.find(l=>l.nr===s):null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
 const netzLaden=()=>new Promise((ja,nein)=>{if(window.Peer)return ja();const s=document.createElement('script');s.src=PEERJS;s.onload=ja;s.onerror=()=>nein(new Error('laden'));document.head.appendChild(s)});
 const schick=(c,m)=>{if(c&&c.open)try{c.send(m)}catch(e){}};
@@ -63,9 +62,9 @@ function netzLaster(dt){const a=NET.laster,t=truck;if(!a)return;t.v=a[1];t.x=Mat
 
 /* ---------- Leute zu Fuß ----------
    Wer aussteigt, schickt {t:'geh',p:[x,y,z,yaw,v,Schritt,luft,wink,auf]}, beim Einsteigen p:null. Wer die Teermaschine fährt, hängt te:[x,z,yaw,v,Teer] dran (auf ist dann 1), ein sechster Wert heißt: gerade abgestiegen */
-const leuteLies=l=>Array.isArray(l)?l.slice(0,8).map(q=>({nr:q.nr|0,name:String(q.name).slice(0,16),fig:figLies(q.fig)})):[];
+const leuteLies=l=>Array.isArray(l)?l.slice(0,NPLATZ).map(q=>({nr:q.nr|0,name:String(q.name).slice(0,16),fig:figLies(q.fig)})):[];
 function netzFigur(){const l=NET.leute.find(q=>q.nr===NET.nr);if(l)l.fig=meinAus;netzSag(NET.gast?{t:'fig',f:meinAus}:{t:'leute',l:NET.leute})}
-const zufRaus=nr=>{const z=NET.zuf.get(nr);if(z){figurWeg(z.g);NET.zuf.delete(nr)}},zufWeg=()=>{for(const nr of [...NET.zuf.keys()])zufRaus(nr)};
+const zufRaus=nr=>{const z=NET.zuf.get(nr);if(z){if(z.g)figurWeg(z.g);NET.zuf.delete(nr)}},zufWeg=()=>{for(const nr of [...NET.zuf.keys()])zufRaus(nr)};
 const fussLeute=()=>NET.an?[...NET.zuf.values()].filter(z=>!z.auf&&z.l.length):[];
 function netzGeh(nr,m){if(nr===NET.nr||!Number.isInteger(nr))return;const tl=m.te;
   if(Array.isArray(tl)&&tl.length>4&&tl.every(Number.isFinite)&&inMap(tl[0],tl[1],-2)&&!te.ich&&(te.wer===null||te.wer===nr)){if(tl[5]){te.wer=null;if(!teOk(W.teer)){W.teP=tl.slice(0,3);changed=true}}else{te.wer=nr;te.f=tl;te.hoer=performance.now()}}
@@ -111,7 +110,7 @@ const netzKlumpen=(x,y,z,a,b,c,s,g,m,q)=>{if(NET.klumpen.length<360)NET.klumpen.
 function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
   if(/^du/.test(m.t))return duPost(m,von);if(NET.duell&&/^(z|schub|fuell)$/.test(m.t))return;
   switch(m.t){
-   case'z':if(Array.isArray(m.l))for(const a of m.l){if(!Array.isArray(a))continue;const w=NET.wer[a[0]]??null;if(w===NET.nr||!NET.gast&&w!==von)continue;netzStand(a);if(!NET.gast)NET.weiter.set(a[0],a)}if(m.seil!==undefined){const s=m.seil;NET.seil=Array.isArray(s)&&flObj(s[0])&&flObj(s[1])&&Number.isFinite(s[2])?s:null}break;
+   case'z':if(Array.isArray(m.l))for(const roh1 of m.l){const a=flAus(roh1);if(!a)continue;const w=NET.wer[a[0]]??null;if(w===NET.nr||!NET.gast&&w!==von)continue;netzStand(a);if(!NET.gast)NET.weiter.set(a[0],roh1)}if(m.seil!==undefined){const s=m.seil;NET.seil=Array.isArray(s)&&flObj(s[0])&&flObj(s[1])&&Number.isFinite(s[2])?s:null}break;
    case'k':{const d=m.d instanceof ArrayBuffer?new Float32Array(m.d):new Float32Array(m.d.buffer.slice(m.d.byteOffset,m.d.byteOffset+m.d.byteLength));if(d.every(Number.isFinite))for(let i=0;i+9<d.length&&i<400;i+=10)clump(d[i],d[i+1],d[i+2],d[i+3],d[i+4],d[i+5],0,clamp(d[i+6],.02,.5),d[i+7],d[i+8],d[i+9],true);break}
    case'baum':if(wald[m.i])baumWeg(m.i,true);break;
    case'stamm':if(Array.isArray(m.l))for(const a of m.l){const l=Array.isArray(a)&&LG[a[0]];if(!l||!a.every(Number.isFinite))continue;if(!a[1]){if(l.st===1)l.st=0;continue}if(l.st===1&&Math.hypot(l.x-a[2],l.z-a[4])<.3)continue;Object.assign(l,{st:1,x:a[2],y:a[3],z:a[4],yaw:a[5],vy:-.1,rest:false,hoch:0,neu:false});kp.holz=kp.holz.filter(i=>i!==a[0]);hf.hat=hf.hat.filter(i=>i!==a[0])}break;
@@ -129,7 +128,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
   if(!ich)return;if(/^du/.test(m.t))return duPost(m,nr);
   switch(m.t){
    case'eskD':{const d=Number(m.m);if(ESK.an&&d>0&&d<=200)ESK.gm+=d;return}
-   case'sitz':case'leih':{flFrei(nr,m.l);let o=m.t==='leih'?null:flObj(m.m);if(m.t==='leih'&&V[m.i]){o=PARK.find(p=>p.i===m.i&&flFahrer(p)===null)||(flFahrer(V[m.i])===null?V[m.i]:flLeih(m.i));netzSag({t:'flotte',l:flListe()})}
+   case'sitz':case'leih':{flFrei(nr,m.l);let o=m.t==='leih'?null:flObj(m.m);/* War jemand schneller, gibt es eine andere derselben Art */const i=o?flArt(o):m.i;if(V[i]&&(!o||flFahrer(o)!==null)){o=PARK.find(p=>p.i===i&&flFahrer(p)===null)||(flFahrer(V[i])===null?V[i]:flLeih(i));netzSag({t:'flotte',l:flListe()})}
      if(o&&flFahrer(o)===null){NET.wer[flMid(o)]=nr;if(o.park)o.stand=[];else NET.stand[V.indexOf(o)]=[]}NET.sitzQ[nr]=m.q|0;flSitze();flSag();netzMalen();return}
    case'boden':NET.ack[nr]=zahl(m.nr);if(m.d)bodenLesen(m.d,false);return;
    case'plus':return netzPlus(m);
@@ -160,7 +159,7 @@ function netzVonChef(m){if(!m||typeof m!=='object')return;
    case'info':if(NET.bereit)netzInfoLesen(m);return;
    default:if(NET.bereit)netzAlle(m)}}
 /* Ganze Welt fuer Neue */
-function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);merke();NET.ack[nr]=0;
+function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);merke();NET.ack[nr]=0;wGesagt.fill(-1);
   return{t:'welt',nr,map,modus,S:JSON.parse(JSON.stringify(S)),W:JSON.parse(JSON.stringify(W)),o,leute:NET.leute,mid:NET.mid,wer:NET.wer,info:netzInfo(),fl:flListe()}}
 function netzWelt(){for(const nr of NET.verb.keys())if(PARK.includes(flVon(nr)))delete NET.wer[flSitz(nr)];const w=NET.sitze;fuhrpark(0);flNeu();w.forEach((n,i)=>{if(n!=null)NET.wer[i]=n});flSitze();netzRef();for(const [nr,c] of NET.verb)if(NET.leute.some(l=>l.nr===nr)){for(const i in NET.stand)NET.stand[i]=[];schick(c,netzWeltPost(nr))}}
 function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);modus=m.modus;const s=m.S||{};
@@ -191,8 +190,9 @@ function netzEnde(grund){if(!NET.an)return;if(NET.duell)duAus();const gast=NET.g
   NET.an=false;NET.peer?.destroy();NET.peer=null;NET.verb.clear();flEnde();NET.leute=[];NET.seil=null;NET.klumpen=[];zufWeg();NET.stand=V.map(()=>[]);netzMalen();if(grund)toast(grund)}
 
 /* ---------- Takt ---------- */
-function netz(dt){if(!NET.an)return;eskTakt(dt);if(!NET.duell&&(NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(netzPack(i))}
-    for(const a of NET.weiter.values())l.push(a);NET.weiter.clear();
+function netz(dt){if(!NET.an)return;eskTakt(dt);if(!NET.duell&&(NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(flEin(netzPack(i)))}
+    /* Wer steht, wird nur jedes achte Mal weitergesagt */
+    for(const [n,a] of NET.weiter){const k=a.join(),q=NET.gesagt.get(n);if(q&&q.k===k&&++q.z<8)continue;NET.gesagt.set(n,{k,z:0});l.push(a)}NET.weiter.clear();
     if(l.length||rope)netzSag({t:'z',l,...(rope?{seil:[flMid(rope.a),flMid(rope.b),auf3(rope.len)]}:NET.hatte?{seil:null}:{})});NET.hatte=!!rope;
     if(NET.klumpen.length){netzSag({t:'k',d:new Float32Array(NET.klumpen)});NET.klumpen=[]}if(NET.fuell.length){const f=NET.fuell;NET.fuell=[];if(NET.gast)netzSag({t:'fuell',l:f});else netzAlle({t:'fuell',l:f})}
     const s=[];LG.forEach((q,i)=>{if(q.neu&&q.st===1){q.neu=false;s.push([i,1,auf3(q.x),auf3(q.y),auf3(q.z),auf3(q.yaw)])}});if(s.length)netzSag({t:'stamm',l:s})}
