@@ -13,6 +13,41 @@ Zehn Spieler, gleiche Fahrzeuge und Bagger-Duell laufen im Test mit zehn Browser
 - Kopien mit Fahrer haben keinen eigenen Motorton, und die Winde greift nur Maschinen im eigenen Platz.
 - Baumaterial (`W.fuhre`) gehört zum Kipper im Platz. Solange eins geladen ist, lässt sich der Kipper nicht tauschen.
 
+## 3. Wunschliste vom 22.12.2026
+
+Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unterversion.
+
+**Fehler**
+
+- [ ] Schneeschieber: Schiebt man über eine Straße, verschwindet die Straße.
+- [ ] Hydraulikzylinder oben am Baggerarm stehen bei manchen Modellen ab.
+
+**Menüs**
+
+- [ ] Hauptmenü: Klick auf den Landwirtschafts-DLC zeigt nur ein Standbild. Der Übergang soll weich sein, ohne lange Ladepause.
+- [ ] Drei-Punkte-Menü auf Handy und iPad ist zu voll. Sachen müssen leichter zu finden sein. Auch sonst übersichtlicher, wo es geht.
+
+**Spiel**
+
+- [ ] Hardcore: kein schneller Wechsel zwischen den Fahrzeugen, man muss hinlaufen. In den anderen Modi bleibt er.
+- [ ] Hub: Tankwagen, Kran, Steinbrecher, Teermaschine und Co. nicht mehr vor die Nase spawnen. Sie stehen an einem festen Platz, man läuft hin und steigt selbst ein.
+- [ ] Werkzeuge zu Fuß, neben dem Dynamit: Pinsel für Fahrbahnmarkierungen, Presslufthammer für Steine (ersetzt den Steinbohrer), Motorsäge für Bäume.
+- [ ] Steine aufheben: Sie ploppen einfach auf die Schaufel. Sie sollen sich echt aufladen lassen.
+- [ ] Graben: Nur wo die Schaufel den Boden berührt, kommt Erde mit, je nach Tiefe wenig oder viel. Muss flüssig bleiben.
+
+**Aussehen**
+
+- [ ] Bagger-Battle: Container und Zuschauer detaillierter, passend zum Rest. Maßstab sind die Gebäude am Bauhof.
+- [ ] Tuning-Werkstatt: Umbauten, die man außen am Bagger sieht.
+
+**Größer**
+
+- [ ] Baggerpass: Stufen mit exklusiven Belohnungen. Nichts, was es schon gibt, geht dafür verloren.
+
+**Irgendwann vielleicht**
+
+- Erdrutsche, wenn man zu steil gräbt.
+
 ## So arbeiten
 
 - Einen Punkt pro Auftrag, ganz fertig machen: umsetzen, `CHANGELOG.md`, bei neuer Bedienung `GUIDE.md`, kurz gezielt testen. Erledigtes hier löschen.
