@@ -6,6 +6,13 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **1.9 Fahrschule:** Tutorial mit sechs kurzen Kapiteln, jederzeit im Menü unter Hilfe
+- **1.8 Bauernregeln:** Auf dem Hof gibt es jetzt Wetter mit Folgen für die Ernte und Aufträge vom Dorf mit Frist
+- **1.7 Auftragsflut:** 38 neue Aufträge, Schwarzes Brett und jeden Tag ein Auftrag mit doppeltem Lohn
+- **1.6 Dickes Wetter:** Schauer, Gewitter, Nebel und Staubstürme auf allen Karten
+- **1.5 Fotomodus:** freie Kamera, Filter und Tageszeit, Bild speichern oder teilen (Taste O)
+- **1.4 Frischluft:** drehende Lüfter an den Maschinen
+- **1.3.6 bis 1.3.14:** Maschinenpark für Kran, Tankwagen und Co., aufgeräumtes Aktionsmenü am Handy, Pinsel, Presslufthammer und Motorsäge zu Fuß, echte Steine im Löffel, Graben nach Tiefe, schlauere Mitarbeiter, schaukelnde Fahrzeuge, tieferer Hydraulik-Sound, volle Ränge in der Arena
 - **1.3.3 bis 1.3.5:** Bagger-Duell im Mehrspieler, bis zu zehn Leute und gleiche Maschinen mehrfach, lebendiger Hof im Hauptmenü, Schneepflug lässt Straßen liegen, Baggerarme repariert
 - **1.3.2 „Was ist neu?“:** Bagger-Battle (Beta) mit eigener Arena, Raketen, Gegnerwellen und Ausbau, Chat für alle im Hauptmenü, Ideen-Box, Emotes und Eskalation im Mehrspieler, Konto sichert von allein, Erste Schritte für Neue, aufgeräumtes Hauptmenü, Offline-Hinweis in der App
 - **1.3.1:** neues Hauptmenü, in dem du direkt zwischen Baggern und Landwirtschaft wählst, drei Modi auf dem Hof, getrennte Pedale und Lenkung am Handy und iPad
@@ -65,7 +72,7 @@ Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0
 - **Chat für alle** direkt im Hauptmenü, schreiben mit Konto
 - **Ideen-Box:** Wünsche und Ideen landen direkt bei uns
 
-## Farming DLC (Beta 0.2)
+## Farming DLC (Beta 0.3)
 
 ![Der Hof im Rotbachtal](screenshots/15-farming-hof.jpg)
 

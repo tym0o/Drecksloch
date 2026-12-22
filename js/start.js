@@ -4,7 +4,7 @@ let schattenNr=0;R.shadowMap.autoUpdate=false; // Schatten nur in jedem zweiten 
 function freieSicht(fx,fz,d,pi){const l=BAUTEN.filter(o=>o.h>2.5&&Math.min(o.l,o.b)>.9&&Math.hypot(o.x-look.x,o.z-look.z)<d+o.l+o.b);if(!l.length)return[pi,d];
   const k=l.map(bauKasten),weit=p=>{const c=Math.cos(p),s=Math.sin(p);for(let t=2;t<d+.5;t+=.5){const x=look.x-fx*c*t,z=look.z-fz*c*t,y=look.y+s*t;for(const o of k)if(y<o.h+6&&drinK(o,x,z,.9))return Math.max(2,t-.5)}return d};
   let p=pi,w=weit(p);const soll=Math.min(d,10);while(w<soll&&p<1.15)w=weit(p+=.05);return[p,w]}
-function camera(dt){if(kinoBild(dt))return;const v=fuss.an?fuss:V[cur];orb.hold-=dt;
+function camera(dt){if(kinoBild(dt)||fotoBild(dt))return;const v=fuss.an?fuss:V[cur];orb.hold-=dt;
   if(K.PageUp)orb.yaw+=1.8*dt;if(K.PageDown)orb.yaw-=1.8*dt;
   if(playing&&!cab&&!fuss.an&&orb.hold<0&&Math.abs(v.v)>.5&&!orb.drag&&!BAT.an&&!(cur===0&&isPro()))orb.yaw+=wrap(v.yaw-orb.yaw)*(1-Math.exp(-(cur===2?3.2:.9)*dt))*(v.v<0?0:1);
   if(!playing)orb.yaw=.5+time*.05;

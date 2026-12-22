@@ -10,11 +10,11 @@ function nutzTaste(){if(BAT.an)return['Aufgeben',()=>btAufgeben()];if(smIch||fus
 /* Alles Seltene im Rad: innen die Maschine, außen die Baustelle */
 /* Diese darf man mehrmals hintereinander antippen */
 const AR_OFT=['bPflHoch','bPflTief'];
-const AR_IN=['bHebel','bMotor','bHand','bLicht','bCab','bLangsam','bSoll','bNoGate','bSeil','bUm'],AR_OUT=['bAbw','bTeer','bDyn','bZuend','bPumpe','bPfl','bPflHoch','bPflTief','bTrGl','bTrWeg','bKarte','bPinsel','bSnd','bBattle','bEmo'];
+const AR_IN=['bHebel','bMotor','bHand','bLicht','bCab','bLangsam','bSoll','bNoGate','bSeil','bUm'],AR_OUT=['bAbw','bTeer','bDyn','bZuend','bPumpe','bPfl','bPflHoch','bPflTief','bTrGl','bTrWeg','bKarte','bPinsel','bSnd','bFoto','bBattle','bEmo'];
 /* Handy und iPad: ein Blatt mit Kacheln statt Kreis. Je Kachel Symbol und kurzer Name, sortiert in Gruppen, der Straßenbau hat eine eigene Seite.
    Einträge: [Knopf im Menü, Symbol, kurzer Name (leer: Text vom Knopf)]. Was gerade nicht geht (hidden), fehlt */
 const BLATT={werkzeug:['Werkzeug',[['bWz1','🖌️',''],['bWz2','🔨','Presslufthammer'],['bWz3','🪚','Motorsäge']]],maschine:['Maschine',[['bUm','🔁',''],['bMotor','🔑','Motor'],['bHand','🅿️',''],['bLicht','💡','Licht'],['bCab','🪟','Kabine'],['bSeil','🪝','Seilwinde'],['bNoGate','🚩','Tore weg'],['bSoll','📏','Sollhöhe'],['bLangsam','🐢','Langsam graben'],['bHebel','🕹️','']]],
-  bau:['Baustelle',[['bZuend','💥','Zünden'],['bDyn','🧨','Dynamit'],['bPumpe','💧','Pumpe'],['bAbw','⛰️',''],['bKarte','🗺️','Karte'],['bPinsel','🖌️','Gelände formen'],['>strasse','🛣️','Straße bauen'],['bEmo','👋','Emotes'],['bBattle','⚔️','Battle']]],
+  bau:['Baustelle',[['bZuend','💥','Zünden'],['bDyn','🧨','Dynamit'],['bPumpe','💧','Pumpe'],['bAbw','⛰️',''],['bKarte','🗺️','Karte'],['bPinsel','🖌️','Gelände formen'],['>strasse','🛣️','Straße bauen'],['bFoto','📷','Foto'],['bEmo','👋','Emotes'],['bBattle','⚔️','Battle']]],
   strasse:['Straße bauen',[['bPfl','📍','Pflock setzen'],['bPflHoch','🔼','Pflock höher'],['bPflTief','🔽','Pflock tiefer'],['bTrGl','〰️','Glätten'],['bTeer','🚧',''],['bTrWeg','🗑️','Trasse weg']]]};
 function blattMalen(seite){arad.querySelectorAll('button,section').forEach(b=>b.remove());AR.l=[];AR.seite=seite;const knopf=(p,cls,html,q)=>{const b=document.createElement('button');b.className=cls;b.innerHTML=html;p.append(b);AR.l.push({b,q,x:0,y:0});return b};
   const kopf=document.createElement('section');kopf.className='kopf';arad.append(kopf);if(seite)knopf(kopf,'zur','‹ Zurück',{id:'<'});kopf.append(Object.assign(document.createElement('b'),{textContent:seite?BLATT[seite][0]:smIch?smIch.name:fuss.an?'Zu Fuß':MNAME[cur]}));knopf(kopf,'zu','✕',{id:'x'}).setAttribute('aria-label','Schließen');

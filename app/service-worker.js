@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v18';
+const CACHE='drecksloch-app-v26';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -27,6 +27,7 @@ const CORE=[
   '../js/erde.js',
   '../js/erztal.js',
   '../js/erz.js',
+  '../js/regen.js',
   '../js/extras.js',
   '../js/fahrer.js',
   '../js/figur.js',
@@ -72,6 +73,7 @@ const CORE=[
   '../js/battle.js',
   '../js/battlehud.js',
   '../js/duell.js',
+  '../js/lernen.js',
   '../js/start.js',
   '../js/steuerung.js',
   '../js/stoss.js',
@@ -79,6 +81,8 @@ const CORE=[
   '../js/teerer.js',
   '../js/ton.js',
   '../js/tuning.js',
+  '../js/foto.js',
+  '../js/luefter.js',
   '../js/trasse.js',
   '../js/wald.js',
   '../js/wasser.js',
@@ -87,6 +91,8 @@ const CORE=[
   '../js/winde.js',
   '../js/ziel.js',
   '../js/zug.js',
+  '../farming/wetter.js',
+  '../farming/dorf.js',
   '../farming/anzeige.js',
   '../farming/arbeit.js',
   '../farming/bau.js',

@@ -49,7 +49,7 @@ function tonBau(){const c=AC,r=c.sampleRate,gain=(v,z)=>{const g=c.createGain();
   tn.kG=gain(0,welt);tn.kF=filt('lowpass',1800,.5,tn.kG);lauf(eb,tn.kF);
   // Hydraulik: zwei leicht verstimmte Pumpenräder brummen tief, darüber singt es ganz leise, Öl drückt dumpf durch die Schläuche
   tn.hy=gain(1,welt);tn.hG=gain(0,tn.hy);tn.hF=filt('lowpass',420,.9,tn.hG);lauf(nb,tn.hF).playbackRate.value=.8;tn.pG=gain(0,tn.hy);tn.pF=filt('lowpass',220,1.6,tn.pG);tn.pu=osz('sawtooth',tn.pF);tn.pv=osz('sawtooth',tn.pF);tn.pS=gain(0,tn.hy);tn.ps=osz('triangle',tn.pS);
-  tn.wG=gain(0,welt);tn.wF=filt('bandpass',320,.6,tn.wG);lauf(nb,tn.wF).playbackRate.value=.7;tn.gG=gain(0,welt);tn.gF=filt('lowpass',75,.7,tn.gG);lauf(nb,tn.gF).playbackRate.value=.5}
+  tn.wG=gain(0,welt);tn.wF=filt('bandpass',320,.6,tn.wG);lauf(nb,tn.wF).playbackRate.value=.7;tn.gG=gain(0,welt);tn.gF=filt('lowpass',75,.7,tn.gG);lauf(nb,tn.gF).playbackRate.value=.5;tn.rG=gain(0,welt);tn.rF=filt('bandpass',2600,.35,tn.rG);lauf(nb,tn.rF)}
 
 /* ---- Einmalige Geräusche ---- */
 const nah=(x,z,w=50)=>clamp(1.15-Math.hypot(x-V[cur].x,z-V[cur].z)/w,0,1)**1.5;
@@ -101,6 +101,6 @@ function mix(){if(!AC||!tn)return;const t=AC.currentTime,dt=clamp(t-tn.t,0,.1),s
   // Brecher knirscht in der Nähe
   if(on&&BR.lauf>0&&steine.some(s=>s.st===DRIN)&&Math.random()<dt*16){const q=nah(W.brPos[0],W.brPos[1]);rausch(900+Math.random()*1800,350,.07+Math.random()*.08,q*.3);if(Math.random()<.35)klang(130,60,.12,q*.28)}
   // Umgebung: Wind je Welt, Vögel am Tag, Grillen in der Nacht, Unwetter grummelt
-  const nacht=R.toneMappingExposure<.7,wi=(1+wetter.st*2.2)*[.018,.02,.05,.028,.075,.024,.034,.045,.05][map]*(1+.5*Math.sin(t*.31)+.35*Math.sin(t*.83+2));set(tn.wG.gain,on?wi:snd?wi*.5:0,.4);set(tn.wF.frequency,300+130*Math.sin(t*.23)+(map===4?220:0),.5);set(tn.gG.gain,on&&wetter.st>.05?wetter.st*(.3+.18*Math.sin(t*.4)):0,.5);
+  const nacht=R.toneMappingExposure<.7,wi=(1+wetter.st*2.2*(WETTER[wetter.art]?.laut||0))*[.018,.02,.05,.028,.075,.024,.034,.045,.05][map]*(1+.5*Math.sin(t*.31)+.35*Math.sin(t*.83+2));set(tn.wG.gain,on?wi:snd?wi*.5:0,.4);set(tn.wF.frequency,300+130*Math.sin(t*.23)+(map===4?220:0),.5);const wk=WETTER[wetter.art]||{};set(tn.gG.gain,on&&wetter.st>.05?wetter.st*(wk.laut||0)*(.3+.18*Math.sin(t*.4)):0,.5);set(tn.rG.gain,on&&wetter.st>.05?wetter.st*(wk.zisch||0)*(cab?.05:.035):0,.5);
   if(on&&(tn.vogel-=dt)<0&&map!==4&&wetter.st<.3){if(nacht){tn.vogel=.8+Math.random()*.9;for(let i=0;i<3;i++)klang(4300,4250,.035,.012,{verz:i*.06,an:.008})}else if(map===2)tn.vogel=9;else{tn.vogel=2.5+Math.random()*6;vogel()}}
   set(tn.dumpf.frequency,cab?1500:18000,.12)}

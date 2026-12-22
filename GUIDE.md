@@ -12,6 +12,7 @@ Vier Tasten reichen, unten rechts steht immer, was sie gerade tun:
 | Q halten | Aktionsrad: Maus auf ein Feld, loslassen. Kurz tippen lässt es offen |
 | C | Kabinensicht an oder aus |
 | M | Karte klein, groß, aus |
+| O | Fotomodus |
 | Maus halten, Leertaste | Arbeiten, siehe unten |
 | Rechte Maustaste ziehen, Mausrad | Kamera drehen, zoomen (auch Bild auf und Bild ab) |
 | Shift, Leertaste zu Fuß | Rennen, springen |
@@ -101,7 +102,7 @@ Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „B
 
 ### Erste Schritte und Hilfe
 
-Beim allerersten Start zeigt oben links eine kleine Liste, wie du fährst, gräbst und die Hilfe findest. Sie hakt sich von allein ab, das × macht sie weg. Im Pausenmenü unter „Hilfe“ holt „Erste Schritte zeigen“ sie zurück. Steuerung und alle Hilfethemen gibt es auch im Hauptmenü unter „Hilfe“.
+**Tutorial:** Im Menü unter „Hilfe“ liegen sechs kurze Kapitel: Erste Schritte, Laden und Geld, Straße bauen, Zu Fuß, Aufträge und Karte, Wetter, Fotos. Es zeigt immer einen Schritt oben links und hakt ihn von allein ab, überspringen geht jederzeit. Beim allerersten Spiel startet das erste Kapitel von selbst.
 
 ### Was ist neu?
 
@@ -245,6 +246,10 @@ In der App läuft das Spiel auch ohne Internet. Mehrspieler, Chat, Ideen und Clo
 
 Im Hauptmenü auf „Chat“ tippen. Lesen kann jeder. Zum Schreiben erst unter „Konto und Sicherung“ ein Konto anlegen oder anmelden, dann steht dein Kontoname an jeder Nachricht.
 
+### Fotomodus
+
+O oder „Foto“ im Aktionsmenü. Die Baustelle bleibt stehen, im Mehrspieler läuft sie weiter. Ziehen dreht die Kamera, das Rad oder zwei Finger zoomen, W A S D und die rechte Maustaste schieben, Q und E gehen runter und hoch. Dazu gibt es Zoom, Kippen, Tageszeit, Filter, Format, dunklen Rand und Stempel. Leertaste oder der runde Knopf knipst, danach speichern oder am Handy teilen. Esc geht zurück.
+
 ### Emotes
 
 Im Mehrspieler unter Q (Aktionsrad) oder im Pausenmenü „Emote“ wählen, dann einen Spruch antippen. Alle sehen ihn kurz über deiner Maschine und im Chat.
@@ -299,6 +304,8 @@ Alle sind 416 mal 416 m groß. Das Erztal ist von Anfang an offen.
 | Steinbruch | Bis zu zwölf Ladungen legen und in Reihe zünden | Marmor, Eisen, Kohle | Ufo |
 | Erztal | Klamm, zwei Berge, Bergsee | Kohle bis Smaragd | |
 
+**Wetter:** Etwa alle sieben Minuten zieht etwas durch: Schauer, Gewitter und Nebel auf Wiese, im Wald und im Erztal, Staubstürme in Steinbruch und Tagebau. Regen wäscht die Maschinen, der Boden glänzt nass, und danach steht manchmal ein Regenbogen am Himmel. Abschalten geht in den Einstellungen unter Grafik.
+
 **Ausgrabungen:** Auf der Karte zeigt das lila Fragezeichen, wo. Erde wegbaggern, bis fast alles frei ist. Das gibt einmal 3.000 bis 10.000 €.
 
 ## Erz und Erztal
@@ -338,7 +345,7 @@ Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und s
 
 **Steinbruch:** Unten der Kessel mit Felsstufen zum Graben, dann ein Fluss und dahinter der steile Hang mit dem Dorf. Mit der Trasse eine Serpentine abstecken.
 
-**Aufträge:** Im Pausenmenü unter „Aufträge“ liegen drei Karten (nur Karriere und Knallhart). Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber. Die Großaufträge kommen zum Schluss, dafür zahlen sie 5.000 bis 60.000 €.
+**Aufträge:** Im Pausenmenü unter „Aufträge“ liegen feste Aufträge je Welt, drei wechselnde vom Schwarzen Brett und jeden Tag ein Auftrag mit doppeltem Lohn (nur Karriere und Knallhart). „Andere zeigen“ tauscht das Brett aus. Annehmen, dann zeigt ein Lichtstrahl den Ort und oben links steht der Stand. Das Geld fließt schon unterwegs (70 %), der Rest kommt am Schluss. Sterne: geschafft, sauber gemacht, unter der Wunschzeit. Sterne geben Ruf, Ruf schaltet die nächsten Aufträge frei. Im Mehrspieler zählt der Gastgeber. Die Großaufträge kommen zum Schluss, dafür zahlen sie 5.000 bis 60.000 €.
 
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
 
@@ -496,7 +503,7 @@ Er steht im Maschinenpark links vom Bauhof, hinter den Containern. Hinlaufen und
 
 Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 
-## Landwirtschaft (DLC, Beta 0.2)
+## Landwirtschaft (DLC, Beta 0.3)
 
 Tankanhänger: Der „Durstlöscher 3000“ aus dem Landhandel kommt an jeden Traktor. An der Tankstelle macht R ihn voll, auf dem Feld tankt R jede Maschine bis 9 m daneben aus ihm. Den Vorrat siehst du beim Anhänger.
 
@@ -537,6 +544,10 @@ Am Handy und iPad: links die Lenkung (in der Mitte geht es genau geradeaus), rec
 - **Helfer:** mit dem Gerät aufs eigene Feld fahren und H drücken. Er kauft Saatgut und Dünger nach. Mit vollem Korntank wartet er auf deinen Anhänger
 - **Verkaufen:** Preise und dringende Angebote stehen im Menü unter „Lager und Preise“
 - **Zusammen spielen:** auf dem Startbild oder im Menü unter „Mehrspieler“ den Hof aufmachen und Code oder Einladung weitergeben. Bis zu fünf Leute. Geld, Felder, Tiere und Maschinen gehören allen, gespeichert wird nur beim Gastgeber. Tempo und Ziele stellt auch er ein. Macht er zu, hat jeder wieder seinen eigenen Hof
+
+**Wetter auf dem Hof:** Viermal am Tag kann es umschlagen, der Bericht steht im Pausenmenü unter „Hof“. Bei Regen und Gewitter wachsen die Felder 70 % schneller, dafür bringt nasses Korn 20 bis 30 % weniger und Heu trocknet nicht. Sonne bringt beim Dreschen 10 % mehr, Hitze 15 %, aber dann wächst kaum etwas. Wer das Wetter in den Einstellungen ausschaltet, hat immer normale Bedingungen.
+
+**Aufträge vom Dorf:** Biogasanlage, Mühle, Bahnhof, Hafen und Markt bestellen Ware mit einer Frist von 24 bis 40 Minuten. Annehmen im Pausenmenü unter „Aufträge“, bis zu drei auf einmal. Beim Abladen gibt es den normalen Preis, und wenn alles rechtzeitig da ist, kommt eine Prämie dazu. Jeder geschaffte Auftrag macht die nächsten Prämien etwas höher. In Knallhart kostet Zuspätkommen Strafe.
 
 ## Werkstatt
 

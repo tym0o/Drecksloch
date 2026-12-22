@@ -14,7 +14,7 @@
 <canvas id="view" aria-label="3D-Baustelle"></canvas>
 
 <div class="hud" id="top">
-  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="lern" hidden><b>Erste Schritte</b><button id="lernZu" aria-label="Erste Schritte schließen">×</button><ol id="lernL"></ol></div><div id="esk" hidden></div><div id="battle" hidden></div><div id="projekt" hidden><span></span><div><i></i></div></div><div id="auftrag" hidden></div><div id="teamruf" hidden></div><div id="ziel" hidden></div></div>
+  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="lern" hidden><b id="lernK"></b><button id="lernZu" aria-label="Tutorial schließen">×</button><p id="lernT" aria-live="polite"></p><div id="lernB"></div></div><div id="esk" hidden></div><div id="battle" hidden></div><div id="projekt" hidden><span></span><div><i></i></div></div><div id="auftrag" hidden></div><div id="teamruf" hidden></div><div id="ziel" hidden></div></div>
   <button id="bMenu" aria-label="Menü" title="Menü (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div class="hud num" id="lap"></div>
@@ -54,7 +54,7 @@
     <h3>Welt</h3><div id="welten"></div>
     <button id="bHaupt">Zum Hauptmenü</button></div>
   <div data-blatt="cheats" hidden><div id="cheats"></div></div>
-  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd" aria-pressed="true">Ton an</button><button id="bBattle">Bagger-Battle</button><button id="bEmo" hidden>Emote</button></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd" aria-pressed="true">Ton an</button><button id="bBattle">Bagger-Battle</button><button id="bEmo" hidden>Emote</button><button id="bFoto">Foto</button></div>
     <div class="row" id="ctlRow"><span><b>Baggersteuerung</b><small id="ctlNow"></small></span><button id="bCtl"></button></div>
     <div class="row"><span><b>Neues Gelände</b><small>Nur diese Karte wird zurückgesetzt, Kohle und Upgrades bleiben</small></span><button id="bReset">Platt machen</button></div>
     <div class="row"><span><b>Alles zurücksetzen</b><small>Kohle, Upgrades, Fahrzeuge, Bauhof, Gelände: alles dieses Spielmodus fängt von vorn an</small></span><button id="bAlles">Alles löschen</button></div>
@@ -63,7 +63,7 @@
   <div data-blatt="firma" id="firmaSeite" hidden></div>
   <div data-blatt="erz" id="erzListe" hidden></div>
   <div data-blatt="netz" id="netzMenue" hidden></div>
-  <div data-blatt="hilfe" hidden><button id="lernNochmal">Erste Schritte zeigen</button><dl id="keys2"></dl>
+  <div data-blatt="hilfe" hidden><h3>Tutorial</h3><div class="lernListe"></div><h3>Tasten</h3><dl id="keys2"></dl>
     <div class="row"><span><b>Straße bauen</b><small>Kipper unterm Silo mit Schotter füllen, rückwärts an den Sumpf fahren und abkippen. Raupe auf festem Boden davor stellen, Leertaste (oder Knopf) halten und losfahren: Sie hält die Höhe und zieht den Schotter eben. Mit der Walze festfahren, dann mit der Walze teeren. Auf der Wiese reicht Walzen, im Sumpf tragen etwa 40 cm Schotter.</small></span></div>
     <div class="row"><span><b>Straße nach Plan</b><small>Pflöcke setzen, im Aktionsrad oder mit P. Das grüne Gitter zeigt die Sollhöhe: rote Linien müssen weg, blaue brauchen Boden. Raupe draufhalten und fahren, sie folgt dem Gitter. Festwalzen, dann die Teermaschine rufen.</small></span></div>
     <div class="row"><span><b>Teermaschine</b><small>Geht immer. Ohne Pflöcke fährt sie geradeaus, dahin, wo deine Maschine hinguckt, ebnet, walzt und teert bis zu 80 Meter. Nochmal drücken schickt sie heim.</small></span></div>
@@ -97,7 +97,7 @@
     <aside id="rand"><div id="neu" hidden><p id="neuKopf"></p><ul id="neuListe"></ul><button class="neuAlle" data-zu="neu">Alle Änderungen</button></div><div id="kTipp" hidden></div><button id="bNews" class="randKarte" data-zu="news"><b>📬 Updates per Mail</b><small>Sag mir Bescheid, wenn es was Neues gibt</small></button><button id="bIdee" data-zu="idee"><b>💡 Hast du eine Idee?</b><small>Schreib sie rein, sie landet direkt beim Entwickler</small></button></aside>
   </section>
   <section data-s="spiel" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Wie willst du spielen?</h2><div id="modi" class="modi"></div><h2>Wo?</h2><div id="wKarten" class="karten"></div><button class="go" id="bLos"></button></section>
-  <section data-s="hof" hidden><button class="zurueck" data-zu="haupt">Zurück</button><div id="dlcZeile"><b>Landwirtschaft</b><i>DLC · Beta 0.2</i></div><h2>Wie willst du spielen?</h2><div id="hofModi" class="modi"></div><h2>Wo?</h2><div class="karten"><button class="wk hofKarte" aria-pressed="true"><b>Rotbachtal</b><small>Fluss, Bahn, Dorf und Hafen · 22 Felder und Wiesen</small></button><p class="hofBald">Weitere Karten kommen bald</p></div><div class="lk"><button class="go" id="hofLos"></button><button id="hofNetz">Zusammen ackern</button></div></section>
+  <section data-s="hof" hidden><button class="zurueck" data-zu="haupt">Zurück</button><div id="dlcZeile"><b>Landwirtschaft</b><i>DLC · Beta 0.3</i></div><h2>Wie willst du spielen?</h2><div id="hofModi" class="modi"></div><h2>Wo?</h2><div class="karten"><button class="wk hofKarte" aria-pressed="true"><b>Rotbachtal</b><small>Fluss, Bahn, Dorf und Hafen · 22 Felder und Wiesen</small></button><p class="hofBald">Weitere Karten kommen bald</p></div><div class="lk"><button class="go" id="hofLos"></button><button id="hofNetz">Zusammen ackern</button></div></section>
   <section data-s="news" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Updates per Mail</h2><p class="klein">Trag deine Mail ein, dann sagen wir Bescheid, wenn es ein neues Update gibt. Nichts anderes, und deine Mail gibt keiner weiter.</p><form id="newsZeile"><input id="newsMail" type="email" maxlength="120" placeholder="deine.de" autocomplete="email" aria-label="Deine Mail"><button class="go">Eintragen</button></form></section>
   <section data-s="idee" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Hast du eine Idee?</h2><p class="klein">Was fehlt, was nervt, was wäre lustig? Schreib es rein, es landet direkt beim Entwickler.</p><form id="ideeZeile"><textarea id="ideeText" maxlength="600" rows="5" placeholder="Meine Idee …" aria-label="Deine Idee"></textarea><input id="ideeName" maxlength="24" placeholder="Name (freiwillig)" autocomplete="off" aria-label="Name, freiwillig"><button class="go">Abschicken</button></form></section>
   <section data-s="chat" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Chat für alle</h2><p class="klein">Hier schreiben alle, die gerade Drecksloch spielen. Bleib nett.</p><div id="gcListe" class="karte"></div><p id="gcOhne" class="klein" hidden>Lesen kann jeder. Zum Schreiben brauchst du ein Konto, dann steht dein Kontoname dran. <button data-zu="konto">Konto anlegen oder anmelden</button></p><form id="gcZeile" hidden><b id="gcIch"></b><input id="gcText" maxlength="120" placeholder="Nachricht" autocomplete="off" aria-label="Nachricht"><button class="go">Senden</button></form></section>
@@ -124,7 +124,7 @@
   <section data-s="figur" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Deine Figur</h2><div class="karte" id="figStart"><div id="figKiste"><div id="figLinks"><canvas id="figBild" aria-label="Deine Figur in 3D, ziehen zum Drehen"></canvas><button id="figZufall">Überrasch mich</button></div><div id="figReihen"></div></div></div></section>
   <section data-s="grafik" hidden><button class="zurueck" data-zu="einst">Zurück</button><h2>Grafik</h2><div class="karte grafik"></div></section>
   <section data-s="neu" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Alle Änderungen</h2><div class="karte" id="neuAlles"></div></section>
-  <section data-s="steuer" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Steuerung</h2><dl id="keys"></dl><h2>Wie geht was?</h2><div class="karte" id="hilfeStart"></div></section>
+  <section data-s="steuer" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Tutorial</h2><div class="karte lernListe"></div><h2>Steuerung</h2><dl id="keys"></dl><h2>Wie geht was?</h2><div class="karte" id="hilfeStart"></div></section>
 </div><p id="wer">dev: <a href="https://github.com/tym0o" target="_blank" rel="noopener">tym0o</a> · art/sfx: <a href="https://github.com/LW-ventures" target="_blank" rel="noopener">LW Ventures</a> · special thanks: Claude · <a href="https://github.com/tym0o/Drecksloch" target="_blank" rel="noopener">GitHub</a></p></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
@@ -172,6 +172,7 @@
 <script src="js/sprengen.js"></script>
 <script src="js/teerer.js"></script>
 <script src="js/erz.js"></script>
+<script src="js/regen.js"></script>
 <script src="js/extras.js"></script>
 <script src="js/stoss.js"></script>
 <script src="js/bauhof.js"></script>
@@ -185,6 +186,7 @@
 <script src="js/schaufelrad.js"></script>
 <script src="js/fuhrpark.js"></script>
 <script src="js/tuning.js"></script>
+<script src="js/luefter.js"></script>
 <script src="js/tankwagen.js"></script>
 <script src="js/mitarbeiter.js"></script>
 <script src="js/hof.js"></script>
@@ -201,6 +203,8 @@
 <script src="js/battle.js"></script>
 <script src="js/battlehud.js"></script>
 <script src="js/duell.js"></script>
+<script src="js/foto.js"></script>
+<script src="js/lernen.js"></script>
 <script src="js/start.js"></script>
 </body>
 </html>

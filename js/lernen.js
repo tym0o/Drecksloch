@@ -1,0 +1,52 @@
+/* ---------- Tutorial ----------
+   Kapitel zum Aussuchen (LERN), immer nur ein Schritt auf einmal. Ein Schritt ist geschafft, wenn ok(a) stimmt; a ist der Stand vom Anfang des Schritts (lernFoto). Ohne ok gibt es einen Knopf „Verstanden“.
+   Es verändert nichts am Spielstand, gemerkt wird nur, welche Kapitel durch sind ('dreckspatz-lern'). Kapitel 1 startet beim allerersten Spiel von allein (begin in hud.js) */
+const lernHin=i=>`Geh in ${['den Bagger','die Raupe','das Bike','den Kipper','die Walze','den Holzfäller','den Radlader'][i]}: `+(flott()?isTouch?'unten antippen':'Taste '+(i+1):isTouch?'aussteigen, hinlaufen und einsteigen':'mit F aussteigen, hinlaufen und wieder F'),
+  lernIn=i=>()=>cur===i&&!fuss.an,lernBlatt=(b,t)=>()=>isTouch?`${t}: die drei Punkte antippen, dann „${b}“`:`${t}: Q halten, Maus auf „${b}“, loslassen`,pfZahl=()=>(W.trassen||[]).reduce((n,t)=>n+(t.auto?0:t.p.length),0);
+const LERN=[
+ {id:'start',name:'Erste Schritte',text:'Fahren, graben, auskippen',l:[
+  {t:()=>lernHin(0),ok:lernIn(0)},
+  {t:()=>isTouch?'Fahr ein Stück: der linke Hebel':'Fahr ein Stück: W A S D',ok:a=>V.some((v,i)=>Math.hypot(v.x-a.p[i][0],v.z-a.p[i][1])>4)},
+  {t:()=>S.pro&&!isTouch?'Graben: Mit den Hebeln den Löffel in den Boden ziehen, bis er halb voll ist':isTouch?'Graben: Halt den Finger auf den Boden oder nimm die Hebel. Mach den Löffel halb voll':'Graben: Maus auf den Boden und halten, bis der Löffel halb voll ist',ok:()=>ex.load>cap()*.45},
+  {t:()=>S.pro?'Schwenk zur Seite und kipp den Löffel aus':isTouch?'Tipp daneben auf den Boden, dann kippt er aus':'Maus daneben auf den Boden und Leertaste: auskippen',ok:a=>{a.max=Math.max(a.max||a.ex,ex.load);return a.max>.1&&ex.load<a.max*.4}},
+  {t:()=>isTouch?'Mit ≡ oben rechts kommst du ins Menü: Shop, Aufträge, Hilfe. Schau mal rein':'Mit Esc kommst du ins Menü: Shop, Aufträge, Hilfe. Schau mal rein',ok:()=>!$('menu').hidden}]},
+ {id:'kipper',name:'Laden und Geld',text:'Den Kipper vollmachen und die Fuhre verkaufen',l:[
+  {t:()=>'Stell den Bagger neben den Kipper und lad ihm zwei Schaufeln auf. Schneller geht es unterm Schottersilo am Bauhof',ok:a=>kp.load>a.kp+1.5},
+  {t:()=>lernHin(3),ok:lernIn(3)},
+  {t:()=>'Fahr los. Wer Schotter oder Teer unter den Rädern hat, ist schneller',ok:a=>Math.hypot(kp.x-a.p[3][0],kp.z-a.p[3][1])>12},
+  {t:()=>isTouch?'Halt „Abkippen“ gedrückt. Beim Fahren wird daraus eine gleichmäßige Schicht':'Leertaste halten: abkippen. Beim Fahren wird daraus eine gleichmäßige Schicht',ok:a=>{a.max=Math.max(a.max||a.kp,kp.load);return a.max>.3&&kp.load<a.max*.5}},
+  {t:()=>'Geld gibt es für volle Laster, für Erz am Erzankauf, für Holz und für Aufträge. Ausgeben kannst du es im Menü beim Händler'}]},
+ {id:'strasse',name:'Straße bauen',text:'Pflöcke setzen, der Rest geht von allein',l:[
+  {t:lernBlatt('Straße bauen“ und „Pflock setzen','Setz einen Pflock'),d:()=>'Setz einen Pflock: Taste P',ok:a=>pfZahl()>a.pf},
+  {t:()=>'Fahr ungefähr zehn Meter weiter und setz noch einen. Das grüne Gitter ist deine Straße',ok:a=>pfZahl()>a.pf},
+  {t:()=>'Blaue Linien am Boden: Da fehlt was. Rote: Da muss was weg. Die Raupe hält sich beim Ebnen von allein ans Gitter, die Walze macht fest'},
+  {t:lernBlatt('Teermaschine','Keine Lust auf Handarbeit? Ruf die Teermaschine'),ok:()=>teOk(W.teer)},
+  {t:()=>'Sie ebnet, walzt und teert die ganze Strecke. Auf Teer fährst du 50 % schneller'}]},
+ {id:'fuss',name:'Zu Fuß',text:'Aussteigen und Werkzeug benutzen',l:[
+  {t:()=>isTouch?'Halt an und steig aus':'Halt an und steig aus: Taste F',ok:()=>fuss.an},
+  {t:lernBlatt('Presslufthammer','Hol dir Werkzeug'),ok:()=>WKZ.nr===2},
+  {t:()=>isTouch?'Der große Knopf schaltet ihn an':'Taste E schaltet ihn an',ok:()=>WKZ.an},
+  {t:()=>'Damit zerlegst du Steine, Felsen und Teer. Die Motorsäge fällt Bäume, der Pinsel malt Linien auf die Straße'},
+  {t:()=>isTouch?'Lauf zu einer Maschine und steig ein':'Lauf zu einer Maschine und steig mit F ein',ok:()=>!fuss.an||fuss.auf}]},
+ {id:'auftrag',name:'Aufträge',text:'Womit du richtig Kohle machst',geht:()=>!frei(),nein:'Gibt es nur in Karriere und Knallhart',l:[
+  {t:()=>'Öffne das Menü und dort „Aufträge“',ok:()=>!$('menu').hidden&&!$('aufListe').hidden},
+  {t:()=>'Nimm einen an. Der Auftrag des Tages zahlt doppelt, am Schwarzen Brett hängt immer etwas Neues',ok:()=>!!W.jetzt},
+  {t:()=>'Oben links steht jetzt, wie weit du bist. Der Lichtstrahl zeigt den Ort, falls es einen gibt'},
+  {t:()=>'Drei Sterne gibt es für sauber und schnell. Sterne bringen Ruf, und Ruf schaltet die dicken Aufträge frei'}]},
+ {id:'extra',name:'Karte, Wetter, Fotos',text:'Was sonst noch geht',l:[
+  {t:lernBlatt('Karte','Schalt die Karte um'),d:()=>'Schalt die Karte um: Taste M',ok:a=>karte.art!==a.ka},
+  {t:()=>'Alle paar Minuten schlägt das Wetter um. Regen wäscht die Maschinen, Nebel und Staub nehmen dir die Sicht. Abschalten geht in den Einstellungen'},
+  {t:lernBlatt('Foto','Mach ein Foto'),d:()=>'Mach ein Foto: Taste O',ok:()=>FO.an},
+  {t:()=>'Bilder kannst du speichern und teilen. Und auf dem Hof (Hauptmenü, Landwirtschaft) führen dich die Ziele oben links durch alles'}]}];
+let lern=null;const lernDurch=()=>{const l=rd('dreckspatz-lern');return Array.isArray(l)?l:[]};
+const lernFoto=()=>({p:V.map(v=>[v.x,v.z]),kp:kp.load,ex:ex.load,pf:pfZahl(),ka:karte.art});
+function lernStart(id='start'){const k=LERN.find(k=>k.id===id);if(!k)return;lernAus();lern={k,i:0,a:lernFoto(),iv:setInterval(lernTick,300)};lernMalen()}
+function lernAus(){if(!lern)return;clearInterval(lern.iv);lern=null;$('lern').hidden=true}
+function lernMalen(){if(!lern)return;const {k,i}=lern,s=k.l[i],n=LERN[LERN.indexOf(k)+1],el=$('lern');el.hidden=false;el.classList.toggle('fertig',!s);$('lernK').textContent=k.name;
+  $('lernT').innerHTML=s?kappen(!isTouch&&s.d?s.d():s.t()):'Geschafft! Du hast es drauf.';$('lernB').innerHTML=s?`<span>Schritt ${i+1} von ${k.l.length}</span><button data-le="weiter" ${s.ok?'class="leise"':''}>${s.ok?'Überspringen':'Verstanden'}</button>`:`<button data-le="zu">Fertig</button>${n&&(!n.geht||n.geht())?`<button data-le="${n.id}">Weiter: ${n.name}</button>`:''}`}
+function lernWeiter(){lern.i++;lern.a=lernFoto();if(!lern.k.l[lern.i]){clearInterval(lern.iv);const l=lernDurch();if(!l.includes(lern.k.id))wr('dreckspatz-lern',[...l,lern.k.id]);beep([523,659,784],.08);lernListe()}lernMalen()}
+function lernTick(){if(!lern)return;if(!playing)return lernAus();const s=lern.k.l[lern.i];if(s&&s.ok&&s.ok(lern.a)){beep([660,880],.04);lernWeiter()}}
+/* Die Liste steht unter Hilfe, im Pausenmenü und im Hauptmenü */
+function lernListe(){const d=lernDurch();for(const b of document.querySelectorAll('.lernListe'))b.innerHTML=LERN.map(k=>{const g=!k.geht||k.geht();return`<div class="row"><span><b>${k.name}${d.includes(k.id)?' ✓':''}</b><small>${g?k.text:k.nein}</small></span><button data-le="${k.id}" ${g?'':'disabled'}>${d.includes(k.id)?'Nochmal':'Los'}</button></div>`}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-le]');if(!b||b.disabled)return;const w=b.dataset.le;b.blur();if(w==='weiter')return lern&&lernWeiter();if(w==='zu')return lernAus();if(!playing){if($('bStart').disabled)return;begin()}else if(paused)panel(null);lernStart(w)});
+$('lernZu').onclick=e=>{e.stopPropagation();lernAus()};document.querySelector('[data-tab=hilfe]').addEventListener('click',lernListe);document.querySelectorAll('[data-zu=steuer]').forEach(b=>b.addEventListener('click',lernListe));lernListe();

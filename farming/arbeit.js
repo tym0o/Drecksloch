@@ -1,6 +1,6 @@
 /* ---------- Drecksloch-Farming: Feldarbeit, Abladen, Befüllen, Geld ----------
    arbeiten() läuft je Maschine und ändert nur Feldzellen (feld.js). Eine lm-Einheit auf dem Boden sind LE Liter.
-   Schnittstellen nach außen: geld(), lagerRein(), station(), tanken(). Reparieren und Waschen haben noch keine Station, der Dreck je Maschine wird aber schon mitgezählt */
+   Schnittstellen nach außen: geld(), lagerRein(), station(), tanken(). Reparieren und Waschen haben noch keine Station, Dreck wäscht der Regen ab (wetter.js) */
 const streut=a=>a==='streuer'||a==='fass'||a==='spritze';
 const LE=6/255,DUENG=.25,LOHN=.42; // Ertrag je Düngerstufe, Lohn vom Helfer je Sekunde
 const geld=(n,grund='')=>{if(n>0)FS.stat.verkauft+=n;if(frei())return;FS.geld+=n;if(grund)FS.buch[grund]=(FS.buch[grund]||0)+n};
@@ -11,7 +11,7 @@ const PREISF=2.4,GRUND={weizen:.46,raps:.82,mais:.4,sonne:.78,gras:.11,heu:.19,s
 const nachfrage=()=>{const q=Math.floor(FS.lauf/420),s=STAT.filter(o=>o.kauf),o=s[Math.floor(hash(q,3.1)*s.length)],w=Object.keys(o.kauf);return hash(q,8.8)<.55?{o,w:w[Math.floor(hash(q,5.7)*w.length)],f:1.35,rest:420-FS.lauf%420}:null};
 const preisVon=(o,w)=>{if(!o.kauf||!o.kauf[w])return 0;const t=FS.lauf/300,i=STAT.indexOf(o)*7.3+Object.keys(GRUND).indexOf(w)*2.1,n=nachfrage();return GRUND[w]*PREISF*(hart()?.8:1)*o.kauf[w]*(1+.13*Math.sin(t+i)+.07*Math.sin(t*2.7+i*3))*(n&&n.o===o&&n.w===w?n.f:1)};
 const einkaufPreis=w=>EINKAUF[w]*(hart()?1.4:1.05);
-const ertragVon=k=>FRUCHT[ff[k]].ertrag*FC*(1+DUENG*fd[k]);
+const ertragVon=k=>FRUCHT[ff[k]].ertrag*FC*(1+DUENG*fd[k])*(ff[k]===5?1:hwErnte());
 
 /* Arbeitet die Maschine gerade? Dann ihr Höchsttempo in km/h */
 function arbeitet(v){const G=v.kopf||v.hinten;if(!G||!G.lauf||!G.d.v||G.d.v>90||G.d.art==='ballenwagen')return 0;return feldBei(v.x,v.z)||feldBei(G.x,G.z)?G.d.v:0}
@@ -28,7 +28,7 @@ function arbeiten(v,dt){const G=v.kopf||v.hinten;if(v.rohr)abtanken(v,dt);if(!G)
     else if(a==='streuer')for(let i=0;i<7;i++){const w=Math.random()*3.4-1.7+Math.PI,s=5+Math.random()*9,c=Math.cos(w),q=Math.sin(w),[px,pz]=ort(G,-1.2,0);krume(px,G.y+.6,pz,(fx*c-fz*q)*s,2+Math.random()*2,(fz*c+fx*q)*s,WFARBE.duenger,.03)}
     else for(let i=0;i<8;i++){const e=(Math.random()-.5)*b,breit=b>8,[px,pz]=ort(G,(G.auswurf?G.auswurf[0]:-4)-.1,breit?e:0),s=breit?0:e*1.5;krume(px,G.y+(breit?.3:.9),pz,-fz*s-fx*1.5,breit?-.5:2+Math.random(),fx*s-fz*1.5,0x3a2a12,.06)}}
   else if(a==='maeher'){zellen(x,z,fx,fz,schritt,b+.1,k=>{if(fz2[k]!==Z_WIESE||fw[k]<3)return;const e=ertragVon(k)*(fw[k]===5?1:fw[k]===4?.7:.45);fw[k]=1;fd[k]=0;lt[k]=1;lm[k]=Math.min(255,lm[k]+e/LE);merk(k);n++});fetzen(0x5c9a30,.07,1,5);FS.stat.gemaeht+=n}
-  else if(a==='wender'){zellen(x,z,fx,fz,schritt,b,k=>{if(lt[k]!==1||lm[k]<3)return;lt[k]=2;merk(k);n++});fetzen(0xa5a848,.07,1,9);staub(0xc8c08a,1.6,.5)}
+  else if(a==='wender'){if(hwJetzt().nass)return melde(v,'Im Regen wird kein Heu trocken. Warte, bis die Sonne rauskommt');zellen(x,z,fx,fz,schritt,b,k=>{if(lt[k]!==1||lm[k]<3)return;lt[k]=2;merk(k);n++});fetzen(0xa5a848,.07,1,9);staub(0xc8c08a,1.6,.5)}
   else if(a==='schwader'){let m=G.rest||0,art=m>0?G.restA:0;zellen(x,z,fx,fz,schritt,b,(k,q,s)=>{if(lm[k]<2||Math.abs(s)<.75||art&&art!==lt[k])return;art=lt[k];m+=lm[k];lm[k]=0;lt[k]=0;merk(k);n++});
     if(m>0){const l=[],[px,pz]=ort(G,d.xa-.9,0);zellen(px,pz,fx,fz,Math.max(.4,v.v*dt),1.1,k=>{if((!lt[k]||lt[k]===art)&&lm[k]<250)l.push(k)});l.forEach((k,i)=>{const q=Math.min(m/(l.length-i),250-lm[k]);lt[k]=art;lm[k]+=q;m-=q;merk(k)})}G.rest=m<1?0:m;G.restA=art;fetzen([0,0x6f9e38,0xa5a044,0xdcb858][art],.08,1,6)}
   else if(a==='ladewagen'||a==='presse'){if(G.load>=d.cap)return a==='presse'?ballenRaus(G):melde(v,'Ladewagen ist voll. Ab zum Heulager, zu den Tieren oder zur Biogasanlage');let w=G.load>1?G.ware:'';zellen(x,z,fx,fz,schritt,b+.15,k=>{if(lm[k]<2||G.load>=d.cap)return;const q=LAGE[lt[k]].id;if(w&&q!==w){if(G.load<d.cap*.04)G.load=0;else{fremd=1;return}}w=q;G.load=Math.min(d.cap,G.load+lm[k]*LE);lm[k]=0;lt[k]=0;merk(k);n++});G.ware=w;fetzen(WFARBE[w],.07,1,5);if(fremd&&!n){if(a==='presse')return ballenRaus(G);melde(v,`Da ist noch ${WARE[w]} drin. Erst abladen`)}if(a==='presse'&&G.load>=d.cap)ballenRaus(G)}
@@ -49,7 +49,7 @@ function abtanken(v,dt){if(!v.rohrAn||v.rohrAus<.96||v.load<=0)return;const p=or
 const station=(x,z,r=1)=>{for(const s of STAT)if(Math.abs(x-s.x)<s.l+r&&Math.abs(z-s.z)<s.b+r)return s;return null};
 const statFuer=m=>{const G=m.hinten;if(G){const a=station(...ort(G,G.d.an==='zug'?-1:0,0));if(a)return a}return station(m.x,m.z)};
 /* Liefert, wie viel wirklich angenommen wurde. m in Litern */
-function abgeben(s,w,m,ballen){if(s.tier)return tierFutter(s.tier,w,m);if(s.lager)return lagerRein(w,m);const p=preisVon(s,w);if(!p)return 0;geld(m*p*(ballen?1.15:1),'Verkauf '+WARE[w]);s.kasse=(s.kasse||0)+m*p;if(s.id==='bio'){lagerRein('guelle',m*.5);FS.bio+=m}return m}
+function abgeben(s,w,m,ballen){if(s.tier)return tierFutter(s.tier,w,m);if(s.lager)return lagerRein(w,m);const p=preisVon(s,w);if(!p)return 0;geld(m*p*(ballen?1.15:1),'Verkauf '+WARE[w]);s.kasse=(s.kasse||0)+m*p;dorfLiefer(s,w,m);if(s.id==='bio'){lagerRein('guelle',m*.5);FS.bio+=m}return m}
 const passtRein=(s,w)=>s.was&&s.was.includes(w)&&(!s.kauf||!!s.kauf[w])&&(!s.tier||w==='stroh'||TIERE[s.tier].frisst.includes(w));
 const kasseZeigen=s=>{if(s.kasse>1)toast('+'+eur(s.kasse),3);s.kasse=0};
 function kippen(v,G,dt){const s=statFuer(v);if(G.load<=0||!s||!passtRein(s,G.ware)){G.kippt=false;if(G.load<=0){G.load=0;if(v===drin&&!(s&&s.kasse>1))toast('Leer')}if(s)kasseZeigen(s);return}

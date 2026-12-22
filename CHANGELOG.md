@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.9 Fahrschule (22.12.2026)
+
+- **Tutorial:** Sechs kurze Kapitel zum Aussuchen: Erste Schritte, Laden und Geld, Straße bauen, Zu Fuß, Aufträge und Karte, Wetter, Fotos
+- **Schritt für Schritt:** Oben links steht immer nur, was als Nächstes kommt. Es hakt sich von allein ab, überspringen geht jederzeit
+- Zu finden im Menü unter Hilfe, beim allerersten Spiel startet es von selbst
+
+## 1.8 Bauernregeln (22.12.2026)
+
+- **Wetter auf dem Hof:** Bei Regen wächst alles schneller, aber nasses Korn bringt weniger und Heu trocknet nicht. Sonne und Hitze bringen mehr beim Dreschen
+- **Wetterbericht:** Im Pausenmenü steht, was heute und morgen kommt
+- **Aufträge vom Dorf:** Mühle, Bahnhof, Hafen, Markt und Biogasanlage bestellen Ware mit Frist und zahlen eine Prämie obendrauf
+- Zwei neue Ziele, und Regen wäscht die Maschinen. Im Mehrspieler müssen alle die neue Version geladen haben
+
+## 1.7.1 Hof läuft wieder (22.12.2026)
+
+- Bauernhof repariert: Seit 1.6 blieben dort mit Ton Anzeige und Karte stehen
+
+## 1.7 Auftragsflut (22.12.2026)
+
+- **38 neue feste Aufträge:** In jeder Welt gibt es mehr zu tun, auch der Tagebau hat jetzt eigene
+- **Auftrag des Tages:** Jeden Tag ein anderer, mit doppeltem Lohn
+- Neue Arten: Maschinen überführen, Schotter brechen, Steine von Hand zerlegen, Bäume fällen und Abraum baggern
+- Am Schwarzen Brett hängen immer drei wechselnde Angebote, „Andere zeigen“ tauscht sie aus
+
+## 1.6 Dickes Wetter (22.12.2026)
+
+- **Wetter auf allen Karten:** Schauer, Gewitter und Nebel auf der Wiese, im Wald und im Erztal, Staubstürme in Steinbruch und Tagebau
+- **Regen macht sauber:** Er wäscht den Dreck von den Maschinen, der Boden glänzt nass, und danach steht manchmal ein Regenbogen am Himmel
+- Regen rauscht jetzt auch hörbar. Wer kein Wetter mag, schaltet es in den Einstellungen unter Grafik ab
+
+## 1.5 Fotomodus (22.12.2026)
+
+- **Fotomodus:** Taste O oder „Foto“ im Aktionsmenü. Die Baustelle bleibt stehen, die Kamera fliegt frei herum
+- **Filter und Licht:** Tag, Abend oder Nacht, fünf Filter, vier Formate, Zoom, Kippen und dunkler Rand
+- Fertige Bilder lassen sich speichern und am Handy direkt teilen
+
+## 1.4 Frischluft (22.12.2026)
+
+- **Drehende Lüfter:** Bagger, Raupen, Walzen, Holzfäller und Radlader haben sichtbare Lüfter. Sie laufen mit dem Motor an, drehen unter Last schneller und laufen langsam aus, wenn du aussteigst
+- Die Riesenlüfter an den Bergbaumaschinen drehen sich jetzt auch
+
 ## 1.3.14 Volle Ränge (22.12.2026)
 
 - **Bagger-Battle sieht nach Stadion aus:** Auf den Tribünen stehen richtige Leute mit Mützen, Frisuren und Schildern. Kracht es, reißen sie die Arme hoch
