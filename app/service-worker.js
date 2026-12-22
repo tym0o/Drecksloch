@@ -53,6 +53,7 @@ const CORE=[
   '../js/mitarbeiter.js',
   '../js/modelle.js',
   '../js/netz.js',
+  '../js/flotte.js',
   '../js/objekte.js',
   '../js/partikel.js',
   '../js/projekt.js',

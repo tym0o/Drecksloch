@@ -18,7 +18,7 @@ function pinseln(dt){if(!pinsel.an||!playing||paused){pRing.visible=false;return
     else{if(loose[k]>0)cut(k,h[k]-loose[k],w*6);comp[k]=0;wake(k)}}
   if(pinsel.art==='weg'){for(const l of LG)if(l.st===1&&Math.hypot(l.x-x,l.z-z)<r)l.st=0;wald.forEach((t,i)=>{if(!t.st&&Math.hypot(t.x-x,t.z-z)<r)baumWeg(i)})}}
 /* T: die Maschine dahin stellen, wo die Maus hinzeigt */
-function hierher(){const v=V[cur];pick();if(!inMap(aim.x,aim.z,-4))return;v.x=aim.x;v.z=aim.z;v.v=v.w=0;v.sunk=v.soft=0;v.fest=false;v.hoch=v.hoch||0;v.y=hAt(v.x,v.z)+.6;v.gy=undefined;if(v===bi){bi.air=bi.vy=bi.pitch=0;bi.dead=0}cabO.neu=true;beep([500,900],.05)}
+function hierher(){if(!flDarf())return;const v=V[cur];pick();if(!inMap(aim.x,aim.z,-4))return;v.x=aim.x;v.z=aim.z;v.v=v.w=0;v.sunk=v.soft=0;v.fest=false;v.hoch=v.hoch||0;v.y=hAt(v.x,v.z)+.6;v.gy=undefined;if(v===bi){bi.air=bi.vy=bi.pitch=0;bi.dead=0}cabO.neu=true;beep([500,900],.05)}
 /* Fliegen: v.hoch ist der Abstand zum Boden */
 function hebe(v,on,dt){if(!cheat.flug){if(v.hoch)v.hoch=v.hoch<.05?0:damp(v.hoch,0,2,dt);return}if(!on)return;v.hv=damp(v.hv||0,(shiftAn()&&!(v===ex&&hebelT()&&(K.KeyW||K.KeyA||K.KeyS||K.KeyD))?7:0)-(K.KeyX?7:0),5,dt);v.hoch=clamp((v.hoch||0)+v.hv*dt,0,40)}
 function cheatsMalen(){$('cheats').hidden=$('tabCheats').hidden=!frei();if(!frei()&&$('tabCheats').getAttribute('aria-pressed')==='true')document.querySelector('[data-tab=spiel]').click();$('cheats').innerHTML=frei()?CHEATS.map(([f,n,w])=>`<div class="row"><span>${n}</span><div class="wahl">${w.map(([v,t],i)=>`<button data-c="${f}" data-i="${i}" aria-pressed="${cheat[f]===v}" ${NET.gast?'disabled':''}>${t}</button>`).join('')}</div></div>`).join(''):''}

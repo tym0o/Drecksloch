@@ -17,6 +17,8 @@ function staemme(dt){let n=0;const M4=waM,leg=m=>stammM.setMatrixAt(n++,m);O.sca
     const [fx,fz]=fwd(l.yaw),s=(rhAt(l.x+fx,l.z+fz)-rhAt(l.x-fx,l.z-fz))/2;O.position.set(l.x,l.y,l.z);O.rotation.set(0,l.yaw,l.rest&&!l.hoch?Math.atan(s):0,'YZX');O.updateMatrix();leg(O.matrix)});
   O.rotation.set(0,Math.PI/2,0,'XYZ');hf.hat.forEach((q,j)=>{O.position.set(.42+(j>1?.2:0),-1.15-(j>1?.3:0),0);O.position.x+=j===1?.36:0;O.updateMatrix();leg(M4.copy(kf.matrixWorld).multiply(O.matrix))});
   O.rotation.set(0,0,0);kp.holz.forEach((q,j)=>{O.position.set(j&1?3.8:1.05,.38+.37*(j/10|0),((j>>1)%5-2)*.5);O.updateMatrix();leg(M4.copy(bed.matrixWorld).multiply(O.matrix))});
+  /* Stämme auf und in den Kopien */
+  for(const p of PARK)if(p.holz&&p.holz.length&&p.root.visible){const b=p.root.paar.get(p.i===3?bed:kf);if(!b)continue;p.holz.forEach((q,j)=>{if(p.i===3){O.rotation.set(0,0,0);O.position.set(j&1?3.8:1.05,.38+.37*(j/10|0),((j>>1)%5-2)*.5)}else{O.rotation.set(0,Math.PI/2,0);O.position.set(.42+(j===1?.36:j>1?.2:0),-1.15-(j>1?.3:0),0)}O.updateMatrix();if(n<LGN)leg(M4.copy(b.matrixWorld).multiply(O.matrix))})}O.rotation.set(0,0,0);
   stammM.count=n;stammM.instanceMatrix.needsUpdate=true}
 /* Kipper kippt Staemme hinten runter */
 function holzAb(dt){if(!kp.holz.length||kp.tilt<.4)return;kp.ht=(kp.ht||0)-dt;if(kp.ht>0)return;kp.ht=.2;const l=LG[kp.holz.pop()],[fx,fz]=fwd(kp.yaw),a=4.6*kp.g,s=(Math.random()-.5)*2;if(!l)return;
@@ -49,7 +51,7 @@ function holzer(on,dt){const g=hf.g,sp=(1+S.lv[1]*.28)*hf.m.hyd*cheat.arm*(tot(h
     if(p>=1){baumWeg(hf.baum);hf.baum=-1;hf.st=0;hf.ziel=null;W.faell=(W.faell||0)+1;changed=true;if(on)earn(soll>3?300:25,soll>3?'Urwaldriese gefällt!':'Baum gefällt!')}}
   else if(da){if(z.typ==='baum'){hf.st=1;hf.t=0;hf.baum=z.i}
     else if(z.typ==='hol'){const l=LG[z.i];for(let i=0;i<LGN&&hf.hat.length<3;i++){const q=LG[i];if(q.st===1&&Math.hypot(q.x-l.x,q.z-l.z)<1.5){hf.hat.push(i)}}for(const i of hf.hat)LG[i].st=2;hf.ziel=null;beep([240,180],.05)}
-    else{const b=bedOf(z.x,z.z,.4),[fx,fz]=fwd(hf.yaw+hf.slew+Math.PI/2);for(const i of hf.hat){if(b===kp&&kp.holz.length<holzMax()){LG[i].st=3;kp.holz.push(i);if(NET.an&&!netzMein(kp))NET.fuell.push([8,i,0,0,0])}
+    else{const b=bedOf(z.x,z.z,.4),[fx,fz]=fwd(hf.yaw+hf.slew+Math.PI/2);for(const i of hf.hat){if(b===kp&&kp.holz.length<holzMax()){LG[i].st=3;kp.holz.push(i);if(NET.an&&!netzMein(kp))NET.fuell.push([8,i,NET.mid[3],0,0])}
         else{kopfOrt(lv);Object.assign(LG[i],{st:1,x:lv.x-fz*(Math.random()-.5)*.8,z:lv.z+fx*(Math.random()-.5)*.8,y:lv.y,yaw:hf.yaw+hf.slew+Math.PI/2,vy:-.1,rest:false,hoch:0,neu:true})}}
       if(b===kp&&kp.holz.length>=holzMax()&&on)toast('Kipper ist voll mit Holz');hf.hat=[];hf.ziel=null;crunch=Math.max(crunch,.5)}}
   if(hf.st)hf.v*=Math.exp(-8*dt);hf.kipp=damp(hf.kipp,kw,10,dt);hf.zu=damp(hf.zu,zu,9,dt);
