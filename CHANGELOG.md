@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0 Riesenland (22.12.2026)
+
+- **Riesenland:** Neue Karte, mehr als doppelt so groß wie alle anderen. Zwei Berge mit Schnee, ein Strom mit Brücken, dichter Urwald, Dünen, Strand und Meer. Der Bauhof liegt in der Mitte
+- **Berge zum Hochfahren:** Felsriegel sperren die Wege. Meißel sie mit dem Bagger weg, dicke Brocken sprengst du
+- **Sechs Außenposten** mit Sprit und Schotter. Einmal gefunden, kommst du sofort wieder hin. Im Mehrspieler bekommt jeder Gast einen als eigenen Hof
+- **Baggerpass:** 30 Stufen mit Lacken, Tuning, Figurenteilen, Emotes und zwei Fahrzeugen, die es sonst nirgends gibt. Dazu jeden Tag drei Aufgaben
+- **Sechs Spezialfahrzeuge:** Quad, Grader, Betonmischer, Tieflader für andere Maschinen, Teleskoplader und ein Bagger, der schwimmt
+- **Tuning-Werkstatt:** Umbauten, die man außen an den Maschinen sieht, beim Händler
+- **Fahren:** Auf langen Geraden schalten Maschinen mit Rädern hoch, bergab schiebt das Gewicht mit
+- 14 neue Ziele, 16 neue Aufträge und zwei neue Tutorial-Kapitel. Im Mehrspieler müssen alle die neue Version geladen haben
+
 ## 1.9.1 Sprungtuch (22.12.2026)
 
 - **Behoben:** Beim Springen mit dem Bike blieb das Bild in der Luft hängen, und die Kamera kam nicht hinterher

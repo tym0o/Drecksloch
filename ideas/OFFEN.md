@@ -54,13 +54,13 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 - [x] 1.8 Landwirtschaft verbessern, kein Hauptfokus. Vorschläge: Wetter, das die Ernte verändert, und Aufträge aus dem Dorf mit Frist.
 - [x] 1.9 Tutorial. Kommt zuletzt, damit es alles Neue erklären kann.
 
-**Update 2.0: alles zusammen in einem großen Update, erst später dran (22.12.)**
+**Update 2.0: alles zusammen in einem großen Update (22.12.)**
 
-- [ ] Baggerpass: Stufen mit exklusiven Belohnungen. Nichts, was es schon gibt, geht dafür verloren.
-- [ ] Riesenkarte, die alles vereint: normale Landschaft, Flüsse, Berge zum Hochfahren (Stein wegmeißeln, damit man raufkommt), dichte Wälder, Strände, oben Schnee. Richtig hügelig und uneben. Performance und Größe vom Spielstand beachten.
-- [ ] Riesenkarte: eigener Spawn mit allem, was der Bauhof hat, besser angeordnet, vielleicht in der Mitte. Dazu mehrere Außenposten. Im Mehrspieler vielleicht ein eigener Hof für jeden.
-- [ ] Neue Fahrzeuge. Welche, ist noch offen. Vorschläge: Betonmischer, Grader, Mobilkran zum Selberfahren, Teleskoplader, Quad, Tieflader für andere Maschinen.
-- [ ] Tuning-Werkstatt: Umbauten, die man außen an den Maschinen sieht. Erste Fassung ist gebaut und liegt im Zweig `version-2.0`.
+- [x] Baggerpass: Stufen mit exklusiven Belohnungen. Nichts, was es schon gibt, geht dafür verloren.
+- [x] Riesenkarte, die alles vereint: normale Landschaft, Flüsse, Berge zum Hochfahren (Stein wegmeißeln, damit man raufkommt), dichte Wälder, Strände, oben Schnee. Richtig hügelig und uneben. Performance und Größe vom Spielstand beachten.
+- [x] Riesenkarte: eigener Spawn mit allem, was der Bauhof hat, besser angeordnet, vielleicht in der Mitte. Dazu mehrere Außenposten. Im Mehrspieler vielleicht ein eigener Hof für jeden.
+- [x] Neue Fahrzeuge: Quad, Grader, Betonmischer, Tieflader, Teleskoplader, Schwimmbagger.
+- [x] Tuning-Werkstatt: Umbauten, die man außen an den Maschinen sieht. Zu finden beim Händler.
 
 **Irgendwann vielleicht**
 

@@ -6,6 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **2.0 Riesenland:** Riesige neue Karte mit Bergen, Strom, Urwald, Dünen und Meer, sechs Außenposten, sechs Spezialfahrzeuge, Tuning-Werkstatt und Baggerpass mit 30 Stufen
 - **1.9 Fahrschule:** Tutorial mit sechs kurzen Kapiteln, jederzeit im Menü unter Hilfe
 - **1.8 Bauernregeln:** Auf dem Hof gibt es jetzt Wetter mit Folgen für die Ernte und Aufträge vom Dorf mit Frist
 - **1.7 Auftragsflut:** 38 neue Aufträge, Schwarzes Brett und jeden Tag ein Auftrag mit doppeltem Lohn
