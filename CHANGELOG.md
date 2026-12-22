@@ -2,6 +2,7 @@
 
 ## 1.3.3 (in Arbeit)
 
+- **Bagger:** Das Fahrerhaus hat jetzt eine richtige Frontscheibe (vorher saßen nur die Wischer auf dem Blech).
 - **Tankwagen zum Selberfahren:** An der Tanke gibt es hinter der Zapfsäule einen neuen Ring, dort kaufst du ihn (9.000 €) und holst ihn danach in jeder Welt. An der Zapfsäule füllst du ihn (bis 3000 Liter, bezahlt wird beim Füllen). Stell ihn irgendwo ab: Fährt eine Maschine hinten ran (etwas mehr Platz als vorher) und du drückst T, tankt sie gratis daraus
 - Wege schlängeln sich, haben unebeneren Boden und kleine Steine am Rand. Neuer Hintergrund mit vier Bergketten und mehr Bäumen rundherum. Neuer Knopf „Alles löschen“ in den Einstellungen
 
