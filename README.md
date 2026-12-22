@@ -60,7 +60,7 @@ Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0
 - **Boden, der sich merkt, was du tust:** Er rutscht, verdichtet sich, und Gras wächst nur langsam nach
 - **Steine und Brecher:** Brocken aufheben, zerkleinern, Kies verbauen
 - **Grafikeinstellungen** von Niedrig bis Hoch, läuft auch am Handy und auf dem iPad
-- **Bagger-Battle (Beta):** eigener Modus in einer Schrottplatz-Arena. Schrottbagger mit Namen wie Rostige Rita kommen in Wellen, jede fünfte bringt den Schrottkönig. Raketen, Rammen, Umkippen und Ausbau mit Schrauben
+- **Bagger-Battle (Beta):** eigener Modus in einer Schrottplatz-Arena. Schrottbagger mit Namen wie Rostige Rita kommen in Wellen, jede fünfte bringt einen von vier Bossen. Sechs Waffen, drei Arenen, Karten nach jeder Welle, Turbo, Schrottregen und Ausbau mit Schrauben
 - **Chat für alle** direkt im Hauptmenü, schreiben mit Konto
 - **Ideen-Box:** Wünsche und Ideen landen direkt bei uns
 

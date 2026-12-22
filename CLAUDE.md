@@ -72,7 +72,9 @@
 | `js/fuhrpark.js` | Mehrere Maschinen je Art: abgestellte Kopien (`PARK`), tauschen (`pkTausch`), kaufen und verkaufen |
 | `js/tankwagen.js` | Tankwagen als Sondermaschine (`tkw`), Füllstand `S.tkwL`, Kauf an der Tanke (`S.tkw`), Maschinen tanken hinten daraus (`tkwNah()` in `tanken()`) |
 | `js/aktionsrad.js` | Tastenbelegung F (`nutzTaste`), E (`extraTaste`), Aktionsrad auf Q (`AR_IN`, `AR_OUT`), Tastenleiste, Tastenkappen in Tipps (`kappen`) |
-| `js/battle.js` | Bagger-Battle (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`), eigene Karte über Kamera-Ebene 1 (`btKarte()`, alles Battle-Sichtbare mit `btAdd()`), speichert im Battle nichts, Ausbau in `dreckspatz-battle` (`BT_MOD` nur hinten anhängen) |
+| `js/battlebau.js` | Bagger-Battle, Aussehen: Gegner (`BT_MODELL`), Geschosse und Beute (`BT_DING`), Arenen (`BT_ARENA`), Funken, Publikum. `btGiessen()` verschmilzt feste Teile. Wird vor battle.js geladen |
+| `js/battle.js` | Bagger-Battle, Regeln (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`, `btFeind()`, `btBoss()`), Tasten (`btTaste()`), Controller (`btPad()`), eigene Karte über Kamera-Ebene 1 (`btKarte()`, alles Battle-Sichtbare mit `btAdd()`). Speichert im Battle nichts, Ausbau in `dreckspatz-battle` (`btStand()`): `BT_MOD`, `BT_WAFFE`, `BT_BAGGER`, `BT_ARENA` nur hinten anhängen, `id` in `BT_ABZ` nie ändern. `imBattle()` (steuerung.js) fragt, ob gekämpft wird, dann ruht die Baustelle in `step()` |
+| `js/battlehud.js` | Bagger-Battle, Anzeige: `#btHud`, Zahlen und Radar auf einer Leinwand, Karten, Menüseite (`btMalen()`), Musik (`btMusik()`) |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
 `css/style.css` enthält das ganze Aussehen.

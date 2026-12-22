@@ -91,7 +91,7 @@
   <section data-s="haupt">
     <p id="standText"></p>
     <nav><button class="go" id="bStart" disabled>Lädt …</button></nav>
-    <div class="wo"><button class="woBau" data-zu="spiel"><b>Baggern</b><small>Modus und Welt wählen</small></button><button class="woHof" data-zu="hof"><i>DLC · Beta</i><b>Landwirtschaft</b><small>Modus und Karte wählen</small></button><button class="woBat" data-zu="battle"><i>Beta</i><b>Bagger-Battle</b><small>Raketen, Schrottbagger, Ausbau</small></button></div>
+    <div class="wo"><button class="woBau" data-zu="spiel"><b>Baggern</b><small>Modus und Welt wählen</small></button><button class="woHof" data-zu="hof"><i>DLC · Beta</i><b>Landwirtschaft</b><small>Modus und Karte wählen</small></button><button class="woBat" data-zu="battle"><i>Beta</i><b>Bagger-Battle</b><small>6 Waffen, 4 Bosse, 3 Arenen</small></button></div>
     <nav class="neben"><button data-zu="netz"><i>👥</i>Mehrspieler</button><button data-zu="chat" id="bChat"><i>💬</i>Chat</button><button data-zu="figur"><i>🧍</i>Figur</button><button data-zu="steuer"><i>❓</i>Hilfe</button><button data-zu="einst"><i>⚙️</i>Optionen</button></nav>
     <aside id="rand"><div id="neu" hidden><p id="neuKopf"></p><ul id="neuListe"></ul><button class="neuAlle" data-zu="neu">Alle Änderungen</button></div><div id="kTipp" hidden></div><button id="bNews" class="randKarte" data-zu="news"><b>📬 Updates per Mail</b><small>Sag mir Bescheid, wenn es was Neues gibt</small></button><button id="bIdee" data-zu="idee"><b>💡 Hast du eine Idee?</b><small>Schreib sie rein, sie landet direkt beim Entwickler</small></button></aside>
   </section>
@@ -100,7 +100,7 @@
   <section data-s="news" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Updates per Mail</h2><p class="klein">Trag deine Mail ein, dann sagen wir Bescheid, wenn es ein neues Update gibt. Nichts anderes, und deine Mail gibt keiner weiter.</p><form id="newsZeile"><input id="newsMail" type="email" maxlength="120" placeholder="deine.de" autocomplete="email" aria-label="Deine Mail"><button class="go">Eintragen</button></form></section>
   <section data-s="idee" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Hast du eine Idee?</h2><p class="klein">Was fehlt, was nervt, was wäre lustig? Schreib es rein, es landet direkt beim Entwickler.</p><form id="ideeZeile"><textarea id="ideeText" maxlength="600" rows="5" placeholder="Meine Idee …" aria-label="Deine Idee"></textarea><input id="ideeName" maxlength="24" placeholder="Name (freiwillig)" autocomplete="off" aria-label="Name, freiwillig"><button class="go">Abschicken</button></form></section>
   <section data-s="chat" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Chat für alle</h2><p class="klein">Hier schreiben alle, die gerade Drecksloch spielen. Bleib nett.</p><div id="gcListe" class="karte"></div><p id="gcOhne" class="klein" hidden>Lesen kann jeder. Zum Schreiben brauchst du ein Konto, dann steht dein Kontoname dran. <button data-zu="konto">Konto anlegen oder anmelden</button></p><form id="gcZeile" hidden><b id="gcIch"></b><input id="gcText" maxlength="120" placeholder="Nachricht" autocomplete="off" aria-label="Nachricht"><button class="go">Senden</button></form></section>
-  <section data-s="battle" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Bagger-Battle <i class="btBeta">Beta</i></h2><p class="klein">Noch in der Beta: Es kann noch ruckeln oder komisch aussehen. Sag gern Bescheid, was dir auffällt.</p><p id="btStand"></p><div class="karte" id="btMods"></div><p class="klein">Schrottbagger kommen in Wellen, jede fünfte bringt den Schrottkönig. E feuert Raketen, Rammen mit der Schaufel geht auch. Für Schrott gibt es Schrauben, damit baust du deinen Bagger aus. Gekämpft wird in einer eigenen Arena, deine Baustelle bleibt, wie sie ist.</p><button class="go" id="btLos">Los: Battle</button></section>
+  <section data-s="battle" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Bagger-Battle <i class="btBeta">Beta</i></h2><p id="btStand"></p><div id="btErg" hidden></div><button class="go" id="btLos">Los: Battle</button><div class="tabs" id="btTabs"></div><div class="karte" id="btMods"></div><p class="klein">Schrottbagger kommen in Wellen, jede fünfte bringt einen Boss. Nach jeder Welle suchst du dir eine Karte aus, für Schrott gibt es Schrauben zum Ausbauen. Deine Baustelle bleibt, wie sie ist.</p></section>
   <section data-s="netz" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Zusammen baggern</h2><div id="netzStart" class="karte"><div id="netzBox">
     <div id="nAus"><label class="feld">Dein Name<input id="nName" maxlength="16" placeholder="Baggerfahrer" autocomplete="off"></label>
       <div class="row"><span><b>Baustelle aufmachen</b><small>Deine aktuelle Welt, bis zu vier Leute können dazukommen</small></span><button class="go" id="nHost">Aufmachen</button></div>
@@ -191,7 +191,9 @@
 <script src="js/hauptmenue.js"></script>
 <script src="js/konto.js"></script>
 <script src="js/aktionsrad.js"></script>
+<script src="js/battlebau.js"></script>
 <script src="js/battle.js"></script>
+<script src="js/battlehud.js"></script>
 <script src="js/start.js"></script>
 </body>
 </html>

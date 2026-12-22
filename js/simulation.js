@@ -40,7 +40,7 @@ function leben(dt){WIND.value=time;for(let i=0;i<V.length;i++){const v=V[i],an=i
   const [fx,fz]=fwd(bi.yaw),e=(x,z)=>inMap(x,z,-1)?rhAt(x,z)-hAt(x,z):0,a=bi.air?-.05:e(bi.x+fx*.72,bi.z+fz*.72),b=bi.air?-.05:e(bi.x-fx*.72,bi.z-fz*.72);bb.position.y=damp(bb.position.y,(a+b)/2,28,dt);bb.rotation.z=damp(bb.rotation.z,clamp((a-b)/1.44,-.2,.2),24,dt)}
 const place=v=>{if(cab&&playing&&v===V[cur])return ruhigStellen(v);v.root.position.set(v.x,v.y,v.z);const z=v!==bi&&v===V[cur]&&playing&&!calm&&G.wackeln&&v.m.ton<2?.0016:0;v.root.rotation.set(v.roll+z*Math.sin(time*83),v.yaw,v.pitch+z*.6*Math.sin(time*71),'YZX');v.root.updateMatrixWorld(true)};
 function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro(),wa=!only||hebelT()&&shiftAn(),pf=!only||pad.an;if(on){t=clamp((wa&&K.KeyW||pf&&K.ArrowUp?1:0)-(wa&&K.KeyS||pf&&K.ArrowDown?1:0)+joy.y,-1,1);s=clamp((wa&&K.KeyA||pf&&K.ArrowLeft?1:0)-(wa&&K.KeyD||pf&&K.ArrowRight?1:0)-joy.x*(Math.abs(joy.x)>.25),-1,1)}
-  if(TM.an){t=TM.t;s=TM.s}else if(!wheel&&t<0)s=-s; // Ketten rückwärts: A heißt hinten links, wie bei einem Auto
+  if(TM.an){t=TM.t;s=TM.s}else if(on&&imBattle())[t,s]=btLenken(v);else if(!wheel&&t<0)s=-s; // Ketten rückwärts: A heißt hinten links, wie bei einem Auto
   hebe(v,on&&!TM.an,dt);const climb=clamp(1-Math.max(0,(v.hang||0)*Math.sign(t||1))*.9,.25,1),so=v.soft||0;top*=climb*(1-v.bog*smooth(.05,.75,so))*BT(v.bel||0)*(tot(v)||v.hand?0:1);
   const steil=t?smooth(v.steig,v.steig+.1,(v.hang||0)*Math.sign(t)):0;top*=1-steil;sink(v,on&&(t||s)?1:.08,dt);v.dreh=0;
   if(v.fest){top=0;s*=.06}if(t&&(v.fest||steil>.6)){v.dreh=t*6;v.tl+=t*4*dt;v.tr+=t*4*dt;if(v.fest)wuehl(v,t,hl,gap,dt);else if(Math.random()<dt*8)puff(v.x,v.y+.3,v.z,1.2)}
@@ -67,12 +67,12 @@ function pick(){rc.setFromCamera(ptr,cam);const o=rc.ray.origin,d=rc.ray.directi
 
 function digger(on,dt){
   const g=ex.g,mc=ex.m.cap;crawl(ex,on,dt,2.3*moS()*ex.m.fahr,1.6*g,2.7*g);place(ex);ex.spin(ex.tl/g,ex.tr/g);
-  const sp=hyS(),pro=isPro()&&Number.isFinite(ex.a1)/* nach dem Laden fehlen die Winkel noch, sonst verschwindet der Arm */,ht=hebelT(),arm=!(ht&&shiftAn()),pfa=ht&&(arm||!ex.loe);const kab=on&&!pro&&innen(),rate=kab?kabZiel(ex,dt,3.6*g,9*g,0):0,los=on&&!pinsel.an;if(on&&!pro&&!kab)pick();
+  const sp=hyS(),pro=isPro()&&Number.isFinite(ex.a1)/* nach dem Laden fehlen die Winkel noch, sonst verschwindet der Arm */,ht=hebelT(),arm=!(ht&&shiftAn()),pfa=ht&&(arm||!ex.loe);const kab=on&&!pro&&innen(),rate=kab?kabZiel(ex,dt,3.6*g,9*g,0):0,los=on&&!pinsel.an&&!imBattle();if(on&&!pro&&!kab&&!imBattle())pick();
   // Ziel in Maschinenkoordinaten
   lv.copy(aim);ex.root.worldToLocal(lv);let want=ex.slew,ra=(V[cur]===ex&&!fuss.an?5:3.9)*g,ay=aim.y; // geparkt: Arm eingezogen
   if(on){want=kab?ex.slew:Math.atan2(-lv.z,lv.x);ra=clamp(Math.hypot(lv.x,lv.z),3.6,9)*g}
   const sL=steinLast(ex),plan0=ex.loe||langsam();if(ex.hz&&(pro||ex.loe||!on||K.Space||ptr.alt||sL))ex.hz=null;if(los&&ptr.fresh&&!ex.hz){ptr.fresh=false;ex.merk=time+2.5;ex.stein=pro||sL||ex.load>cap()*.45||ex.loe?null:steinZiel();ex.act=ex.stein?'stein':(sL||(ex.loe?ex.load>cap()*.15&&overTruck(aim.x,aim.z):ex.load>cap()*.75))?'dump':'dig';ex.p=-1;ex.wait=0}
-  if(!los||!ptr.down&&ex.act!=='stein'&&!(ex.act==='dig'&&!plan0&&time<ex.merk))ex.act='';if(on&&(K.Space||ptr.alt))ex.act='dump';
+  if(!los||!ptr.down&&ex.act!=='stein'&&!(ex.act==='dig'&&!plan0&&time<ex.merk))ex.act='';if(on&&!imBattle()&&(K.Space||ptr.alt))ex.act='dump';
   if(pro){want=ex.slew;ex.act='';ex.p=-1}if(ex.act==='stein'&&ex.stein){lv.set(ex.stein.x,ex.stein.y,ex.stein.z);ex.root.worldToLocal(lv);want=Math.atan2(-lv.z,lv.x);ra=Math.hypot(lv.x,lv.z)*g}if(ex.hz)want=ex.slew;const e=wrap(want-ex.slew),was=[ex.slew,ex.a1,ex.a2,ex.a3];ex.sv=pro?damp(ex.sv,on?clamp((arm&&K.KeyA?1:0)-(arm&&K.KeyD?1:0)+pad.sl,-1,1)*1.15*sp:0,4,dt):kab?damp(ex.sv,ex.p>=0||ex.hz?0:rate*sp,7,dt):damp(ex.sv,clamp(e*2.8,-1.35*sp,1.35*sp),6,dt);ex.slew+=ex.sv*dt;
   const plan=ex.loe===1,bs=(1+Math.min(3,S.lv[0])*.09)*(1+(cheat.loeffel-1)*.14);const ws=ex.yaw+ex.slew,[cx,cz]=fwd(ws),at=r=>[ex.x+cx*r,ex.z+cz*r];
   let phi=-3.05,tr=ra+.65*g,ty,dig=false;const lined=Math.abs(e)<.3;

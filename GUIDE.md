@@ -202,7 +202,24 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 
 ### Bagger-Battle (Beta)
 
-Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Vorher kannst du mit Schrauben ausbauen: Panzerung (mehr Leben), Nachlader, Doppelrohr (mehr Raketen pro Schuss), Sprengkraft und Rammschaufel, je dreimal. Im Kampf feuert E (am Handy der Knopf „Rakete“) in Blickrichtung, liegt ein Gegner fast davor, zielt die Rakete selbst. Weich den langsamen Raketen der Gegner aus. Nach jeder Welle gibt es ein Viertel Leben zurück. Gekämpft wird in einer eigenen Arena mit Containern zum Verstecken und zwei Rampen. Ist dein Bagger Schrott, landest du wieder in der Werkstatt, und der Bagger steht wieder auf deiner Baustelle. Ein harter Treffer oder Rammen mit Schwung kippt Gegner kurz um, dann können sie nicht schießen. Gekämpft wird auf einer eigenen Karte mit einem eigenen Battle-Bagger, deine Baustelle und dein Bagger bleiben, wie sie sind. F gibt auf.
+Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Gekämpft wird auf einer eigenen Karte mit einem eigenen Bagger, deine Baustelle ruht solange und bleibt, wie sie ist.
+
+| | Tastatur und Maus | Handy und iPad | Controller |
+|---|---|---|---|
+| Fahren | W A S D, immer zur Blickrichtung | linker Stick | linker Stick |
+| Zielen und feuern | Maus halten (oder E) | rechter Stick oder ins Bild halten | rechter Stick, RT |
+| Turbo | Leertaste | Knopf | A |
+| Schrottregen | R, wenn der Balken voll ist | Knopf | X |
+| Waffe | 1 bis 6 oder Q | antippen | LB, RB |
+| Karte wählen | 1 bis 3 oder anklicken | antippen | X, A, B |
+| Aufgeben | zweimal F | Menü, Bagger-Battle | Menü |
+
+- **Waffen:** Jede lädt für sich nach, durchwechseln lohnt sich also. Rakete und Nietenschleuder hast du von Anfang an, den Rest gibt es für Schrauben oder für einen Lauf aus der Wundertüte.
+- **Turbo:** Macht kurz unverwundbar und rammt doppelt. Damit kommst du auch durch die Druckwelle von Professor Presse.
+- **Gegner:** Flitzer nehmen Anlauf, Böllerkarren explodieren (auch mitten in ihren Freunden), Walzen sind vorn gepanzert, Mörser zielen auf die roten Kreise, Werkstattwagen flicken die anderen, Drohnen fliegen über die Container. Jede fünfte Welle bringt einen Boss, unter der Hälfte wird er wütend.
+- **Karten:** Nach jeder Welle suchst du dir eine von dreien aus. Sie gelten nur für diesen Lauf.
+- **Arenen:** Der Hochofen öffnet nach Welle 5, der Containerhafen nach Welle 10. In die Glut kann man Gegner auch hineinschubsen.
+- **Schrauben:** Einsammeln, was Gegner fallen lassen, am Wellenende fliegt der Rest von allein zu dir. Kombos bringen mehr. Ausgegeben werden sie im Menü für Werkstatt, Waffen und Bagger.
 
 ### Ideen einschicken
 

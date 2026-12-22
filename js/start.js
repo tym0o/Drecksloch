@@ -6,7 +6,7 @@ function freieSicht(fx,fz,d,pi){const l=BAUTEN.filter(o=>o.h>2.5&&Math.min(o.l,o
   let p=pi,w=weit(p);const soll=Math.min(d,10);while(w<soll&&p<1.15)w=weit(p+=.05);return[p,w]}
 function camera(dt){if(kinoBild(dt))return;const v=fuss.an?fuss:V[cur];orb.hold-=dt;
   if(K.PageUp)orb.yaw+=1.8*dt;if(K.PageDown)orb.yaw-=1.8*dt;
-  if(playing&&!cab&&!fuss.an&&orb.hold<0&&Math.abs(v.v)>.5&&!orb.drag&&!(cur===0&&isPro()))orb.yaw+=wrap(v.yaw-orb.yaw)*(1-Math.exp(-(cur===2?3.2:.9)*dt))*(v.v<0?0:1);
+  if(playing&&!cab&&!fuss.an&&orb.hold<0&&Math.abs(v.v)>.5&&!orb.drag&&!BAT.an&&!(cur===0&&isPro()))orb.yaw+=wrap(v.yaw-orb.yaw)*(1-Math.exp(-(cur===2?3.2:.9)*dt))*(v.v<0?0:1);
   if(!playing)orb.yaw=.5+time*.05;
   const [fx,fz]=fwd(orb.yaw),zf=playing&&fuss.an&&!fuss.auf,ah=!playing?0:zf?.6:cur===2?1.5:3.2;look.x=damp(look.x,v.x+fx*ah,cur===2?14:7,dt);look.z=damp(look.z,v.z+fz*ah,cur===2?14:7,dt);look.y=damp(look.y,(cur===2?v.y:v.gy??v.y)+(zf?1.35:cur===2?1.2:1.4),cur===2?9:6,dt);
   shake=damp(shake,0,7,dt);
@@ -21,13 +21,15 @@ const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   if(!paused&&!hochkant()||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.sitze[cur]===NET.nr);
     btTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
-    stossen();tanken(dt);trasse(dt);auftrag(dt);gehen(dt);wachsen(dt);lorry(dt);pullRope(dt);leben(dt);baeume(dt);staemme(dt);brecher(dt);sprengen(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt);particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
+    stossen();gehen(dt);pullRope(dt);leben(dt);sprengen(dt);
+    /* Im Bagger-Battle ruht die Baustelle, sonst löst die Arena darüber Ziele und Aufträge aus */
+    if(!BAT.an){tanken(dt);trasse(dt);auftrag(dt);wachsen(dt);lorry(dt);baeume(dt);staemme(dt);brecher(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt)}particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
     if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*45,'Geliefert!');zoneV=0}stats(9000);
     if(cur!==0&&cur!==5)ring.visible=false;
     for(const f of finds)if(f.got&&f.g.visible){f.t+=dt;f.g.position.y=f.y+smooth(0,1,f.t)*5;f.g.rotation.y+=dt*5;f.g.scale.setScalar(1.4*(1-smooth(1.4,2,f.t)));if(f.t>2)f.g.visible=false}
     for(const g of gates)g.o.position.set(g.x,hAt(g.x,g.z),g.z);
-    if(playing){const g=GOALS[map][W.goals];if(!frei()&&!NET.gast&&g&&g[2]()){W.goals++;earn(g[1],'Geschafft!');if(NET.an)netzSag({t:'toast',x:'Geschafft! +'+eur(g[1])})}hud()}
-    ziel(dt);if((zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}
+    if(playing){const g=GOALS[map][W.goals];if(!BAT.an&&!frei()&&!NET.gast&&g&&g[2]()){W.goals++;earn(g[1],'Geschafft!');if(NET.an)netzSag({t:'toast',x:'Geschafft! +'+eur(g[1])})}hud()}
+    if(!BAT.an)ziel(dt);if(!BAT.an&&(zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}
     const lt=mxText()||(cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):'');if($('lap').textContent!==lt)$('lap').textContent=lt}
   netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);bodenStufen();karteBild(dt);for(let i=0;i<V.length;i++){const d=i===cur?0:Math.hypot(V[i].x-cam.position.x,V[i].z-cam.position.z);V[i].root.visible=d<150;if((i!==cur||!cab)&&BUND[i])for(const o of BUND[i].neu)if(o.isLineSegments)o.visible=d<45}R.shadowMap.needsUpdate=(schattenNr=1-schattenNr)>0;loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);umkBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();wetterBild(dt);
   const gw=GRASW[G.gras]*(playing?1:1.3);tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);if(waldK)waldK.sicht(G.sicht?200:120);

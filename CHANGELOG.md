@@ -2,6 +2,11 @@
 
 ## 1.3.3 (in Arbeit)
 
+- **Bagger-Battle komplett neu aufgebohrt:** Sechs Waffen von der Nietenschleuder bis zum Blitzschweißer, sieben Gegnerarten, vier Bosse mit eigenen Angriffen und drei Arenen (Schrottplatz, Hochofen mit Glutbecken, Containerhafen)
+- **Karten nach jeder Welle:** Du suchst dir eine von drei aus, zum Beispiel Kreiselsäge, Blechbiene, Heißes Öl oder Zweiter TÜV. 19 Karten, die für den Lauf gelten und sich stapeln
+- **Battle-Steuerung:** W A S D fährt jetzt zur Blickrichtung, die Maus zielt und feuert, Leertaste ist der Turbo, R lässt Autowracks regnen. Am Handy fährt der linke Stick, der rechte zielt und feuert. Controller geht auch
+- **Battle-Werkstatt:** Acht Ausbauten bis Stufe fünf, vier Bagger zur Wahl, drei Schwierigkeiten und zwölf Abzeichen. Dein alter Ausbau und deine Schrauben bleiben
+- Im Battle gibt es Kombos, Beute, Sprengfässer zum Anschießen, Sonderwellen wie Nachtschicht oder Goldrausch, Radar, Musik und ein Publikum, das mitgeht. Die Baustelle ruht solange, vorher konnte die Arena dort Ziele auslösen
 - **Bagger:** Das Fahrerhaus hat jetzt eine richtige Frontscheibe (vorher saßen nur die Wischer auf dem Blech).
 - **Tankwagen zum Selberfahren:** An der Tanke gibt es hinter der Zapfsäule einen neuen Ring, dort kaufst du ihn (9.000 €) und holst ihn danach in jeder Welt. An der Zapfsäule füllst du ihn (bis 3000 Liter, bezahlt wird beim Füllen). Stell ihn irgendwo ab: Fährt eine Maschine hinten ran (etwas mehr Platz als vorher) und du drückst T, tankt sie gratis daraus
 - Wege schlängeln sich, haben unebeneren Boden und kleine Steine am Rand. Neuer Hintergrund mit vier Bergketten und mehr Bäumen rundherum. Neuer Knopf „Alles löschen“ in den Einstellungen
