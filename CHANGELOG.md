@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1 Hof läuft wieder (22.12.2026)
+
+- Bauernhof repariert: Seit 1.6 blieben dort mit Ton Anzeige und Karte stehen
+
 ## 1.7 Auftragsflut (22.12.2026)
 
 - **38 neue feste Aufträge:** In jeder Welt gibt es mehr zu tun, auch der Tagebau hat jetzt eigene

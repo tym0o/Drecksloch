@@ -12,7 +12,7 @@ const HOFMODI={karriere:{name:'Karriere',text:'Klein anfangen, Kohle verdienen, 
 let modus=rd('dreckspatz-hofmodus');if(!Object.hasOwn(HOFMODI,modus))modus='karriere';const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const kohle=()=>frei()?'∞ €':eur(FS.geld),schlepp=()=>frei()?0:hart()?500:150; // schlepp: Abschleppdienst
 const S={lack:{},kauf:[],wahl:['','','','','','',''],pro:false,firma:null,lv:[0,0,0],tank:[1,1,1,1,1,1,1],cash:0},W={gates:[],brPos:null,fuhre:null};
-const NET={an:false,gast:false,fuell:[]}/* wächst in netz.js */,netzMein=()=>true,pjL=[],brSurf=()=>null,aufKlumpen=()=>false,brKlumpen=()=>false,wetter={st:0},satt=0;
+const NET={an:false,gast:false,fuell:[]}/* wächst in netz.js */,netzMein=()=>true,pjL=[],brSurf=()=>null,aufKlumpen=()=>false,brKlumpen=()=>false,wetter={st:0,art:""},WETTER={},satt=0;
 let changed=false;
 const HOFKEY='dreckspatz-hof'+(modus==='karriere'?'':'-'+modus),STARTGELD=hart()?6000:18000;
 const FSTART={v:1,karte:KARTE.id,geld:STARTGELD,zeit:.3,tag:1,tempo:1,lauf:0,ziel:0,land:[10,16,21],maschinen:null,lager:{weizen:9000,raps:3000,mais:3000,sonne:0,guelle:6000,heu:0,stroh:0,gras:0},tiere:{},felder:null,uhr:[],ballen:[],bio:0,buch:{},stat:{ernte:0,verkauft:0,milch:0,gesaet:0,geduengt:0,gemaeht:0,ballen:0}};
