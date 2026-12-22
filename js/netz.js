@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=18,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=19,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -119,7 +119,7 @@ function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
      if(f[0]===8){if(o.park){if(LG[f[1]]&&o.i===3)flStaemme(o,o.zus=[0,[...(o.holz||[]),f[1]].slice(0,30)])}else if(LG[f[1]]&&!kp.holz.includes(f[1])&&kp.holz.length<holzMax()){LG[f[1]].st=3;kp.holz.push(f[1])}}else if(o.mx&&f[1]>0)fillUp(o,Math.min(f[1],10),clamp(f[2],0,1),clamp(f[3],0,1),clamp(f[4],0,1))}break;
    case'teer':if(!NET.gast&&Array.isArray(m.o)&&m.o.length===3&&m.o.every(Number.isFinite))teerRuf({x:m.o[0],z:m.o[1],yaw:m.o[2],rad:m.nah?-3.4:2,nah:m.nah?1:0});break;
    case'geh':netzGeh(von??m.nr,m);break;
-   case'text':netzChat(von??m.nr,m.x);break;case'emo':netzEmo(m.nr,m.e);break;
+   case'text':netzChat(von??m.nr,m.x);break;case'emo':netzEmo(m.nr,m.e);break;case'raub':raubLos(m);break;
    case'toast':toast(String(m.x).slice(0,60),2.4);break}
   return true}
 /* Gastgeber bekommt Post von Gast nr */
@@ -127,6 +127,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
   if(m.t==='hallo'){if(NET.duell)return schick(c,{t:'nein',x:'Da läuft gerade ein Duell, probier es gleich nochmal'});if(ich||m.v!==NV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
   if(!ich)return;if(/^du/.test(m.t))return duPost(m,nr);
   switch(m.t){
+   case'raub':return raubChef(m.i|0,nr,BHLEUTE[m.i|0]?.x-1);
    case'eskD':{const d=Number(m.m);if(ESK.an&&d>0&&d<=200)ESK.gm+=d;return}
    case'sitz':case'leih':{flFrei(nr,m.l);let o=m.t==='leih'?null:flObj(m.m);/* War jemand schneller, gibt es eine andere derselben Art */const i=o?flArt(o):m.i;if(V[i]&&(!o||flFahrer(o)!==null)){o=PARK.find(p=>p.i===i&&flFahrer(p)===null)||(flFahrer(V[i])===null?V[i]:flLeih(i));netzSag({t:'flotte',l:flListe()})}
      if(o&&flFahrer(o)===null){NET.wer[flMid(o)]=nr;if(o.park)o.stand=[];else NET.stand[V.indexOf(o)]=[]}NET.sitzQ[nr]=m.q|0;flSitze();flSag();netzMalen();return}
@@ -160,7 +161,7 @@ function netzVonChef(m){if(!m||typeof m!=='object')return;
    case'info':if(NET.bereit)netzInfoLesen(m);return;
    default:if(NET.bereit)netzAlle(m)}}
 /* Ganze Welt fuer Neue */
-function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);merke();NET.ack[nr]=0;wGesagt.fill(-1);
+function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);merke();NET.ack[nr]=0;wGesagt?.fill(-1);
   return{t:'welt',nr,map,modus,S:JSON.parse(JSON.stringify(S)),W:JSON.parse(JSON.stringify(W)),o,leute:NET.leute,mid:NET.mid,wer:NET.wer,info:netzInfo(),fl:flListe()}}
 function netzWelt(){for(const nr of NET.verb.keys())if(PARK.includes(flVon(nr)))delete NET.wer[flSitz(nr)];const w=NET.sitze;fuhrpark(0);flNeu();w.forEach((n,i)=>{if(n!=null)NET.wer[i]=n});flSitze();netzRef();for(const [nr,c] of NET.verb)if(NET.leute.some(l=>l.nr===nr)){for(const i in NET.stand)NET.stand[i]=[];schick(c,netzWeltPost(nr))}}
 function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;if((i===9)!==RIESE){/* andere Kartengröße: einmal neu laden und gleich wieder beitreten */merkSitz('dreckspatz-gast',NET.code);merkSitz('dreckspatz-gname',nName());NET.an=false;NET.peer?.destroy();try{localStorage.setItem('dreckspatz-riese',i===9?'1':'')}catch(e){}wechselt=true;location.hash='';location.reload();return}
@@ -189,7 +190,7 @@ async function netzBeitreten(code){code=String(code||'').trim().toUpperCase().re
   catch(e){if((S.map===9)!==RIESE){merkSitz('dreckspatz-grund',netzText(e));wechselt=true;return location.reload()}NET.peer?.destroy();NET.peer=null;netzStatus(netzText(e))}}
 /* Gast: alles war nur geliehen, neu laden holt den eigenen Spielstand zurueck */
 function netzEnde(grund){if(!NET.an)return;if(NET.duell)duAus();const gast=NET.gast;if(gast){NET.an=false;try{sessionStorage.setItem('dreckspatz-grund',grund||'')}catch(e){}NET.peer?.destroy();location.hash='';location.reload();return}
-  NET.an=false;NET.peer?.destroy();NET.peer=null;NET.verb.clear();flEnde();NET.leute=[];NET.seil=null;NET.klumpen=[];zufWeg();NET.stand=V.map(()=>[]);netzMalen();if(grund)toast(grund)}
+  NET.an=NET.lobby=false;NET.peer?.destroy();NET.peer=null;NET.verb.clear();flEnde();NET.leute=[];NET.seil=null;NET.klumpen=[];zufWeg();NET.stand=V.map(()=>[]);netzMalen();if(grund)toast(grund)}
 
 /* ---------- Takt ---------- */
 function netz(dt){if(!NET.an)return;eskTakt(dt);if(!NET.duell&&(NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(flEin(netzPack(i)))}
@@ -216,7 +217,13 @@ function netzChat(nr,x){const l=NET.leute.find(q=>q.nr===nr),d=document.createEl
 function chatAuf(){$('chatZeile').hidden=false;for(const k in K)K[k]=false;$('chatText').focus()}
 $('chatZeile').onsubmit=e=>{e.preventDefault();const x=$('chatText').value.trim().slice(0,120);$('chatText').value='';$('chatZeile').hidden=true;if(x&&NET.an){netzSag({t:'text',nr:NET.nr,x});netzChat(NET.nr,x)}$('chatText').blur()};
 $('chatText').onkeydown=e=>{if(e.key==='Escape'){$('chatZeile').hidden=true;e.target.blur()}e.stopPropagation()};
-$('nHost').onclick=()=>netzHosten();$('nJoin').onclick=()=>netzBeitreten($('nText').value);$('nText').onkeydown=e=>{if(e.key==='Enter')netzBeitreten(e.target.value)};$('nEnde').onclick=()=>netzEnde(NET.gast?'':'Baustelle geschlossen');
+/* Was aufgemacht wird: Baustelle, Bagger-Duell (Baustelle mit Wartezimmer, duell.js) oder der Hof auf seiner eigenen Seite. Gilt auch beim Mitmachen, ein Hof hat eigene Codes */
+let nWas='bau';const NWAS={bau:['Baustelle aufmachen','Deine aktuelle Welt, bis zu neun Leute können dazukommen'],duell:['Bagger-Duell aufmachen','Du bekommst einen Code, ihr wartet zusammen und du startest die Runde'],hof:['Hof aufmachen','Dein Hof, bis zu vier Leute können dazukommen']};
+function wasWahl(w){nWas=NWAS[w]?w:'bau';for(const b of $('nWas').children)b.setAttribute('aria-pressed',b.dataset.was===nWas);[$('nWasT').textContent,$('nWasS').textContent]=NWAS[nWas]}
+$('nWas').onclick=e=>{const b=e.target.closest('[data-was]');if(b)wasWahl(b.dataset.was)};
+function hofNetz(h){if(playing){flushClods();save()}nName();location.href='farming.html#'+h}
+$('nHost').onclick=async()=>{if(nWas==='hof')return hofNetz('auf');const d=nWas==='duell';await netzHosten();if(d&&NET.an&&!NET.gast)dlAuf()};
+$('nJoin').onclick=()=>{const c=$('nText').value.trim().toUpperCase();nWas==='hof'&&/^[A-Z0-9]{5}$/.test(c)?hofNetz(c):netzBeitreten(c)};$('nText').onkeydown=e=>{if(e.key==='Enter')$('nJoin').click()};$('nEnde').onclick=()=>netzEnde(NET.gast?'':'Baustelle geschlossen');
 $('nKopie').onclick=async e=>{const l=/^http/.test(location.protocol)?location.origin+location.pathname+'#'+NET.code:NET.code;try{await navigator.clipboard.writeText(l);e.target.textContent='Kopiert!'}catch(_){e.target.textContent=NET.code}setTimeout(()=>{e.target.textContent='Einladung kopieren'},1500)};
 try{$('nName').value=localStorage.getItem('dreckspatz-name')||''}catch(e){}$('nName').onchange=()=>{try{localStorage.setItem('dreckspatz-name',nName())}catch(e){}};
 addEventListener('beforeunload',()=>{NET.peer?.destroy()});

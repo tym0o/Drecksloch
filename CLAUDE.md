@@ -59,6 +59,7 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/teerer.js` | Teermaschine (`te`): fährt allein die Trasse ab (`W.teer`) oder von Hand (`teFahr()`), abgestellt in `W.teP` |
 | `js/erz.js` | Erz: Brocken (`s.art`), Erzankauf, Lager, Tieflader, Liste im Menü, Übersichtskarte (`karte`) |
 | `js/lernen.js` | Tutorial: Kapitel und Schritte in `LERN`, ein Schritt ist geschafft, wenn `ok(a)` stimmt. Neue Funktion im Spiel heißt: hier einen Schritt ergänzen |
+| `js/dev.js` | Konsole mit Cheats für das Cloud-Konto „Dev“ (`devDa()`, Befehle in `DEV`), Taste ^. Wird nur im Browser geprüft, ist also keine echte Sperre |
 | `js/regen.js` | Bild von Regen, Schnee, Staub und Regenbogen, auch für den Hof |
 | `js/extras.js` | Was jede Welt besonders macht: Ausgrabungen, Crossstrecke, Wetter, Räumen, Lawine, Öl, Sägewerk, Dorf |
 | `js/stoss.js` | Zusammenstöße: Maschinen als gedrehte Kästen (`STOSS`), feste Wände (`BAUTEN`), Fußgänger (`stossFuss()`) |
@@ -78,6 +79,8 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/depot.js` | Maschinenpark (`DPARK`): Stellplätze und Ringe für Teermaschine, Tankwagen, Kran, Brecher, Schaufelrad. `dpHolen()` stellt zurück, `depot()` lässt den Brecher hinterherrollen |
 | `js/werkzeug.js` | Werkzeug zu Fuß (`WKZ`, `WZEUG`): Pinsel, Presslufthammer, Motorsäge. `wkWirk()` rechnet beim Gastgeber, `wkHand()` hält es fest |
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
+| `js/platz.js` | Der Platz auf dem Bauhof: Bodenfarbe (`hofFarbe`), Pflaster, Denkmal je Welt (`PL_BAU`, zehn Einträge), Hofplan (`plOrte()`, `plHin()`) |
+| `js/raub.js` | Bananenüberfall auf die Leute vom Bauhof (`raubTu()`, der Gastgeber zahlt in `raubChef()`), Platzen nach zu viel Currywurst (`platzen()`) |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/flotte.js` | Gleiche Maschinen mehrfach im Mehrspieler: Nummern (`NET.mid`, `p.mid`), wer wo sitzt (`NET.wer`, `netzSitz()`), Kopien mit Fahrer (`flZeig`, `geistPose`), Leihgeräte |
@@ -121,7 +124,8 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 - Kiesvorkommen (`kies`, `KIESE`) legt `kiesLegen()` in welten.js am Ende von `genesis()`. Sie ändern keine Höhen und werden nicht gespeichert.
 - Maschinen mit `g` über 1.35 passen nicht auf `STELLE`, sie parken auf `RIESENPLATZ` vor dem Tor (hud.js). Räder mit anderem Radius tragen `r0`.
 - Aussehen der Figur und Lack sind gespeicherte Nummern: Werte in `FWAHL` (figur.js) und `LACKE` (modelle.js) nur hinten anhängen.
-- Neue feste Gebäude auch als Kasten in `BAUTEN` eintragen, sonst fährt man durch. Auf dem Bauhof bleiben die Spur vom Laster (z um -27.6) und die Stellplätze `STELLE` (hud.js, auch für `HOME()`) frei. Sie sind breit genug für das größte Fahrzeug vom Händler. `W.platz` heißt: Maschinen dieser Welt stehen schon auf den neuen Plätzen, `parken()` räumt beim Laden auf.
+- Neue feste Gebäude auch als Kasten in `BAUTEN` eintragen, sonst fährt man durch. Auf dem Bauhof bleiben die Spur vom Laster (z um -27.6) und die Stellplätze `STELLE` (hud.js, auch für `HOME()`) frei. Sie sind breit genug für das größte Fahrzeug vom Händler. `W.platz` 2 heißt: Maschinen dieser Welt stehen schon auf den neuen Plätzen (1: noch die Reihe von vor 2.1), `parken()` räumt beim Laden auf.
+- Der Bauhof ist ein Platz (x -25 bis 25, z -31 bis -77) und reicht auf normalen Karten hinter das Raster: `aufPlatz()`, `hinten(x)` und `PLATZ_Z` in karte.js. Gebaut werden die Gebäude in bauhof.js in einer Reihe, `HOFV` stellt und dreht sie, `hofOrt(id,x,z)` rechnet Stellen um. Die Mitte und die Ausfahrt vor `STELLE` bleiben frei, auch für Riesen.
 - Schilder mit `schrift()` setzt `schilderRaus()` von allein aufs Blech. Serienschriftzüge gehören in `serienSchild`, sonst bleiben sie bei gekauften Fahrzeugen stehen.
 - Farben im Menü immer über die Variablen in `:root` und `:root.dunkel` (style.css), nie fest.
 - `fuss.auf` heißt: zu Fuß ausgestiegen und auf der Teermaschine.
@@ -135,7 +139,9 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 - Mehrspieler: Über die Leitung gehen Maschinennummern (`flMid(o)`, `flObj(nr)`), nie der Platz in `V`: In `V[i]` kann bei jedem eine andere Maschine derselben Art stehen. Ob man eine Maschine oder Kopie selbst rechnet, sagt `flMein(o)`. Plätze gibt es `NPLATZ`, nichts fest auf fünf Leute bauen.
 - Speicher ist am Handy knapp (iOS wirft große Seiten raus und lädt sie neu). Keine neuen Felder mit `NN` Einträgen ohne Not. Den sichtbaren Boden gibt es nur in den Kacheln (`boden`): `paint()` legt Farbe in `tmp` und Belag in `wgT`, `bodenFeld()` packt beides, `bodenWert(k)` liest zurück. `rw`, `gw`, `cw`, `cb`, `ww`, `tw`, `wn` gehen von 0 bis 255, beim Lesen mal `B8`.
 - `scene.matrixAutoUpdate` ist aus: Wer ein Teil mit `matrixAutoUpdate=false` direkt in der Szene verschiebt, muss `updateMatrix()` rufen oder `matrixWorldNeedsUpdate` setzen. Das große Bild zeichnet `malen3d()`, das lässt winzige Teile weg (`KLEIN`).
-- Auflösung: `bildDichte()` und `drosseln()` in grafik.js gelten für Baustelle und Hof. `RIESE` (karte.js) richtet sich beim Laden nach Ziel und Spielstand, `body.wechsel` hält den Ladebildschirm über das Neuladen.
+- Auflösung: `bildDichte()` und `drosseln()` in grafik.js gelten für Baustelle und Hof. Sparstufen 0 bis 3 (`sparSt`, gemerkt in `G.spar`) senken Dichte, Schatten, Gras und Bäume. Am iPad bremsen die Bildpunkte: Texturen im Boden-Shader nur lesen, wo Belag liegt (`vBel`), und nichts im Bildpunkt rechnen, was auch im Eckpunkt geht.
+- `farming.html` hat eine eigene `karte.js`: Was nur in `js/karte.js` steht (`PLATZ_X`), in `js/szene.js` und Co. immer mit `typeof` prüfen, sonst startet der Hof nicht.
+- `scrollTo` und `focus()`: Als App ist die Seite höher als das Fenster (`--luft`), darum `focus({preventScroll:true})`, sonst klafft unten ein Balken (`hochRollen()` in basis.js). `RIESE` (karte.js) richtet sich beim Laden nach Ziel und Spielstand, `body.wechsel` hält den Ladebildschirm über das Neuladen.
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Aussehen für alle Materialien steckt in den geänderten `THREE.ShaderChunk` oben in szene.js (Dunst zur Sonne, Farben am Schluss). Weiche Schatten unter Maschinen: `konListe` liefert Kästen, `konTakt()` gibt die acht nächsten an den Boden-Shader.
 - Handy-Bedienung klein halten: Maße und Farben stehen als `.touch.touch.play:not(.tablet)` am Ende von style.css (`--j`, `--a`, `--k`, `--dg`, `--dr`). Das Geräusch der Erde (`tn.kG`) nie lauter als die Hydraulik.

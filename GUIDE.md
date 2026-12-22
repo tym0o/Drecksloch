@@ -120,7 +120,11 @@ Im Menü unter „Cheats“ stellst du Einsinken, Tempo, Löffelgröße, Arm, Mo
 
 ## Bauhof
 
-Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück F oder den Knopf unten rechts.
+Hier fängt jede Welt an. Vom Tor aus gesehen steht links die Werkstatt, rechts der Händler, hinten Currywurst, Büro und Umkleide. In der Mitte ist Platz zum Rangieren. An der Straße links liegen Tanke, Waschplatz, Baustoffe und Maschinenpark, rechts Silo, Weltenbus und Erzankauf.
+
+Der **Hofplan** (am Denkmal oder im Aktionsmenü) zeigt alles auf einen Blick und bringt dich zu Fuß hin. In Knallhart sagt er nur, wo es langgeht.
+
+Lauf oder fahr in einen gelben Kreis und drück F oder den Knopf unten rechts.
 
 | Kreis | Was es gibt |
 |---|---|
@@ -130,7 +134,9 @@ Hier fängt jede Welt an. Lauf oder fahr in einen gelben Kreis und drück F oder
 | Firma | Name, Logo und Farbe deiner Firma, Bauprojekte |
 | Umkleide | Deine Figur anziehen |
 | Weltenbus | Welt wechseln |
-| Currywurst | 4 €, danach rennst du 90 Sekunden schneller |
+| Currywurst | 4 €, danach rennst du 90 Sekunden schneller. Nach der ersten ist Schluss, sonst platzt du |
+
+**Ausrauben:** Steh zu Fuß neben jemandem vom Bauhof und drück E oder den gelben Knopf. Das bringt 250 €, danach ist bei demselben fünf Minuten nichts zu holen.
 
 Jede Maschine hat ein eigenes Feld mit ihrem Namen auf dem Beton. Dort steht sie in neuen Welten, nach „Platt machen“ und nach dem Abschleppen.
 
@@ -191,7 +197,7 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 
 ## Mehrspieler
 
-1. Einer geht im Hauptmenü auf „Mehrspieler“ und dann „Aufmachen“. Es erscheint ein Code mit fünf Zeichen.
+1. Einer geht im Hauptmenü auf „Mehrspieler“, sucht aus, was gespielt wird (Baustelle, Bagger-Duell oder Landwirtschaft), und drückt „Aufmachen“. Es erscheint ein Code mit fünf Zeichen.
 2. Die anderen geben den Code ein oder öffnen den Link aus „Einladung kopieren“.
 3. Wer dazukommt, steht zu Fuß vorm Bauhof und sucht sich eine Maschine aus: hinlaufen und F, oder direkt 1 bis 7. Bis zu zehn Leute passen auf eine Baustelle.
 4. Auch zwei Bagger oder drei Kipper gehen gleichzeitig. Ist keine Maschine der Art frei, stellt der Bauhof ein Leihgerät hin. Leihgeräte werden nicht gespeichert und verschwinden, wenn sie eine Weile keiner fährt.
@@ -220,7 +226,9 @@ Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). G
 
 ### Bagger-Duell gegen Freunde
 
-Im Mehrspieler öffnet der Gastgeber das Mehrspieler-Fenster, wählt bei „Bagger-Duell“ Arena und Punkte (bis 3, 5 oder 10) und drückt „Starten“. Alle auf der Baustelle sind dabei, ab zwei Leuten.
+Am schnellsten: Im Bagger-Battle auf „Gegen Freunde“. Dann öffnet sich ein Wartezimmer mit dem Code, dort wählt der Gastgeber Arena und Punkte und startet, sobald jemand da ist. Nach jeder Runde landen alle wieder dort.
+
+Auf einer laufenden Baustelle geht es auch: Der Gastgeber öffnet das Mehrspieler-Fenster, wählt bei „Bagger-Duell“ Arena und Punkte (bis 3, 5 oder 10) und drückt „Starten“. Alle auf der Baustelle sind dabei, ab zwei Leuten.
 
 - Jeder fährt den gleichen Bagger mit gleich viel Leben und allen sechs Waffen. Dein Ausbau aus der Werkstatt zählt hier nicht, Schrauben gibt es keine.
 - Wer dich zuletzt getroffen hat, bekommt den Punkt. Nach kurzer Pause geht es für dich an einer anderen Stelle weiter, am Anfang blinkst du und bist geschützt.
@@ -273,7 +281,7 @@ Der Hof aus dem Farming DLC gehört immer dazu.
 
 Am Handy ist das Bild immer quer, auch mit Drehsperre. Abschalten geht in den Grafikeinstellungen unter „Automatisch quer“.
 
-Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung. Bei „Auflösung senken, wenn es ruckelt“ regelt das Spiel die Schärfe selbst und dreht sie wieder hoch, sobald es flüssig läuft.
+Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung. Bei „Von allein sparen, wenn es ruckelt“ regelt das Spiel Schärfe, Schatten und Gras selbst und dreht sie wieder hoch, sobald es flüssig läuft. „FPS anzeigen“ zeigt auch die Dichte (Bildpunkte) und die Sparstufe von 0 bis 3. Im Stromsparmodus macht das iPad höchstens 30 Bilder.
 
 Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.
 

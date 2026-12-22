@@ -13,6 +13,8 @@ async function querHalten(){if(!isTouch)return;let d=document;try{d=top.document
   try{if(!d.fullscreenElement)await d.documentElement.requestFullscreen?.({navigationUI:'hide'})}catch(e){}if(!istTablet&&(typeof G==='undefined'||G.quer!==false))try{await screen.orientation?.lock?.('landscape')}catch(e){}}
 /* Wie hoch ist das Bild wirklich? Als App auf dem iPad meldet Safari die Höhe ohne die Statusleiste, unten bleibt dann ein Streifen frei. Es zählt das Größte aus Bildschirm, Fenster und 100lvh (auch wenn die App nur ein Fenster hat) */
 const hProbe=document.createElement('div');hProbe.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.append(hProbe);
+/* Als App ist die Seite um den Streifen höher als das Fenster. Holt der Browser einen Knopf oder ein Textfeld in den Blick, rollt er die ganze Seite hoch und unten klafft ein Balken. Darum immer zurück nach oben, außer es wird gerade getippt */
+const hochRollen=()=>{const a=document.activeElement,e=document.scrollingElement||document.documentElement;if(a&&/INPUT|TEXTAREA/.test(a.tagName)&&!/checkbox|range|button/.test(a.type))return;if(scrollX||scrollY)scrollTo(0,0);if(e.scrollTop)e.scrollTop=0;if(document.body.scrollTop)document.body.scrollTop=0};addEventListener('scroll',hochRollen,{passive:true});addEventListener('focusout',()=>setTimeout(hochRollen,60));
 function bildHoehe(){const a=innerHeight;if(navigator.standalone!==true)return a;const w=innerWidth,s=screen,voll=Math.abs(w-s.width)<3?s.height:Math.abs(w-s.height)<3?s.width:0;return Math.max(a,...[voll,outerHeight,hProbe.offsetHeight].filter(q=>q-a<130))}
 /* Nach der Bildschirmtastatur lässt Safari die Seite manchmal verschoben stehen */
 if(isTouch)setInterval(()=>{const a=document.activeElement;if((scrollX||scrollY)&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))scrollTo(0,0)},700);
@@ -34,7 +36,7 @@ const PARK=[]; // zusätzliche Maschinen, die gerade abgestellt sind (fuhrpark.j
 addEventListener('pageshow',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('laedt','wechsel')))); // erst wenn das erste Bild wirklich da ist
 /* Offline: Mehrspieler, Chat und Cloud brauchen Internet. Ohne Netz sind die Knöpfe gedimmt, ein Tipp sagt warum, nichts lädt ins Leere.
    Gilt auch auf der Hofseite (farming.html lädt basis.js mit) */
-const OFFLINE_ZU='[data-zu="netz"],[data-zu="chat"],[data-tab="netz"],#hofNetz,#nHost,#nJoin,#kcRein,#kcNeu,#kcHoch,#kcRunter,#gcZeile button,#kTipp button:first-child,#bIdee,#ideeZeile button,#bNews,#newsZeile button';
+const OFFLINE_ZU='[data-zu="netz"],[data-zu="chat"],[data-tab="netz"],#hofNetz,#nHost,#btFreunde,#nJoin,#kcRein,#kcNeu,#kcHoch,#kcRunter,#gcZeile button,#kTipp button:first-child,#bIdee,#ideeZeile button,#bNews,#newsZeile button';
 const offlineMalen=()=>document.documentElement.classList.toggle('offline',!navigator.onLine);
 addEventListener('online',offlineMalen);addEventListener('offline',offlineMalen);offlineMalen();
 document.addEventListener('click',e=>{if(navigator.onLine||!e.target.closest||!e.target.closest(OFFLINE_ZU))return;e.preventDefault();e.stopImmediatePropagation();

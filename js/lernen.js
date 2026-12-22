@@ -28,6 +28,10 @@ const LERN=[
   {t:()=>isTouch?'Der große Knopf schaltet ihn an':'Taste E schaltet ihn an',ok:()=>WKZ.an},
   {t:()=>'Damit zerlegst du Steine, Felsen und Teer. Die Motorsäge fällt Bäume, der Pinsel malt Linien auf die Straße'},
   {t:()=>isTouch?'Lauf zu einer Maschine und steig ein':'Lauf zu einer Maschine und steig mit F ein',ok:()=>!fuss.an||fuss.auf}]},
+ {id:'platz',name:'Der Bauhof',text:'Hofplan, Händler und eine Banane',l:[
+  {t:lernBlatt('Hofplan','Werkstatt links, Händler rechts, Büro und Currywurst hinten. Mach den Hofplan auf'),ok:()=>!$('hofplan').hidden},
+  {t:()=>isTouch?'Steig aus und lauf zu einem vom Bauhof. „Ausrauben“ taucht von allein auf':'Steig aus und lauf zu einem vom Bauhof. Mit E raubst du ihn aus',ok:()=>raubHand>0},
+  {t:()=>'Eine Currywurst macht dich schneller. Von der zweiten lass lieber die Finger'}]},
  {id:'auftrag',name:'Aufträge',text:'Womit du richtig Kohle machst',geht:()=>!frei(),nein:'Gibt es nur in Karriere und Knallhart',l:[
   {t:()=>'Öffne das Menü und dort „Aufträge“',ok:()=>!$('menu').hidden&&!$('aufListe').hidden},
   {t:()=>'Nimm einen an. Der Auftrag des Tages zahlt doppelt, am Schwarzen Brett hängt immer etwas Neues',ok:()=>!!W.jetzt},

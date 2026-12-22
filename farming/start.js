@@ -1,5 +1,5 @@
 /* ---------- Drecksloch-Farming: Start und Hauptschleife ---------- */
-let saveT=0,tierT=0,molkT=0,takt2=0;
+let saveT=0,tierT=0,molkT=0;
 /* Was vom Baggerspiel übrig ist und auf dem Hof stört: Kran und Silo vom Bauhof weg, die Berge am Horizont weg, die Karte hat eigene */
 for(const o of [...scene.children]){const kran2=o.isGroup&&Math.hypot(o.position.x-32,o.position.z+56)<1,silo2=o.isGroup&&o!==hofG&&o.children.some(c=>c.isGroup&&Math.abs(c.position.x-SILO.x)<.1&&Math.abs(c.position.z-SILO.z+6)<.1);if(kran2||silo2)scene.remove(o);else if(o.isMesh&&o.geometry.type==='ConeGeometry')o.visible=false}
 STONE.setHex(0xb05a34);STON2.setHex(0x84401f);
@@ -24,12 +24,12 @@ function platt(){const F=FAHR.value,nahe=v=>v===drin?-1:Math.hypot(v.x-look.x,v.
 /* ton.js hört nur auf V[cur], die Attrappe ohr. Das Tempo darin ist in Wahrheit die Drehzahl */
 function tonTakt(){const v=drin,o=v||fuss;ohr.x=o.x;ohr.z=o.z;ohr.v=v&&!v.aus?Math.max(0,v.rpm-.18)*4.4*(v.v<-.35?-1:1):0;crunch=hydV=0;const G=v&&(v.kopf||v.hinten);if(G){hydV=G.tief>.02&&G.tief<.98?.6:G.kipp>0&&G.kipp<1?.7:0;if(G.lauf&&G.n)crunch=['pflug','grubber'].includes(G.d.art)?.5:['saat','kopf','ladewagen','presse'].includes(G.d.art)?.22:.1}mix()}
 function sicht(){const kante=(m,d,w)=>{for(const o of m.bund.neu)if(o.isLineSegments)o.visible=d<w&&G.kanten&&!(cab&&m===drin)};for(const m of FL){const d=m===drin?0:Math.hypot(m.x-cam.position.x,m.z-cam.position.z);m.root.visible=d<230;kante(m,d,45)}for(const m of GL){const d=Math.hypot(m.x-cam.position.x,m.z-cam.position.z);m.root.visible=d<200;kante(m,d,40)}
-  for(const g of hofG.teile)g.visible=Math.hypot(g.ort.x-cam.position.x,g.ort.z-cam.position.z)<(G.sicht?480:260);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;const w=GRASW[G.gras]*(playing?1:1.2);tuft.sicht(w);blume.sicht(w*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);hofBaum.sicht(G.sicht?300:150);hofBusch.sicht(G.sicht?140:70);sky.position.set(cam.position.x*.6,0,cam.position.z*.6)}
+  for(const g of hofG.teile)g.visible=Math.hypot(g.ort.x-cam.position.x,g.ort.z-cam.position.z)<(G.sicht?480:260);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;const w=GRASW[G.gras]*(playing?sparGras():1.2);tuft.sicht(w);blume.sicht(w*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);hofBaum.sicht(G.sicht?300:150);hofBusch.sicht(G.sicht?140:70);sky.position.set(cam.position.x*.6,0,cam.position.z*.6)}
 function step(dt){const an=playing&&!paused;if(!paused)time+=dt;WIND.value=G.wehen?time:0;if(an)hofTakt(dt);netz(dt);partikel(dt);tiereBild(dt);ballenBild();if(hofG.rad)hofG.rad.rotation.z+=dt*.35;platt();tonTakt();remesh(6);camera(dt);hud(dt);if(playing)karteBild(dt);ladenBild(dt);umkBild(dt);tageszeit(dt);hofWetter(dt);bodenStufen();feldHoch();feldSicht();sicht()}
 
 /* ---- Bildgröße wie im Hauptspiel (js/start.js) ---- */
 let bildB=0,bildI=0;setInterval(()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()},700);
-function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}addEventListener('resize',size);
+function size(){hochRollen();bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}addEventListener('resize',size);
 
 /* ---- Aufbau ---- */
 feldStart();kachelnBauen();hofBauen2();zugBauen();dirty.fill(1);while(dirty.some(q=>q))remesh(400);pflanzen();dressWorld();dressTufts();dirty.fill(1);remesh(1e9);wegStart();karteGrund();
@@ -52,11 +52,11 @@ addEventListener('pagehide',()=>save());document.addEventListener('visibilitycha
 /* ---- Hauptschleife ---- */
 konListe=()=>[...FL.map(fKasten),...GL.map(gKasten)]; // weiche Schatten unter den Maschinen (js/szene.js)
 R.shadowMap.autoUpdate=false;let last=0,dtS=.016,bilder=0,fpsT=0;
-function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(takt2=1-takt2)>0;malen3d(cam);bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
+function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=schattenJetzt();malen3d(cam);bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh)}
 requestAnimationFrame(frame);
 /* Einladung im Link (farming.html#CODE) oder Grund, warum das letzte Spiel zu Ende war */
-{let g='';try{g=sessionStorage.getItem('dreckspatz-grund-hof')||'';sessionStorage.removeItem('dreckspatz-grund-hof')}catch(e){}const c=location.hash.slice(1);if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}else if(c==='wahl'||c==='netz'){zeigSeite(c==='wahl'?'spiel':'netz');try{history.replaceState(null,'',location.pathname)}catch(e){}}netzMalen();
+{let g='';try{g=sessionStorage.getItem('dreckspatz-grund-hof')||'';sessionStorage.removeItem('dreckspatz-grund-hof')}catch(e){}const c=location.hash.slice(1);if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}else if(c==='auf'){/* aus dem Hauptspiel: Hof gleich aufmachen */zeigSeite('netz');try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(netzHosten,300)}else if(c==='wahl'||c==='netz'){zeigSeite(c==='wahl'?'spiel':'netz');try{history.replaceState(null,'',location.pathname)}catch(e){}}netzMalen();
   /* „Weiterspielen“ im Hauptspiel: gleich loslegen. Den Ton gibt der Browser manchmal erst nach dem nächsten Tippen frei */
   let los=false;try{los=sessionStorage.getItem('dreckspatz-los')==='1';sessionStorage.removeItem('dreckspatz-los')}catch(e){}if(los&&!/^[A-Z0-9]{5}$/i.test(c)){losAckern();for(const t of ['pointerup','keydown'])addEventListener(t,()=>{if(AC)AC.resume()},{once:true})}}
 /* Das mitgebrachte Bild aus dem Hauptmenü erst wegnehmen, wenn der Hof wirklich gezeichnet ist */

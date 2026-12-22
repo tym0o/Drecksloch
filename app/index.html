@@ -67,11 +67,13 @@
     <h3>Welt</h3><div id="welten"></div>
     <button id="bHaupt">Zum Hauptmenü</button></div>
   <div data-blatt="cheats" hidden><div id="cheats"></div></div>
-  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd" aria-pressed="true">Ton an</button><button id="bBattle">Bagger-Battle</button><button id="bEmo" hidden>Emote</button><button id="bFoto">Foto</button></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd" aria-pressed="true">Ton an</button><button id="bBattle">Bagger-Battle</button><button id="bEmo" hidden>Emote</button><button id="bPlan">Hofplan</button><button id="bDev" hidden>Konsole</button><button id="bFoto">Foto</button></div>
     <div class="row" id="ctlRow"><span><b>Baggersteuerung</b><small id="ctlNow"></small></span><button id="bCtl"></button></div>
+    <h3>Grafik</h3><div class="grafik"></div>
+    <div class="gefahr"><h3>Achtung, weg ist weg</h3>
     <div class="row"><span><b>Neues Gelände</b><small>Nur diese Karte wird zurückgesetzt, Kohle und Upgrades bleiben</small></span><button id="bReset">Platt machen</button></div>
     <div class="row"><span><b>Alles zurücksetzen</b><small>Kohle, Upgrades, Fahrzeuge, Bauhof, Gelände: alles dieses Spielmodus fängt von vorn an</small></span><button id="bAlles">Alles löschen</button></div>
-    <h3>Grafik</h3><div class="grafik"></div></div>
+    </div></div>
   <div data-blatt="auf" id="aufListe" hidden></div>
   <div data-blatt="pass" class="passSeite" hidden></div>
   <div data-blatt="firma" id="firmaSeite" hidden></div>
@@ -95,6 +97,9 @@
 
 <div class="panel" id="bauprojekt" hidden><div class="kopf"><h2 id="pjT"></h2><button id="pjZu">Zurück</button></div><div id="pjX"></div><div id="pjK" class="knopfreihe"></div></div>
 
+<div class="panel" id="hofplan" hidden><div class="kopf"><h2>Hofplan</h2><button id="hofplanZu" class="go">Zurück</button></div><div id="hofplanX"></div></div>
+<div class="panel" id="dev" hidden><div class="kopf"><h2>Konsole</h2><button id="devZu" class="go">Zurück</button></div><div id="devAus" role="log"></div><form id="devZeile"><input id="devText" placeholder="Befehl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Befehl"><button class="go">Los</button></form><div id="devSchnell"></div></div>
+<div class="panel" id="duLobby" hidden><div class="kopf"><h2>Bagger-Duell</h2><button id="dlZu">Zur Baustelle</button></div><p>Dein Code: <b id="dlCode"></b></p><div id="dlListe"></div><p id="dlText" role="status"></p><div class="lk"><button class="go" id="dlLos">Duell starten</button><button id="dlLink">Einladung kopieren</button></div><h3>Arena</h3><div class="orte" id="dlArena"></div><h3>Wer gewinnt?</h3><div class="wahl" id="dlZiel"></div></div>
 <div class="panel" id="figur" hidden><div class="kopf"><h2>Umkleide</h2><button id="figX" class="go">Passt so</button></div><div id="figPanel"></div></div>
 
 <div id="abspann" hidden><div id="absText"></div><button id="absWeg">Überspringen</button></div>
@@ -122,10 +127,11 @@
   <section data-s="news" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Updates per Mail</h2><p class="klein">Trag deine Mail ein, dann sagen wir Bescheid, wenn es ein neues Update gibt. Nichts anderes, und deine Mail gibt keiner weiter.</p><form id="newsZeile"><input id="newsMail" type="email" maxlength="120" placeholder="deine.de" autocomplete="email" aria-label="Deine Mail"><button class="go">Eintragen</button></form></section>
   <section data-s="idee" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Hast du eine Idee?</h2><p class="klein">Was fehlt, was nervt, was wäre lustig? Schreib es rein, es landet direkt beim Entwickler.</p><form id="ideeZeile"><textarea id="ideeText" maxlength="600" rows="5" placeholder="Meine Idee …" aria-label="Deine Idee"></textarea><input id="ideeName" maxlength="24" placeholder="Name (freiwillig)" autocomplete="off" aria-label="Name, freiwillig"><button class="go">Abschicken</button></form></section>
   <section data-s="chat" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Chat für alle</h2><p class="klein">Hier schreiben alle, die gerade Drecksloch spielen. Bleib nett.</p><div id="gcListe" class="karte"></div><p id="gcOhne" class="klein" hidden>Lesen kann jeder. Zum Schreiben brauchst du ein Konto, dann steht dein Kontoname dran. <button data-zu="konto">Konto anlegen oder anmelden</button></p><form id="gcZeile" hidden><b id="gcIch"></b><input id="gcText" maxlength="120" placeholder="Nachricht" autocomplete="off" aria-label="Nachricht"><button class="go">Senden</button></form></section>
-  <section data-s="battle" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Bagger-Battle <i class="btBeta">Beta</i></h2><p id="btStand"></p><div id="btErg" hidden></div><button class="go" id="btLos">Los: Battle</button><div class="tabs" id="btTabs"></div><div class="karte" id="btMods"></div><p class="klein">Schrottbagger kommen in Wellen, jede fünfte bringt einen Boss. Nach jeder Welle suchst du dir eine Karte aus, für Schrott gibt es Schrauben zum Ausbauen. Deine Baustelle bleibt, wie sie ist. Gegen Freunde: Mehrspieler aufmachen und dort „Bagger-Duell“ starten.</p></section>
-  <section data-s="netz" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Zusammen baggern</h2><div id="netzStart" class="karte"><div id="netzBox">
+  <section data-s="battle" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Bagger-Battle <i class="btBeta">Beta</i></h2><p id="btStand"></p><div id="btErg" hidden></div><button class="go" id="btLos">Los: Battle</button><button id="btFreunde">⚔️ Gegen Freunde</button><div class="tabs" id="btTabs"></div><div class="karte" id="btMods"></div><p class="klein">Schrottbagger kommen in Wellen, jede fünfte bringt einen Boss. Nach jeder Welle suchst du dir eine Karte aus, für Schrott gibt es Schrauben zum Ausbauen. Deine Baustelle bleibt, wie sie ist.</p></section>
+  <section data-s="netz" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Mehrspieler</h2><div id="netzStart" class="karte"><div id="netzBox">
     <div id="nAus"><label class="feld">Dein Name<input id="nName" maxlength="16" placeholder="Baggerfahrer" autocomplete="off"></label>
-      <div class="row"><span><b>Baustelle aufmachen</b><small>Deine aktuelle Welt, bis zu neun Leute können dazukommen</small></span><button class="go" id="nHost">Aufmachen</button></div>
+      <b>Was wollt ihr spielen?</b><div class="orte" id="nWas"><button data-was="bau" aria-pressed="true"><i>🏗️</i><b>Baustelle</b><small>Zusammen baggern</small></button><button data-was="duell" aria-pressed="false"><i>⚔️</i><b>Bagger-Duell</b><small>Jeder gegen jeden</small></button><button data-was="hof" aria-pressed="false"><i>🌾</i><b>Landwirtschaft</b><small>Zusammen ackern</small></button></div>
+      <div class="row"><span><b id="nWasT">Baustelle aufmachen</b><small id="nWasS">Deine aktuelle Welt, bis zu neun Leute können dazukommen</small></span><button class="go" id="nHost">Aufmachen</button></div>
       <div class="row"><span><b>Mitmachen</b><small>Code vom Gastgeber eingeben</small></span><span class="code"><input id="nText" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" aria-label="Code"><button class="go" id="nJoin">Rein da</button></span></div></div>
     <div id="nAn" hidden><div id="nListe"></div><div class="row" id="nEsk" hidden><span><b>Eskalation</b><small>Gemeinsame Aufgabe, jede Stufe will doppelt so viel Dreck. Nur für diese Runde</small></span><button id="nEskB">Starten</button></div><div class="lk"><button class="go" id="nKopie">Einladung kopieren</button><button id="nEnde"></button></div><p class="klein">Jeder fährt eine Maschine, auch zweimal die gleiche. Kohle und Aufgaben teilt ihr euch. Enter öffnet den Chat.</p></div>
     <p id="nStatus" role="status"></p><p class="klein">Eure Browser verbinden sich direkt, dabei sehen die Mitspieler technisch deine IP-Adresse. Spiel nur mit Leuten, die du kennst.</p></div></div></section>
@@ -216,6 +222,8 @@
 <script src="../js/hof.js"></script>
 <script src="../js/depot.js"></script>
 <script src="../js/werkzeug.js"></script>
+<script src="../js/platz.js"></script>
+<script src="../js/raub.js"></script>
 <script src="../js/kabine.js"></script>
 <script src="../js/netz.js"></script>
 <script src="../js/flotte.js"></script>
@@ -229,6 +237,7 @@
 <script src="../js/duell.js"></script>
 <script src="../js/foto.js"></script>
 <script src="../js/lernen.js"></script>
+<script src="../js/dev.js"></script>
 <script src="../js/start.js"></script>
 <script>
 (()=>{

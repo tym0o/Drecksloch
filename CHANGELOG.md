@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.1 Der Platz (22.12.2026)
+
+- **Viel weniger Ruckeln auf Tablet und Handy:** Boden und Maschinen kosten ein Drittel weniger Rechenzeit pro Bildpunkt und sehen dabei gleich aus. Ruckelt es trotzdem, spart das Spiel jetzt schnell und in kleinen Schritten, statt stur auf voller Schärfe zu bleiben
+- **Ein richtiger Bauhof:** Keine endlose Reihe mehr, sondern ein großer Platz. Werkstatt links, Händler rechts, Büro, Currywurst und Umkleide hinten, in der Mitte ein Denkmal, in jeder Welt ein anderes. Alle Maschinen stehen vorn und fahren geradeaus raus
+- **Hofplan:** Am Denkmal oder im Aktionsmenü. Antippen und du bist da
+- **Ausrauben:** Geh zu Fuß zu einem vom Bauhof. Mehr als eine Banane brauchst du nicht
+- **Zu viel Currywurst:** Du wurdest gewarnt
+- **Freunde einladen:** Wer aufmacht, sucht aus, was gespielt wird: Baustelle, Bagger-Duell oder Landwirtschaft. Das Duell hat ein Wartezimmer, einen Countdown und Serien, und geht direkt aus dem Bagger-Battle los
+- **Beitreten geht wieder:** Seit 2.0.1 kam man auf manche Baustellen nicht mehr drauf
+- In der App auf dem iPad bleibt nach dem Ändern der Grafik unten kein Balken mehr stehen
+- „Alles zurücksetzen“ steht jetzt ganz unten in den Einstellungen und ist rot
+
 ## 2.0.3 Mehr sehen, besser hören (22.12.2026)
 
 - **Mehr FPS:** Maschinen, Bauhof und Leute werden in viel weniger Stücken gezeichnet, Schatten kosten nicht mal mehr die Hälfte. Vor allem auf Tablets und mit „Hoch“

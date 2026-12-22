@@ -7,8 +7,10 @@ const RIESE=(()=>{try{const L=localStorage,z=sessionStorage.getItem('dreckspatz-
 const N=RIESE?1537:RASTER,C=.4,H=(N-1)*C/2,HMAX=78,HFEIN=400,CH=16,CN=Math.ceil(N/CH),ROCK=-9,YARD=-25,NN=N*N;
 const Z0=RIESE?-336:-48,Z1=Z0+2*H;       // x geht von -H bis H, z von Z0 (hinterm Bauhof) bis Z1 (ganz hinten)
 /* Abstand zum Bauhof, negativ heißt auf dem Hof. Sonst ist das der ganze Streifen hinter z=YARD, im Riesenland ein Rechteck mitten auf der Karte */
-const hofD=RIESE?(x,z)=>Math.max(z-YARD,-66-z,x-118,-140-x):(x,z)=>z-YARD,YV=RIESE?Z0+4:YARD; // YV: ab hier wird Zeug verstreut
-const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&z>Z0-m&&z<Z1+m;
+/* Der Platz auf dem Bauhof reicht weiter nach hinten als das Gelände (dort liegt eine feste Platte auf Höhe 0, hAt() liefert am Rand dasselbe) */
+const PLATZ_X=46,PLATZ_Z=-88,aufPlatz=(x,z,m=0)=>!RIESE&&Math.abs(x)<PLATZ_X+m&&z>PLATZ_Z-m&&z<Z0+8,hinten=x=>!RIESE&&Math.abs(x)<PLATZ_X?PLATZ_Z+1:Z0-10;
+const hofD=RIESE?(x,z)=>Math.min(Math.max(z-YARD,-66-z,x-118,-140-x),Math.max(z-YARD,PLATZ_Z-z,Math.abs(x)-PLATZ_X)):(x,z)=>z-YARD,YV=RIESE?Z0+4:YARD; // YV: ab hier wird Zeug verstreut
+const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&z>Z0-m&&z<Z1+m||aufPlatz(x,z,m);
 const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN);
 const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
   gr=F32(),mu=F32(),sa=F32(), // Anteil Schotter, Matsch, Sand in der lockeren Schicht (Rest ist Erde). Auf dem Schneepass ist Sand Schnee

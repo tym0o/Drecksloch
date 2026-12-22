@@ -23,7 +23,7 @@ function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
     passTakt(dt);btTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);tiefTakt(dt);
     stossen();gehen(dt);pullRope(dt);leben(dt);sprengen(dt);
     /* Im Bagger-Battle ruht die Baustelle, sonst löst die Arena darüber Ziele und Aufträge aus */
-    if(!BAT.an){tanken(dt);trasse(dt);auftrag(dt);wachsen(dt);lorry(dt);baeume(dt);staemme(dt);brecher(dt);depot(dt);werkzeug(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);riesenTakt(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt)}particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
+    if(!BAT.an){tanken(dt);trasse(dt);auftrag(dt);wachsen(dt);lorry(dt);baeume(dt);staemme(dt);brecher(dt);depot(dt);werkzeug(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);riesenTakt(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);raub(dt);wechselHud(dt)}particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
     if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*45,'Geliefert!');zoneV=0}stats(9000);
     if(cur!==0&&cur!==5)ring.visible=false;
     for(const f of finds)if(f.got&&f.g.visible){f.t+=dt;f.g.position.y=f.y+smooth(0,1,f.t)*5;f.g.rotation.y+=dt*5;f.g.scale.setScalar(1.4*(1-smooth(1.4,2,f.t)));if(f.t>2)f.g.visible=false}
@@ -32,20 +32,20 @@ function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
     if(!BAT.an)ziel(dt);if(!BAT.an&&(zielT+=dt)>.2){zielT=0;zielHud();for(const f of finds)if(!f.got)f.g.visible=h[cell(f.x,f.z)]<f.y+1.4;$('bSeil').textContent=rope?'Seil ab':'Seilwinde';$('bSeil').hidden=!rope&&!seilPartner();$('bSeil').classList.toggle('jetzt',!!rope||V[cur].fest||!!seilPartner()?.fest)}
     const lt=mxText()||(cur===2&&gates.length>1?(lapT>=0?lapT.toFixed(1).replace('.',',')+' s, ':'')+'Tor '+(gi+1)+' von '+gates.length+(W.best?', Bestzeit '+W.best.toFixed(2).replace('.',',')+' s':''):'');if($('lap').textContent!==lt)$('lap').textContent=lt}
   netz(dt);remesh();for(const p of pistons)p();drawRope();camera(dt);bodenStufen();karteBild(dt);for(let i=0;i<V.length;i++){const d=i===cur?0:Math.hypot(V[i].x-cam.position.x,V[i].z-cam.position.z);V[i].root.visible=d<150;if((i!==cur||!cab)&&BUND[i])for(const o of BUND[i].neu)if(o.isLineSegments)o.visible=d<45}R.shadowMap.needsUpdate=(schattenNr=1-schattenNr)>0;loeffelBild(dt);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;ladenBild(dt);umkBild(dt);tageszeit();beacon.material.emissiveIntensity=1+Math.sin(time*7);mix();schneien();wetterBild(dt);
-  const gw=GRASW[G.gras]*(playing?1:1.3);tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);if(waldK)waldK.sicht(G.sicht?200:120);
+  const gw=GRASW[G.gras]*(playing?sparGras():1.3),sw=sparWeit();tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht((G.sicht?260:140)*sw);ENV.busch.sicht((G.sicht?120:70)*sw);if(waldK)waldK.sicht((G.sicht?200:120)*sw);
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
   sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
 konListe=stossAlle; // weiche Schatten unter allem, was herumsteht (szene.js)
 let bildB=0,bildI=0;const sizePruefen=()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()};setInterval(sizePruefen,700);
-function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}
+function size(){hochRollen();bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);grafikAn();const weglegen=()=>{if(playing&&!NET.gast){flushClods();save()}};addEventListener('pagehide',weglegen);document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch&&!NET.an)weglegen()}); // iPads werfen Seiten im Hintergrund einfach weg
 firmaAn();dress();ctl();
 /* Hauptschleife. Die Zeit pro Bild wird leicht geglaettet, sonst ruckeln Bewegungen bei schwankender Bildrate doppelt */
-R.shadowMap.autoUpdate=false;let schTakt=false; // einfache Schatten nur jedes zweite Bild neu, das spart rund ein Viertel der Zeichenzeit
+R.shadowMap.autoUpdate=false;// einfache Schatten nur jedes zweite Bild neu, das spart rund ein Viertel der Zeichenzeit
 let last=0,letztesBild=0,dtS=.016,bilder=0,fpsT=0;
 function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(bildAus(roh0,!playing||paused&&!NET.an))return;last=t;letztesBild=performance.now();
-  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(schTakt=!schTakt);malBild(dtS);
-  bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
+  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=schattenJetzt();malBild(dtS);
+  bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh0)}
 requestAnimationFrame(frame);setTimeout(()=>bildchen(true),400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');

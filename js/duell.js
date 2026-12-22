@@ -13,12 +13,12 @@ function duAn(m){if(NET.duell||BAT.an||!playing||!Array.isArray(m.l)||!m.l.inclu
   const f=fuss.an&&!smIch&&!fuss.auf?{x:fuss.x,z:fuss.z,yaw:fuss.yaw}:null;if(rope)rope=null;NET.duell=true;
   Object.assign(DU,{l:m.l.filter(Number.isInteger).slice(0,NPLATZ),p:{},ziel:clamp(m.ziel|0,1,20),t:0,schuss:[],blitz:[],hit:new Map(),stand:new Map(),von:null,vonT:0,schuld:null,ende:0,vorbei:false,beute:0,beuteT:6,fassT:25,heim:[cur,f]});for(const n of DU.l)DU.p[n]=0;
   einsteigen();if(cur!==0)go(0);const g=DU.l.filter(n=>n!==NET.nr).map(duBau);btStart(duBS(m.ar));for(const e of g){btAdd(e.g);BAT.feinde.push(e)}
-  const v=V[0],w=DU.l.indexOf(NET.nr)/DU.l.length*6.283+.4;duSetz(ARENA.x+Math.cos(w)*36,ARENA.z+Math.sin(w)*36);BAT.sicher=3;toast('Duell! Wer zuerst '+DU.ziel+' verschrottet, gewinnt',3.5)}
+  const v=V[0],w=DU.l.indexOf(NET.nr)/DU.l.length*6.283+.4;duSetz(ARENA.x+Math.cos(w)*36,ARENA.z+Math.sin(w)*36);BAT.sicher=3.6;DU.serie={};for(const i of [0,1,2,3])setTimeout(()=>{if(!NET.duell)return;beep([i<3?440:880],i<3?.09:.3);if(i)btText(V[0].x,5,V[0].z,i<3?String(3-i):'FEUER!',i<3?'#fff':'#ffb700',2.2)},400+i*800);toast('Duell! Wer zuerst '+DU.ziel+' verschrottet, gewinnt',3.5)}
 /* An diese Stelle, aber nicht in einen Container oder die Glut, Blick zur Mitte */
 function duSetz(x,z){const o={x,z};for(let k=0;k<20;k++){arenaHalt(o,3.2);const g=ARENA.a.glut.find(q=>Math.hypot(o.x-ARENA.x-q[0],o.z-ARENA.z-q[1])<q[2]+3);if(!g)break;o.x+=(Math.random()-.5)*14;o.z+=(Math.random()-.5)*14}btSetz(V[0],o.x,o.z,Math.atan2(o.z-ARENA.z,ARENA.x-o.x));BAT.px=o.x;BAT.pz=o.z;look.set(o.x,V[0].y+1.4,o.z)}
 /* Zurück auf die Baustelle, jeder dahin, wo er vorher war */
 function duAus(t){if(!NET.duell)return;btAbbau();BS=btStand();const [i,f]=DU.heim;if(playing){if(cab)kabineUm();if(cur!==i)go(i);if(f){Object.assign(fuss,{an:true,x:f.x,z:f.z,yaw:f.yaw,v:0,luft:0,vy:0,wink:0,auf:false});fuss.y=fuss.gy=rhAt(f.x,f.z);ich.visible=true;orb.d=6;orb.pitch=.28;schalter()}}
-  for(const s of NET.stand)s.length=0;NET.duell=false;NET.t=0;hud(true);netzMalen();if(t)toast(t,3)}
+  for(const s of NET.stand)s.length=0;NET.duell=false;NET.t=0;hud(true);netzMalen();if(NET.lobby&&!NET.gast&&NET.an)panel('duLobby');if(t)toast(t,3)}
 /* ---- Die anderen ---- */
 function duBau(nr){const g=kopie(0,MODELLE[0][0]),k=g.children.slice(1),dr=new THREE.Group();for(const o of k)dr.add(o);g.add(dr);const c=new THREE.Color(NFARBE[nr]||'#fff').getHex(),ring=btRing(c,.9,.86);ring.position.y=.15;ring.scale.setScalar(3.4);g.add(ring);g.visible=false;
   return{nr,art:'spieler',d:{v:0,soll:16,p:1},g,dr,s:1.15,x:ARENA.x,z:ARENA.z,yaw:0,vx:0,vz:0,hp:DU_LEBEN,max:DU_LEBEN,hpS:DU_LEBEN,name:duName(nr),fall:1,tot:0,kipp:0,bt:0,rt:0,l:[]}}
@@ -39,7 +39,7 @@ function duKo(){const v=V[0];BAT.ko=1;BAT.hp=0;BAT.ende=2.6;BAT.turboT=0;const v
 function duAuf(){let best=null,bd=-1;for(let k=0;k<14;k++){const o=btPlatz(0),d=Math.min(99,...BAT.feinde.filter(e=>!e.tot&&e.l.length).map(e=>Math.hypot(e.x-o.x,e.z-o.z)));if(d>bd){bd=d;best=o}}Object.assign(BAT,{ko:0,hp:BAT.max,schild:0,sicher:2.5,turbo:0,klebt:0,kaffee:0,doppel:0,ende:0});DU.von=null;DU.vonT=0;duSetz(best.x,best.z);beep([330,440,660],.06)}
 /* ---- Gastgeber: Punkte und Beute ---- */
 function duPunkt(nr,von){if(NET.gast||DU.vorbei||!DU.l.includes(nr))return;if(Number.isInteger(von)&&von!==nr&&DU.l.includes(von))DU.p[von]=(DU.p[von]||0)+1;else von=null;const m={t:'duz',p:DU.p,nr,von};netzSag(m);duMeld(m);if(von!==null&&DU.p[von]>=DU.ziel)duFertig(von)}
-function duMeld(m){if(m.von!=null&&m.nr!==NET.nr)toast(duName(m.von)+' '+wahl1(DU_WEG)+' '+duName(m.nr),2)}
+function duMeld(m){/* Serien: drei und mehr hintereinander, ohne selbst dran zu sein */DU.serie=DU.serie||{};DU.serie[m.nr]=0;const s=m.von!=null?DU.serie[m.von]=(DU.serie[m.von]||0)+1:0;if(s>2)return toast((m.von===NET.nr?'Du':duName(m.von))+': '+s+' am Stück! '+wahl1(['Läuft heiß','Unaufhaltsam','Schrottpresse auf Beinen']),2.4);if(m.von!=null&&m.nr!==NET.nr)toast(duName(m.von)+' '+wahl1(DU_WEG)+' '+duName(m.nr),2)}
 function duFertig(nr){if(DU.vorbei)return;const m={t:'due',nr,p:DU.p};netzSag(m);duSchluss(m)}
 function duSchluss(m){DU.vorbei=true;DU.ende=4.5;BAT.jubel=1;const l=DU.l.map(n=>duName(n)+' '+(DU.p[n]|0)).join(', ');toast(m.nr==null?'Duell abgebrochen':(m.nr===NET.nr?'Gewonnen! Du bist der Schrottkönig':duName(m.nr)+' gewinnt das Duell')+'. '+l,4.5);if(m.nr==null)DU.ende=.01;else beep(m.nr===NET.nr?[523,659,784,1047]:[392,330,262],.12)}
 function duAbbruch(){if(NET.gast)return toast('Beenden kann nur der Gastgeber');duFertig(null)}
@@ -59,7 +59,7 @@ function duTakt(dt){DU.vonT-=dt;for(const e of BAT.feinde)if(!NET.leute.some(l=>
 const duSchuss=o=>{if(DU.schuss.length<60)DU.schuss.push([o.form,[o.x,o.y,o.z,o.vx,o.vy,o.vz,o.t,o.g||0,o.huepf||0,o.rad||0,o.bogen?1:0,o.pf?1:0].map(auf3)])};
 const DU_FORM=['rakete','niete','blech','reifen','fass'];
 /* ---- Post. nr: von welchem Gast, beim Gast selbst undefined ---- */
-function duPost(m,nr){if(m.t==='du')return nr===undefined?duAn(m):undefined;if(!NET.duell)return;const chef=nr===undefined,von=chef?m.nr:nr;if(!chef&&!DU.l.includes(nr))return;
+function duPost(m,nr){if(m.t==='du')return nr===undefined?duAn(m):undefined;if(m.t==='dul'){if(nr===undefined&&!NET.duell)toast('Gleich geht es los: '+(BT_ARENA[m.ar|0]?.k||'Arena')+', bis '+(m.ziel|0),3.5);return}if(!NET.duell)return;const chef=nr===undefined,von=chef?m.nr:nr;if(!chef&&!DU.l.includes(nr))return;
   const stand=(n,p)=>{if(!duZahl(p,8)||n===NET.nr)return;const e=BAT.feinde.find(q=>q.nr===n);if(!e)return;e.l.push({t:performance.now(),p});if(e.l.length>8)e.l.shift()},weiter=()=>{if(!chef){m.nr=nr;netzSag(m,nr)}};
   switch(m.t){
    case'dup':if(chef){if(Array.isArray(m.l))for(const q of m.l)if(Array.isArray(q))stand(q[0],q.slice(1,9))}else if(duZahl(m.p,8)){stand(nr,m.p);DU.stand.set(nr,m.p.slice(0,8))}return;
@@ -76,6 +76,15 @@ function duPost(m,nr){if(m.t==='du')return nr===undefined?duAn(m):undefined;if(!
 /* ---- Anzeige ---- */
 const duTitel=()=>'Duell bis '+DU.ziel,duListe=()=>[...DU.l].filter(n=>NET.leute.some(l=>l.nr===n)).sort((a,b)=>(DU.p[b]|0)-(DU.p[a]|0)).slice(0,5).map(n=>(n===NET.nr?'Du':duName(n))+' '+(DU.p[n]|0)).join(' · ');
 {const r=document.createElement('div');r.className='row';r.id='nDu';r.hidden=true;r.innerHTML='<span><b>Bagger-Duell</b><small>Alle gegen alle in der Battle-Arena. Jeder fährt den gleichen Bagger mit allen Waffen</small></span><button id="nDuA"></button><button id="nDuZ"></button><button id="nDuB"></button>';$('nEsk').after(r)}
-function duMalen(){$('nDu').hidden=!NET.an;const g=NET.gast;$('nDuA').hidden=$('nDuZ').hidden=$('nDuB').hidden=g;$('nDuA').textContent=BT_ARENA[DU.ar].k;$('nDuZ').textContent='Bis '+DU.ziel;$('nDuB').textContent=NET.duell?'Beenden':'Starten';$('nDuA').disabled=$('nDuZ').disabled=!!NET.duell}
+function duMalen(){dlMalen();$('nDu').hidden=!NET.an;const g=NET.gast;$('nDuA').hidden=$('nDuZ').hidden=$('nDuB').hidden=g;$('nDuA').textContent=BT_ARENA[DU.ar].k;$('nDuZ').textContent='Bis '+DU.ziel;$('nDuB').textContent=NET.duell?'Beenden':'Starten';$('nDuA').disabled=$('nDuZ').disabled=!!NET.duell}
 $('nDuA').onclick=()=>{DU.ar=(DU.ar+1)%BT_ARENA.length;duMalen()};$('nDuZ').onclick=()=>{DU.ziel=DU_ZIEL[(DU_ZIEL.indexOf(DU.ziel)+1)%DU_ZIEL.length];duMalen()};
 $('nDuB').onclick=()=>{NET.duell?duAbbruch():duLos();duMalen()};
+/* ---- Wartezimmer: Wer „Bagger-Duell“ aufmacht, landet hier und nach jeder Runde wieder ---- */
+let dlN=0;function dlAuf(){NET.lobby=true;dlN=0;panel('duLobby')}
+function dlMalen(){const g=NET.leute.length,da=!$('duLobby').hidden;if(NET.lobby&&!NET.gast&&g!==dlN){if(g>dlN&&g>1)netzSag({t:'dul',ar:DU.ar,ziel:DU.ziel});dlN=g}if(!da)return;
+  $('dlCode').textContent=NET.code;$('dlListe').replaceChildren(...NET.leute.map(l=>{const d=document.createElement('div'),p=document.createElement('i'),b=document.createElement('b');d.className='mann';p.style.background=NFARBE[l.nr]||'#fff';b.textContent=l.name+(l.nr===NET.nr?' (du)':'');d.append(p,b);return d}));
+  $('dlText').textContent=g<2?'Warte auf Gegner. Schick jemandem den Code':g+' Leute sind da, von dir aus kann es losgehen';$('dlLos').disabled=g<2;
+  $('dlArena').innerHTML=BT_ARENA.map((a,i)=>`<button data-ar="${i}" aria-pressed="${i===DU.ar}"><b>${a.k}</b></button>`).join('');$('dlZiel').innerHTML=DU_ZIEL.map(z=>`<button data-z="${z}" aria-pressed="${z===DU.ziel}">Bis ${z}</button>`).join('')}
+$('dlArena').onclick=e=>{const b=e.target.closest('[data-ar]');if(b){DU.ar=+b.dataset.ar;dlMalen();duMalen()}};$('dlZiel').onclick=e=>{const b=e.target.closest('[data-z]');if(b){DU.ziel=+b.dataset.z;dlMalen();duMalen()}};
+$('dlLos').onclick=()=>duLos();$('dlZu').onclick=()=>{NET.lobby=false;panel(null);toast('Ihr seid auf der Baustelle. Duell starten geht im Menü unter Mehrspieler',3)};$('dlLink').onclick=e=>$('nKopie').onclick(e);
+$('btFreunde').onclick=()=>{wasWahl('duell');zeigSeite('netz')};

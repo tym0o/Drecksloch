@@ -484,3 +484,12 @@ button.zu{position:relative}.farben button.zu{opacity:.45}.farben button.zu::aft
 
 /* Beschriftung vom Aussteigen-Knopf unter den Knopf, links daneben liegt die Karte */
 #tasten .raus em{right:0;top:calc(100% + 6px)}
+/* Hofplan */
+#hofplan{width:min(640px,calc(100% - 32px))}#hofplan h3{margin:12px 0 6px}.orte{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.orte button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px}.orte i{font-style:normal;font-size:24px;line-height:1.1}.orte small{opacity:.7;font-weight:500}
+#nWas{margin:8px 0 4px}.orte button[aria-pressed=true]{outline:3px solid var(--gelb,#ffb700);outline-offset:-3px}#duLobby,#dev{width:min(620px,calc(100% - 32px))}#dlCode{font:900 34px/1 "Saira Extra Condensed",Impact,sans-serif;letter-spacing:.08em;user-select:all}#duLobby h3{margin:12px 0 6px}
+/* Konsole */
+#devAus{height:min(34vh,260px);overflow:auto;background:#14171a;color:#b9f5b0;border-radius:10px;padding:8px 10px;user-select:text}#devAus pre{margin:0 0 4px;font:13px/1.35 ui-monospace,Menlo,monospace;white-space:pre-wrap}#devAus .ein{color:#ffc94d}#devAus .weh{color:#ff8f7a}#devZeile{display:flex;gap:8px;margin:10px 0}#devZeile input{flex:1;min-width:0}#devSchnell{display:flex;flex-wrap:wrap;gap:6px}#devSchnell button{padding:6px 10px;min-height:34px;font-size:14px}
+.gefahr{margin-top:34px;padding:4px 14px 10px;border:2px solid #c8321e;border-radius:12px}.gefahr h3{color:#d8412b}.gefahr button:not(:disabled){background:#c8321e;color:#fff}
+.orte button,#devSchnell button{background:var(--knopf)}
+
+.touch.touch.play #ctx #tasten .raubK{bottom:calc(var(--cy) + var(--ra) + var(--s)/2 + 58px);animation:raubAuf .35s cubic-bezier(.3,1.7,.5,1)}@keyframes raubAuf{from{transform:scale(.3)}}
