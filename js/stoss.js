@@ -25,12 +25,12 @@ const stossAlle=()=>{const l=V.map((v,i)=>kasten(v,STOSS[i]));if(kp.load)l[3].m+
 let stossL=[];
 function stossen(){const l=stossL=stossAlle(),flach=k=>!(k.v.air&&k.v.y>rhAt(k.v.x,k.v.z)+1.6)&&!(k.v.hoch>2.6),mein=k=>k.v===te?teMein():k.v.sm?!NET.gast:flMein(k.v),tempo=k=>{const v=k.v,t=v.v||0;return[k.fx*t+(v.kx||0),k.fz*t+(v.kz||0)]};
   for(let i=0;i<l.length;i++){const a=l[i];if(!flach(a))continue;
-    for(let j=i+1;j<l.length;j++){const b=l[j];if(!flach(b)||Math.abs(a.y-b.y)>3.2)continue;const ma=mein(a),mb=mein(b);if(!ma&&!mb)continue;const s=kastenStoss(a,b);if(!s)continue;const [d,nx,nz]=s,ort=stossOrt(a,b),[ax,az]=tempo(a),[bx,bz]=tempo(b),vn=-((ax-bx)*nx+(az-bz)*nz);
+    for(let j=i+1;j<l.length;j++){const b=l[j];if(!flach(b)||Math.abs(a.y-b.y)>3.2||tiefPaar(a.v,b.v))continue;const ma=mein(a),mb=mein(b);if(!ma&&!mb)continue;const s=kastenStoss(a,b);if(!s)continue;const [d,nx,nz]=s,ort=stossOrt(a,b),[ax,az]=tempo(a),[bx,bz]=tempo(b),vn=-((ax-bx)*nx+(az-bz)*nz);
       // Wer steht, bremst mit: Handbremse und Ketten halten dagegen. Laster und Teermaschine bleiben in der Spur
       const last=k=>k.v===truck?1e7:k.v===te?te.faehrt?k.m:1e6:k.m*(Math.abs(k.v.v||0)<.15?k.v.hand||k.v.fest?3:1.6:1),A=last(a),B=last(b),ta=B/(A+B);
       // Rechnet drüben ein anderer, bleibt ein Rest stehen. Den sieht er und weicht aus, sonst ließe sich nichts Fremdes schieben
       const de=ma&&mb?d:Math.max(0,d-.14);if(ma&&a.v!==truck)schubs(a,nx,nz,de,ta,ort,vn);if(mb&&b.v!==truck)schubs(b,-nx,-nz,d,1-ta,ort,vn);if(vn>1.2)kracht(ort[0],ort[1],a.y,vn,playing&&!fuss.an&&(a.v===V[cur]||b.v===V[cur]))}
-    if(!mein(a)||a.v===truck||a.v===te&&!te.faehrt)continue;
+    if(!mein(a)||a.v.traeg||a.v===truck||a.v===te&&!te.faehrt)continue;
     for(const o of BAUTEN){if(Math.abs(a.x-o.x)>o.l+o.b+9||Math.abs(a.z-o.z)>o.l+o.b+9||a.y>(o.h||9))continue;const k=bauKasten(o),s=kastenStoss(a,k);if(!s)continue;const [ax,az]=tempo(a),vn=-(ax*s[1]+az*s[2]),ort=stossOrt(a,k);schubs(a,s[1],s[2],s[0],1,ort,0);if(a.v.kx||a.v.kz){const q=(a.v.kx||0)*s[1]+(a.v.kz||0)*s[2];if(q<0){a.v.kx-=q*s[1];a.v.kz-=q*s[2]}}if(a.v===bi&&vn>8&&!bi.dead){bi.dead=1.1;if(V[cur]===bi&&!fuss.an&&playing)toast('Autsch! Das war eine Wand')}if(vn>1.2)kracht(ort[0],ort[1],a.y,vn,a.v===V[cur]&&playing&&!fuss.an)}}}
 /* Fußgänger: raus aus Maschinen, Wänden und anderen Leuten. Wer angefahren wird, fliegt ein Stück */
 function rausAus(f,k,r){const dx=f.x-k.x,dz=f.z-k.z,a=dx*k.fx+dz*k.fz,b=dz*k.fx-dx*k.fz,da=k.l+r-Math.abs(a),db=k.b+r-Math.abs(b);if(da<=0||db<=0)return null;let nx,nz,d;if(da<db){const s=Math.sign(a||1);nx=k.fx*s;nz=k.fz*s;d=da}else{const s=Math.sign(b||1);nx=-k.fz*s;nz=k.fx*s;d=db}f.x+=nx*d;f.z+=nz*d;return[nx,nz]}

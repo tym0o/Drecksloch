@@ -102,7 +102,7 @@ Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „B
 
 ### Erste Schritte und Hilfe
 
-**Tutorial:** Im Menü unter „Hilfe“ liegen sechs kurze Kapitel: Erste Schritte, Laden und Geld, Straße bauen, Zu Fuß, Aufträge und Karte, Wetter, Fotos. Es zeigt immer einen Schritt oben links und hakt ihn von allein ab, überspringen geht jederzeit. Beim allerersten Spiel startet das erste Kapitel von selbst.
+**Tutorial:** Im Menü unter „Hilfe“ liegen acht kurze Kapitel, von den ersten Schritten bis zum Riesenland. Es zeigt immer einen Schritt oben links und hakt ihn von allein ab, überspringen geht jederzeit. Beim allerersten Spiel startet das erste Kapitel von selbst.
 
 ### Was ist neu?
 
@@ -292,7 +292,7 @@ Jede Welt hat einen Abladeplatz, der 45 € pro m³ zahlt. Im Menü wechselst du
 
 ## Welten
 
-Alle sind 416 mal 416 m groß. Das Erztal ist von Anfang an offen.
+Alle sind 416 mal 416 m groß, nur das Riesenland ist mit 614 mal 614 m mehr als doppelt so groß. Das Erztal ist von Anfang an offen.
 
 | Welt | Besonderheit | Erz | Im Boden liegt |
 |---|---|---|---|
@@ -303,10 +303,21 @@ Alle sind 416 mal 416 m groß. Das Erztal ist von Anfang an offen.
 | Tiefer Wald | Sägewerk: 140 € pro Stamm. Urwaldriesen geben sechs Stämme | Kupfer, Silber, Kohle | Dampflok |
 | Steinbruch | Bis zu zwölf Ladungen legen und in Reihe zünden | Marmor, Eisen, Kohle | Ufo |
 | Erztal | Klamm, zwei Berge, Bergsee | Kohle bis Smaragd | |
+| Riesenland | Alles auf einmal: zwei Berge mit Schnee, Strom, Urwald, Dünen, Strand und Meer, dazu sechs Außenposten | alles von Ton bis Smaragd | Raddampfer |
 
 **Wetter:** Etwa alle sieben Minuten zieht etwas durch: Schauer, Gewitter und Nebel auf Wiese, im Wald und im Erztal, Staubstürme in Steinbruch und Tagebau. Regen wäscht die Maschinen, der Boden glänzt nass, und danach steht manchmal ein Regenbogen am Himmel. Abschalten geht in den Einstellungen unter Grafik.
 
 **Ausgrabungen:** Auf der Karte zeigt das lila Fragezeichen, wo. Erde wegbaggern, bis fast alles frei ist. Das gibt einmal 3.000 bis 10.000 €.
+
+### Riesenland
+
+Der Bauhof liegt in der Mitte, von dort führen Wege überallhin. Beim Wechsel ins Riesenland oder zurück lädt das Spiel einmal kurz neu, dein Stand bleibt erhalten.
+
+- **Außenposten:** Steinhof, Waldhütte, Bergstation, Südhütte, Oase und Hafen. Wer das erste Mal hinfährt, bekommt 800 €. Danach kommst du im Menü unter „Erz“ direkt hin. Überall gibt es Sprit und ein Schottersilo, der Hafen kauft auch Erz.
+- **Berge:** Auf das Riesenhorn (rund 60 m) und den Zahn führen Wege. Felsriegel sperren sie: Bagger davorstellen und wegmeißeln, ein kleiner Bagger braucht gut zwei Minuten. Die dicken Brocken gehen mit Dynamit oder Presslufthammer weg.
+- **Mehrspieler:** Jeder Gast bekommt einen Außenposten als eigenen Hof, mit seinem Namen und seiner Farbe.
+
+**Fahren:** Wer auf festem Boden länger geradeaus Vollgas gibt, schaltet hoch und wird bis zu einem Viertel schneller. Bergab schiebt das Gewicht mit.
 
 ## Erz und Erztal
 
@@ -548,6 +559,27 @@ Am Handy und iPad: links die Lenkung (in der Mitte geht es genau geradeaus), rec
 **Wetter auf dem Hof:** Viermal am Tag kann es umschlagen, der Bericht steht im Pausenmenü unter „Hof“. Bei Regen und Gewitter wachsen die Felder 70 % schneller, dafür bringt nasses Korn 20 bis 30 % weniger und Heu trocknet nicht. Sonne bringt beim Dreschen 10 % mehr, Hitze 15 %, aber dann wächst kaum etwas. Wer das Wetter in den Einstellungen ausschaltet, hat immer normale Bedingungen.
 
 **Aufträge vom Dorf:** Biogasanlage, Mühle, Bahnhof, Hafen und Markt bestellen Ware mit einer Frist von 24 bis 40 Minuten. Annehmen im Pausenmenü unter „Aufträge“, bis zu drei auf einmal. Beim Abladen gibt es den normalen Preis, und wenn alles rechtzeitig da ist, kommt eine Prämie dazu. Jeder geschaffte Auftrag macht die nächsten Prämien etwas höher. In Knallhart kostet Zuspätkommen Strafe.
+
+## Baggerpass
+
+30 Stufen mit Belohnungen, die es sonst nirgends gibt: Lacke, Tuning, Figurenteile, Emotes und zwei Fahrzeuge. Punkte kommen für alles, was du ohnehin tust, dazu gibt es jeden Tag drei Aufgaben. In der Sandbox zählt nichts. Zu finden im Menü unter „Baggerpass“, Belohnungen dort abholen.
+
+## Tuning
+
+Beim Händler unter „Tuning“: Umbauten, die man außen an der Maschine sieht. Jede Maschine hat ihre eigenen.
+
+## Spezialfahrzeuge
+
+Stehen beim Händler bei den normalen Maschinen und kommen an deren Platz.
+
+| Maschine | Platz | Kann |
+|---|---|---|
+| Quad | Bike | Kippt nicht um, zieht die steilsten Hänge hoch und wühlt sich durch Matsch |
+| Grader | Raupe | Doppelt so schnell, zieht in einem Rutsch einen fertigen Feldweg |
+| Betonmischer | Kipper | Holt am Silo Beton. Beim Abkippen füllt er Löcher glatt auf, und die Platte trägt sofort |
+| Tieflader | Kipper | Nimmt eine andere Maschine huckepack: danebenstellen und E (am Handy der Huckepack-Knopf), genauso wieder abladen |
+| Teleskoplader | Radlader | Kippt höher und weiter, lenkt mit allen vier Rädern |
+| Schwimmbagger | Bagger | Schwimmt und baggert vom Wasser aus |
 
 ## Werkstatt
 

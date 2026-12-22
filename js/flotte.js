@@ -38,7 +38,7 @@ function flZeig(p,dt){const L=p.stand,jetzt=performance.now()-130;let a=L[0],b=L
   p.root.position.set(p.x,p.y,p.z);p.root.rotation.set(p.r,p.yaw,p.p,'YZX');if(!p.root.visible)return;const [fx,fz]=fwd(p.yaw),s=(p.x-x)*fx+(p.z-z)*fz,[rl2,ra]=FL_RAD[p.i];if(rl2&&Math.abs(s)<3){p.roll=(p.roll||0)-s/ra/(p.i===2?1:p.g);for(const o of p.i===3?kpRad:rl2){const c=p.root.paar.get(o);if(c)c.rotation.z=p.roll}}
   const k=zu.map(q=>Number.isFinite(q)?q.toFixed(2):'').join();if(p.pk!==k){p.pk=k;geistPose(p,zu)}p.root.updateMatrixWorld(true)}
 /* ---- Tauschen: Kopie p kommt bei mir in den Platz V[i], die bisherige wird zur Kopie ---- */
-function flTausch(p){const i=p.i,m=NET.mid[i],l=NET.leih[i],st=NET.stand[i],alt=netzPack(i),e=S.park.find(q=>q.n===p.n),neu=flPack(p),da=p.stand;for(const j of p.holz||[])LG[j].st=0;p.holz=[];
+function flTausch(p){const i=p.i;for(const T of tiefLaster())if(T.auf===V[i]||T.auf===p)tiefLos(T);if(i===3&&!NET.gast){const a=kp.auf,b=p.auf;kp.auf=b||null;p.auf=a||null;if(a)a.traeg=p;if(b)b.traeg=kp;[kp.aufT,p.aufT]=[1,1]}const m=NET.mid[i],l=NET.leih[i],st=NET.stand[i],alt=netzPack(i),e=S.park.find(q=>q.n===p.n),neu=flPack(p),da=p.stand;for(const j of p.holz||[])LG[j].st=0;p.holz=[];
   NET.mid[i]=p.mid;NET.leih[i]=p.leih?1:0;V[i].v=V[i].w=V[i].kx=V[i].kz=0;V[i].tilt=0;NET.stand[i]=[{t:performance.now(),a:neu}];netzZeig(i,.016,true);Object.assign(V[i],{gy:undefined,aus:false,hand:false,fy:0,fp:0,fr:0,v:0,w:0});NET.stand[i]=NET.wer[p.mid]!=null?da:[];
   p.mid=m;p.leih=l;p.stand=st;p.kx=p.kz=0;p.pk='';flSetz(p,alt);if(e&&!NET.gast)e.id=p.id;flSitze();changed=true}
 /* Leihgerät vor den Bauhof stellen (nur Gastgeber) */

@@ -2,24 +2,9 @@
 
 3D-Baggerspiel im Browser. Reines HTML, CSS und JavaScript mit three.js 0.158 vom CDN. Kein Build, keine Pakete.
 
-## WICHTIG: Version 2.0 nicht veröffentlichen
+## Große Versionen
 
-Gilt für alle, die hier mitarbeiten, auch für LW Ventures und jedes Claude. **Die 2.0 gibt nur `tym0o` frei.** Ohne ausdrückliches Ja von `tym0o`:
-
-- keine Version 2.0 (oder höher) in `CHANGELOG.md`, `README.md`, als Tag oder Release anlegen
-- den Zweig `version-2.0` nicht nach `main` mergen, `main` ist sofort live
-- die Sachen für 2.0 (Liste unten) auch nicht einzeln unter einer kleineren Nummer herausbringen
-
-Wer darum gebeten wird, weist auf diese Regel hin und fragt erst bei `tym0o` nach.
-
-Das kommt alles zusammen in die 2.0:
-
-- Riesenkarte, die alles vereint, mit eigenem Spawn und Außenposten
-- Neue Fahrzeuge (welche, ist noch offen)
-- Tuning-Werkstatt mit sichtbaren Umbauten (erste Fassung liegt in `version-2.0`)
-- Baggerpass mit exklusiven Belohnungen
-
-Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5 Fotomodus, 1.6 Wetter auf den anderen Karten, 1.7 mehr Aufträge, 1.8 Landwirtschaft, 1.9 Tutorial.
+Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächste große Version (3.0) gilt wieder: **Die gibt nur `tym0o` frei**, das gilt auch für LW Ventures und jedes Claude. Kleine Versionen (2.1, 2.1.1) gehen ohne Rückfrage. `main` ist sofort live.
 
 ## Aufbau
 
@@ -31,6 +16,7 @@ Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5
 | `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt die Welten, Rastergröße |
 | `js/erztal.js` | Erzsorten `ERZ`, Daten und Gelände vom Erztal (Karte 7), `ADERN`, `SEEN`, `LAGER` der aktuellen Welt |
 | `js/welten.js` | Daten und Gelände der anderen Welten (`WD`): Wege, Seen, Adern, Ausgrabung, Ölfelder, Lawine |
+| `js/riese.js` | Das Riesenland (Karte 9): Gelände, Berge (`HORN`, `ZAHN`), Wege, Felsriegel, Außenposten (`POSTEN`, `W.posten`), Bauwerke, Wechsel der Kartengröße (`groesseWechseln`) |
 | `js/spielstand.js` | `S` (alles), `W` (aktuelle Karte), `modus`, `cheat`, `restore()`, `save()`, `saveSanft()` (in Häppchen) |
 | `js/erde.js` | Erdphysik: graben, schütten, rutschen. Lädt beim Start die Karte |
 | `js/grafik.js` | Grafikeinstellungen `G`, Stufen, `drossel` (automatische Auflösung) |
@@ -76,6 +62,9 @@ Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5
 | `js/extras.js` | Was jede Welt besonders macht: Ausgrabungen, Crossstrecke, Wetter, Räumen, Lawine, Öl, Sägewerk, Dorf |
 | `js/stoss.js` | Zusammenstöße: Maschinen als gedrehte Kästen (`STOSS`), feste Wände (`BAUTEN`), Fußgänger (`stossFuss()`) |
 | `js/bauhof.js` | Bauhof: Gebäude, Leute, Stationen (`HUB`), Waschplatz |
+| `js/tuning.js` | Umbauten (`S.tun`, `TUNE`): sucht Kabinendach und Haube selbst (`tunMessen`), baut am Ende von `zeig()` an (`tunAn`), Vorschau und Kauf beim Händler. Nur hinten anhängen |
+| `js/pass.js` | Baggerpass: 30 Stufen (`PASS`), Punkte, Tagesaufgaben (`dreckspatz-pass`) |
+| `js/spezial.js` | Spezialfahrzeuge (Feld `art` am Modell): Quad, Grader, Betonmischer, Tieflader (`W.huck`), Teleskoplader, Schwimmbagger |
 | `js/luefter.js` | Drehende Lüfter: Tabelle `LUEFT` (Platz je Modell), `rotorBau`, `luefterAn` (am Ende von `zeig()`), `luefterTakt` |
 | `js/foto.js` | Fotomodus (`FO`): eigene Kamera (`fotoBild`), Filter als CSS und als Matrix (`fotoMatrix`), Bild machen, speichern, teilen |
 | `js/firma.js` | Eigene Firma (`S.firma`): Logos, gemeinsame Schildbilder (`fiBild`), Aufkleber (`firmaKleben`), Seite „Firma“ im Pausenmenü (`FI_TEILE`, `FI_TU`) |
@@ -115,9 +104,10 @@ Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5
 - **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch`, `-erztal` und `-tagebau` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-figur`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:4`). Wer die Formeln in `karte.js`, `erztal.js` oder `welten.js` ändert, verschiebt gespeichertes Gelände. `v:3` gilt nur noch fürs Erztal, andere alte Stände werden ignoriert, Kohle, Upgrades, Fahrzeuge, Ruf und freie Welten bleiben.
 - Alle Welten haben dasselbe Raster (`N` 1041, 416 mal 416 m). Wege, Adern, Seen und Brocken in den Weltdaten nicht ändern. Neue Erzsorten in `ERZ` nur hinten anhängen.
+- Das Riesenland (Karte 9) ist 614 m groß statt 416. `N` und `Z0` stehen beim Laden fest (`RIESE` in karte.js, gemerkt in `dreckspatz-riese`), darum lädt die Seite beim Wechsel zwischen groß und normal einmal neu (`groesseWechseln`, für Gäste `netzWeltLesen`). Der Bauhof liegt dort mitten auf der Karte: nie `z>YARD` für „außerhalb vom Hof“ nehmen, sondern `hofD(x,z)>0`, und `YV` statt `YARD` als vorderen Rand für alles, was verstreut wird.
 - Karte 3 war der Vulkan und bleibt ein leerer Platz (`WELT[3]` ist leer), damit die Nummern stimmen. Reihenfolge der Welten: `REIHE`, die nächste sagt `naechsteWelt()`.
 - Eigene Felder der Extras im Weltstand: `W.grab`, `W.mx`, `W.mxM`, `W.oel`, `W.feg`.
-- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen neun Einträge, auch für die leere 3. Gesperrt sind Welten nur in Knallhart. Ob eine Welt offen ist, sagt `offen(i)`.
+- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen zehn Einträge, auch für die leere 3. Gesperrt sind Welten nur in Knallhart. Ob eine Welt offen ist, sagt `offen(i)`.
 - Aufträge nur hinten anhängen, die `id` nie ändern. Preise stehen in `MODELLE` als alter Preis, den neuen rechnet die Zeile darunter aus.
 - Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
 - Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr` und ins Aktionsrad (`AR_IN` oder `AR_OUT`), keine neuen Einzeltasten. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.

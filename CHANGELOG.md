@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1 Sprungtuch (22.12.2026)
+
+- **Behoben:** Beim Springen mit dem Bike blieb das Bild in der Luft hängen, und die Kamera kam nicht hinterher
+
 ## 1.9 Fahrschule (22.12.2026)
 
 - **Tutorial:** Sechs kurze Kapitel zum Aussuchen: Erste Schritte, Laden und Geld, Straße bauen, Zu Fuß, Aufträge und Karte, Wetter, Fotos

@@ -20,7 +20,7 @@ function teamSperren(v,extra){tZu.fill(0);const r=1.5*v.g+.45,zu=(x,z,l,b,yaw=0)
   V.forEach((o,i)=>{if(o!==v){const s=STOSS[i];zu(o.x,o.z,(s[0]+s[1])/2*o.g,s[2]*o.g,o.yaw)}});if(Math.abs(truck.x)<H)zu(truck.x,truck.z,6,1.4);zu(te.x,te.z,3.4,1.5,te.yaw);for(const [x,z] of extra||[])zu(x,z,1.4,1.4)}
 /* Wie schwer ist ein Feld? 0 heißt: geht nicht */
 let tLax=0; // 1: zweiter Versuch, steiler und weicher erlaubt, dafür teuer
-function teamKosten(q,v,sperr){if(tKo[q]>=0)return tKo[q];const x=tX(q%TRN),z=tZ(q/TRN|0),k=cell(x,z);if(k<0||tZu[q]||Math.abs(x)>H-6||z>Z1-6||z<-44)return tKo[q]=0;const a=hAt(x-1.5,z),b=hAt(x+1.5,z),c=hAt(x,z-1.5),d=hAt(x,z+1.5),s=Math.hypot(b-a,d-c)/3,y0=hAt(x,z),luft=dkN&&dk[k]>-50,knick=Math.max(Math.abs(a+b-2*y0),Math.abs(c+d-2*y0)),w=Math.max(softK(k),softK(cell(x+1.2,z)),softK(cell(x-1.2,z)));
+function teamKosten(q,v,sperr){if(tKo[q]>=0)return tKo[q];const x=tX(q%TRN),z=tZ(q/TRN|0),k=cell(x,z);if(k<0||tZu[q]||Math.abs(x)>H-6||z>Z1-6||z<(RIESE?Z0+8:-44))return tKo[q]=0;const a=hAt(x-1.5,z),b=hAt(x+1.5,z),c=hAt(x,z-1.5),d=hAt(x,z+1.5),s=Math.hypot(b-a,d-c)/3,y0=hAt(x,z),luft=dkN&&dk[k]>-50,knick=Math.max(Math.abs(a+b-2*y0),Math.abs(c+d-2*y0)),w=Math.max(softK(k),softK(cell(x+1.2,z)),softK(cell(x-1.2,z)));
   const lx=1+tLax*.45;if(s>(v===dz?.6:v===wz?.42:.34)*lx||knick>(v===dz?1.4:v===wz?1:.75)*lx||!luft&&wd[k]>(v===dz?.6:.3)*lx||w>(cheat.fest?2:.28+tLax*.17))return tKo[q]=0;tHe[q]=y0;const be=belag(k);return tKo[q]=1+s*7+knick*1.2+w*10+(wd[k]>.05?2:0)-(be?.3+.08*be:0)}
 const TS=1.6; // Abstand der Wegpunkte nach dem Glätten
 function teamWeg(v,x,z,extra,nahe=9){tLax=0;const w=teamWeg1(v,x,z,extra,nahe);if(w)return w;tLax=1;const w2=teamWeg1(v,x,z,extra,nahe);tLax=0;return w2}

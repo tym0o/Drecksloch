@@ -27,7 +27,7 @@ function steineNeu(){for(const s of steine)s.st=0;stW=W;felsN=0;BR.vol=BR.aus=BR
   if(Array.isArray(W.steine)){for(const q of W.steine)if(Array.isArray(q)&&q.length>2&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){const v=clamp(q[2],.08,2),s=stein(q[0],rhAt(q[0],q[1])+radVon(v)*.8,q[1],v);if(s&&ERZ[q[3]])s.art=q[3]}return}
   const mal=(x,z,v)=>{const k=cell(x,z);if(k<0||fix[k]||bio[k]===1||bio[k]===5||bio[k]===7||bio[k]===8||hAt(x,z)<wlAt(x,z)+.3||Math.hypot(hAt(x+1,z)-hAt(x-1,z),hAt(x,z+1)-hAt(x,z-1))>1.1)return false;return !!stein(x,rhAt(x,z)+radVon(v)*.8,z,v)}; // verstreuen mit hash(), damit rnd() gleich bleibt
   for(const [x,z,v] of [[-27,-15.5,.7],[-24.5,-17,.35],[-25,-13.5,1],[-29.5,-13.5,.5],[-21,-14.5,.25]])mal(x,z,v);
-  const n=Math.min(isTouch?26:52,map===6?52:34);for(let i=0,c=5;i<n*8&&c<n;i++){const x=(hash(i,7.3+map)*2-1)*(H-18),z=YARD+12+hash(i,13.1+map)*(Z1-YARD-34);if(mal(x,z,.15+hash(i,3.7)**1.6*1.35))c++}}
+  const n=Math.min(isTouch?26:52,map===6||map===9?52:34);for(let i=0,c=5;i<n*8&&c<n;i++){const x=(hash(i,7.3+map)*2-1)*(H-18),z=YV+12+hash(i,13.1+map)*(Z1-YV-34);if(mal(x,z,.15+hash(i,3.7)**1.6*1.35))c++}}
 
 /* ---- Modell: Trichter mit zwei Zahnwalzen, Motor, Förderband ---- */
 const brG=new THREE.Group(),brWalz=[],brBand=new THREE.InstancedMesh(new THREE.BoxGeometry(.07,.05,1.1),M.st,14);

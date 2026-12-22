@@ -20,10 +20,10 @@ function camera(dt){if(kinoBild(dt)||fotoBild(dt))return;const v=fuss.an?fuss:V[
 const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   if(!paused&&!hochkant()||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.duell||NET.sitze[cur]===NET.nr);
-    btTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
+    passTakt(dt);btTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);tiefTakt(dt);
     stossen();gehen(dt);pullRope(dt);leben(dt);sprengen(dt);
     /* Im Bagger-Battle ruht die Baustelle, sonst löst die Arena darüber Ziele und Aufträge aus */
-    if(!BAT.an){tanken(dt);trasse(dt);auftrag(dt);wachsen(dt);lorry(dt);baeume(dt);staemme(dt);brecher(dt);depot(dt);werkzeug(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt)}particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
+    if(!BAT.an){tanken(dt);trasse(dt);auftrag(dt);wachsen(dt);lorry(dt);baeume(dt);staemme(dt);brecher(dt);depot(dt);werkzeug(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);riesenTakt(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt)}particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));
     if(zoneV>0&&(zoneT-=dt)<0){W.sold+=zoneV;earn(zoneV*45,'Geliefert!');zoneV=0}stats(9000);
     if(cur!==0&&cur!==5)ring.visible=false;
     for(const f of finds)if(f.got&&f.g.visible){f.t+=dt;f.g.position.y=f.y+smooth(0,1,f.t)*5;f.g.rotation.y+=dt*5;f.g.scale.setScalar(1.4*(1-smooth(1.4,2,f.t)));if(f.t>2)f.g.visible=false}
@@ -49,7 +49,8 @@ function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(G.bild&&roh0
   if(G.auto&&playing&&roh0<200){const soll=Math.max(22,1000/(G.bild||60)*1.35);lang=lerp(lang,roh0>soll?1:0,.01);if(lang>.75&&drossel>.5){drossel=Math.max(.5,drossel-.2);lang=0;size()}}}
 requestAnimationFrame(frame);setTimeout(bildchen,400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');
-{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const c=location.hash.slice(1);if(c==='wahl'||c==='sicherung'){/* vom Hof: gleich auf die richtige Seite */zeigSeite(c==='wahl'?'spiel':'konto');try{history.replaceState(null,'',location.pathname)}catch(e){}}
+{let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const gc=holSitz('dreckspatz-gast');if(!wechselt)merkSitz('dreckspatz-dreh',null);if(gc){merkSitz('dreckspatz-gast',null);$('nText').value=gc;$('nName').value=holSitz('dreckspatz-gname')||$('nName').value;zeigSeite('netz');setTimeout(()=>netzBeitreten(gc),300)}else if(holSitz('dreckspatz-weiter')&&!wechselt){merkSitz('dreckspatz-weiter',null);begin();toast(WELT[map]);addEventListener('pointerdown',()=>AC&&AC.state==='suspended'&&AC.resume(),{once:true});addEventListener('keydown',()=>AC&&AC.state==='suspended'&&AC.resume(),{once:true})}
+ const c=location.hash.slice(1);if(c==='wahl'||c==='sicherung'){/* vom Hof: gleich auf die richtige Seite */zeigSeite(c==='wahl'?'spiel':'konto');try{history.replaceState(null,'',location.pathname)}catch(e){}}
 
  if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}}
 window.game={abspann,abspannEnde,HOF,HOFT,hofBauen,TM,team,leute,get tRun(){return tRun},teamWeg,PROJ,get pjL(){return pjL},pjSt,pjGehtLos,pjBoden,pjSofort,pjWeiter,kino,steine,BR,get gel(){return gel},wd,wl,trock,wAn,pad,pumpe,loeffelUm,V,wald,uneb,rhAt,cam,kabineUm,MODELLE,nimm,cp,finds,winde,PORTAL,HOME,NET,G,LG,cheat:()=>cheat,get rope(){return rope},get cAct(){return cAct},get S(){return S},get W(){return W},get map(){return map},get modus(){return modus},ST,ex,dz,bi,kp,wz,hf,rl,truck,K,ptr,aim,orb,step,go,save,loadMap,hAt,cell,put,softK,h,loose,gr,sa,comp,road,bio,render:()=>R.render(scene,cam),info:R.info};

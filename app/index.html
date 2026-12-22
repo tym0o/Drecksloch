@@ -60,7 +60,7 @@
 
 <div class="panel" id="menu" hidden>
   <div class="kopf"><h2>Pause</h2><span id="modusName"></span><button id="menuX" class="go">Weiterbaggern</button></div>
-  <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="firma" aria-pressed="false">Firma</button><button data-tab="erz" aria-pressed="false">Erz</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="cheats" id="tabCheats" aria-pressed="false" hidden>Cheats</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
+  <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="pass" aria-pressed="false">Baggerpass <i class="pz" data-pz></i></button><button data-tab="firma" aria-pressed="false">Firma</button><button data-tab="erz" aria-pressed="false">Erz</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="cheats" id="tabCheats" aria-pressed="false" hidden>Cheats</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
   <div data-blatt="spiel"><div id="schnell"><button id="bLaden">Händler</button><button id="bShop">Werkstatt</button><button id="bFigur">Figur</button><button id="bLeute" hidden></button></div>
     <h3>Maschine</h3><div id="mListe"></div>
     <h3>Welt</h3><div id="welten"></div>
@@ -72,6 +72,7 @@
     <div class="row"><span><b>Alles zurücksetzen</b><small>Kohle, Upgrades, Fahrzeuge, Bauhof, Gelände: alles dieses Spielmodus fängt von vorn an</small></span><button id="bAlles">Alles löschen</button></div>
     <h3>Grafik</h3><div class="grafik"></div></div>
   <div data-blatt="auf" id="aufListe" hidden></div>
+  <div data-blatt="pass" class="passSeite" hidden></div>
   <div data-blatt="firma" id="firmaSeite" hidden></div>
   <div data-blatt="erz" id="erzListe" hidden></div>
   <div data-blatt="netz" id="netzMenue" hidden></div>
@@ -109,10 +110,12 @@
     <p id="standText"></p>
     <nav><button class="go" id="bStart" disabled>Lädt …</button></nav>
     <div class="wo"><button class="woBau" data-zu="spiel"><b>Baggern</b><small>Modus und Welt wählen</small></button><button class="woHof" data-zu="hof"><i>DLC · Beta</i><b>Landwirtschaft</b><small>Modus und Karte wählen</small></button><button class="woBat" data-zu="battle"><i>Beta</i><b>Bagger-Battle</b><small>6 Waffen, 4 Bosse, 3 Arenen</small></button></div>
+    <button id="bPass" data-zu="pass"><i>🏅</i><span><b>Baggerpass</b><small id="passKurz"></small></span><i class="pz" data-pz></i></button>
     <nav class="neben"><button data-zu="netz"><i>👥</i>Mehrspieler</button><button data-zu="chat" id="bChat"><i>💬</i>Chat</button><button data-zu="figur"><i>🧍</i>Figur</button><button data-zu="steuer"><i>❓</i>Hilfe</button><button data-zu="einst"><i>⚙️</i>Optionen</button></nav>
     <aside id="rand"><div id="neu" hidden><p id="neuKopf"></p><ul id="neuListe"></ul><button class="neuAlle" data-zu="neu">Alle Änderungen</button></div><div id="kTipp" hidden></div><button id="bNews" class="randKarte" data-zu="news"><b>📬 Updates per Mail</b><small>Sag mir Bescheid, wenn es was Neues gibt</small></button><button id="bIdee" data-zu="idee"><b>💡 Hast du eine Idee?</b><small>Schreib sie rein, sie landet direkt beim Entwickler</small></button></aside>
   </section>
   <section data-s="spiel" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Wie willst du spielen?</h2><div id="modi" class="modi"></div><h2>Wo?</h2><div id="wKarten" class="karten"></div><button class="go" id="bLos"></button></section>
+  <section data-s="pass" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Baggerpass</h2><div class="karte passSeite"></div></section>
   <section data-s="hof" hidden><button class="zurueck" data-zu="haupt">Zurück</button><div id="dlcZeile"><b>Landwirtschaft</b><i>DLC · Beta 0.3</i></div><h2>Wie willst du spielen?</h2><div id="hofModi" class="modi"></div><h2>Wo?</h2><div class="karten"><button class="wk hofKarte" aria-pressed="true"><b>Rotbachtal</b><small>Fluss, Bahn, Dorf und Hafen · 22 Felder und Wiesen</small></button><p class="hofBald">Weitere Karten kommen bald</p></div><div class="lk"><button class="go" id="hofLos"></button><button id="hofNetz">Zusammen ackern</button></div></section>
   <section data-s="news" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Updates per Mail</h2><p class="klein">Trag deine Mail ein, dann sagen wir Bescheid, wenn es ein neues Update gibt. Nichts anderes, und deine Mail gibt keiner weiter.</p><form id="newsZeile"><input id="newsMail" type="email" maxlength="120" placeholder="deine.de" autocomplete="email" aria-label="Deine Mail"><button class="go">Eintragen</button></form></section>
   <section data-s="idee" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Hast du eine Idee?</h2><p class="klein">Was fehlt, was nervt, was wäre lustig? Schreib es rein, es landet direkt beim Entwickler.</p><form id="ideeZeile"><textarea id="ideeText" maxlength="600" rows="5" placeholder="Meine Idee …" aria-label="Deine Idee"></textarea><input id="ideeName" maxlength="24" placeholder="Name (freiwillig)" autocomplete="off" aria-label="Name, freiwillig"><button class="go">Abschicken</button></form></section>
@@ -148,7 +151,9 @@
 <script src="../js/karte.js"></script>
 <script src="../js/erztal.js"></script>
 <script src="../js/welten.js"></script>
+<script src="../js/riese.js"></script>
 <script src="../js/spielstand.js"></script>
+<script src="../js/pass.js"></script>
 <script src="../js/erde.js"></script>
 <script src="../js/grafik.js"></script>
 <script src="../js/kacheln.js"></script>
@@ -164,6 +169,7 @@
 <script src="../js/steuerung.js"></script>
 <script src="../js/details.js"></script>
 <script src="../js/modelle.js"></script>
+<script src="../js/spezial.js"></script>
 <script src="../js/riesen.js"></script>
 <script src="../js/hud.js"></script>
 <script src="../js/schnee.js"></script>
@@ -201,6 +207,7 @@
 <script src="../js/kran.js"></script>
 <script src="../js/schaufelrad.js"></script>
 <script src="../js/fuhrpark.js"></script>
+<script src="../js/tuning.js"></script>
 <script src="../js/luefter.js"></script>
 <script src="../js/tankwagen.js"></script>
 <script src="../js/mitarbeiter.js"></script>
