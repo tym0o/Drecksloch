@@ -14,18 +14,22 @@ function settleBody(v,hl,hw,dt,k=9){const [fx,fz]=fwd(v.yaw),rx=-fz,rz=fx;const 
   const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2,y=Math.max((f+b)/2,(f+b+ml+mr)/4)-(v.soft*v.sink+(v.sunk||0)*v.tief)+(v.hoch||0);
   // gy und hang: ruhige Werte fuer Schild und Steigung. y, pitch und roll federn auf der buckligen Oberflaeche
   if(v.gy===undefined||Math.abs(y-v.gy)>1.5){v.gy=y;v.hang=0}v.gy=damp(v.gy,y,k,dt);v.hang=damp(v.hang||0,Math.atan2(f-b,2*hl),k*.8,dt);feder(v,hl,hw,dt)}
-const FED=new Map([[ex,[11,.36,.007,.003]],[dz,[11.5,.38,.007,.003]],[kp,[8.5,.27,.012,.013]],[wz,[13,.42,.006,.004]],[hf,[9,.34,.01,.008]],[rl,[10,.36,.009,.01]]]); // Haerte, Daempfung, Nicken beim Gasgeben, Neigen in Kurven
+const FED=new Map([[ex,[8.6,.21,.009,.004]],[dz,[9,.23,.009,.004]],[kp,[6.6,.17,.014,.016]],[wz,[10,.26,.007,.005]],[hf,[7.2,.2,.012,.011]],[rl,[7.6,.2,.012,.013]]]); // Haerte, Daempfung, Nicken beim Gasgeben, Neigen in Kurven
 /* Wie weit steckt ein Reifen oder eine Kette im Boden, wenn die Maschine so steht (Höhe y, Nicken p, Neigen r)? Negativ heißt Luft darunter */
 const STUETZ=[-1,-.5,0,.5,1];
 function steckt(v,hl,hw,y,p,r){const [fx,fz]=fwd(v.yaw),tp=Math.tan(p),tr=Math.tan(r);let m=-9;for(const u of STUETZ)for(const w of [-hw,hw]){const a=u*hl;m=Math.max(m,rhAt(v.x+fx*a-fz*w,v.z+fz*a+fx*w)-(y+a*tp-w*tr))}return m}
 /* Nase oder Heck vor einer Wand aus Erde? Raupe und Radlader dürfen rein, die schieben ja */
 function erdwand(v,hl){if(v===dz||v===rl||v.hoch>.3||!v.v)return false;const s=Math.sign(v.v),L=STOSS[V.indexOf(v)][s>0?1:0]*v.g,[fx,fz]=fwd(v.yaw),y=hAt(v.x+fx*hl*s,v.z+fz*hl*s);let m=-99,j=0;for(const b of [-.9,0,.9]){const p=d=>hAt(v.x+fx*d*s-fz*b*v.g,v.z+fz*d*s+fx*b*v.g),a=p(L+.15);m=Math.max(m,a);j=Math.max(j,a-p(L-.85))}return j>1.4&&m-y>Math.max(.9*v.g,(L-hl)*.95)} // j: nur echte Wände (über 54 Grad) halten auf, Hänge fährt man hoch
-function feder(v,hl,hw,dt){const [w,d0,nick,neig]=FED.get(v),d=calm?1:d0,[fx,fz]=fwd(v.yaw),s=(a,b)=>rhAt(v.x+fx*a-fz*b,v.z+fz*a+fx*b);
+/* Kleine Buckel, die im groben Bodenraster fehlen. Hängt am Ort, darum rumpelt dieselbe Stelle immer gleich. v.rau: wie hoch, Teer 0, Acker und Matsch viel, nur beim Fahren */
+const RAUH=new Map([[ex,.6],[dz,.6],[kp,1],[wz,.45],[hf,1],[rl,1]]),buckel=(x,z)=>Math.sin(x*1.7+Math.sin(z*1.1)*1.6)*Math.sin(z*1.9+Math.sin(x*.8)*1.9);
+function feder(v,hl,hw,dt){const [w0,d0,nick,neig]=FED.get(v),last=v===kp?.18*clamp(kp.load/kp.cap,0,1):0,w=w0*(1-last)/Math.max(1,v.g**.35),d=calm?1:d0,[fx,fz]=fwd(v.yaw),tempo=Math.min(1,Math.abs(v.v)/2.2+Math.abs(v.w)*.7),so=v.soft||0;
+  v.rau=damp(v.rau||0,v.hoch>.3?0:RAUH.get(v)*v.g**.5*tempo*(calm?.2:1)*(.12*clamp(1-(v.bel||0)/2.6,0,1)+.1*so),4,dt);const s=(a,b)=>{const x=v.x+fx*a-fz*b,z=v.z+fz*a+fx*b;return rhAt(x,z)+(v.rau>.002?v.rau*buckel(x,z):0)};
+  const sw=calm?0:so*tempo*(v.hoch>.3?0:1); // Matsch: träges Schwanken, erst eine Seite, dann die andere
   const fl=s(hl,-hw),fr=s(hl,hw),bl=s(-hl,-hw),br=s(-hl,hw),ml=s(0,-hw),mr=s(0,hw),f=(fl+fr)/2,b=(bl+br)/2;v.tiefe=(v.soft*v.sink+(v.sunk||0)*v.tief);
   v.be=damp(v.be||0,clamp((v.v-(v.vA??v.v))/dt,-14,14),9,dt);v.vA=v.v;
   let y=Math.max((f+b)/2,(f+b+ml+mr)/4)-v.tiefe+(v.hoch||0);const pg=Math.atan2(f-b,2*hl),rg=-Math.atan2(fr+mr+br-fl-ml-bl,6*hw),luft=(v===kp?.14:.05)*v.g;
   if(!(v.hoch>.3))y+=clamp(steckt(v,hl,hw,y+v.tiefe,pg,rg)-luft,0,.7*v.g); // auf dem höchsten Punkt aufliegen statt durch den Boden
-  const p=Math.atan2(f-b,2*hl)+v.be*nick+(v.lp||0),r=-Math.atan2(fr+mr+br-fl-ml-bl,6*hw)+clamp(v.v*v.w,-9,9)*neig+(v.lr||0);
+  const p=Math.atan2(f-b,2*hl)+v.be*nick+(v.lp||0)+sw*.03*Math.sin(time*1.9+v.x*.3),r=-Math.atan2(fr+mr+br-fl-ml-bl,6*hw)+clamp(v.v*v.w,-9,9)*neig+(v.lr||0)+sw*.055*Math.sin(time*1.35+v.z*.3);
   if(Math.abs(y-v.y)>2){v.y=y;v.fy=v.fp=v.fr=0}v.fy=v.fy||0;v.fp=v.fp||0;v.fr=v.fr||0;const q=dt/3,w2=w*w,c=2*w*d;
   for(let i=0;i<3;i++){v.fy+=Math.max(-15,(y-v.y)*w2-c*v.fy)*q;v.y+=v.fy*q;v.fp+=((p-v.pitch)*w2*.8-c*v.fp)*q;v.pitch+=v.fp*q;v.fr+=((r-v.roll)*w2*.8-c*v.fr)*q;v.roll+=v.fr*q}
   v.pitch=clamp(v.pitch,-1.1,1.1);v.roll=clamp(v.roll,-.9,.9);

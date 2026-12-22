@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.12 Schaukelei (22.12.2026)
+
+- **Fahren:** Auf Acker und Schotter rumpeln und schaukeln alle Maschinen spürbar mehr, auf Teer bleiben sie ruhig
+- In Matsch und Schlamm schwanken sie träge von Seite zu Seite
+- Ein voller Kipper schaukelt schwerer als ein leerer
+
 ## 1.3.11 Kalle kann fahren (22.12.2026)
 
 - **Mitarbeiter fahren besser:** Der Kipperfahrer schneidet Kurven sauber an, statt im Kreis zu fahren, und schafft je nach Strecke bis zu ein Drittel mehr
