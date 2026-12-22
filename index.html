@@ -88,6 +88,7 @@
 <div class="panel" id="won" hidden><h2 id="wonT"></h2><p id="wonP"></p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="bNext"></button><button id="wonX" style="background:var(--knopf)">Noch hierbleiben</button></div></div>
 
 <div id="laedt" role="status">Welt wird gebaut …</div>
+<script>/* Mitten im Kartenwechsel: gleich der Ladebildschirm, nicht noch mal das Hauptmenü */try{if(sessionStorage.getItem('dreckspatz-weiter'))document.body.classList.add('laedt','wechsel')}catch(e){}</script>
 <div id="start"><div class="blatt">
   <h1>Drecksloch</h1>
   <section data-s="haupt">

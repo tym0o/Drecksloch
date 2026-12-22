@@ -56,7 +56,7 @@ function hvTakt(dt){HV.t+=dt;const t=HV.t,c=HV.cam,e=1-Math.pow(1-Math.min(1,t/2
 const HV_BL=document.createElement('canvas');HV_BL.id='blende';HV_BL.hidden=true;$('view').after(HV_BL);let hvBT=0;
 function hvWechsel(an){if(an===HV.an)return;if(an){hvBau();HV.t=0;HV.los=0;hvVorladen()}const q=R.domElement;R.render(HV.an?HV.sc:scene,HV.an?HV.cam:cam);const k=Math.min(1,1280/q.width);HV_BL.width=q.width*k;HV_BL.height=q.height*k;HV_BL.getContext('2d').drawImage(q,0,0,HV_BL.width,HV_BL.height);
   HV_BL.hidden=false;HV_BL.className='';void HV_BL.offsetWidth;HV_BL.className=an?'weg':'weg rueck';clearTimeout(hvBT);hvBT=setTimeout(()=>{HV_BL.hidden=true},1000);HV.an=an}
-function malBild(dt){if(!HV.an||playing)return R.render(scene,cam);hvTakt(dt);R.shadowMap.needsUpdate=true;R.render(HV.sc,HV.cam)}
+function malBild(dt){if(!HV.an||playing)return malen3d(cam);hvTakt(dt);R.shadowMap.needsUpdate=true;R.render(HV.sc,HV.cam)}
 /* Während man noch den Modus wählt, holt der Browser schon die Dateien vom Hof */
 function hvVorladen(){if(HV.vor)return;HV.vor=true;fetch('farming.html').then(r=>r.text()).then(t=>{for(const m of t.matchAll(/(?:src|href)="((?:\.\.\/)?(?:farming|js)\/[^"]+\.(?:js|css))"/g)){const l=document.createElement('link');l.rel='prefetch';l.href=m[1];document.head.append(l)}}).catch(()=>{})}
 /* Das letzte Bild nimmt der Hof mit rüber, damit beim Seitenwechsel nichts schwarz wird */

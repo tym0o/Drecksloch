@@ -29,10 +29,12 @@ const wurzel=t=>{for(const [a,b] of KER){const k=t.k+a+b*N;wild[k]=0;tint[k]=1;w
 const merkWeg=i=>{W.weg=W.weg||[];if(!W.weg.includes(i)){W.weg.push(i);changed=true}};
 /* Der Holzfaeller ist durch: Stumpf bleibt, Baum ist weg */
 function baumWeg(i,netz){const t=wald[i];if(!t||t.st===2)return;t.st=2;t.stumpf=true;wurzel(t);if(t.dick)merkWeg(i);stell(i);stuempfe();if(!netz&&NET.an)netzSag({t:'baum',i})}
-function baeume(dt){if(!waldK)return;for(let i=0;i<wald.length;i++){const t=wald[i];if(t.st===2||t.st===3)continue;
-    if(t.st===0){if(!t.dick&&!t.schnee&&wild[t.k]<.05||h[t.k]<t.y-.35){faell(i,hash(i,1)-.5,hash(i,2)-.5);continue}
+/* Stehende Bäume prüfen nur Maschinen, die sich seit dem letzten Bild bewegt haben, und den Boden reihum alle vier Bilder. Im Wald stehen tausende */
+let waldNr=0;const waldV=[];
+function baeume(dt){if(!waldK)return;waldNr=(waldNr+1)%4;waldV.length=0;for(const v of V){if(v===V[cur]||v.wx!==v.x||v.wz!==v.z||Math.abs(v.v)+Math.abs(v.w)>.01)waldV.push(v);v.wx=v.x;v.wz=v.z}for(let i=0;i<wald.length;i++){const t=wald[i];if(t.st===2||t.st===3)continue;
+    if(t.st===0){if(i%4===waldNr&&(!t.dick&&!t.schnee&&wild[t.k]<.05||h[t.k]<t.y-.35)){faell(i,hash(i,1)-.5,hash(i,2)-.5);continue}
       if(!t.dick&&ex.tip&&Math.hypot(ex.tip[0]-t.x,ex.tip[2]-t.z)<1){faell(i,t.x-ex.x,t.z-ex.z);continue}
-      for(const v of V){const dx=t.x-v.x,dz2=t.z-v.z;if(Math.abs(dx)>4||Math.abs(dz2)>4||v.hoch>4)continue;const d=Math.hypot(dx,dz2)||1;
+      for(const v of waldV){const dx=t.x-v.x,dz2=t.z-v.z;if(Math.abs(dx)>4||Math.abs(dz2)>4||v.hoch>4)continue;const d=Math.hypot(dx,dz2)||1;
         if(v===bi){if(d<.8&&v.y<t.y+3){v.x=t.x-dx/d*.85;v.z=t.z-dz2/d*.85;if(Math.abs(v.v)>6&&!(v.dead>0)){v.dead=1;shake=1;if(V[cur]===v&&playing)toast('Baum!')}v.v*=-.25}continue}
         if(t.dick){const m=v.rad*.62+.35;if(d<m&&netzMein(v)){v.x=t.x-dx/d*m;v.z=t.z-dz2/d*m;if(Math.abs(v.v)>1.5&&V[cur]===v){shake=Math.max(shake,.6);crunch=.5;if(!W.faell&&tt<=0)toast('Zu dick! Da muss der Holzfäller ran',2.2)}v.v*=.4}continue}
         if(d<v.rad*.85&&Math.abs(v.v)+Math.abs(v.w)>.25){const [fx,fz]=fwd(v.yaw),g=Math.sign(v.v)||1;v.v*=.55;v.fp=(v.fp||0)+.35*g;if(V[cur]===v)shake=Math.max(shake,.7);faell(i,fx*g+dx/d*.5,fz*g+dz2/d*.5);if(playing&&V[cur]===v)earn(15,'Baum fällt!');break}}}

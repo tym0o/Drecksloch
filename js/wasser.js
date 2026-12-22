@@ -11,7 +11,9 @@ const wZeigen=c=>{const i=c%CN*CH,j=(c/CN|0)*CH,a=Math.min(WBN-1,i/WB|0),b=Math.
   for(let dj=U?-1:0;dj<=(D?1:0);dj++)for(let di=L?-1:0;di<=(R?1:0);di++){const aa=a+di,bb=b+dj;if(aa>=0&&bb>=0&&aa<WBN&&bb<WBN)wNeu[bb*WBN+aa]=1}};
 
 const wListe=[];let wZeit=0,wTakt=0;
-function wasserSchritt(){const G=4,dt=WDT,vmax=1.9;wListe.length=0;for(let c=0;c<CN*CN;c++)if(wAn[c]){wAn[c]=0;wListe.push(c)}
+function wasserSchritt(){const G=4,dt=WDT,vmax=1.9;wListe.length=0;const sparsam=isTouch&&!NET.an&&playing,vx=(look.x+H)/C/CH,vz=(look.z-Z0)/C/CH;
+  /* Am Handy rechnet Wasser ab 90 m Abstand nur jedes dritte Mal. Verloren geht nichts, es fließt dort nur langsamer */
+  for(let c=0;c<CN*CN;c++)if(wAn[c]&&!(sparsam&&(wTakt+c)%3&&Math.hypot(c%CN-vx,(c/CN|0)-vz)>14)){wAn[c]=0;wListe.push(c)}
   const bach=bachWelt(),gwRate=(map===1?.002:.12)*dt;wTakt++;
   // 1. Tempo aus dem Gefaelle
   for(const c of wListe){const i0=c%CN*CH,j0=(c/CN|0)*CH,i1=Math.min(N-3,i0+CH),j1=Math.min(N-3,j0+CH);
@@ -48,9 +50,10 @@ function wKachelNeu(b){const i0=b%WBN*WB,j0=(b/WBN|0)*WB,w=Math.min(N,i0+WB+1)-i
   const t={i0,j0,w,d,p:new Float32Array(w*d*3),n:new Float32Array(w*d*3),c:new Float32Array(w*d*4)};
   t.ap=new THREE.BufferAttribute(t.p,3);t.an=new THREE.BufferAttribute(t.n,3);t.ac=new THREE.BufferAttribute(t.c,4);for(const a of [t.ap,t.an,t.ac])a.setUsage(THREE.DynamicDrawUsage);
   g.setAttribute('position',t.ap);g.setAttribute('normal',t.an);g.setAttribute('color',t.ac);g.boundingSphere=new THREE.Sphere(new THREE.Vector3(-H+(i0+w/2)*C,-1,Z0+(j0+d/2)*C),13);
-  t.m=new THREE.Mesh(g,wasserMat);t.m.matrixAutoUpdate=false;t.m.receiveShadow=true;t.m.renderOrder=1;scene.add(t.m);return t}
+  t.m=new THREE.Mesh(g,wasserMat);t.m.matrixAutoUpdate=t.m.matrixWorldAutoUpdate=false;t.m.receiveShadow=true;t.m.renderOrder=1;scene.add(t.m);return t}
+const WFERN=()=>Math.min(scene.fog.far+14,isTouch?110:220); // weiter weg bleibt die Kachel vorgemerkt, bis man näher kommt
 let wAb=0; // reihum, sonst kommen die hinteren Kacheln nie dran
-function wasserBild(max=4){const [hell,tief]=WFARBE[map],L=wNeu.length;for(let n=0;n<L&&max;n++){const b=wAb=(wAb+1)%L;if(!wNeu[b])continue;wNeu[b]=0;let t=wKachel[b];const i0=b%WBN*WB,j0=(b/WBN|0)*WB,i1=Math.min(N,i0+WB+1),j1=Math.min(N,j0+WB+1);
+function wasserBild(max=isTouch?2:4){const [hell,tief]=WFARBE[map],L=wNeu.length;for(let n=0;n<L&&max;n++){const b=wAb=(wAb+1)%L;if(!wNeu[b])continue;let t=wKachel[b];const i0=b%WBN*WB,j0=(b/WBN|0)*WB;if(max<1e6&&Math.hypot(-H+(i0+WB/2)*C-cam.position.x,Z0+(j0+WB/2)*C-cam.position.z)>WFERN())continue;wNeu[b]=0;const i1=Math.min(N,i0+WB+1),j1=Math.min(N,j0+WB+1);
     let da=false;for(let j=j0;j<j1&&!da;j++)for(let i=i0;i<i1;i++)if(wd[j*N+i]>.004){da=true;break}
     if(!da){if(t)t.m.visible=false;continue}if(!t)t=wKachel[b]=wKachelNeu(b);t.m.visible=true;max--;let a=0,lo=99,hi=-99;
     const s=(i,j)=>{const k=clamp(j,0,N-1)*N+clamp(i,0,N-1);if(wd[k]>.004)return h[k]+wd[k];let m=-99;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const e=i+u,f=j+v;if(e<0||f<0||e>=N||f>=N)continue;const q=f*N+e;if(wd[q]>.004)m=Math.max(m,h[q]+wd[q])}return m<-50?m:Math.min(m,h[k]+.02)};
@@ -85,8 +88,8 @@ function wasser(dt){wZeit+=dt;let n=0;while(wZeit>=WDT){wZeit-=WDT;if(n++<2){pum
   if(trListe.length&&bachWelt())for(let i=0;i<2;i++){trBlock=(trBlock+1)%trListe.length;trocknen(trListe[trBlock],false)}wasserBild()}
 
 /* ---------- Netz: der Gastgeber schickt bewegte Bloecke, 1 mm genau ---------- */
-let wNetz=0;const wOffen=new Uint8Array(CN*CN),wGesagt=new Float32Array(NN).fill(-1); // wGesagt: was die Gäste schon wissen. Unter 4 mm Unterschied lohnt kein Paket, sonst schickt ein ruhiger Fluss pausenlos
-function wasserNeu(c){let neu=false;const ci=c%CN*CH,cj=(c/CN|0)*CH;for(let j=cj;j<Math.min(N,cj+CH)&&!neu;j++)for(let i=ci;i<Math.min(N,ci+CH);i++)if(Math.abs(wd[j*N+i]-wGesagt[j*N+i])>.004){neu=true;break}if(neu)for(let j=cj;j<Math.min(N,cj+CH);j++)for(let i=ci;i<Math.min(N,ci+CH);i++)wGesagt[j*N+i]=wd[j*N+i];return neu}
+let wNetz=0;let wGesagt=null;const wOffen=new Uint8Array(CN*CN); // wGesagt: was die Gäste schon wissen. Unter 4 mm Unterschied lohnt kein Paket, sonst schickt ein ruhiger Fluss pausenlos
+function wasserNeu(c){if(!wGesagt)wGesagt=new Float32Array(NN).fill(-1);let neu=false;const ci=c%CN*CH,cj=(c/CN|0)*CH;for(let j=cj;j<Math.min(N,cj+CH)&&!neu;j++)for(let i=ci;i<Math.min(N,ci+CH);i++)if(Math.abs(wd[j*N+i]-wGesagt[j*N+i])>.004){neu=true;break}if(neu)for(let j=cj;j<Math.min(N,cj+CH);j++)for(let i=ci;i<Math.min(N,ci+CH);i++)wGesagt[j*N+i]=wd[j*N+i];return neu}
 function wasserPacken(){for(let c=0;c<CN*CN;c++)if(wAn[c])wOffen[c]=1;const l=[];for(let z=0;z<CN*CN&&l.length<24;z++){const c=wNetz;wNetz=(wNetz+1)%(CN*CN);if(wOffen[c]){wOffen[c]=0;if(wasserNeu(c))l.push(c)}}if(!l.length)return null;
   const u=new Uint16Array(l.length*(1+CH*CH));let p=0;for(const c of l){u[p++]=c;for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const a=c%CN*CH+i,b=(c/CN|0)*CH+j;u[p++]=a<N&&b<N?Math.min(65535,wd[b*N+a]*1000+.5):0}}return new Uint8Array(u.buffer)}
 function wasserLesen(d){const r=d instanceof ArrayBuffer?d.slice(0):d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength);if(r.byteLength%514)return;const u=new Uint16Array(r);let p=0;while(p<u.length){const c=u[p++];if(c>=CN*CN)return;for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){const a=c%CN*CH+i,b=(c/CN|0)*CH+j,v=u[p++]/1000;if(a<N&&b<N)wd[b*N+a]=v}wAn[c]=1;wZeigen(c)}}

@@ -29,7 +29,7 @@ function step(dt){const an=playing&&!paused;if(!paused)time+=dt;WIND.value=G.weh
 
 /* ---- Bildgröße wie im Hauptspiel (js/start.js) ---- */
 let bildB=0,bildI=0;setInterval(()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()},700);
-function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2)*G.aufl*drossel);R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}addEventListener('resize',size);
+function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}addEventListener('resize',size);
 
 /* ---- Aufbau ---- */
 feldStart();kachelnBauen();hofBauen2();zugBauen();dirty.fill(1);while(dirty.some(q=>q))remesh(400);pflanzen();dressWorld();dressTufts();dirty.fill(1);remesh(1e9);wegStart();karteGrund();
@@ -50,10 +50,9 @@ $('bStart').onclick=losAckern;$('bLos').onclick=()=>{if(wahlH===modus)return los
 addEventListener('pagehide',()=>save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch)save()});
 
 /* ---- Hauptschleife ---- */
-R.shadowMap.autoUpdate=false;let last=0,dtS=.016,lang=0,bilder=0,fpsT=0,mitte=16,mitteA=0,mitteT=0;
-function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(G.bild&&roh<1000/G.bild-3)return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(takt2=1-takt2)>0;R.render(scene,cam);bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
-  /* Auflösung senken, wenn es ruckelt. Hilft das nach vier Sekunden nicht, gibt es die volle Schärfe zurück */
-  if(G.auto&&playing&&roh<200&&mitteT!==-1){mitte=lerp(mitte,roh,.02);if(mitteT&&t>mitteT){if(mitte>mitteA*.92){drossel=1;mitteT=-1;size();return}mitteT=0}const soll=Math.max(22,1000/(G.bild||60)*1.35);lang=lerp(lang,roh>soll?1:0,.01);if(lang>.75&&drossel>.5&&!mitteT){mitteA=mitte;mitteT=t+4000;drossel=Math.max(.5,drossel-.2);lang=0;size()}}}
+R.shadowMap.autoUpdate=false;let last=0,dtS=.016,bilder=0,fpsT=0;
+function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(takt2=1-takt2)>0;malen3d(cam);bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
+  if(playing&&!paused)drosseln(t,roh)}
 requestAnimationFrame(frame);
 /* Einladung im Link (farming.html#CODE) oder Grund, warum das letzte Spiel zu Ende war */
 {let g='';try{g=sessionStorage.getItem('dreckspatz-grund-hof')||'';sessionStorage.removeItem('dreckspatz-grund-hof')}catch(e){}const c=location.hash.slice(1);if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}else if(c==='wahl'||c==='netz'){zeigSeite(c==='wahl'?'spiel':'netz');try{history.replaceState(null,'',location.pathname)}catch(e){}}netzMalen();

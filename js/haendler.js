@@ -29,9 +29,11 @@ function knips(i,m,w,hh,dreh){const k=m.g,d=[17.5,13,5.2,17,12.5,16.5,18,64][i]*
 const fotoKey=(i,m)=>i+m.id+'-'+ladLack(i,m)+(i<7&&S.tun&&S.tun[lackKey(i,m)]||[]).join('');
 function fotos(i){buehne();if(lad.tot)return;lad.r.setPixelRatio(1);for(const m of ladL(i)){const k=fotoKey(i,m);if(lad.fotos[k])continue;lad.r.setSize(264,160,false);aufTeller(i,m);knips(i,m,264,160,-.65);lad.fotos[k]=$('lBild').toDataURL()}lad.b=0}
 /* Kleine Bilder fuer die Maschinenauswahl, immer vom Modell, das gerade dasteht */
-function bildchen(){buehne();if(lad.tot)return;document.querySelectorAll('#cars button').forEach((b,i)=>{const m=V[i].m,k='k'+fotoKey(i,m);if(b.dataset.bild===k)return;
+let bildT=0;
+/* einzeln: nur ein neues Bild pro Aufruf, der Rest kommt kurz danach. Sonst hängt das Spiel direkt nach dem Laden */
+function bildchen(einzeln){if(einzeln===undefined&&!playing)einzeln=true;clearTimeout(bildT);buehne();if(lad.tot)return;let n=0;document.querySelectorAll('#cars button').forEach((b,i)=>{const m=V[i].m,k='k'+fotoKey(i,m);if(b.dataset.bild===k)return;if(einzeln&&!lad.fotos[k]&&n++)return;
   if(!lad.fotos[k]){lad.r.setPixelRatio(1);lad.r.setSize(168,108,false);aufTeller(i,m);lad.teller.visible=false;knips(i,m,168,108,-.5);lad.fotos[k]=$('lBild').toDataURL();lad.teller.visible=true;lad.b=0}
-  b.dataset.bild=k;b.innerHTML=`<img alt="" src="${lad.fotos[k]}">`})}
+  b.dataset.bild=k;b.innerHTML=`<img alt="" src="${lad.fotos[k]}">`});if(n>1)bildT=setTimeout(()=>bildchen(true),180)}
 function ladenBild(dt){if(!lad.auf||!lad.r)return;const c=$('lBild'),w=c.clientWidth,hh=c.clientHeight;if(!w)return;if(lad.b!==w||lad.hh!==hh){lad.b=w;lad.hh=hh;lad.r.setPixelRatio(Math.min(devicePixelRatio,2));lad.r.setSize(w,hh,false)}
   if(lad.zug===null&&!calm)lad.dreh+=dt*.45;knips(lad.art,lad.wahl,w,hh,lad.dreh)}
 

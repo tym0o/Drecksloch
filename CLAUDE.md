@@ -132,6 +132,9 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 - Neue bewegliche Teile an Maschinen in `BEWEGT` eintragen, sonst werden sie mit dem Rest verschmolzen. Teile erst nach `entbuendeln()` umbauen.
 - Mehrspieler: Der Gastgeber hat recht. Wer eine Maschine fährt, rechnet sie (`netzMein(v)`). Wirkt etwas auf eine fremde Maschine, muss es als Nachricht raus. Gäste speichern nie. Ändert sich ein Nachrichtenformat, `NV` hochzählen. Neue Nachrichten von Gästen auch in `netzVonGast()` eintragen, sonst kommen sie nicht an.
 - Mehrspieler: Über die Leitung gehen Maschinennummern (`flMid(o)`, `flObj(nr)`), nie der Platz in `V`: In `V[i]` kann bei jedem eine andere Maschine derselben Art stehen. Ob man eine Maschine oder Kopie selbst rechnet, sagt `flMein(o)`. Plätze gibt es `NPLATZ`, nichts fest auf fünf Leute bauen.
+- Speicher ist am Handy knapp (iOS wirft große Seiten raus und lädt sie neu). Keine neuen Felder mit `NN` Einträgen ohne Not. Den sichtbaren Boden gibt es nur in den Kacheln (`boden`): `paint()` legt Farbe in `tmp` und Belag in `wgT`, `bodenFeld()` packt beides, `bodenWert(k)` liest zurück. `rw`, `gw`, `cw`, `cb`, `ww`, `tw`, `wn` gehen von 0 bis 255, beim Lesen mal `B8`.
+- `scene.matrixAutoUpdate` ist aus: Wer ein Teil mit `matrixAutoUpdate=false` direkt in der Szene verschiebt, muss `updateMatrix()` rufen oder `matrixWorldNeedsUpdate` setzen. Das große Bild zeichnet `malen3d()`, das lässt winzige Teile weg (`KLEIN`).
+- Auflösung: `bildDichte()` und `drosseln()` in grafik.js gelten für Baustelle und Hof. `RIESE` (karte.js) richtet sich beim Laden nach Ziel und Spielstand, `body.wechsel` hält den Ladebildschirm über das Neuladen.
 - Aufrufe von `rnd()` beim Start nicht umsortieren, sonst sieht die Umgebung anders aus.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.

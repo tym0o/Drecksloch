@@ -6,7 +6,7 @@ class Kacheln{
     orte.forEach((o,t)=>{const s=Math.floor(o.x/weite)+','+Math.floor(o.z/weite);if(!K.has(s))K.set(s,[]);K.get(s).push(t)});
     for(const l of K.values()){const m=new THREE.InstancedMesh(geo,mat,l.length);let a=1e9,b=-1e9,c=1e9,d=-1e9;
       l.forEach((t,i)=>{this.von[t]=m;this.nr[t]=i;const o=orte[t];a=Math.min(a,o.x);b=Math.max(b,o.x);c=Math.min(c,o.z);d=Math.max(d,o.z)});
-      m.boundingSphere=new THREE.Sphere(new THREE.Vector3((a+b)/2,hoch/2-1,(c+d)/2),Math.hypot(b-a,d-c)/2+hoch);m.voll=l.length;m.castShadow=schatten;m.receiveShadow=true;m.matrixAutoUpdate=false;this.m.push(m);scene.add(m)}
+      m.boundingSphere=new THREE.Sphere(new THREE.Vector3((a+b)/2,hoch/2-1,(c+d)/2),Math.hypot(b-a,d-c)/2+hoch);m.voll=l.length;m.castShadow=schatten;m.receiveShadow=true;m.matrixAutoUpdate=m.matrixWorldAutoUpdate=false;this.m.push(m);scene.add(m)}
     alleKacheln.push(this)}
   ort(t,M){const m=this.von[t];m.setMatrixAt(this.nr[t],M);m.instanceMatrix.needsUpdate=true}
   farbe(t,c){const m=this.von[t];m.setColorAt(this.nr[t],c);m.instanceColor.needsUpdate=true}

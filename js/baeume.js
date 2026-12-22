@@ -80,7 +80,7 @@ class BaumK{
     orte.forEach((o,t)=>{const a=o.a||0,s=a+':'+Math.floor(o.x/weite)+','+Math.floor(o.z/weite);if(!K.has(s))K.set(s,[]);K.get(s).push(t)});
     for(const [key,l] of K){const a=+key[0];let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const t of l){const o=orte[t];x0=Math.min(x0,o.x);x1=Math.max(x1,o.x);z0=Math.min(z0,o.z);z1=Math.max(z1,o.z)}
       const lv=new THREE.InstancedBufferAttribute(new Float32Array(l.length),1),gr={art:a,m:[],l,lv,tg:new Uint8Array(l.length),neu:true,c:new THREE.Vector3((x0+x1)/2,hoch/2-1,(z0+z1)/2),r:Math.hypot(x1-x0,z1-z0)/2+hoch};
-      for(let li=0;li<4;li++){const m=new THREE.InstancedMesh(baHuelle((sets[a]||sets[0])[li],lv),baMats[li],l.length);m.boundingSphere=new THREE.Sphere(gr.c.clone(),gr.r);m.castShadow=schatten&&li<2;m.receiveShadow=true;m.matrixAutoUpdate=false;m.frustumCulled=true;m.visible=false;scene.add(m);gr.m.push(m);this.m.push(m)}
+      for(let li=0;li<4;li++){const m=new THREE.InstancedMesh(baHuelle((sets[a]||sets[0])[li],lv),baMats[li],l.length);m.boundingSphere=new THREE.Sphere(gr.c.clone(),gr.r);m.castShadow=schatten&&li<2;m.receiveShadow=true;m.matrixAutoUpdate=m.matrixWorldAutoUpdate=false;m.frustumCulled=true;m.visible=false;scene.add(m);gr.m.push(m);this.m.push(m)}
       l.forEach((t,i)=>{this.von[t]=gr;this.nr[t]=i});this.gr.push(gr)}}
   ort(t,M){const g=this.von[t],i=this.nr[t];for(const m of g.m){m.setMatrixAt(i,M);m.instanceMatrix.needsUpdate=true}}
   farbe(t,c){const g=this.von[t],i=this.nr[t];for(const m of g.m){m.setColorAt(i,c);m.instanceColor.needsUpdate=true}}

@@ -36,18 +36,17 @@ function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
   sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
 let bildB=0,bildI=0;const sizePruefen=()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()};setInterval(sizePruefen,700);
-function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:2)*G.aufl*drossel);R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}
+function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);grafikAn();const weglegen=()=>{if(playing&&!NET.gast){flushClods();save()}};addEventListener('pagehide',weglegen);document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch&&!NET.an)weglegen()}); // iPads werfen Seiten im Hintergrund einfach weg
 firmaAn();dress();ctl();
 /* Hauptschleife. Die Zeit pro Bild wird leicht geglaettet, sonst ruckeln Bewegungen bei schwankender Bildrate doppelt */
 R.shadowMap.autoUpdate=false;let schTakt=false; // einfache Schatten nur jedes zweite Bild neu, das spart rund ein Viertel der Zeichenzeit
-let last=0,letztesBild=0,dtS=.016,lang=0,bilder=0,fpsT=0;
-function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(G.bild&&roh0<1000/G.bild-3)return;last=t;letztesBild=performance.now();
+let last=0,letztesBild=0,dtS=.016,bilder=0,fpsT=0;
+function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(bildAus(roh0,!playing||paused&&!NET.an))return;last=t;letztesBild=performance.now();
   const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(schTakt=!schTakt);malBild(dtS);
   bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
-  // dauerhaft zu langsam? Dann in wenigen grossen Schritten runter mit der Aufloesung
-  if(G.auto&&playing&&roh0<200){const soll=Math.max(22,1000/(G.bild||60)*1.35);lang=lerp(lang,roh0>soll?1:0,.01);if(lang>.75&&drossel>.5){drossel=Math.max(.5,drossel-.2);lang=0;size()}}}
-requestAnimationFrame(frame);setTimeout(bildchen,400);
+  if(playing&&!paused)drosseln(t,roh0)}
+requestAnimationFrame(frame);setTimeout(()=>bildchen(true),400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');
 {let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const gc=holSitz('dreckspatz-gast');if(!wechselt)merkSitz('dreckspatz-dreh',null);if(gc){merkSitz('dreckspatz-gast',null);$('nText').value=gc;$('nName').value=holSitz('dreckspatz-gname')||$('nName').value;zeigSeite('netz');setTimeout(()=>netzBeitreten(gc),300)}else if(holSitz('dreckspatz-weiter')&&!wechselt){merkSitz('dreckspatz-weiter',null);begin();toast(WELT[map]);addEventListener('pointerdown',()=>AC&&AC.state==='suspended'&&AC.resume(),{once:true});addEventListener('keydown',()=>AC&&AC.state==='suspended'&&AC.resume(),{once:true})}
  const c=location.hash.slice(1);if(c==='wahl'||c==='sicherung'){/* vom Hof: gleich auf die richtige Seite */zeigSeite(c==='wahl'?'spiel':'konto');try{history.replaceState(null,'',location.pathname)}catch(e){}}

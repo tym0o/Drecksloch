@@ -1,7 +1,9 @@
 /* ---------- Gelaende: Hoehenfeld mit lockerem Material ---------- */
 const GROSSW=7,RASTER=1041; // GROSSW: Nummer vom Erztal. RASTER steht im Spielstand (S.raster), ältere Stände mit 521 behalten nur Kohle, Upgrades, Fahrzeuge und freie Welten
 /* Welt 9 (Riesenland) ist größer. Das Raster steht fest, sobald die Seite lädt, darum lädt der Wechsel die Seite neu (groesseWechseln in riese.js) */
-const RIESE=(()=>{try{return localStorage.getItem('dreckspatz-riese')==='1'}catch(e){return false}})();
+/* Wohin geht es? Erst das Ziel vom Kartenwechsel, dann die Karte aus dem Spielstand. Nur auf dreckspatz-riese hören reicht nicht: Nach einem Absturz passt das nicht mehr zum Stand, und die Seite lud zweimal */
+const RIESE=(()=>{try{const L=localStorage,z=sessionStorage.getItem('dreckspatz-ziel'),alt=L.getItem('dreckspatz-riese')==='1';if(sessionStorage.getItem('dreckspatz-gast'))return alt;if(z)return z==='9';
+  const p=(L.getItem('dreckspatz-profil')||'').replace(/[^a-z0-9]/g,''),lies=k=>JSON.parse(L.getItem(p?k.replace('dreckspatz-','dreckspatz@'+p+'-'):k)||'null'),m=lies('dreckspatz-modus'),s=lies(m==='frei'||m==='hart'?'dreckspatz-'+m+'-s':'dreckspatz-s');return!!s&&s.raster===RASTER&&s.map===9}catch(e){return false}})();
 const N=RIESE?1537:RASTER,C=.4,H=(N-1)*C/2,HMAX=78,HFEIN=400,CH=16,CN=Math.ceil(N/CH),ROCK=-9,YARD=-25,NN=N*N;
 const Z0=RIESE?-336:-48,Z1=Z0+2*H;       // x geht von -H bis H, z von Z0 (hinterm Bauhof) bis Z1 (ganz hinten)
 /* Abstand zum Bauhof, negativ heißt auf dem Hof. Sonst ist das der ganze Streifen hinter z=YARD, im Riesenland ein Rechteck mitten auf der Karte */

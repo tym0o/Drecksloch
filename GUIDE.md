@@ -271,7 +271,7 @@ Der Hof aus dem Farming DLC gehört immer dazu.
 
 ## Grafik
 
-Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung.
+Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung. Bei „Auflösung senken, wenn es ruckelt“ regelt das Spiel die Schärfe selbst und dreht sie wieder hoch, sobald es flüssig läuft.
 
 Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.1 Läuft wieder rund (22.12.2026)
+
+- **Schärfer am Handy:** Das Bild startet mit mehr Auflösung. Ruckelt es, wird es nur noch ein bisschen gröber und danach von allein wieder scharf. Früher blieb es verpixelt
+- **Kein doppeltes Laden:** Beim Wechsel ins Riesenland und zurück bleibt der Ladebildschirm stehen, statt dass noch mal das Hauptmenü kommt. Wer dabei den Modus wechselt, landet jetzt auch auf der richtigen Karte
+- **Weniger Ruckeln:** Wasser, Wald, Boden und abgestellte Maschinen brauchen viel weniger Rechenzeit, und winzige Teile weit weg werden nicht mehr gezeichnet
+- **Weniger Speicher:** Rund ein Drittel weniger, auch auf dem Hof. Vorher konnte das Handy die Seite mitten im Spiel rauswerfen, vor allem im Riesenland
+
 ## 2.0 Riesenland (22.12.2026)
 
 - **Riesenland:** Neue Karte, mehr als doppelt so groß wie alle anderen. Zwei Berge mit Schnee, ein Strom mit Brücken, dichter Urwald, Dünen, Strand und Meer. Der Bauhof liegt in der Mitte

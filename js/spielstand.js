@@ -20,7 +20,8 @@ let cheat={...OHNE},modus='karriere',known=false,S,W,map=0;
 const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S,offen=m=>!!WELT[m]&&(!hart()||m>=GROSSW||m<=S.frei); // nur in Knallhart muss man sich die Welten freischalten, Erztal und Tagebau sind immer offen
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, oel (Quellen als Bits), grab (1, wenn ausgegraben), mx und mxM (Bestzeit und Medaille), zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
-function ladeStand(m){modus=MODI[m]?m:'karriere';
+/* ziel: gleich auf diese Karte, statt erst die gespeicherte aufzubauen */
+function ladeStand(m,ziel){modus=MODI[m]?m:'karriere';
   S={raster:RASTER,cash:0,srad:'',tkw:0,tkwL:0,park:[],mehr:{},lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},tun:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer(),tagebau:leer(),riese:leer()};
   const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','tun','erztal','tagebau','riese','firma','leute','hof','srad','park','mehr'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k&&!q.nurHof; // nurHof: Auf dem Hof wurde schon verdient, gebaggert noch nie. Sonst:  nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
   if(k)S=Object.assign(S,k);
@@ -35,7 +36,7 @@ function ladeStand(m){modus=MODI[m]?m:'karriere';
   S.frei=frei()?6:clamp(S.frei|0,0,6);if(S.frei===3)S.frei=4;S.map=offen(S.map)?S.map:0; // Welt 3 war der Vulkan
   cheat={...OHNE};if(frei()){S.lv=[3,3,3];S.cheat=cheat=Object.assign(cheat,{fest:true,sprit:true},S.cheat)}
   /* Kommt die Seite gerade mit anderer Kartengröße zurück, steht hier, wohin es gehen soll */
-  const zi=holSitz('dreckspatz-ziel');if(zi!==''){merkSitz('dreckspatz-ziel',null);if(offen(+zi))S.map=+zi}
+  const zi=holSitz('dreckspatz-ziel');if(zi!==''){merkSitz('dreckspatz-ziel',null);if(offen(+zi))S.map=+zi}else if(ziel!==undefined&&offen(ziel))S.map=ziel;
   map=S.map;W=weltOf(map);if((map===9)!==RIESE){if(!holSitz('dreckspatz-gast'))groesseWechseln(map);map=RIESE?9:0;W=weltOf(map)}}
 ladeStand(rd('dreckspatz-modus')||'karriere');showKeys();
 
@@ -50,7 +51,8 @@ const unb=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;
 const FELD=[['h',h,HFEIN],['l',loose,HFEIN],['w',wild,255],['g',gr,255],['m',mu,255],['q',sa,255],['c',comp,255],['r',road,1],['a',wd,HFEIN]];
 const snap={};
 const ganz=(a,f)=>{const o=new Int16Array(NN);for(let k=0;k<NN;k++)o[k]=Math.round(f===255?clamp(a[k],0,1)*f:clamp(a[k]*f,-32767,32767));return o};
-function snapshot(){for(const [n,a,f] of FELD)snap[n]=ganz(a,f)}
+const LEER=new Int16Array(NN); // Felder, in denen überall 0 steht (Schotter, Teer am Anfang), teilen sich dieses eine. Nie beschreiben
+function snapshot(){for(const [n,a,f] of FELD){snap[n]=null;snap[n]=a.some(x=>x)?ganz(a,f):LEER}}
 function pack(d){const o=[];let k=0; // [Nullen, Werte, Werte...] als 16-Bit-Zahlen
   while(k<NN){let z=0;while(k<NN&&!d[k]&&z<65535){z++;k++}const s=k;let e=k;while(k<NN&&k-s<65535&&k-e<3){if(d[k])e=k+1;k++}k=e;o.push(z,e-s);for(let q=s;q<e;q++)o.push(d[q]&65535)}
   return dicht(o)}
@@ -66,13 +68,14 @@ const voll=()=>{if(!full){full=true;toast('Speichern klappt hier nicht')}};
 function save(){if(wechselt||NET.gast||typeof BAT!=="undefined"&&BAT.an)return;spar=null;merke();const o={v:4,gel,S:modus==='karriere'&&!map?S:0};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);
   if(wr(sKey(),S)&wr(wKey(map),o))changed=false;else voll();wr('dreckspatz-modus',modus)}
 /* Nebenbei speichern: erst schnell alles kopieren, dann pro Bild nur ein Feld packen. So ruckelt es nicht */
-const SPAR=FELD.map(([n,a])=>a.slice()),SPAR_N=140000; // so viele Felder je Bild
+/* Kopiert wird nur, was zusammenpassen muss: Höhe, lockere Erde, Wasser. Der Rest wird beim Packen direkt gelesen */
+const SPAR=[],SPARK=['h','l','a'],SPAR_N=isTouch?90000:140000; // so viele Felder je Bild
 /* Wie pack(), nur stückweise: Werte kommen einzeln rein, dabei dasselbe Format */
 const packer=()=>({o:[],z:0,s:-1,n:0});
 function packWert(p,v){if(p.s>=0){p.o.push(v&65535);p.n=v?0:p.n+1;const l=p.o.length-p.s;if(p.n===3){p.o.length-=3;p.o[p.s-1]=l-3;p.s=-1;p.z=3}else if(l===65535){p.o[p.s-1]=l;p.s=-1;p.z=0}}
   else if(v){p.o.push(p.z,0,v&65535);p.s=p.o.length-1;p.n=p.z=0}else if(++p.z===65535){p.o.push(65535,0);p.z=0}}
 const packEnde=p=>{if(p.s>=0)p.o[p.s-1]=p.o.length-p.s;return dicht(p.o)};
-function saveSanft(){if(wechselt||NET.gast||spar||typeof BAT!=="undefined"&&BAT.an)return;FELD.forEach(([n,a],i)=>SPAR[i].set(a));merke();changed=false;spar={i:0,k:0,p:packer(),o:{v:4,gel,S:modus==='karriere'&&!map?S:0}}}
+function saveSanft(){if(wechselt||NET.gast||spar||typeof BAT!=="undefined"&&BAT.an)return;FELD.forEach(([n,a],i)=>{if(!SPARK.includes(n))SPAR[i]=a;else if(SPAR[i])SPAR[i].set(a);else SPAR[i]=a.slice()});merke();changed=false;spar={i:0,k:0,p:packer(),o:{v:4,gel,S:modus==='karriere'&&!map?S:0}}}
 function sparen(){if(!spar)return;if(spar.i<FELD.length){const [n,,f]=FELD[spar.i],a=SPAR[spar.i],alt=snap[n],p=spar.p,e=Math.min(NN,spar.k+SPAR_N);
     for(let k=spar.k;k<e;k++)packWert(p,Math.round(f===255?clamp(a[k],0,1)*f:clamp(a[k]*f,-32767,32767))-alt[k]);
     spar.k=e;if(e===NN){spar.o[n]=packEnde(p);spar.p=packer();spar.k=0;spar.i++}return}

@@ -28,7 +28,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SM=[];let smIch=null; // Sondermaschinen (kran.js, schaufelrad.js) und auf welcher man gerade sitzt
 const PARK=[]; // zusätzliche Maschinen, die gerade abgestellt sind (fuhrpark.js)
 /* Per Zurück-Taste wieder da: „wird gebaut“ muss weg */
-addEventListener('pageshow',()=>document.body.classList.remove('laedt'));
+addEventListener('pageshow',()=>requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('laedt','wechsel')))); // erst wenn das erste Bild wirklich da ist
 /* Offline: Mehrspieler, Chat und Cloud brauchen Internet. Ohne Netz sind die Knöpfe gedimmt, ein Tipp sagt warum, nichts lädt ins Leere.
    Gilt auch auf der Hofseite (farming.html lädt basis.js mit) */
 const OFFLINE_ZU='[data-zu="netz"],[data-zu="chat"],[data-tab="netz"],#hofNetz,#nHost,#nJoin,#kcRein,#kcNeu,#kcHoch,#kcRunter,#gcZeile button,#kTipp button:first-child,#bIdee,#ideeZeile button,#bNews,#newsZeile button';

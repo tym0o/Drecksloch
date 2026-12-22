@@ -74,7 +74,7 @@ function dress(){dressWorld();dressTufts();dressFinds();drawGates();cabO.neu=tru
   look.set(V[cur].x+3,V[cur].y+1,V[cur].z);weltListe()}
 function loadMap(m){if(m===map||!offen(m)||NET.gast)return;if((m===9)!==RIESE&&NET.an)return toast('Ins Riesenland und zurück geht es nur, wenn deine Baustelle zu ist (Menü, Mehrspieler)',4);if(BAT.an)btEnde('');if(playing){flushClods();save()}if((m===9)!==RIESE){groesseWechseln(m,true);return}map=S.map=m;W=weltOf(m);genesis();restore();dress();hud(true);if(NET.an)netzWelt()}
 /* Eine große Welt zu bauen dauert einen Moment, vorher kommt der Hinweis auf den Schirm */
-const ladeDann=f=>{document.body.classList.add('laedt');setTimeout(()=>{try{f()}finally{document.body.classList.remove('laedt')}},40)};
+const ladeDann=f=>{document.body.classList.add('laedt');setTimeout(()=>{try{f()}finally{if(!wechselt)document.body.classList.remove('laedt')}},40)};
 const reise=m=>{if(offen(m)&&!NET.gast)ladeDann(()=>{loadMap(m);if(m!==map)return;go(cur);panel(null);toast(WELT[map]);save()})};
 $('welten').onclick=e=>{const b=e.target.closest('[data-w]');if(b&&!b.disabled)reise(+b.dataset.w)};$('bNext').onclick=()=>reise(Math.min(naechsteWelt(map)||map,S.frei));$('wonX').onclick=()=>panel(null);$('bSeil').onclick=e=>{winde();e.target.blur()};
 const ctl=()=>{showKeys();$('bCtl').textContent=S.pro?(isTouch?'Auf Finger umstellen':'Auf Maus umstellen'):isTouch?'Nur mit Hebeln graben':'Auf Hebel umstellen';$('ctlNow').textContent=S.pro?(isTouch?'Hebel: Arm und Schaufel selbst führen':'Hebel'):isTouch?'Finger: antippen, wo gegraben wird. Die Hebel gehen auch':'Maus: Arm folgt dem Zeiger';griffe.hand=false;fahrSetz(!S.pro);hud(true)};

@@ -133,4 +133,4 @@ const merkSitz=(k,v)=>{try{if(v===null)sessionStorage.removeItem(k);else session
 /* Passt die Größe nicht zur Welt m? Dann neu laden. Liefert true, wenn die Seite gleich weg ist */
 let wechselt=false; // die Seite lädt gleich neu, ab jetzt nichts mehr speichern
 function groesseWechseln(m,weiter){if((m===9)===RIESE)return false;if(wechselt)return true;const n=+holSitz('dreckspatz-dreh')||0;if(n>3){merkSitz('dreckspatz-dreh',null);return false}merkSitz('dreckspatz-dreh',''+(n+1));merkSitz('dreckspatz-ziel',''+m);if(weiter)merkSitz('dreckspatz-weiter','1');
-  try{localStorage.setItem('dreckspatz-riese',m===9?'1':'')}catch(e){return false}wechselt=true;document.body.classList.add('laedt');location.reload();return true}
+  try{localStorage.setItem('dreckspatz-riese',m===9?'1':'')}catch(e){return false}wechselt=true;document.body.classList.add('laedt','wechsel');location.reload();return true}

@@ -60,8 +60,8 @@ document.querySelector('[data-tab=erz]').addEventListener('click',erzMalen);
 const KP=132,karte={art:1,j:0,t:0,bild:null,ctx:$('karte').getContext('2d'),c:document.createElement('canvas')};karte.c.width=karte.c.height=KP;
 {const g=karte.c.getContext('2d');karte.g=g;karte.z=g.createImageData(KP,1)}
 function karteUm(a=(karte.art+1)%3){karte.art=a;const c=$('karte');c.hidden=!a;c.classList.toggle('gross',a===2);c.width=c.height=a===2?560:264;$('bKarte').setAttribute('aria-pressed',!!a);karte.t=0}
-function karteZeile(j){const q=(N-1)/(KP-1),d=karte.z.data,jj=Math.min(N-2,Math.round(j*q));for(let i=0;i<KP;i++){const k=jj*N+Math.min(N-2,Math.round(i*q)),o=(KP-1-i)*4,l=clamp(.45+.9*(NO[k*3]*SUN.x+NO[k*3+1]*SUN.y+NO[k*3+2]*SUN.z),.3,1.35);
-    if(wd[k]>.04){d[o]=52;d[o+1]=118;d[o+2]=158}else for(let c=0;c<3;c++)d[o+c]=255*Math.min(1,Math.sqrt(CO[k*3+c])*l);d[o+3]=255}
+function karteZeile(j){const q=(N-1)/(KP-1),d=karte.z.data,jj=Math.min(N-2,Math.round(j*q));for(let i=0;i<KP;i++){const k=jj*N+Math.min(N-2,Math.round(i*q)),o=(KP-1-i)*4,B=bodenWert(k),l=clamp(.45+.9*(B[3]*SUN.x+B[4]*SUN.y+B[5]*SUN.z),.3,1.35);
+    if(wd[k]>.04){d[o]=52;d[o+1]=118;d[o+2]=158}else for(let c=0;c<3;c++)d[o+c]=255*Math.min(1,Math.sqrt(B[c])*l);d[o+3]=255}
   karte.g.putImageData(karte.z,0,KP-1-j)}
 function karteBild(dt){if(!karte.art||!playing)return;for(let n=0;n<(karte.voll?2:8);n++){karteZeile(karte.j);if(++karte.j===KP){karte.j=0;karte.voll=!dirty.some(x=>x)}}if((karte.t-=dt)>0)return;karte.t=.15;
   const g=karte.ctx,w=g.canvas.width,f=w/264,X=x=>(H-x)/(2*H)*w,Y=z=>(1-(z-Z0)/(2*H))*w,punkt=(x,z,r,c)=>{g.beginPath();g.arc(X(x),Y(z),r*f,0,7);g.fillStyle=c;g.fill();g.lineWidth=1.6*f;g.strokeStyle='#1f1a15';g.stroke()};
