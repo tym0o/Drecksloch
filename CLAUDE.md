@@ -66,6 +66,7 @@
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/flotte.js` | Gleiche Maschinen mehrfach im Mehrspieler: Nummern (`NET.mid`, `p.mid`), wer wo sitzt (`NET.wer`, `netzSitz()`), Kopien mit Fahrer (`flZeig`, `geistPose`), Leihgeräte |
+| `js/hofvorschau.js` | Kleiner 3D-Hof hinter der Landwirtschaft-Seite im Hauptmenü (`HV`, `malBild()` statt `R.render`), Überblenden, Bild für den Seitenwechsel |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü, Neuigkeiten aus `CHANGELOG.md` (`neuMalen()`, `neuAllesMalen()`), Erste Schritte (`LERN`, `lernStart()`, nichts gespeichert) |
 | `js/konto.js` | Freiwilliges Konto: Profile, Sicherungsdatei, Umzug per Code, Cloud (`CLOUD`, leer heißt aus, siehe `cloud/`) |
 | `js/kran.js` | Sondermaschinen (`SM`, `smIch`, Stand in `W.sm`) und der Mobilkran (`kran`) |

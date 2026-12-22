@@ -43,7 +43,7 @@ firmaAn();dress();ctl();
 R.shadowMap.autoUpdate=false;let schTakt=false; // einfache Schatten nur jedes zweite Bild neu, das spart rund ein Viertel der Zeichenzeit
 let last=0,letztesBild=0,dtS=.016,lang=0,bilder=0,fpsT=0;
 function frame(t){requestAnimationFrame(frame);const roh0=t-last;if(G.bild&&roh0<1000/G.bild-3)return;last=t;letztesBild=performance.now();
-  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(schTakt=!schTakt);R.render(scene,cam);
+  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(schTakt=!schTakt);malBild(dtS);
   bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
   // dauerhaft zu langsam? Dann in wenigen grossen Schritten runter mit der Aufloesung
   if(G.auto&&playing&&roh0<200){const soll=Math.max(22,1000/(G.bild||60)*1.35);lang=lerp(lang,roh0>soll?1:0,.01);if(lang>.75&&drossel>.5){drossel=Math.max(.5,drossel-.2);lang=0;size()}}}

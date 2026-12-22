@@ -24,7 +24,7 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 
 **Menüs**
 
-- [ ] Hauptmenü: Klick auf den Landwirtschafts-DLC zeigt nur ein Standbild. Der Übergang soll weich sein, ohne lange Ladepause.
+- [x] Hauptmenü: Klick auf den Landwirtschafts-DLC zeigt nur ein Standbild. Der Übergang soll weich sein, ohne lange Ladepause.
 - [ ] Drei-Punkte-Menü auf Handy und iPad ist zu voll. Sachen müssen leichter zu finden sein. Auch sonst übersichtlicher, wo es geht.
 
 **Spiel**

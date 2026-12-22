@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.5 Rüber zum Hof (22.12.2026)
+
+- **Landwirtschaft im Hauptmenü:** Statt eines Standbilds siehst du einen kleinen lebendigen Hof, die Kamera fliegt rein, der Trecker pflügt. Er ist sofort da, ohne Ladepause
+- **Weicher Übergang:** Beim Losfahren geht es ohne schwarzes Bild auf den Hof. Die Dateien holt sich das Spiel schon, während du noch den Modus wählst
+
 ## 1.3.4 Geradegebogen (22.12.2026)
 
 - **Schneepflug:** Teerstraßen bleiben liegen, wenn du mit dem Schild drüberfährst. Vorher hat er sie mit dem Schnee weggekratzt
