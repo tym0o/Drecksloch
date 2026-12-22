@@ -74,6 +74,7 @@ const CORE=[
   '../js/battlehud.js',
   '../js/duell.js',
   '../js/pass.js',
+  '../js/spezial.js',
   '../js/lernen.js',
   '../js/start.js',
   '../js/steuerung.js',

@@ -50,11 +50,11 @@ function netzZeig(i,dt,sofort){const v=V[i],l=NET.stand[i];if(!l.length)return;c
   const [fx,fz]=fwd(v.yaw),s=(v.x-x)*fx+(v.z-z)*fz,dw=wrap(v.yaw-y),e=A[17],f=B[17],n=q=>lerp(zahl(e[q]),zahl(f[q]),t);if(Math.abs(s)<3){v.tl=(v.tl||0)+s-dw*1.3;v.tr=(v.tr||0)+s+dw*1.3}
   v.lenk=clamp(Math.abs(s)>.005?-dw/s*3*-1:0,-.5,.5);place(v);
   if(i===0){ex.slew=zahl(e[0])+wrap(zahl(f[0])-zahl(e[0]))*t;up.rotation.y=ex.slew;ex.a1=bm.rotation.z=n(1);ex.a2=stick.rotation.z=n(2);ex.a3=bucket.rotation.z=n(3);const r=L1*Math.cos(ex.a1)+L2*Math.cos(ex.a1+ex.a2);ex.r=r;ex.y2=L1*Math.sin(ex.a1)+L2*Math.sin(ex.a1+ex.a2);ex.phi=ex.a1+ex.a2+ex.a3;ex.tip=null;if((f[4]?1:0)!==ex.loe)loeffelUm(f[4]?1:0);ex.kipp=n(5);ex.ldreh=n(6);tiltSetzen();ex.spin(ex.tl/ex.g,ex.tr/ex.g);zeigLoeffel()}
-  else if(i===1){dz.blade=n(0);dz.push=n(1);arm.rotation.z=Math.asin(clamp((dz.blade-.05)/3/dz.g,-.2,.5));dz.spin(dz.tl/dz.g,dz.tr/dz.g)}
-  else if(i===2){bi.air=f[0];bi.st=n(1);bi.rot=f[2];bi.dead=f[3];bi.wh-=s/.38;for(const q of wheels)q.rotation.z=bi.wh;rider.rotation.x=bi.roll*-.25}
-  else if(i===3){kp.tilt=n(0);bed.rotation.z=kp.tilt;for(const q of kp.wh)q.rotation.z-=s/(q.r0||.7)/kp.g;zeigMulde();netzHolz(kp,'holz',f[1],3,30);pflug.visible=map===4;pflug.position.y=damp(pflug.position.y,kp.v>.25?.6:1.05,7,dt)}
+  else if(i===1){dz.blade=n(0);dz.push=n(1);if(dz.m.art==='grader'){arm.rotation.z=0;arm.position.y=ARM_Y+clamp(dz.blade/dz.g-.02,-.15,.5);artRad(dz,dz.m,s/dz.g)}else{arm.rotation.z=Math.asin(clamp((dz.blade-.05)/3/dz.g,-.2,.5));dz.spin(dz.tl/dz.g,dz.tr/dz.g)}}
+  else if(i===2){bi.air=f[0];bi.st=n(1);bi.rot=f[2];bi.dead=f[3];bi.wh-=s/.38;for(const q of wheels)q.rotation.z=bi.wh;artRad(bi,bi.m,s);rider.rotation.x=bi.roll*-.25}
+  else if(i===3){kp.tilt=n(0);bed.rotation.z=kp.tilt;for(const q of kp.wh)q.rotation.z-=s/(q.r0||.7)/kp.g;zeigMulde();if(kp.m.trommel)kp.m.trommel.rotation.x+=dt*(kp.load>0?1.3:.25);netzHolz(kp,'holz',f[1],3,30);pflug.visible=map===4;pflug.position.y=damp(pflug.position.y,kp.v>.25?.6:1.05,7,dt)}
   else if(i===4){wz.cp=n(0);for(const q of drums)q.rotation.z-=s/.8/wz.g}
-  else if(i===6){rl.arm=n(0);rl.tilt=n(1);rl.knick=n(2);rlLa.rotation.z=rl.arm;rlSch.rotation.z=rl.tilt-rl.arm;rlVw.rotation.y=rl.knick/2;rlHw.rotation.y=-rl.knick/2;for(const q of rl.wh)q.rotation.z-=s/.9/rl.g}
+  else if(i===6){rl.arm=n(0);rl.tilt=n(1);rl.knick=n(2);rlLa.rotation.z=rl.arm;rlSch.rotation.z=rl.tilt-rl.arm;rlVw.rotation.y=rl.knick/2;rlHw.rotation.y=-rl.knick/2;if(rl.m.art==='tele')teleAus();for(const q of rl.wh)q.rotation.z-=s/.9/rl.g}
   else{hf.slew=zahl(e[0])+wrap(zahl(f[0])-zahl(e[0]))*t;hf.r=n(1);hf.y2=n(2);hf.kipp=n(3);hf.zu=n(4);hf.st=f[5]|0;hf.ziel=null;for(const q of hf.wh)q.rotation.z-=s/.74/hf.g;zeigHolzer();netzHolz(hf,'hat',f[8],2,3);const b=Number.isInteger(f[6])?f[6]:-1;hf.baum=b;const q=wald[b];if(q&&hf.st===2&&q.st!==2){q.st=3;q.zug=zahl(f[7]);if(!q.stumpf){q.stumpf=true;stuempfe()}stell(b)}}
   v.root.updateMatrixWorld(true)}
 function netzHolz(v,n,neu,st,max){neu=nListe(neu,max);for(const i of v[n])if(!neu.includes(i)&&LG[i].st===st)LG[i].st=0;for(const i of neu)LG[i].st=st;v[n]=neu}
@@ -138,7 +138,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
    case'proj':return projVonGast(m);
    case'team':return teamVonGast(m);
    case'tehalt':if(te.wer===nr&&teOk(W.teer)){teWeg();W.teP=[te.x,te.z,te.yaw];changed=true}return;
-   case'fig':ich.fig=figLies(m.f);return netzSag({t:'leute',l:NET.leute});
+   case'tief':{const o=flVon(nr);if(o&&flArt(o)===3&&tiefDa(o))tiefTaste(o);return}case'fig':ich.fig=figLies(m.f);return netzSag({t:'leute',l:NET.leute});
    case'wz':return wkPost(m,nr);
    case'geh':m={t:'geh',nr,p:m.p,te:m.te,wz:m.wz};netzAlle(m,nr);return netzSag(m,nr);
    case'erz':if(m.a!==0&&ERZ[m.a]&&[m.v,m.x,m.y,m.z].every(Number.isFinite)&&inMap(m.x,m.z,-2))erzStein(m.a,clamp(m.v,.05,.6),m.x,clamp(m.y,ROCK,HMAX+2),m.z);return;
