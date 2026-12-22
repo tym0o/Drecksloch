@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.2 Dreht sich selbst (22.12.2026)
+
+- **Automatisch quer:** Am Handy ist das Spiel sofort im Querformat, auch auf dem iPhone, auf dem Hof und mit eingeschalteter Drehsperre. Wer das nicht mag, schaltet es in den Einstellungen unter Grafik aus
+
 ## 2.0.1 Läuft wieder rund (22.12.2026)
 
 - **Schärfer am Handy:** Das Bild startet mit mehr Auflösung. Ruckelt es, wird es nur noch ein bisschen gröber und danach von allein wieder scharf. Früher blieb es verpixelt

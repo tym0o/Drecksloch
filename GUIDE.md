@@ -271,6 +271,8 @@ Der Hof aus dem Farming DLC gehört immer dazu.
 
 ## Grafik
 
+Am Handy ist das Bild immer quer, auch mit Drehsperre. Abschalten geht in den Grafikeinstellungen unter „Automatisch quer“.
+
 Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung. Bei „Auflösung senken, wenn es ruckelt“ regelt das Spiel die Schärfe selbst und dreht sie wieder hoch, sobald es flüssig läuft.
 
 Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.

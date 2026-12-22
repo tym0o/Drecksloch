@@ -8,6 +8,9 @@ const isTouch = matchMedia('(pointer:coarse)').matches || /Mac/.test(navigator.p
 const istTablet = isTouch && Math.min(screen.width, screen.height) >= 700;
 if (isTouch) document.body.classList.add('touch');if (istTablet) document.body.classList.add('tablet');
 if (isTouch) for (const t of ['gesturestart','gesturechange','dblclick']) document.addEventListener(t, e => e.preventDefault(), {passive:false}); // Safari soll nicht zoomen
+/* Handy: Vollbild an und von allein ins Querformat, auch wenn die Drehsperre an ist. Das kann nur Android, und nur direkt nach einem Tipp. Auf iPhones dreht stattdessen quer.js das Bild */
+async function querHalten(){if(!isTouch)return;let d=document;try{d=top.document;d.documentElement}catch(e){d=document} // das Spiel steckt am Handy im Rahmen (quer.js), Vollbild braucht die äußere Seite
+  try{if(!d.fullscreenElement)await d.documentElement.requestFullscreen?.({navigationUI:'hide'})}catch(e){}if(!istTablet&&(typeof G==='undefined'||G.quer!==false))try{await screen.orientation?.lock?.('landscape')}catch(e){}}
 /* Wie hoch ist das Bild wirklich? Als App auf dem iPad meldet Safari die Höhe ohne die Statusleiste, unten bleibt dann ein Streifen frei. Es zählt das Größte aus Bildschirm, Fenster und 100lvh (auch wenn die App nur ein Fenster hat) */
 const hProbe=document.createElement('div');hProbe.style.cssText='position:fixed;top:0;left:0;width:0;height:100vh;height:100lvh;visibility:hidden;pointer-events:none';document.body.append(hProbe);
 function bildHoehe(){const a=innerHeight;if(navigator.standalone!==true)return a;const w=innerWidth,s=screen,voll=Math.abs(w-s.width)<3?s.height:Math.abs(w-s.height)<3?s.width:0;return Math.max(a,...[voll,outerHeight,hProbe.offsetHeight].filter(q=>q-a<130))}
