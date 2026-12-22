@@ -16,7 +16,7 @@ function btWahlMalen(){const o=$('btKarten'),l=BAT.wahl;o.hidden=!l;document.doc
 /* Punkt in der Welt auf das Bild: [x, y, sichtbar] */
 function btOrt(x,y,z,W,Hh){btV.set(x,y,z).applyMatrix4(cam.matrixWorldInverse);const vorn=btV.z<0;btV.applyMatrix4(cam.projectionMatrix);return[(btV.x*.5+.5)*W,(.5-btV.y*.5)*Hh,vorn&&Math.abs(btV.x)<1&&Math.abs(btV.y)<1,vorn]}
 function btHud(dt){const n=BAT.feinde.filter(e=>!e.tot).length+BAT.warte.length,L=BAT.lage&&BT_LAGE[BAT.lage];
-  btSetze($('btOben').firstElementChild,BAT.welle?'Welle '+BAT.welle:'Mach dich bereit');btSetze($('btOben').children[1],(n?n+' Gegner':BAT.wahl?'Kurze Pause':'Gleich geht’s weiter')+(L?' · '+L.k:'')+' · '+Math.round(BAT.schr).toLocaleString('de-DE')+' Schrauben');
+  btSetze($('btOben').firstElementChild,NET.duell?duTitel():BAT.welle?'Welle '+BAT.welle:'Mach dich bereit');btSetze($('btOben').children[1],NET.duell?duListe():(n?n+' Gegner':BAT.wahl?'Kurze Pause':'Gleich geht’s weiter')+(L?' · '+L.k:'')+' · '+Math.round(BAT.schr).toLocaleString('de-DE')+' Schrauben');
   const b=BAT.boss&&!BAT.boss.tot?BAT.boss:null;$('btBoss').hidden=!b;if(b){btSetze($('btBoss').firstElementChild,b.name);btBreit($('btBoss').querySelector('i'),b.hp/b.max)}
   const k=$('btKombo');k.classList.toggle('an',BAT.kombo>1);if(BAT.kombo>1){const t=BAT.kombo+'x';if(k.dataset.t!==t){k.dataset.t=t;k.innerHTML=`<b>${t}</b><small>Kombo</small><i></i>`;k.classList.remove('puls');void k.offsetWidth;k.classList.add('puls')}btBreit(k.lastElementChild,BAT.komboT/4.2)}else k.dataset.t='';
   const le=$('btLeben');btBreit(le.children[0],BAT.hp/BAT.max);btBreit(le.children[1],BAT.schild/BAT.max);btSetze(le.children[2],Math.max(0,Math.ceil(BAT.hp))+' / '+BAT.max+(BAT.schild>1?' +'+Math.round(BAT.schild):''));le.classList.toggle('knapp',BAT.hp<BAT.max*.3);
@@ -29,7 +29,7 @@ function btMalenBild(){const W=innerWidth,Hh=bild.h,q=Math.min(1.5,devicePixelRa
   if(BAT.rot>0||BAT.hp<BAT.max*.25){const a=Math.max(BAT.rot*.55,BAT.hp<BAT.max*.25&&!BAT.ko?.22+.1*Math.sin(time*6):0),g=x.createRadialGradient(W/2,Hh/2,Math.min(W,Hh)*.35,W/2,Hh/2,Math.max(W,Hh)*.62);g.addColorStop(0,'rgba(210,20,10,0)');g.addColorStop(1,`rgba(210,20,10,${a})`);x.fillStyle=g;x.fillRect(0,0,W,Hh)}
   cam.updateMatrixWorld();x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';const kl=Math.min(W,Hh)<520;
   for(const e of BAT.feinde){if(e.tot||e.fall>0)continue;const y=rhAt(e.x,e.z)+(e.d.flug||0)+4*e.s,[px,py,da,vorn]=btOrt(e.x,y,e.z,W,Hh);
-    if(da){if(e.boss)continue;const w=(kl?34:46)*(e.gold?1.3:1);e.hpS=Math.max(e.hp,e.hpS-e.max*.012);x.fillStyle='rgba(20,14,10,.75)';x.fillRect(px-w/2-2,py-4,w+4,8);x.fillStyle='#fff';x.fillRect(px-w/2,py-2,w*clamp(e.hpS/e.max,0,1),4);x.fillStyle=e.gold?'#ffd034':e.art==='werkstatt'?'#5fe07a':'#ff5a1f';x.fillRect(px-w/2,py-2,w*clamp(e.hp/e.max,0,1),4)}
+    if(da){if(e.boss)continue;const w=(kl?34:46)*(e.gold?1.3:1);e.hpS=Math.max(e.hp,e.hpS-e.max*.012);x.fillStyle='rgba(20,14,10,.75)';x.fillRect(px-w/2-2,py-4,w+4,8);x.fillStyle='#fff';x.fillRect(px-w/2,py-2,w*clamp(e.hpS/e.max,0,1),4);if(e.nr!==undefined){x.font='800 '+(kl?13:16)+'px Saira,sans-serif';x.strokeStyle='rgba(20,12,6,.85)';x.lineWidth=3;x.strokeText(e.name,px,py-14);x.fillStyle=NFARBE[e.nr]||'#fff';x.fillText(e.name,px,py-14)}x.fillStyle=e.nr!==undefined?NFARBE[e.nr]||'#fff':e.gold?'#ffd034':e.art==='werkstatt'?'#5fe07a':'#ff5a1f';x.fillRect(px-w/2,py-2,w*clamp(e.hp/e.max,0,1),4)}
     else{/* Pfeil am Rand */let ax=px-W/2,ay=py-Hh/2;if(!vorn){ax=-ax;ay=Math.abs(ay)+Hh}const l=Math.min((W/2-34)/Math.abs(ax||1),(ay>0?Hh/2-(kl?96:120):Hh/2-34)/Math.abs(ay||1)),a=Math.atan2(ay,ax);x.save();x.translate(W/2+ax*l,Hh/2+ay*l);x.rotate(a);x.fillStyle=e.boss?'#ffd400':'rgba(255,90,31,.85)';const s=e.boss?1.6:1;x.beginPath();x.moveTo(12*s,0);x.lineTo(-7*s,-9*s);x.lineTo(-3*s,0);x.lineTo(-7*s,9*s);x.fill();x.restore()}}
   for(const z of BAT.zahl){const [px,py,da]=btOrt(z.x,z.y,z.z,W,Hh);if(!da)continue;const s=(kl?15:20)*z.g*(z.l>.8?1+(z.l-.8)*4:1);x.globalAlpha=Math.min(1,z.l*2.5);x.font=`900 ${s|0}px "Saira Extra Condensed",Impact,sans-serif`;x.strokeStyle='rgba(20,12,6,.85)';x.lineWidth=s*.2;x.strokeText(z.t,px,py);x.fillStyle=z.c;x.fillText(z.t,px,py)}x.globalAlpha=1;
   /* Fadenkreuz am Ziel */
@@ -37,7 +37,7 @@ function btMalenBild(){const W=innerWidth,Hh=bild.h,q=Math.min(1.5,devicePixelRa
   /* Radar, oben ist Blickrichtung */
   const rr=kl?34:52,rx=W-rr-(kl?64:76),ry=rr+14,v=V[0],sk=rr/52,[fx,fz]=fwd(orb.yaw);x.fillStyle='rgba(26,18,12,.62)';x.beginPath();x.arc(rx,ry,rr,0,6.283);x.fill();x.strokeStyle='rgba(255,183,0,.7)';x.lineWidth=2;x.stroke();
   const punkt=(X,Z,c,s)=>{const dx=X-v.x,dz=Z-v.z,a=dx*fx+dz*fz,b=-dx*fz+dz*fx;let u=b*sk,w=-a*sk;const l=Math.hypot(u,w);if(l>rr-4){u*=(rr-4)/l;w*=(rr-4)/l}x.fillStyle=c;x.beginPath();x.arc(rx+u,ry+w,s,0,6.283);x.fill()};
-  for(const d of BAT.drop)if(d.a!=='schraube')punkt(d.x,d.z,'#5fe07a',2.5);for(const f of BAT.fass)punkt(f.x,f.z,'rgba(230,70,50,.45)',2);for(const e of BAT.feinde)if(!e.tot)punkt(e.x,e.z,e.boss?'#ffd400':'#ff5a1f',e.boss?5:3);x.fillStyle='#fff';x.beginPath();x.moveTo(rx,ry-6);x.lineTo(rx-4,ry+4);x.lineTo(rx+4,ry+4);x.fill()}
+  for(const d of BAT.drop)if(d.a!=='schraube')punkt(d.x,d.z,'#5fe07a',2.5);for(const f of BAT.fass)punkt(f.x,f.z,'rgba(230,70,50,.45)',2);for(const e of BAT.feinde)if(!e.tot)punkt(e.x,e.z,e.nr!==undefined?NFARBE[e.nr]||'#fff':e.boss?'#ffd400':'#ff5a1f',e.boss?5:e.nr!==undefined?4:3);x.fillStyle='#fff';x.beginPath();x.moveTo(rx,ry-6);x.lineTo(rx-4,ry+4);x.lineTo(rx+4,ry+4);x.fill()}
 
 /* ---------- Menüseite: Einsatz, Werkstatt, Waffen, Abzeichen ---------- */
 let btSeite='einsatz';const BT_ORDEN=[['einsatz','Einsatz'],['werk','Werkstatt'],['waffen','Waffen'],['abz','Abzeichen']];
@@ -53,8 +53,8 @@ function btMalen(){BS=btStand();const w=btWert(),e=BAT.erg;$('btStand').textCont
 $('btTabs').onclick=e=>{const b=e.target.closest('[data-tab2]');if(b){btSeite=b.dataset.tab2;btMalen()}};
 $('btMods').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset,kauf=p=>{if(BS.schr<p)return false;BS.schr-=p;beep([520,780],.06);return true};
   if(d.mod){const i=+d.mod,s=BS.mod[i];if(s<BT_MOD[i].m&&kauf(BT_PREIS[s]))BS.mod[i]++}else if(d.waf){if(!BS.waf[d.waf]&&kauf(BT_WAFFE[d.waf].preis))BS.waf[d.waf]=1}else if(d.bg){if(BS.bag[d.bg]||kauf(BT_BAGGER[d.bg].preis)){BS.bag[d.bg]=1;BS.bg=+d.bg}}else if(d.ar)BS.ar=+d.ar;else if(d.st)BS.st=+d.st;else if(d.mus)BS.mus=BS.mus?0:1;btSpeichern();btMalen()};
-$('btLos').onclick=()=>{if(NET.an)return toast('Bagger-Battle gibt es erst mal nur allein');begin();setTimeout(btStart,300)};
-$('bBattle').onclick=()=>{panel(null);BAT.an?btSchluss('Battle beendet.'):btStart()};
+$('btLos').onclick=()=>{if(NET.an)return duLos();begin();setTimeout(btStart,300)};
+$('bBattle').onclick=()=>{panel(null);if(NET.duell)return duAbbruch();BAT.an?btSchluss('Battle beendet.'):btStart()};
 
 /* ---------- Musik ----------
    Kein Tondatei, alles aus Oszillatoren: 16tel-Raster, kurz im Voraus geplant. Mehr Gegner und Bosse legen Spuren dazu. Eigener Weg an der Stimmengrenze von ton.js vorbei */

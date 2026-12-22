@@ -3,9 +3,9 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=15,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-const NET={an:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
-const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
+const NV=16,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
+const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const netzWer=i=>{const s=NET.sitze[i];return s!=null&&s!==NET.nr?NET.leute.find(l=>l.nr===s):null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
 const netzLaden=()=>new Promise((ja,nein)=>{if(window.Peer)return ja();const s=document.createElement('script');s.src=PEERJS;s.onload=ja;s.onerror=()=>nein(new Error('laden'));document.head.appendChild(s)});
@@ -79,7 +79,7 @@ function zufuss(dt){const a=fuss.an&&NET.nr>=0;NET.gT+=dt;if(a){const ruhig=!te.
     z.x=m(0);z.y=m(1);z.z=m(2);z.g.position.set(z.x,z.y+m(6)+.02,z.z);z.g.rotation.set(0,A.p[3]+wrap(B.p[3]-A.p[3])*t,0);figurLauf(z.g,m(4),m(5),m(6),B.p[7],dt)}}
 
 /* ---------- Sitze ---------- */
-function netzSitz(n){const wer=netzWer(n);if(wer){toast('Da sitzt schon '+wer.name);return false}const alt=NET.sitze.indexOf(NET.nr);if(alt===n)return true;
+function netzSitz(n){if(NET.duell)return true;const wer=netzWer(n);if(wer){toast('Da sitzt schon '+wer.name);return false}const alt=NET.sitze.indexOf(NET.nr);if(alt===n)return true;
   if(NET.gast){if(alt>=0)netzSag({t:'sitz',i:n,l:netzPack(alt)});else netzSag({t:'sitz',i:n});if(alt>=0){NET.sitze[alt]=null;NET.stand[alt]=[{t:performance.now(),a:netzPack(alt)}]}NET.sitze[n]=NET.nr;netzUeber(n);return true}
   if(alt>=0)NET.sitze[alt]=null;NET.sitze[n]=0;netzUeber(n);netzSag({t:'sitze',l:NET.sitze});netzMalen();return true}
 /* Maschine uebernehmen: letzten Stand genau setzen und Federung beruhigen */
@@ -112,6 +112,7 @@ function netzPlus(m){for(const k of NS)if(m.s)S[k]=(S[k]||0)+zahl(m.s[k]);for(co
 /* ---------- Nachrichten ---------- */
 const netzKlumpen=(x,y,z,a,b,c,s,g,m,q)=>{if(NET.klumpen.length<360)NET.klumpen.push(x,y,z,a,b,c,s,g,m,q)};
 function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
+  if(/^du/.test(m.t))return duPost(m,von);if(NET.duell&&/^(z|schub|fuell)$/.test(m.t))return;
   switch(m.t){
    case'z':if(Array.isArray(m.l))for(const a of m.l){if(!Array.isArray(a)||!V[a[0]]||netzMein(V[a[0]])||!NET.gast&&NET.sitze[a[0]]!==von)continue;netzStand(a)}if(m.seil!==undefined){const s=m.seil;NET.seil=Array.isArray(s)&&V[s[0]]&&V[s[1]]&&Number.isFinite(s[2])?s:null}break;
    case'k':{const d=m.d instanceof ArrayBuffer?new Float32Array(m.d):new Float32Array(m.d.buffer.slice(m.d.byteOffset,m.d.byteOffset+m.d.byteLength));if(d.every(Number.isFinite))for(let i=0;i+9<d.length&&i<400;i+=10)clump(d[i],d[i+1],d[i+2],d[i+3],d[i+4],d[i+5],0,clamp(d[i+6],.02,.5),d[i+7],d[i+8],d[i+9],true);break}
@@ -127,8 +128,8 @@ function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
   return true}
 /* Gastgeber bekommt Post von Gast nr */
 function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leute.find(l=>l.nr===nr);
-  if(m.t==='hallo'){if(ich||m.v!==NV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
-  if(!ich)return;
+  if(m.t==='hallo'){if(NET.duell)return schick(c,{t:'nein',x:'Da läuft gerade ein Duell, probier es gleich nochmal'});if(ich||m.v!==NV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
+  if(!ich)return;if(/^du/.test(m.t))return duPost(m,nr);
   switch(m.t){
    case'eskD':{const d=Number(m.m);if(ESK.an&&d>0&&d<=200)ESK.gm+=d;return}
    case'sitz':{const i=m.i,alt=NET.sitze.indexOf(nr);if(alt>=0){if(Array.isArray(m.l)&&m.l[0]===alt)netzStand(m.l);NET.sitze[alt]=null;netzUeber(alt)}if(V[i]&&NET.sitze[i]==null){NET.sitze[i]=nr;NET.stand[i]=[]}netzSag({t:'sitze',l:NET.sitze});netzMalen();return}
@@ -186,11 +187,11 @@ async function netzBeitreten(code){code=String(code||'').trim().toUpperCase().re
     c.on('data',m=>{try{netzVonChef(m)}catch(e){console.warn('Netz',e)}});c.on('close',()=>netzEnde('Die Verbindung ist weg'));c.on('iceStateChanged',s=>{if(s==='failed')netzEnde('Die Verbindung ist weg')});schick(c,{t:'hallo',v:NV,name:nName(),fig:meinAus});netzStatus('Welt wird geladen …');taktAn()}
   catch(e){NET.peer?.destroy();NET.peer=null;netzStatus(netzText(e))}}
 /* Gast: alles war nur geliehen, neu laden holt den eigenen Spielstand zurueck */
-function netzEnde(grund){if(!NET.an)return;const gast=NET.gast;if(gast){NET.an=false;try{sessionStorage.setItem('dreckspatz-grund',grund||'')}catch(e){}NET.peer?.destroy();location.hash='';location.reload();return}
+function netzEnde(grund){if(!NET.an)return;if(NET.duell)duAus();const gast=NET.gast;if(gast){NET.an=false;try{sessionStorage.setItem('dreckspatz-grund',grund||'')}catch(e){}NET.peer?.destroy();location.hash='';location.reload();return}
   NET.an=false;NET.peer?.destroy();NET.peer=null;NET.verb.clear();NET.sitze=V.map(()=>null);NET.leute=[];NET.seil=null;NET.klumpen=[];zufWeg();NET.stand=V.map(()=>[]);netzMalen();if(grund)toast(grund)}
 
 /* ---------- Takt ---------- */
-function netz(dt){if(!NET.an)return;eskTakt(dt);if((NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(netzPack(i))}
+function netz(dt){if(!NET.an)return;eskTakt(dt);if(!NET.duell&&(NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(netzPack(i))}
     if(l.length||rope)netzSag({t:'z',l,...(rope?{seil:[V.indexOf(rope.a),V.indexOf(rope.b),auf3(rope.len)]}:NET.hatte?{seil:null}:{})});NET.hatte=!!rope;
     if(NET.klumpen.length){netzSag({t:'k',d:new Float32Array(NET.klumpen)});NET.klumpen=[]}if(NET.fuell.length){const f=NET.fuell;NET.fuell=[];if(NET.gast)netzSag({t:'fuell',l:f});else netzAlle({t:'fuell',l:f})}
     const s=[];LG.forEach((q,i)=>{if(q.neu&&q.st===1){q.neu=false;s.push([i,1,auf3(q.x),auf3(q.y),auf3(q.z),auf3(q.yaw)])}});if(s.length)netzSag({t:'stamm',l:s})}
@@ -205,7 +206,7 @@ const nSchild=Array.from({length:V.length},()=>{const c=document.createElement('
 function schildchen(){nSchild.forEach((q,nr)=>{const l=nr!==NET.nr&&NET.leute.find(a=>a.nr===nr),f=l&&NET.zuf.get(nr),i=l&&!f?NET.sitze.indexOf(nr):-1,v=f||V[i];q.s.visible=!!(l&&v);if(!l||!v)return;const em=emoJetzt.get(nr),et=em&&em.bis>performance.now()?EMO[em.e]:l.name,x=et+l.nr;if(q.x!==x){q.x=x;const g=q.c.getContext('2d');g.clearRect(0,0,256,56);g.font='700 30px Saira,sans-serif';const w=Math.min(250,g.measureText(et).width+34);g.fillStyle=NFARBE[l.nr]||'#fff';g.beginPath();g.roundRect(128-w/2,4,w,46,10);g.fill();g.fillStyle='#1f1a15';g.textAlign='center';g.textBaseline='middle';g.fillText(et,128,28,230);q.t.needsUpdate=true}
     const d=Math.hypot(cam.position.x-v.x,cam.position.y-v.y,cam.position.z-v.z),k=clamp(d*.11,f?.45:1,9);q.s.scale.set(k*2.3,k*.5,1);q.s.position.set(v.x,v.y+(f?(f.auf?4.2:2.15)+k*.25:i===2?3:5),v.z)})}
 const netzStatus=t=>{$('nStatus').textContent=t};
-function netzMalen(){const an=NET.an;eskMalen();$('nAus').hidden=an;$('nAn').hidden=!an;$('nCode').textContent=NET.code;$('nCodeBox').hidden=!an;
+function netzMalen(){const an=NET.an;eskMalen();if(typeof duMalen==='function')duMalen();$('nAus').hidden=an;$('nAn').hidden=!an;$('nCode').textContent=NET.code;$('nCodeBox').hidden=!an;
   $('nListe').replaceChildren(...NET.leute.map(l=>{const d=document.createElement('div'),i=NET.sitze.indexOf(l.nr);d.className='mann';const p=document.createElement('i');p.style.background=NFARBE[l.nr]||'#fff';const b=document.createElement('b');b.textContent=l.name+(l.nr===NET.nr?' (du)':'');const s=document.createElement('span');s.textContent=i<0?'schaut zu':NAME[i];d.append(p,b,s);return d}));
   $('nEnde').textContent=NET.gast?'Baustelle verlassen':'Baustelle schließen';$('bEmo').hidden=!an;if(!an)$('emoWahl').hidden=true;$('bLeute').hidden=!an;$('bLeute').textContent=NET.leute.length+(NET.leute.length===1?' Spieler':' Spieler');if(an)weltListe()}
 function netzChat(nr,x){const l=NET.leute.find(q=>q.nr===nr),d=document.createElement('div'),b=document.createElement('b');b.style.color=NFARBE[nr]||'#fff';b.textContent=(l?l.name:'?')+': ';d.append(b,String(x).slice(0,120));$('chat').append(d);while($('chat').children.length>6)$('chat').firstChild.remove();setTimeout(()=>d.remove(),12000);beep([720],.04)}

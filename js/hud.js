@@ -70,7 +70,7 @@ function parken(){if(NET.gast)return;const heim=i=>{const v=V[i],p=HOME()[i];v.x
 function dress(){dressWorld();dressTufts();dressFinds();drawGates();cabO.neu=true;torHin();erzDress();extrasDress();projektDress();teamDress();hofDress();for(const p of cp){p.v=0;p.st=WEG;p.t=0}pile.fill(0);rope=null;ex.soll=null;loeffelUm(ex.loe);daN=0;hudK='';truck.load=ex.load=kp.load=0;depth=0;hitW=false;zoneV=0;eisZeit=0;pinselUm(false);
   HOME().forEach((p,i)=>{const v=V[i];v.x=p[0];v.z=p[1];v.yaw=p[2];v.v=v.w=v.pitch=v.roll=0;v.soft=v.sunk=v.hoch=v.quer=0;v.gy=undefined;v.ruhe=null;v.fest=false;const q=W.pos&&W.pos[i];if(q&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){v.x=q[0];v.z=q[1];v.yaw=q[2];v.sunk=q[3]||0;v.fest=v.sunk>FEST}v.y=hAt(v.x,v.z)});parken();orb.yaw=V[cur].yaw+(V[cur].z<YARD-3?.75:0);daN=V.filter(amZiel).length;bi.air=0;bi.vy=0;for(let i=0;i<30;i++)settle();dressWasser();sN=0;sA=[0,0,0,0];stats();dressWald();dressHolz();for(const v of V)place(v);steineNeu();remesh(1e9);
   look.set(V[cur].x+3,V[cur].y+1,V[cur].z);weltListe()}
-function loadMap(m){if(m===map||!offen(m)||NET.gast)return;if(playing){flushClods();save()}map=S.map=m;W=weltOf(m);genesis();restore();dress();hud(true);if(NET.an)netzWelt()}
+function loadMap(m){if(m===map||!offen(m)||NET.gast)return;if(BAT.an)btEnde('');if(playing){flushClods();save()}map=S.map=m;W=weltOf(m);genesis();restore();dress();hud(true);if(NET.an)netzWelt()}
 /* Eine große Welt zu bauen dauert einen Moment, vorher kommt der Hinweis auf den Schirm */
 const ladeDann=f=>{document.body.classList.add('laedt');setTimeout(()=>{try{f()}finally{document.body.classList.remove('laedt')}},40)};
 const reise=m=>{if(offen(m)&&!NET.gast)ladeDann(()=>{loadMap(m);if(m!==map)return;go(cur);panel(null);toast(WELT[map]);save()})};

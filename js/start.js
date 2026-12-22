@@ -19,7 +19,7 @@ function camera(dt){if(kinoBild(dt))return;const v=fuss.an?fuss:V[cur];orb.hold-
 /* Jede Maschine rechnet der, der sie faehrt. Fremde werden nur gezeigt */
 const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
-  if(!paused&&!hochkant()||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.sitze[cur]===NET.nr);
+  if(!paused&&!hochkant()||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.duell||NET.sitze[cur]===NET.nr);
     btTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
     stossen();gehen(dt);pullRope(dt);leben(dt);sprengen(dt);
     /* Im Bagger-Battle ruht die Baustelle, sonst löst die Arena darüber Ziele und Aufträge aus */
