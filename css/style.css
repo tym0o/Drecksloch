@@ -409,3 +409,4 @@ body.pause .hud:not(#toast){visibility:hidden!important}
 body.zumHof #laedt,#laedt.mitBild{display:grid;background:none center/cover;place-items:end center;padding-bottom:12vh;text-shadow:0 3px 0 rgba(0,0,0,.45);animation:auf .5s .35s both}#laedt.mitBild{animation:none}#laedt.fertig{opacity:0;transition:opacity .9s;pointer-events:none}
 @keyframes auf{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){#blende.weg{animation:sanft .5s forwards}@keyframes sanft{to{opacity:0}}}
+#mListe>p{grid-column:1/-1;margin:0}

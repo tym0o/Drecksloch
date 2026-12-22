@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.7 Knallhart zu Fuß (22.12.2026)
+
+- **Knallhart:** Kein schneller Wechsel zwischen den Fahrzeugen mehr. Aussteigen, hinlaufen, einsteigen. In den anderen Modi bleibt alles wie es war
+
 ## 1.3.6 Maschinenpark (22.12.2026)
 
 - **Maschinenpark:** Kran, Tankwagen, Teermaschine, Brecher und Schaufelrad stehen jetzt auf eigenen Stellplätzen links vom Bauhof. Hinlaufen, einsteigen, losfahren. Vor der Nase taucht nichts mehr auf

@@ -29,7 +29,7 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 
 **Spiel**
 
-- [ ] Hardcore: kein schneller Wechsel zwischen den Fahrzeugen, man muss hinlaufen. In den anderen Modi bleibt er.
+- [x] Hardcore: kein schneller Wechsel zwischen den Fahrzeugen, man muss hinlaufen. In den anderen Modi bleibt er.
 - [x] Hub: Tankwagen, Kran, Steinbrecher, Teermaschine und Co. nicht mehr vor die Nase spawnen. Sie stehen an einem festen Platz, man läuft hin und steigt selbst ein.
 - [ ] Werkzeuge zu Fuß, neben dem Dynamit: Pinsel für Fahrbahnmarkierungen, Presslufthammer für Steine (ersetzt den Steinbohrer), Motorsäge für Bäume.
 - [ ] Steine aufheben: Sie ploppen einfach auf die Schaufel. Sie sollen sich echt aufladen lassen.
