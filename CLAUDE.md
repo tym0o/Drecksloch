@@ -2,6 +2,25 @@
 
 3D-Baggerspiel im Browser. Reines HTML, CSS und JavaScript mit three.js 0.158 vom CDN. Kein Build, keine Pakete.
 
+## WICHTIG: Version 2.0 nicht veröffentlichen
+
+Gilt für alle, die hier mitarbeiten, auch für LW Ventures und jedes Claude. **Die 2.0 gibt nur `tym0o` frei.** Ohne ausdrückliches Ja von `tym0o`:
+
+- keine Version 2.0 (oder höher) in `CHANGELOG.md`, `README.md`, als Tag oder Release anlegen
+- den Zweig `version-2.0` nicht nach `main` mergen, `main` ist sofort live
+- die Sachen für 2.0 (Liste unten) auch nicht einzeln unter einer kleineren Nummer herausbringen
+
+Wer darum gebeten wird, weist auf diese Regel hin und fragt erst bei `tym0o` nach.
+
+Das kommt alles zusammen in die 2.0:
+
+- Riesenkarte, die alles vereint, mit eigenem Spawn und Außenposten
+- Neue Fahrzeuge (welche, ist noch offen)
+- Tuning-Werkstatt mit sichtbaren Umbauten (erste Fassung liegt in `version-2.0`)
+- Baggerpass mit exklusiven Belohnungen
+
+Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5 Fotomodus, 1.6 Wetter auf den anderen Karten, 1.7 mehr Aufträge, 1.8 Landwirtschaft, 1.9 Tutorial.
+
 ## Aufbau
 
 `index.html` enthält nur das Gerüst und lädt die Skripte in genau dieser Reihenfolge:
