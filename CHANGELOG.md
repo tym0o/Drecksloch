@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.11 Kalle kann fahren (22.12.2026)
+
+- **Mitarbeiter fahren besser:** Der Kipperfahrer schneidet Kurven sauber an, statt im Kreis zu fahren, und schafft je nach Strecke bis zu ein Drittel mehr
+- Er kippt nur noch da ab, wo du es gesagt hast. Steht etwas im Weg, bremst er, wartet und ruft dich
+- Über steiles und weiches Gelände sucht er jetzt auch einen Weg, wenn es keinen besseren gibt
+
 ## 1.3.10 Griffig (22.12.2026)
 
 - **Steine laden:** Steine ploppen nicht mehr an ihren Platz. Sie rollen in den Löffel, stoßen aneinander und rutschen beim Kippen wieder raus, auch in Radlader und Mulde
