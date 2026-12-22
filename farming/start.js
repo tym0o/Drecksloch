@@ -50,6 +50,7 @@ $('bStart').onclick=losAckern;$('bLos').onclick=()=>{if(wahlH===modus)return los
 addEventListener('pagehide',()=>save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch)save()});
 
 /* ---- Hauptschleife ---- */
+konListe=()=>[...FL.map(fKasten),...GL.map(gKasten)]; // weiche Schatten unter den Maschinen (js/szene.js)
 R.shadowMap.autoUpdate=false;let last=0,dtS=.016,bilder=0,fpsT=0;
 function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=G.schatten>1||(takt2=1-takt2)>0;malen3d(cam);bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe';bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh)}

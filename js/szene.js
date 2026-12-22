@@ -6,15 +6,30 @@ R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(48,1,.3,1500),WEIT=2; // WEIT: Umland und Himmel wachsen mit der Karte
 scene.matrixAutoUpdate=false; // steht immer im Ursprung. Sonst rechnet three jedes Bild die Lage aller paar tausend festen Teile neu
 /* Was im Bild kleiner als ein paar Pixel wäre, wird gar nicht gezeichnet. q ist die Grenze (Radius durch Abstand), 0 heißt aus. Gilt nur für das große Bild, nicht für Händler, Figur und Hofvorschau */
-const KLEIN={q:0,s:new THREE.Sphere()};
-{const F=THREE.Frustum.prototype,alt=F.intersectsObject;F.intersectsObject=function(o){if(!KLEIN.q)return alt.call(this,o);const s=KLEIN.s;let b=o.boundingSphere;if(b===undefined){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();b=o.geometry.boundingSphere}else if(b===null){o.computeBoundingSphere();b=o.boundingSphere}
-  s.copy(b).applyMatrix4(o.matrixWorld);const p=cam.position,dx=s.center.x-p.x,dy=s.center.y-p.y,dz=s.center.z-p.z,r=s.radius/KLEIN.q;return dx*dx+dy*dy+dz*dz<r*r&&this.intersectsSphere(s)}}
-function malen3d(c){KLEIN.q=cam.fov<30?0:isTouch?.004:.002;try{R.render(scene,c)}finally{KLEIN.q=0}}
+const KLEIN={q:0,s:new THREE.Sphere()};let SCHF=null; // SCHF: Blickfeld der Sonne, dort fallen kleine Teile (Griffe, Schrauben) ganz weg
+{const F=THREE.Frustum.prototype,alt=F.intersectsObject;F.intersectsObject=function(o){if(o.geometry&&o.geometry.nurSch&&!this.sonne)return false;if(!KLEIN.q)return alt.call(this,o);const s=KLEIN.s;let b=o.boundingSphere;if(b===undefined){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();b=o.geometry.boundingSphere}else if(b===null){o.computeBoundingSphere();b=o.boundingSphere}
+  s.copy(b).applyMatrix4(o.matrixWorld);const p=cam.position,dx=s.center.x-p.x,dy=s.center.y-p.y,dz=s.center.z-p.z,r=s.radius/KLEIN.q;if(this===SCHF&&s.radius<(isTouch?.3:.16))return false;return dx*dx+dy*dy+dz*dz<r*r&&this.intersectsSphere(s)}}
+function malen3d(c){konTakt();fusTakt();KLEIN.q=cam.fov<30?0:isTouch?.004:.002;try{R.render(scene,c)}finally{KLEIN.q=0}}
+const SUNP=new THREE.Vector3(-.62,.62,.55).normalize().toArray();
+/* Bild aufhübschen, fast umsonst: Die Bausteine von three ändern, bevor etwas übersetzt wird, dann gilt es für alle Materialien.
+   1. Dunst glüht zur Sonne hin (je Eckpunkt gerechnet, passt zum Schein im Himmel, bei schlechtem Wetter ist fogFar klein und der Schein weg)
+   2. Farben satter, Schatten etwas kühler, Licht etwas wärmer (ein paar Rechenschritte am Schluss, kein zweiter Durchgang übers Bild) */
+{const K=THREE.ShaderChunk,s=`vec3(${SUNP.map(v=>v.toFixed(4)).join()})`;
+ K.fog_pars_vertex=K.fog_pars_vertex.replace('varying float vFogDepth;','varying float vFogDepth;varying float vFogG;');
+ K.fog_vertex=K.fog_vertex.replace('vFogDepth = - mvPosition.z;',`vFogDepth=-mvPosition.z;vFogG=pow(max(dot(normalize(mvPosition.xyz),(viewMatrix*vec4(${s},0.)).xyz),0.),7.);`);
+ K.fog_pars_fragment=K.fog_pars_fragment.replace('varying float vFogDepth;','varying float vFogDepth;varying float vFogG;');
+ K.fog_fragment=K.fog_fragment.replace('fogColor, fogFactor','fogColor*(1.+vFogG*smoothstep(130.,215.,fogFar)*vec3(.4,.24,.04)), fogFactor');
+ /* Rau genug, dann ist die Spiegelung dasselbe Bild wie das Streulicht: einmal nachsehen statt zweimal. Trifft Boden, Gras, Bäume, Wände */
+ K.lights_fragment_maps=K.lights_fragment_maps.replace(/radiance \+= getIBLRadiance\( geometryViewDir, geometryNormal, material\.roughness \);/,m=>`#if defined(STANDARD)&&defined(ENVMAP_TYPE_CUBE_UV)&&!defined(USE_LIGHTMAP)\nif(material.roughness>.93)radiance+=iblIrradiance*RECIPROCAL_PI;else ${m}\n#else\n${m}\n#endif`);
+ /* Schatten an Handy und iPad (BasicShadowMap, grafik.js): 4 Proben weich verrechnet statt 17 und mehr. */
+ K.shadowmap_pars_fragment=K.shadowmap_pars_fragment.replace('shadow = texture2DCompare( shadowMap, shadowCoord.xy, shadowCoord.z );','vec2 sg=shadowMapSize,su=shadowCoord.xy*sg-.5,sf=fract(su),sb=(floor(su)+.5)/sg,se=1./sg;shadow=mix(mix(texture2DCompare(shadowMap,sb,shadowCoord.z),texture2DCompare(shadowMap,sb+vec2(se.x,0.),shadowCoord.z),sf.x),mix(texture2DCompare(shadowMap,sb+vec2(0.,se.y),shadowCoord.z),texture2DCompare(shadowMap,sb+se,shadowCoord.z),sf.x),sf.y);');
+ K.tonemapping_fragment=K.tonemapping_fragment.replace('toneMapping( gl_FragColor.rgb );','toneMapping( gl_FragColor.rgb );{vec3 c=gl_FragColor.rgb;float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,1.16),0.);c*=mix(vec3(.94,.98,1.06),vec3(1.03,1.005,.975),smoothstep(0.,.45,l));gl_FragColor.rgb=mix(c,c*c*(3.-2.*c),.14*smoothstep(.01,.12,l));}')}
 const HAZE=0xcfe2ee;scene.fog=new THREE.Fog(HAZE,70,300);
 const ENV={mt:[]};ENV.hemi=new THREE.HemisphereLight(0xcfe6ff,0x9a6b42,1.25);scene.add(ENV.hemi);
 const sun=new THREE.DirectionalLight(0xffdfae,3.3);sun.castShadow=true;
 {const c=sun.shadow.camera;c.near=1;c.far=140;sun.shadow.bias=-.0006;sun.shadow.normalBias=.06}
-scene.add(sun,sun.target);const SUN=new THREE.Vector3(-.62,.62,.55).normalize();
+scene.add(sun,sun.target);SCHF=sun.shadow.getFrustum();{const P=Object.getPrototypeOf(Object.getPrototypeOf(sun.shadow)),alt=P.getFrustum;P.getFrustum=function(){const f=alt.call(this);f.sonne=true;return f}} // Schattenbilder erkennt man am Merkmal sonne
+const SUN=new THREE.Vector3(...SUNP);
 /* Die Sonne wandert mit, aber nur in ganzen Schattenpixeln. Sonst flimmern die Schattenkanten beim Fahren */
 const SUNR=new THREE.Vector3(0,1,0).cross(SUN).normalize(),SUNH=SUN.clone().cross(SUNR);
 function sonneNach(p){const t=60/sun.shadow.mapSize.x*2,a=Math.round(p.dot(SUNR)/t)*t,b=Math.round(p.dot(SUNH)/t)*t,c=Math.round(p.dot(SUN));
@@ -29,7 +44,7 @@ const PM=new THREE.PMREMGenerator(R);let himmel=null;
 function spiegelung(){const s=new THREE.Scene();s.add(sky);const n=PM.fromScene(s,.02,1,1400);scene.add(sky);scene.environment=n.texture;if(himmel)himmel.dispose();himmel=n}
 /* Dreck an den Maschinen: fahr = Standort (x, y, z) und wie dreckig (w) je Maschine */
 const VZ=7,FAHR={value:Array.from({length:VZ},()=>new THREE.Vector4(0,-99,0,0))},LEHM={value:new THREE.Color(0x7a3a22)},WIND={value:0};
-const HANDY=isTouch&&!istTablet; // dort Flecken aus Sinuswellen statt Rauschen, das läuft pro Bildpunkt sechsmal
+const HANDY=isTouch; // dort (auch am iPad) Flecken aus Sinuswellen statt Rauschen, das läuft pro Bildpunkt vielfach
 function dreckig(s){s.uniforms.fahr=FAHR;s.uniforms.lehm=LEHM;
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWe,vLo;').replace('#include <project_vertex>','#include <project_vertex>\nvec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvLo=transformed;vWe=(modelMatrix*wq).xyz;');
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWe,vLo;uniform vec4 fahr[7];uniform vec3 lehm;\nfloat feinN,bodenN=9.,schmutz=0.;\nfloat dh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}\nfloat dn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(dh(i),dh(i+vec3(1,0,0)),f.x),mix(dh(i+vec3(0,1,0)),dh(i+vec3(1,1,0)),f.x),f.y),mix(mix(dh(i+vec3(0,0,1)),dh(i+vec3(1,0,1)),f.x),mix(dh(i+vec3(0,1,1)),dh(i+vec3(1,1,1)),f.x),f.y),f.z);}'.replace(/float dn\(vec3 p\)\{.*$/,q=>HANDY?'float dn(vec3 p){return .5+.25*sin(p.x*2.1+1.7*sin(p.z*1.3+p.y*.7))+.25*sin(p.y*2.6+p.z*1.9+1.3*sin(p.x*1.1));}':q))
@@ -58,6 +73,35 @@ function ext(pts,d,m,p,x=0,y=0,z=0,bev=.04){const s=new THREE.Shape(pts.map(a=>n
 const box=(w,hh,d,m,p,x,y,z)=>ext([[-w/2,-hh/2],[w/2,-hh/2],[w/2,hh/2],[-w/2,hh/2]],d,m,p,x,y,z,Math.min(.05,w/5,hh/5,d/5));
 const cyl=(r,l,m,p,x,y,z,ax='z',n=18)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,n),m);if(ax==='z')o.rotation.x=Math.PI/2;if(ax==='x')o.rotation.z=Math.PI/2;o.position.set(x,y,z);p.add(o);return o};
 
+/* ---------- Bündeln: viele Einzelteile werden wenige Meshes, denn jedes Mesh ist ein eigener Auftrag an die Grafikkarte ----------
+   Alles, was sich nicht gegeneinander bewegt (BEWEGT) und sich nur in Farbe und Glanz unterscheidet, wird ein Stück: Farbe, Rauheit und Metall stehen dann je Eckpunkt.
+   Schatten wirft je Gruppe ein eigenes Stück ohne Farbe (geometry.nurSch), das im Bild selbst nie gezeichnet wird.
+   Ändert sich später die Farbe eines Materials (Firmenfarbe, Lack), trägt fusTakt() sie nach. Bekommt ein Material später Leuchten oder Durchsicht, braucht es userData.eigen=true */
+const FUS=new Map(),FUSW=new Map(),NURSCH=new THREE.MeshBasicMaterial();
+const fusKey=m=>m.type==='MeshStandardMaterial'&&!['map','alphaMap','normalMap','bumpMap','roughnessMap','metalnessMap','emissiveMap','aoMap','envMap','transparent','alphaTest','vertexColors','polygonOffset','wireframe'].some(k=>m[k])&&m.opacity===1&&m.depthWrite&&m.depthTest&&m.visible&&m.colorWrite&&!m.userData.eigen&&!m.emissive.getHex()&&(m.onBeforeCompile===dreckig||!Object.hasOwn(m,'onBeforeCompile'))?[m.side,m.shadowSide,+m.flatShading,m.envMapIntensity,+m.fog,+m.dithering,m.onBeforeCompile===dreckig?1:0].join():'';
+function fusMat(m){const k=fusKey(m);if(!k)return null;let f=FUS.get(k);if(!f){const d=m.onBeforeCompile===dreckig;f=new THREE.MeshStandardMaterial({vertexColors:true,side:m.side,shadowSide:m.shadowSide,flatShading:m.flatShading,envMapIntensity:m.envMapIntensity,fog:m.fog,dithering:m.dithering});
+  f.onBeforeCompile=s=>{if(d)dreckig(s);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 rm;varying vec2 vRm;').replace('#include <begin_vertex>','#include <begin_vertex>\nvRm=rm.xy;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vRm;').replace('#include <roughnessmap_fragment>','float roughnessFactor=vRm.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=vRm.y;')};
+  f.customProgramCacheKey=()=>'fus'+(d?1:0);FUS.set(k,f)}return f}
+const fusStand=m=>m.color.getHex()+m.roughness*1e8+m.metalness*1e11;
+function fusFarbe(g,m,a,n){const c=g.attributes.color,r=g.attributes.rm,q=v=>Math.round(clamp(v,0,1)*65535),x=q(m.color.r),y=q(m.color.g),z=q(m.color.b),u=Math.round(m.roughness*255),w=Math.round(m.metalness*255);for(let i=a;i<a+n;i++){c.array[i*4]=x;c.array[i*4+1]=y;c.array[i*4+2]=z;r.array[i*4]=u;r.array[i*4+1]=w}c.needsUpdate=r.needsUpdate=true}
+function fusTakt(){for(const [m,e] of FUSW){const s=fusStand(m);if(s===e.s)continue;e.s=s;e.g=e.g.filter(([r,a,n])=>{const g=r.deref();if(g)fusFarbe(g,m,a,n);return!!g});if(!e.g.length)FUSW.delete(m)}}
+const buM=new THREE.Matrix4(),buN=new THREE.Matrix3(),buV=new THREE.Vector3();
+function buendeln(w){w.updateMatrixWorld(true);const weg=[],neu=[];
+  const gruppe=g=>{const T=new Map(),inv=new THREE.Matrix4().copy(g.matrixWorld).invert();
+    const rein=o=>{for(const c of [...o.children]){if(!c.visible||c.userData.einzeln||c.isInstancedMesh||c.isSprite)continue;if(BEWEGT.has(c)){gruppe(c);continue}
+        if(c.isMesh&&c.geometry.nurSch){weg.push([o,c]);continue}
+        if(c.isMesh||c.isLineSegments){const wirft=c.castShadow||!!c.wirft,f=c.isMesh?c.geometry.teile?c.material:fusMat(c.material):null,k=f?f.uuid+wirft+c.receiveShadow:c.material;let e=T.get(k);if(!e)T.set(k,e={mat:f||c.material,fus:!!f,li:!!c.isLineSegments,wirft,emp:c.receiveShadow,l:[]});e.l.push([c,inv.clone().multiply(c.matrixWorld)]);weg.push([o,c])}rein(c)}};rein(g);
+    const wirft=[];
+    for(const {mat,fus,li,wirft:wf,emp,l} of T.values()){const gs=l.map(([c])=>c.geometry.index?c.geometry.toNonIndexed():c.geometry);let n=0;for(const q of gs)n+=q.attributes.position.count;
+      const ps=new Float32Array(n*3),no=li?null:new Float32Array(n*3),uv=li||fus?null:new Float32Array(n*2),teile=[];let a=0;
+      gs.forEach((q,i)=>{const p=q.attributes.position,m=l[i][1],alt=l[i][0].geometry.teile;for(let k=0;k<p.count;k++){buV.fromBufferAttribute(p,k).applyMatrix4(m).toArray(ps,(a+k)*3)}
+        if(!li){buN.getNormalMatrix(m);const s=q.attributes.normal;for(let k=0;k<p.count;k++)buV.fromBufferAttribute(s,k).applyMatrix3(buN).normalize().toArray(no,(a+k)*3);if(uv&&q.attributes.uv)uv.set(q.attributes.uv.array,a*2)}if(fus)for(const [m2,a2,n2] of alt||[[l[i][0].material,0,p.count]])teile.push([m2,a+a2,n2]);a+=p.count});
+      const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.BufferAttribute(ps,3));if(!li)G2.setAttribute('normal',new THREE.BufferAttribute(no,3));if(uv)G2.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+      if(fus){G2.setAttribute('color',new THREE.BufferAttribute(new Uint16Array(n*4).fill(65535),4,true));G2.setAttribute('rm',new THREE.BufferAttribute(new Uint8Array(n*4),4,true));G2.teile=teile;const r=new WeakRef(G2);for(const [m,a2,n2] of teile){fusFarbe(G2,m,a2,n2);let e=FUSW.get(m);if(!e)FUSW.set(m,e={s:fusStand(m),g:[]});e.g.push([r,a2,n2]);if(e.g.length>200&&e.g.length%64===0)e.g=e.g.filter(q=>q[0].deref())}}
+      const o=li?new THREE.LineSegments(G2,mat):new THREE.Mesh(G2,mat);o.castShadow=!li&&(fus?wf:l[0][0].castShadow||!!l[0][0].wirft);o.receiveShadow=!li&&(fus?emp:l[0][0].receiveShadow);o.von=g;g.add(o);neu.push(o);if(o.castShadow&&mat.side===THREE.FrontSide&&!mat.alphaTest)wirft.push(o)}
+    if(wirft.length>1){let n=0;for(const o of wirft)n+=o.geometry.attributes.position.array.length;const ps=new Float32Array(n);n=0;for(const o of wirft){ps.set(o.geometry.attributes.position.array,n);n+=o.geometry.attributes.position.array.length;o.castShadow=false;o.wirft=true}
+      const G3=new THREE.BufferGeometry();G3.setAttribute('position',new THREE.BufferAttribute(ps,3));G3.nurSch=true;const o=new THREE.Mesh(G3,NURSCH);o.castShadow=true;o.von=g;g.add(o);neu.push(o)}};
+  gruppe(w);for(const [p,c] of weg)p.remove(c);w.updateMatrixWorld(true);return{weg,neu}}
 /* Erd-Textur */
 const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');g.fillStyle='#dcdcdc';g.fillRect(0,0,256,256);
   for(let i=0;i<5200;i++){const v=150+Math.random()*105|0,r=Math.random()**3*4+.6;g.fillStyle=`rgba(${v},${v},${v},.55)`;g.beginPath();g.arc(Math.random()*256,Math.random()*256,r,0,7);g.fill()}
@@ -72,16 +116,21 @@ const SPLITT=(()=>{const S=512,Q=24,d=new Uint8Array(S*S*4),px=[],w=(i,j)=>((j+Q
     d[o]=127.5+127*c*p[3]*knick;d[o+1]=127.5+127*s*p[3]*knick;d[o+2]=255*hoch;d[o+3]=255*(.25+.75*p[4])*(.55+.45*rand)}
   const t=new THREE.DataTexture(d,S,S,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=isTouch?4:8;t.needsUpdate=true;return t})();
 const bodenMat=new THREE.MeshStandardMaterial({vertexColors:true,map:tex,bumpScale:3,roughness:1,envMapIntensity:.35}),BELN={value:1};
+/* Weicher Schatten unter den Maschinen, je Eckpunkt vom Boden gerechnet, darum auch am Handy ohne echte Schatten drin.
+   KON.a: x, z und Blickrichtung, KON.b: halbe Länge, halbe Breite, Höhe, Stärke. Die Liste liefert konListe (start.js) mit Kästen {x,z,fx,fz,l,b,y} */
+const KONN=8,KON={a:{value:Array.from({length:KONN},()=>new THREE.Vector4(0,0,1,0))},b:{value:Array.from({length:KONN},()=>new THREE.Vector4(1,1,-99,0))}};
+let konListe=()=>[];
+function konTakt(){const p=cam.position,s=G.schatten?.42:.8,l=konListe().map(k=>[(k.x-p.x)**2+(k.z-p.z)**2,k]).filter(q=>q[0]<10000).sort((a,b)=>a[0]-b[0]);for(let i=0;i<KONN;i++){const k=l[i]&&l[i][1];if(!k){KON.b.value[i].w=0;continue}KON.a.value[i].set(k.x,k.z,k.fx,k.fz);KON.b.value[i].set(k.l,k.b,k.y,s*(1-smooth(65,100,Math.sqrt(l[i][0]))))}}
 /* Belag (Teer, Schotter, Feldweg) wird im Shader ueber die Erde gemischt: scharfe Kanten, Koernung, Steine */
-bodenMat.onBeforeCompile=s=>{s.uniforms.beln=BELN;s.uniforms.splitt={value:SPLITT};
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 belag;varying vec4 vBel;varying vec2 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBel=belag*2.;vWp=position.xz;')
+bodenMat.onBeforeCompile=s=>{s.uniforms.beln=BELN;s.uniforms.splitt={value:SPLITT};s.uniforms.konA=KON.a;s.uniforms.konB=KON.b;
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 belag;varying vec4 vBel;varying vec2 vWp;varying float vKon;uniform vec4 konA['+KONN+'],konB['+KONN+'];').replace('#include <begin_vertex>','#include <begin_vertex>\nvBel=belag*2.;vWp=position.xz;vKon=1.;vec2 kw=position.xz-cameraPosition.xz;if(dot(kw,kw)<12100.)for(int i=0;i<'+KONN+';i++){vec4 a=konA[i],b=konB[i];if(b.w>0.){vec2 d=position.xz-a.xy;d=abs(vec2(dot(d,a.zw),dot(d,vec2(-a.w,a.z))))-b.xy;float e=length(max(d,0.))+min(max(d.x,d.y),0.);vKon*=1.-b.w*smoothstep(1.,-.45,e)*smoothstep(2.6,.4,abs(b.z-position.y));}}')
    .replace('#include <uv_vertex>',`vec2 bUv=vec2(position.x+${H.toFixed(3)},position.z-(${Z0.toFixed(3)}))/3.;\n#ifdef USE_MAP\nvMapUv=bUv;\n#endif\n#ifdef USE_BUMPMAP\nvBumpMapUv=bUv;\n#endif`)
    .replace('#include <color_vertex>',`#include <color_vertex>\nvColor.rgb*=vColor.rgb*${FMAX.toFixed(2)};`)
    .replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(normal.x,sqrt(max(0.,1.-dot(normal.xy,normal.xy))),normal.y);');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vBel;varying vec2 vWp;uniform float beln;uniform sampler2D splitt;vec2 kipp=vec2(0.);')
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vBel;varying vec2 vWp;varying float vKon;uniform float beln;uniform sampler2D splitt;vec2 kipp=vec2(0.);')
    .replace('#include <color_fragment>','#include <color_fragment>\nfloat nzA=beln>.5?texture2D(map,vWp*1.7).r:.5;float nzB=beln>.5?texture2D(map,vWp*mix(2.6,4.6,vBel.z)+.37).r:.5;\nfloat mTe=smoothstep(.42,.58,vBel.x+(nzA-.5)*.5),mSc=0.,mFe=smoothstep(.55,.8,vBel.z)*(1.-mTe)*(1.-mSc)*(1.-smoothstep(.2,.6,vBel.y));\nvec4 sp=texture2D(splitt,vWp*.238),sq=texture2D(splitt,vWp.yx*.091+.31);\nmSc=smoothstep(-.05,.05,vBel.y*1.3-.12-(1.-sp.b)*.95)*step(.03,vBel.y)*(1.-mTe);\nfloat lo=smoothstep(-.08,.08,vBel.w*1.35-.1-(1.-sq.b)*.95)*step(.03,vBel.w)*(1.-mSc)*(1.-mTe)*(1.-smoothstep(.45,.75,vBel.z));\nkipp=(sp.rg*2.-1.)*mSc*mix(.95,.2,smoothstep(.55,.95,vBel.z))+(sq.rg*2.-1.)*lo*.85+(sp.gr*2.-1.)*lo*.16;\ndiffuseColor.rgb*=1.-lo*(.5-.8*sq.a*(.55+.45*sq.b));\nvec3 cSc=mix(vec3(.36,.355,.345),vec3(.33,.33,.325),vBel.z)*(.45+.95*sp.a)*(.9+.2*nzB);\n\nfloat bt=smoothstep(1.3,1.8,vBel.w);vec2 fu=abs(fract(vWp*.25)-.5);vec3 cTe=mix(vec3(.065,.068,.075)*(.8+.5*nzB),vec3(.42,.41,.385)*(.86+.28*nzB)*(1.-.35*smoothstep(.487,.495,max(fu.x,fu.y))),bt);\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.03,.9),mFe*.7);diffuseColor.rgb=mix(diffuseColor.rgb,cSc,mSc);diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(kipp.x,0.,kipp.y,0.)).xyz);')
-   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,mix(.5,.85,smoothstep(1.3,1.8,vBel.w)),mTe);')};
+   .replace('#include <roughnessmap_fragment>','diffuseColor.rgb*=vKon;\n#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,mix(.5,.85,smoothstep(1.3,1.8,vBel.w)),mTe);')};
 let bodenVoll=null; // volle Kacheln teilen sich eine Dreiecksliste
 for(let b=0;b<TN2;b++)for(let a=0;a<TN2;a++){const i0=a*TK,j0=b*TK,w=Math.min(TK,N-1-i0)+1,d=Math.min(TK,N-1-j0)+1,g=new THREE.BufferGeometry(),ps=new Float32Array(w*d*3),ix=[];
   for(let j=0;j<d;j++)for(let i=0;i<w;i++){const k=j*w+i;ps[k*3]=-H+(i0+i)*C;ps[k*3+2]=Z0+(j0+j)*C;if(i<w-1&&j<d-1)ix.push(k,k+w,k+1,k+1,k+w,k+w+1)}

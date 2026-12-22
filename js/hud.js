@@ -2,7 +2,7 @@
 const eur=n=>Math.round(n).toLocaleString('de-DE')+' €';let tt=0;
 const toast=(t,s=1.7)=>{$('toast').textContent=t;$('toast').classList.add('on');tt=s};
 const earn=(n,t)=>{if(frei()){if(t)toast(t);beep([660,880,1320]);return hud(true)}S.cash+=n;beep([660,880,1320]);if(t)toast(t+'  +'+eur(n));hud(true);changed=true};
-const UPS=[['Dickerer Löffel','Mehr Dreck pro Schaufel',[1200,4500,14000]],['Hydraulik','Arm gräbt und schwenkt schneller',[900,3500,11000]],['Motor','Bagger und Raupe fahren flotter',[750,2800,9000]]];
+const UPS=[['Dickerer Löffel','Mehr Dreck pro Schaufel',[900,3000,9000]],['Hydraulik','Arm gräbt und schwenkt schneller',[700,2400,7500]],['Motor','Bagger und Raupe fahren flotter',[600,2000,6000]]];
 const cap=()=>[1.5,2.2,3.1,4.4][S.lv[0]]*ex.m.cap*cheat.loeffel,hyS=()=>(1+S.lv[1]*.28)*ex.m.hyd*cheat.arm*(tot(ex)?.05:1),moS=()=>(1+S.lv[2]*.2)*cheat.tempo;
 let depth=0,hitW=false,bestAir=0,flips=0,hudK='';const ST={dam:0,flat:0,tar:0,raum:0};
 const nahBei=(v,o,r)=>Math.hypot(v.x-o.x,v.z-o.z)<r&&!v.fest;

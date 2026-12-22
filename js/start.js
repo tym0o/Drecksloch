@@ -35,6 +35,7 @@ function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   const gw=GRASW[G.gras]*(playing?1:1.3);tuft.sicht(gw);blume.sicht(gw*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);if(waldK)waldK.sicht(G.sicht?200:120);
   if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');
   sparen();if((saveT+=dt)>30&&playing&&changed&&!ptr.down){saveT=0;saveSanft()}}
+konListe=stossAlle; // weiche Schatten unter allem, was herumsteht (szene.js)
 let bildB=0,bildI=0;const sizePruefen=()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()};setInterval(sizePruefen,700);
 function size(){bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);grafikAn();const weglegen=()=>{if(playing&&!NET.gast){flushClods();save()}};addEventListener('pagehide',weglegen);document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch&&!NET.an)weglegen()}); // iPads werfen Seiten im Hintergrund einfach weg

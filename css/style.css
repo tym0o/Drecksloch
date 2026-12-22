@@ -448,3 +448,39 @@ body.zumHof #laedt,#laedt.mitBild{display:grid;background:none center/cover;plac
 .pBahn .da{background:#ffc414;box-shadow:0 0 0 3px #a83a6a inset}.pBahn .hab{background:#cfe6bf}.pBahn .zu i{filter:grayscale(1);opacity:.55}
 button.zu{position:relative}.farben button.zu{opacity:.45}.farben button.zu::after{content:"🔒";font-size:11px;position:absolute;right:-5px;bottom:-5px}.tunw button.zu::before,.fz .wahl button.zu::before{content:"🔒 ";font-size:11px}
 @media(max-width:560px){.pKopf{flex-wrap:wrap}.pKopf .go{flex:1 0 100%}#bPass{min-height:44px;padding:6px 10px}}
+/* Handy: Bedienung klein und durchsichtig, das Bild geht vor. Was man anfasst, wird heller. Unsichtbare Ränder (::before) halten die Knöpfe trotzdem gut treffbar */
+.touch.touch.play:not(.tablet){--j:98px;--a:68px;--k:32px;--r:14px;--lb:148px;--lh:54px;--pg:72px;--pb:56px;--ph:72px;--ah:36px;--dg:rgba(24,18,12,.26);--dr:1.5px solid rgba(255,255,255,.42)}
+.touch.touch.play:not(.tablet) :is(#joy,#joy2){background:rgba(255,255,255,.1);border:var(--dr)}.touch.touch.play:not(.tablet) :is(#joy,#joy2) i{opacity:.6}.touch.touch.play:not(.tablet) :is(#joy,#joy2):active i{opacity:.95}
+.touch.touch.play:not(.tablet) :is(#fahr,#act,#tasten) button,.touch.touch.play:not(.tablet) :is(#bMehr,#bMenu),.touch.touch.play:not(.tablet) #ctx #bUm.jetzt{border:var(--dr);background:var(--dg);font-weight:600}
+.touch.touch.play:not(.tablet) #ctx #bUm.jetzt{background:var(--mach)}
+.touch.touch.play:not(.tablet) :is(#fahr,#act,#tasten) button{position:relative}.touch.touch.play:not(.tablet) :is(#fahr,#act,#tasten) button::before{content:'';position:absolute;inset:-5px}
+.touch.touch.play:not(.tablet) #ctx #tasten button{min-height:var(--k);padding:0 11px;font-size:12px}.touch.touch.play:not(.tablet) #act button{font-size:12px}
+.touch.touch.play:not(.tablet) #act #bRunter{position:absolute}
+.touch.touch.play:not(.tablet) #fahr button{min-height:0;height:32px;padding:0 9px;font-size:11.5px}.touch.touch.hebel.play:not(.tablet) #fahr{gap:9px}.touch.touch.play:not(.tablet) #fahr button[aria-pressed=true]{background:rgba(255,183,0,.82)}
+.touch.touch.play:not(.tablet) :is(#fahr,#act,#tasten) button:active{background:rgba(255,255,255,.85)}
+.touch.touch.play:not(.tablet) #bMehr{width:36px;height:36px}.touch.touch.play:not(.tablet) #bMenu{width:38px;height:38px;min-height:0}
+.touch.touch.play:not(.tablet) #gauge,.touch.touch.play:not(.tablet) #gauge:has(#gBild[hidden]){width:148px;padding:3px 14px 6px;border:0;background:var(--dg)}.touch.touch.play:not(.tablet) :is(#gBild,#gName){display:none}.touch.touch.play:not(.tablet) #gauge>b{justify-content:center}.touch.touch.play:not(.tablet) #gVal{font-size:15px}.touch.touch.play:not(.tablet) #gauge #bar{height:5px;margin-top:2px}.touch.touch.play:not(.tablet) #tank{margin-top:4px}.touch.touch.play:not(.tablet) #tank div{height:3px}
+.touch.touch.play:not(.tablet) #cash{font-size:18px;padding:1px 8px 2px;opacity:.92}.touch.touch.play:not(.tablet) #karte:not(.gross){width:64px;height:64px;right:calc(max(14px,env(safe-area-inset-right)) + 46px);opacity:.88}
+.touch.touch.play:not(.tablet) #hint{bottom:calc(var(--un) + 52px);font-size:12px;padding:4px 11px;background:var(--dg)}
+/* Was die Joysticks machen, steht nur die ersten Sekunden dran */
+.touch.touch.hebel.play:not(.tablet) :is(#joy,#joy2)::after{top:-18px;font-size:11.5px;animation:beiWeg 9s forwards}.touch.touch.hebel.fahrt.play:not(.tablet) #joy::after{animation-name:beiWeg2}@keyframes beiWeg{0%,80%{opacity:1}100%{opacity:0}}@keyframes beiWeg2{0%,80%{opacity:1}100%{opacity:0}}
+/* Hof: Lenkung und Pedale genauso */
+.touch.touch.play.pedale:not(.tablet) #lenkrad{background:var(--dg);border:var(--dr)}.touch.touch.play:not(.tablet) #pedale>*{opacity:.72;font-size:13px}.touch.touch.play:not(.tablet) #pedale>*:active{opacity:1}.touch.touch.play:not(.tablet) #kmh{font-size:24px}
+.touch.touch.play:not(.tablet) :is(#act,#tasten) button,.touch.touch.play:not(.tablet) #bMehr{min-height:0}.touch.touch.play:not(.tablet) #pedale #pBr{font-size:11.5px}.touch.touch.play:not(.tablet) #pedale #pBr small{font-size:9.5px}.touch.touch.play:not(.tablet) #pedale #pGas{font-size:16px}
+/* Touch: runde Symbolknöpfe im Bogen um den rechten Joystick (oder den großen Knopf). --cx und --cy: Abstand der Mitte vom Rand, --ra: Radius vom Bogen */
+.touch.play{--s:44px;--d:var(--a);--cx:calc(var(--re) + var(--d)/2);--cy:calc(var(--un) + var(--d)/2);--ra:calc(var(--d)/2 + var(--s)/2 + 8px);--rb:1.5px solid rgba(255,255,255,.42);--rg:rgba(24,18,12,.3)}.touch.tablet.play{--s:58px}.touch.hebel.play{--d:var(--j)}
+.touch.touch.play #ctx #tasten .rund,.touch.touch.hebel.tippen.play #act button#bAct{position:fixed;width:var(--s);height:var(--s);min-height:0;padding:0;border:var(--rb);border-radius:50%;background:var(--rg);display:grid!important;place-items:center;overflow:visible}
+.touch.touch.play #ctx #tasten .bogen{right:calc(var(--cx) - var(--s)/2);bottom:calc(var(--cy) + var(--ra) - var(--s)/2)}
+.touch.touch.hebel.tippen.play #act button#bAct{font-size:0;right:calc(var(--cx) + var(--ra)*.707 - var(--s)/2);bottom:calc(var(--cy) + var(--ra)*.707 - var(--s)/2)}
+.touch.touch.play:not(.ohneAct):not(.heben) #bMehr,.touch.touch.hebel.play:not(.heben) #bMehr{width:var(--s);height:var(--s);min-height:0;border:var(--rb);background:var(--rg);right:calc(var(--cx) + var(--ra) - var(--s)/2);bottom:calc(var(--cy) - var(--s)/2)}
+.touch.touch.play #ctx #tasten .raus{width:38px;height:38px;right:max(14px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 46px)}
+#tasten .rund svg{width:calc(var(--s)*.54);height:calc(var(--s)*.54);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))}.touch.touch.play #tasten .rund:active{background:rgba(255,255,255,.85)}.touch #tasten .rund:active svg{stroke:#1f1a15}
+.touch.touch.hebel.tippen.play #bAct::after{content:'';width:calc(var(--s)*.54);height:calc(var(--s)*.54);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9l9-5 4 7a5 5 0 0 1-9 5zM18 15v5.5M15.5 18l2.500 2.500 2.500-2.500'/%3E%3C/svg%3E") center/contain no-repeat}
+#tasten .rund em{position:absolute;right:calc(100% + 7px);font:600 12px/1 Saira,sans-serif;white-space:nowrap;pointer-events:none;animation:beiWeg 6s forwards}
+/* Was gerade besonders geht: ein Knopf mit Text über dem Bogen */
+.touch.touch.play #ctx #tasten :is(.jetztGeht,.extra){position:fixed;right:var(--re);bottom:calc(var(--cy) + var(--ra) + var(--s)/2 + 10px);min-height:38px;padding:0 16px;font-size:14px;border-radius:999px}.touch.touch.play #ctx #tasten .jetztGeht{background:rgba(255,183,0,.92);color:#1f1a15;border:0;text-shadow:none}.touch.touch.play #ctx #tasten .extra{bottom:calc(var(--cy) + var(--ra) - 19px)}
+/* Beschriftung der Joysticks innen, oben ist Platz für den Bogen */
+.touch.touch.hebel.play :is(#joy,#joy2)::after,.touch.touch.hebel.play:not(.tablet) :is(#joy,#joy2)::after{top:74%;left:0;right:0;font-size:10px;animation:beiWeg 9s forwards}.touch.tablet.hebel.play :is(#joy,#joy2)::after{font-size:13px}
+
+/* Beschriftung vom Aussteigen-Knopf unter den Knopf, links daneben liegt die Karte */
+#tasten .raus em{right:0;top:calc(100% + 6px)}

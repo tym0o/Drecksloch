@@ -25,9 +25,11 @@ function drosseln(t,roh){const D=DROSS;if(!G.auto||roh>200){D.t=t;D.s=D.n=0;retu
   if(m>soll){if(++D.lahm>1&&t>D.sperre&&drossel>unten+.01)setze(unten,'runter')}else{D.lahm=0;if(drossel<1&&m<soll*.82&&t>D.hoch)setze(Math.min(1,drossel+.12),'hoch')}}
 /* Soll dieses Bild ausfallen? Im Menü und in der Pause reichen am Handy 30 Bilder, das spart Akku und Wärme */
 const bildAus=(roh,ruhig)=>{const b=isTouch&&ruhig?30:G.bild;return b>0&&roh<1000/b-3};
+/* Scheinwerfer an heißt für jedes Material ein neuer Shader. Kommt das mitten im Spiel, steht das Bild sekundenlang. Darum einmal in Ruhe vorher bauen: kurz nach dem Laden (im Menü) und wenn sich die Grafik ändert */
+let warmT=0;function vorwaermen(ms=1200){clearTimeout(warmT);warmT=setTimeout(()=>{if(document.readyState==='loading')return vorwaermen(400);const a=lampe.visible,b=sun.castShadow;try{lampe.visible=true;R.compile(scene,cam);if(b&&G.zeit>1){sun.castShadow=false;R.compile(scene,cam)}}catch(e){}lampe.visible=a;sun.castShadow=b},ms)}
 const GRASW=[0,60,105],SICHT=[[60,220],[130,520]];
 function grafikAn(){drossel=1;Object.assign(DROSS,{t:0,s:0,n:0,lahm:0,probe:'',sperre:0,hoch:0,pause:15000});size();uiFarbe();
-  const s=G.schatten,m=s>1?2048:1024,c=sun.shadow.camera;sun.castShadow=s>0;R.shadowMap.enabled=s>0;R.shadowMap.type=s>1?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
+  const s=G.schatten,m=s>1?2048:1024,c=sun.shadow.camera;sun.castShadow=s>0;R.shadowMap.enabled=s>0;R.shadowMap.type=isTouch?THREE.BasicShadowMap:s>1?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
   if(sun.shadow.mapSize.x!==m){sun.shadow.mapSize.set(m,m);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}}c.left=c.bottom=-30;c.right=c.top=30;c.updateProjectionMatrix();
   scene.fog.near=SICHT[G.sicht][0];scene.fog.far=SICHT[G.sicht][1];KANTE.visible=G.kanten;BELN.value=G.stufe==="niedrig"?0:1;bodenMat.bumpMap=G.relief?tex:null;
-  scene.traverse(o=>{if(o.material)for(const q of [].concat(o.material))q.needsUpdate=true});$('fps').hidden=!G.fps}
+  scene.traverse(o=>{if(o.material)for(const q of [].concat(o.material))q.needsUpdate=true});$('fps').hidden=!G.fps;vorwaermen()}

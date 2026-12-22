@@ -58,7 +58,7 @@ const MODELLE=[
  {id:'tele',art:'tele',marke:'Manitulpe',name:'Teleskoplader',preis:5600,text:'Der Arm fährt aus. Kippt höher und weiter als jeder Radlader und lenkt mit allen vier Rädern',lack:0xe8322e,g:1,cap:1.1,hyd:1.25,fahr:1.25,bog:.7,steig:.08,ton:1,laut:.95}]
 ].map(l=>l.map(m=>Object.assign({},SERIE,m)));
 /* Seit dem Erztal sind Fahrzeuge teurer, große Bagger am meisten: oben steht der alte Preis (alt), hier wird daraus der neue. S.bez merkt sich, was neu gekauft wurde, sonst brächte ein alter Bagger beim Verkauf mehr, als er gekostet hat */
-MODELLE.forEach((l,i)=>{for(const m of l){m.alt=m.preis;m.preis=Math.round(m.alt*(i?2.5:3+m.alt/4000)/100)*100}});
+MODELLE.forEach((l,i)=>{for(const m of l){m.alt=m.preis;m.preis=Math.round(m.alt*(i?1.7:2+m.alt/8000)/100)*100}});
 const rueck=m=>S.bez&&S.bez[m.id]?+S.bez[m.id]||m.preis:m.alt;
 const hat=m=>m.pass?passHat(m.pass):!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c*(hart()?1.5:1));
 

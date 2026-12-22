@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.3 Mehr sehen, besser hören (22.12.2026)
+
+- **Mehr FPS:** Maschinen, Bauhof und Leute werden in viel weniger Stücken gezeichnet, Schatten kosten nicht mal mehr die Hälfte. Vor allem auf Tablets und mit „Hoch“
+- **Kein Standbild mehr:** Ging ein Scheinwerfer an, blieb das Spiel beim ersten Mal kurz stehen. Das wird jetzt vorher im Menü erledigt
+- **Alles günstiger:** Bagger kosten rund 40 % weniger, alle anderen Maschinen gut 30 %, Upgrades für die Serienmaschinen etwa ein Drittel
+- **Neue Knöpfe am Handy und Tablet:** Kippen, Planierlöffel, Seilwinde und Co. liegen als Symbole im Bogen um den rechten Joystick, Aussteigen sitzt oben beim Menü
+- **Schöneres Bild:** Kräftigere Farben, der Dunst leuchtet zur Sonne hin, und unter jeder Maschine liegt jetzt ein weicher Schatten, auch am Handy und auf dem Hof.
+- **Kleinere Tasten am Handy:** Joysticks, Knöpfe und Anzeige sind kleiner und durchsichtig, damit du mehr vom Spiel siehst. Was die Joysticks machen, steht nur noch die ersten Sekunden dran
+- **Lautstärke angepasst:** Schaufeln und Schütten sind viel leiser, die Hydraulik ist etwas lauter
+
 ## 2.0.2 Dreht sich selbst (22.12.2026)
 
 - **Automatisch quer:** Am Handy ist das Spiel sofort im Querformat, auch auf dem iPhone, auf dem Hof und mit eingeschalteter Drehsperre. Wer das nicht mag, schaltet es in den Einstellungen unter Grafik aus

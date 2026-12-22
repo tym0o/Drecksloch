@@ -90,11 +90,12 @@ function mix(){if(!AC||!tn)return;const t=AC.currentTime,dt=clamp(t-tn.t,0,.1),s
   set(tn.e1.frequency,90+tn.dr*210);set(tn.e2.frequency,(90+tn.dr*210)*6.02);set(tn.eG.gain,el&&da?(.015+tn.last*.05+clamp(sp/5,0,1)*.03)*M:0);
   set(tn.tu.frequency,2100+tn.dr*2300,.25);set(tn.tG.gain,!bk2&&!el&&da?Math.max(0,tn.last-.35)*.014*M:0,.3);
   // Unter Last wird die Pumpe tiefer und lauter. Beim Loslassen schlägt das Ventil dumpf zu, dann entspannt sich das Öl
-  const hg=on&&!bk2&&!el?hy:on?hy*.6:0,pf=(50+hy*30+tn.dr*16)*(1-.14*Math.min(1,crunch))*clamp(m.ton,.75,1.15),zit=1+.06*Math.sin(t*37)+.05*Math.sin(t*23);set(tn.pu.frequency,pf,.06);set(tn.pv.frequency,pf*1.013+.7,.06);set(tn.pF.frequency,170+hy*170+crunch*90);set(tn.pG.gain,hg*(.17+.09*crunch)*zit,.05);set(tn.ps.frequency,pf*7,.06);set(tn.pS.gain,hg*.009,.06);set(tn.hF.frequency,300+hy*420);set(tn.hG.gain,hg*.16,.06);
+  const hg=on&&!bk2&&!el?hy:on?hy*.6:0,pf=(50+hy*30+tn.dr*16)*(1-.14*Math.min(1,crunch))*clamp(m.ton,.75,1.15),zit=1+.06*Math.sin(t*37)+.05*Math.sin(t*23);set(tn.pu.frequency,pf,.06);set(tn.pv.frequency,pf*1.013+.7,.06);set(tn.pF.frequency,170+hy*170+crunch*90);set(tn.pG.gain,hg*(.23+.09*crunch)*zit,.05);set(tn.ps.frequency,pf*7,.06);set(tn.pS.gain,hg*.009,.06);set(tn.hF.frequency,300+hy*420);set(tn.hG.gain,hg*.21,.06);
   if(on&&tn.hv>.4&&hy<.15&&t>(tn.pf||0)){tn.pf=t+.7;klang(88,42,.13,.2,{an:.004});rausch(1300,350,.24,.09,{typ:'lowpass',an:.012})}tn.hv=damp(tn.hv,hy,9,dt);
+  // Die Erde bleibt knapp unter der Hydraulik, sonst übertönt sie alles.
   // Erde: Graben, Schieben, Schütten. Was im Löffel mehr oder weniger wird, hört man
-  const l=v.load||0,dl=dt>0?(l-tn.ll)/dt:0;tn.ll=l;tn.l=damp(tn.l,clamp(Math.abs(dl)*.16,0,.7),dl?12:6,dt);const er=Math.min(1,Math.max(crunch,tn.l));set(tn.kG.gain,on?er*1.1:0,.04);set(tn.kF.frequency,dl<-.2?800:900+er*1000);
-  if(dl<-1&&on&&t>(tn.pl||0)){tn.pl=t+.16;klang(95,45,.16,.22);rausch(500,160,.18,.2,{typ:'lowpass'})}
+  const l=v.load||0,dl=dt>0?(l-tn.ll)/dt:0;tn.ll=l;tn.l=damp(tn.l,clamp(Math.abs(dl)*.16,0,.7),dl?12:6,dt);const er=Math.min(1,Math.max(crunch,tn.l));set(tn.kG.gain,on?er*.46:0,.04);set(tn.kF.frequency,dl<-.2?700:800+er*550);
+  if(dl<-1&&on&&t>(tn.pl||0)){tn.pl=t+.16;klang(95,45,.16,.13);rausch(500,160,.18,.11,{typ:'lowpass'})}
   // Ketten klappern, Rückwärtsgang piept
   if(on&&!bk2&&!fuss.an){tn.weg+=(sp+Math.abs(v.w||0)*1.2)*dt;
     if(v.v<-.35&&gas){tn.piep-=dt;if(tn.piep<=0){tn.piep=.95;klang(1180,1180,.36,.035,{typ:'square',an:.01})}}else tn.piep=Math.min(tn.piep,.15)}
