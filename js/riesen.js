@@ -1,7 +1,7 @@
 /* ---------- Riesen: die ganz dicken Maschinen vom Händler ----------
    Werte stehen in MODELLE (modelle.js), hier ist nur das Aussehen. Maße wie bei den anderen vor dem Vergrößern mit g. Die Kabinen sitzen auf derselben Höhe wie bei der Serie, sonst passt die Kabinensicht nicht */
 const leiter=(p,x,y0,y1,z,b=.42)=>{for(const s of [-1,1])cyl(.025,y1-y0,M.ch,p,x,(y0+y1)/2,z+s*b/2,'y',6);for(let y=y0+.12;y<y1;y+=.2)cyl(.02,b,M.ch,p,x,y,z,'z',6)};
-const luefter=(p,x,y,z,r,c)=>{const s=Math.sign(z);cyl(r,.06,M.dk,p,x,y,z,'z',24);cyl(r*.2,.12,c,p,x,y,z+s*.02);for(let i=0;i<6;i++)box(r*.72,.05,.1,M.st,p,x+Math.cos(i*1.047)*r*.5,y+Math.sin(i*1.047)*r*.5,z+s*.04).rotation.z=i*1.047;for(const q of [.55,.95]){const t=new THREE.Mesh(new THREE.TorusGeometry(r*q,.018,6,24),M.ch);t.position.set(x,y,z+s*.07);p.add(t)}};
+const luefter=(p,x,y,z,r,c)=>{const s=Math.sign(z);cyl(r,.06,M.dk,p,x,y,z,'z',24);cyl(r*.2,.12,c,p,x,y,z+s*.02);rotorBau(p,x,y,z+s*.045,r*.92,s);for(const q of [.55,.95]){const t=new THREE.Mesh(new THREE.TorusGeometry(r*q,.018,6,24),M.ch);t.position.set(x,y,z+s*.07);p.add(t)}};
 const nieten=(p,x0,x1,n,y,z,m=M.ch)=>{for(let i=0;i<n;i++)cyl(.028,.04,m,p,lerp(x0,x1,n<2?0:i/(n-1)),y,z,'z',6)};
 const laufsteg=(p,x0,x1,y,z,b=.5)=>{box(Math.abs(x1-x0),.05,b,M.st,p,(x0+x1)/2,y,z);const r=z+Math.sign(z)*(b/2-.03),n=Math.max(2,Math.round(Math.abs(x1-x0)/.6));for(let i=0;i<=n;i++)cyl(.025,.62,AN.gelb,p,lerp(x0,x1,i/n),y+.31,r,'y',6);for(const q of [.32,.62])cyl(.025,Math.abs(x1-x0),AN.gelb,p,(x0+x1)/2,y+q,r,'x',6)};
 AN.gelb=mat(0xffc414,{roughness:.5});

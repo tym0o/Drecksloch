@@ -202,7 +202,7 @@ function zeig(i,m){ // nur das Aussehen
   lackAn(i,m);
   for(const q of MODELLE[i])if(gebaut[q.id])for(const g of gebaut[q.id])g.visible=q===m;
   for(const o of SERIENTEILE[i])o.visible=!m.id;const c=i===2?m.stoff||M.bl:m.mat||M.y;for(const o of LACK[i])o.material=c;
-  schilderRaus(V[i].root);if(typeof firmaKleben==='function')firmaKleben(i,m);V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;
+  schilderRaus(V[i].root);if(typeof luefterAn==='function')luefterAn(i,m);if(typeof firmaKleben==='function')firmaKleben(i,m);V[i].root.scale.setScalar(m.g);for(const o of KOLBEN[i])o.scale.x=o.scale.z=m.g;
   if(i===2)for(const w of wheels)w.scale.z=m.id==='harald'?2.4:1;
   if(i===3){const q=m.id==='elch'?1.09:1;for(const w of kpRad){w.scale.set(q,q,q>1?1.25:1);w.position.y=.7*q}for(const w of kpRad)w.visible=!m.boden;kp.wh=m.boden?m.achse:m.achse?kpRad.concat(m.achse):kpRad}
   if(i===4)drums[1].visible=m.id!=='bommel'}

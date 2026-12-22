@@ -47,7 +47,7 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 
 **Fahrplan bis 2.0 (22.12.): jeder Punkt wird eine eigene Version**
 
-- [ ] 1.4 Bewegte Teile an den Maschinen, zum Beispiel drehende Lüfter. Darf keine Leistung kosten.
+- [x] 1.4 Bewegte Teile an den Maschinen, zum Beispiel drehende Lüfter. Darf keine Leistung kosten.
 - [ ] 1.5 Fotomodus.
 - [ ] 1.6 Wetter auch auf den anderen Karten.
 - [ ] 1.7 Mehr Aufträge.

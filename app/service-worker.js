@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v19';
+const CACHE='drecksloch-app-v20';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -78,6 +78,7 @@ const CORE=[
   '../js/szene.js',
   '../js/teerer.js',
   '../js/ton.js',
+  '../js/luefter.js',
   '../js/trasse.js',
   '../js/wald.js',
   '../js/wasser.js',

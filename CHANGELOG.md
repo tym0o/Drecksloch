@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4 Frischluft (22.12.2026)
+
+- **Drehende Lüfter:** Bagger, Raupen, Walzen, Holzfäller und Radlader haben sichtbare Lüfter. Sie laufen mit dem Motor an, drehen unter Last schneller und laufen langsam aus, wenn du aussteigst
+- Die Riesenlüfter an den Bergbaumaschinen drehen sich jetzt auch
+
 ## 1.3.14 Volle Ränge (22.12.2026)
 
 - **Bagger-Battle sieht nach Stadion aus:** Auf den Tribünen stehen richtige Leute mit Mützen, Frisuren und Schildern. Kracht es, reißen sie die Arme hoch

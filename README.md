@@ -6,6 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **1.4 Frischluft:** drehende Lüfter an den Maschinen
 - **1.3.6 bis 1.3.14:** Maschinenpark für Kran, Tankwagen und Co., aufgeräumtes Aktionsmenü am Handy, Pinsel, Presslufthammer und Motorsäge zu Fuß, echte Steine im Löffel, Graben nach Tiefe, schlauere Mitarbeiter, schaukelnde Fahrzeuge, tieferer Hydraulik-Sound, volle Ränge in der Arena
 - **1.3.3 bis 1.3.5:** Bagger-Duell im Mehrspieler, bis zu zehn Leute und gleiche Maschinen mehrfach, lebendiger Hof im Hauptmenü, Schneepflug lässt Straßen liegen, Baggerarme repariert
 - **1.3.2 „Was ist neu?“:** Bagger-Battle (Beta) mit eigener Arena, Raketen, Gegnerwellen und Ausbau, Chat für alle im Hauptmenü, Ideen-Box, Emotes und Eskalation im Mehrspieler, Konto sichert von allein, Erste Schritte für Neue, aufgeräumtes Hauptmenü, Offline-Hinweis in der App

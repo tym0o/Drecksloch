@@ -74,6 +74,7 @@ Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5
 | `js/extras.js` | Was jede Welt besonders macht: Ausgrabungen, Crossstrecke, Wetter, Räumen, Lawine, Öl, Sägewerk, Dorf |
 | `js/stoss.js` | Zusammenstöße: Maschinen als gedrehte Kästen (`STOSS`), feste Wände (`BAUTEN`), Fußgänger (`stossFuss()`) |
 | `js/bauhof.js` | Bauhof: Gebäude, Leute, Stationen (`HUB`), Waschplatz |
+| `js/luefter.js` | Drehende Lüfter: Tabelle `LUEFT` (Platz je Modell), `rotorBau`, `luefterAn` (am Ende von `zeig()`), `luefterTakt` |
 | `js/firma.js` | Eigene Firma (`S.firma`): Logos, gemeinsame Schildbilder (`fiBild`), Aufkleber (`firmaKleben`), Seite „Firma“ im Pausenmenü (`FI_TEILE`, `FI_TU`) |
 | `js/projekt.js` | Bauprojekte, die Technik: Flächen (`pjZone`), Messen (`PJ_ART`, `PJ_ZAHL`), Markierung, wachsendes Bauwerk, Stausee, Kran, Kamerafahrt (`kino`), Stand in `W.proj` |
 | `js/projekte.js` | Bauprojekte, die Daten (`PROJ`): Schritte, Orte und Bauwerk je Welt |
