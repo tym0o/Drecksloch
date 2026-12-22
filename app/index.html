@@ -32,6 +32,7 @@
 </div>
 <div class="hud num" id="lap"></div>
 <div class="hud" id="fps" hidden></div>
+<button class="hud" id="bDevS" hidden>💻 Konsole</button>
 <div class="hud" id="nCodeBox" hidden>Code <b id="nCode"></b></div>
 <div class="hud" id="chat" role="log"></div>
 <div id="emoWahl" hidden></div><form class="hud" id="chatZeile" hidden><input id="chatText" maxlength="120" placeholder="Nachricht, dann Enter" autocomplete="off" aria-label="Nachricht"></form>
@@ -97,6 +98,7 @@
 
 <div class="panel" id="bauprojekt" hidden><div class="kopf"><h2 id="pjT"></h2><button id="pjZu">Zurück</button></div><div id="pjX"></div><div id="pjK" class="knopfreihe"></div></div>
 
+<div id="leistung" class="hud" hidden><pre id="ltText"></pre><button id="ltKopie">Kopieren</button> <button id="ltZu">Schließen</button></div>
 <div class="panel" id="hofplan" hidden><div class="kopf"><h2>Hofplan</h2><button id="hofplanZu" class="go">Zurück</button></div><div id="hofplanX"></div></div>
 <div class="panel" id="dev" hidden><div class="kopf"><h2>Konsole</h2><button id="devZu" class="go">Zurück</button></div><div id="devAus" role="log"></div><form id="devZeile"><input id="devText" placeholder="Befehl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Befehl"><button class="go">Los</button></form><div id="devSchnell"></div></div>
 <div class="panel" id="duLobby" hidden><div class="kopf"><h2>Bagger-Duell</h2><button id="dlZu">Zur Baustelle</button></div><p>Dein Code: <b id="dlCode"></b></p><div id="dlListe"></div><p id="dlText" role="status"></p><div class="lk"><button class="go" id="dlLos">Duell starten</button><button id="dlLink">Einladung kopieren</button></div><h3>Arena</h3><div class="orte" id="dlArena"></div><h3>Wer gewinnt?</h3><div class="wahl" id="dlZiel"></div></div>
@@ -238,6 +240,7 @@
 <script src="../js/foto.js"></script>
 <script src="../js/lernen.js"></script>
 <script src="../js/dev.js"></script>
+<script src="../js/leistung.js"></script>
 <script src="../js/start.js"></script>
 <script>
 (()=>{

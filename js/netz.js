@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=19,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=20,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -69,8 +69,8 @@ const fussLeute=()=>NET.an?[...NET.zuf.values()].filter(z=>!z.auf&&z.l.length):[
 function netzGeh(nr,m){if(nr===NET.nr||!Number.isInteger(nr))return;const tl=m.te;
   if(Array.isArray(tl)&&tl.length>4&&tl.every(Number.isFinite)&&inMap(tl[0],tl[1],-2)&&!te.ich&&(te.wer===null||te.wer===nr)){if(tl[5]){te.wer=null;if(!teOk(W.teer)){W.teP=tl.slice(0,3);changed=true}}else{te.wer=nr;te.f=tl;te.hoer=performance.now()}}
   if(!Array.isArray(m.p)||m.p.length!==9||!m.p.every(Number.isFinite))return zufRaus(nr);
-  let z=NET.zuf.get(nr);if(!z){z={nr,l:[],g:null,k:'',x:m.p[0],y:m.p[1],z:m.p[2],auf:false};NET.zuf.set(nr,z)}z.wz=Array.isArray(m.wz)&&[1,2,3].includes(m.wz[0])?m.wz:null;z.l.push({t:performance.now(),p:m.p});if(z.l.length>8)z.l.shift()}
-function netzGehPost(ab){const f=fuss,t=ab?1:0;netzSag({t:'geh',nr:NET.nr,p:[f.x,f.y,f.z,f.yaw,f.v,f.t,f.luft,f.wink,f.auf?1:0].map(auf3),...(WKZ.nr?{wz:[WKZ.nr,WKZ.an?1:0]}:{}),...(te.ich||ab?{te:[te.x,te.z,te.yaw,te.v,te.an&&!te.warn?1:0,...(t?[1]:[])].map(auf3)}:{})})}
+  let z=NET.zuf.get(nr);if(!z){z={nr,l:[],g:null,k:'',x:m.p[0],y:m.p[1],z:m.p[2],auf:false};NET.zuf.set(nr,z)}z.wz=Array.isArray(m.wz)&&[1,2,3,4].includes(m.wz[0])?m.wz:null;z.l.push({t:performance.now(),p:m.p});if(z.l.length>8)z.l.shift()}
+function netzGehPost(ab){const f=fuss,t=ab?1:0;netzSag({t:'geh',nr:NET.nr,p:[f.x,f.y,f.z,f.yaw,f.v,f.t,f.luft,f.wink,f.auf?1:0].map(auf3),...(raubHand>0?{wz:[4,1]}:WKZ.nr?{wz:[WKZ.nr,WKZ.an?1:0]}:{}),...(te.ich||ab?{te:[te.x,te.z,te.yaw,te.v,te.an&&!te.warn?1:0,...(t?[1]:[])].map(auf3)}:{})})}
 function zufuss(dt){const a=fuss.an&&NET.nr>=0;NET.gT+=dt;if(a){const ruhig=!te.ich&&Math.abs(fuss.v)<.05&&fuss.luft<=0&&fuss.wink<=0&&Math.abs(wrap(fuss.yaw-(NET.gY||0)))<.01;if(NET.gT>(ruhig?.5:.066)){NET.gT=0;NET.gY=fuss.yaw;netzGehPost()}}else if(NET.gAn)netzSag({t:'geh',nr:NET.nr,p:null});NET.gAn=a;
   const jetzt=performance.now();for(const [nr,z] of NET.zuf){const l=NET.leute.find(q=>q.nr===nr),L=z.l;if(!l||jetzt-L[L.length-1].t>6000){zufRaus(nr);continue}const k=String(l.fig);if(z.k!==k){if(z.g)figurWeg(z.g);z.k=k;z.g=figurBauen(l.fig);scene.add(z.g)}
     const s=jetzt-130;let A=L[0],B=L[L.length-1];for(let q=L.length-1;q>0;q--)if(L[q-1].t<=s){A=L[q-1];B=L[q];break}const t=A===B?1:clamp((s-A.t)/Math.max(1,B.t-A.t),0,1),m=i=>lerp(A.p[i],B.p[i],t);
@@ -124,7 +124,7 @@ function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
   return true}
 /* Gastgeber bekommt Post von Gast nr */
 function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leute.find(l=>l.nr===nr);
-  if(m.t==='hallo'){if(NET.duell)return schick(c,{t:'nein',x:'Da läuft gerade ein Duell, probier es gleich nochmal'});if(ich||m.v!==NV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
+  if(m.t==='hallo'){if(NET.duell)return schick(c,{t:'nein',x:'Da läuft gerade ein Duell, probier es gleich nochmal'});if(ich||m.v!==NV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);raubStand(c);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
   if(!ich)return;if(/^du/.test(m.t))return duPost(m,nr);
   switch(m.t){
    case'raub':return raubChef(m.i|0,nr,BHLEUTE[m.i|0]?.x-1);

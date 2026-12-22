@@ -136,7 +136,7 @@ Lauf oder fahr in einen gelben Kreis und drück F oder den Knopf unten rechts.
 | Weltenbus | Welt wechseln |
 | Currywurst | 4 €, danach rennst du 90 Sekunden schneller. Nach der ersten ist Schluss, sonst platzt du |
 
-**Ausrauben:** Steh zu Fuß neben jemandem vom Bauhof und drück E oder den gelben Knopf. Das bringt 250 €, danach ist bei demselben fünf Minuten nichts zu holen.
+**Ausrauben:** Steh zu Fuß neben jemandem vom Bauhof und drück E oder den gelben Knopf. Das bringt 250 €. Mit noch mal E macht die Banane Peng. Der Überfallene rennt weg und ist eine Dreiviertelminute fort, so lange ist seine Station zu. Noch mal ausrauben kannst du ihn erst nach fünf Minuten, der Knopf zählt runter.
 
 Jede Maschine hat ein eigenes Feld mit ihrem Namen auf dem Beton. Dort steht sie in neuen Welten, nach „Platt machen“ und nach dem Abschleppen.
 
@@ -281,7 +281,7 @@ Der Hof aus dem Farming DLC gehört immer dazu.
 
 Am Handy ist das Bild immer quer, auch mit Drehsperre. Abschalten geht in den Grafikeinstellungen unter „Automatisch quer“.
 
-Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung. Bei „Von allein sparen, wenn es ruckelt“ regelt das Spiel Schärfe, Schatten und Gras selbst und dreht sie wieder hoch, sobald es flüssig läuft. „FPS anzeigen“ zeigt auch die Dichte (Bildpunkte) und die Sparstufe von 0 bis 3. Im Stromsparmodus macht das iPad höchstens 30 Bilder.
+Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung. Bei „Von allein sparen, wenn es ruckelt“ regelt das Spiel Schärfe, Schatten und Gras selbst und dreht sie wieder hoch, sobald es flüssig läuft. „FPS anzeigen“ zeigt auch die Dichte (Bildpunkte) und die Sparstufe von 0 bis 3. Im Stromsparmodus macht das iPad höchstens 30 Bilder. Der „Leistungstest“ darunter misst, was auf deinem Gerät bremst.
 
 Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.
 

@@ -493,3 +493,6 @@ button.zu{position:relative}.farben button.zu{opacity:.45}.farben button.zu::aft
 .orte button,#devSchnell button{background:var(--knopf)}
 
 .touch.touch.play #ctx #tasten .raubK{bottom:calc(var(--cy) + var(--ra) + var(--s)/2 + 58px);animation:raubAuf .35s cubic-bezier(.3,1.7,.5,1)}@keyframes raubAuf{from{transform:scale(.3)}}
+
+#leistung{left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;background:rgba(20,17,14,.92);color:#fff;pointer-events:auto}#leistung pre{margin:0 0 10px;font:600 13px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
+#bDevS{top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:6;pointer-events:auto;padding:7px 14px;min-height:36px;border:0;border-radius:999px;background:rgba(20,23,26,.72);color:#b9f5b0;font-size:14px;font-weight:700}body.pause #bDevS{display:none}

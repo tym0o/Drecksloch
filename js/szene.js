@@ -278,7 +278,9 @@ const tanneGeo=tanne(false),tanneGeoS=tanne(true);
 const tanneMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});
 /* Baeume zwischen Kamera und Maschine werden gepunktet durchsichtig. Wert: wie weit weg die Maschine ist, 0 = aus */
 const LUECKE={value:0};
-tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float luecke;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vViewPosition.z<luecke){float w=length(vViewPosition.xy-vec2(0.,.4)*vViewPosition.z/max(luecke,1.))/(1.1+2.4*vViewPosition.z/luecke),p=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));if(w<.75+p*.4&&p>.1)discard;}')};
+/* Am Handy und iPad ohne discard: Apple-Chips überspringen sonst nichts Verdecktes mehr und rechnen im Wald jeden Baum hinter jedem Baum aus. Darum entscheidet der Eckpunkt: Die Stufe springt um, und Bäume zwischen Kamera und Maschine schrumpfen weg */
+const baumSchr='vec4 bm=viewMatrix*modelMatrix*vec4(instanceMatrix[3].xyz,1.);if(-bm.z<luecke&&luecke>0.){float bx=1.6+2.4*max(0.,-bm.z)/luecke;transformed*=smoothstep(bx,bx+1.4,abs(bm.x));}';
+tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;if(isTouch){s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float luecke;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n'+baumSchr+'\n#endif');return}s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float luecke;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vViewPosition.z<luecke){float w=length(vViewPosition.xy-vec2(0.,.4)*vViewPosition.z/max(luecke,1.))/(1.1+2.4*vViewPosition.z/luecke),p=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));if(w<.75+p*.4&&p>.1)discard;}')};
 
 /* Umgebung */
 /* Himmel, Nebel und Umland je Welt */

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.1 Was bremst? (22.12.2026)
+
+- **Flüssiger in die Ferne schauen:** Am Handy und iPad wurden Bäume auch dann komplett gerechnet, wenn sie verdeckt waren. Das ist weg
+- **Überfall mit Wumms:** Die Banane liegt jetzt wie eine Pistole in beiden Händen und macht Peng. Wer weggerannt ist, verkauft auch nichts, ein Schild zählt runter, bis er wieder da ist
+- **Leistungstest:** Im Spiel im Menü unter Einstellungen, ganz unten bei Grafik. Nach zehn Sekunden steht da, was auf deinem Gerät am meisten kostet
+- **Sparen greift besser:** Lag das Spiel genau bei 30 Bildern, gab die Automatik zu früh auf
+
 ## 2.1 Der Platz (22.12.2026)
 
 - **Viel weniger Ruckeln auf Tablet und Handy:** Boden und Maschinen kosten ein Drittel weniger Rechenzeit pro Bildpunkt und sehen dabei gleich aus. Ruckelt es trotzdem, spart das Spiel jetzt schnell und in kleinen Schritten, statt stur auf voller Schärfe zu bleiben

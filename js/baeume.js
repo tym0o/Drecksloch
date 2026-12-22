@@ -64,7 +64,7 @@ const BA_EICHE={cy:5.9,r:2.3,sk:[1.25,.86,1.2],k:[[1.6,.5,.4,.7],[-1.4,.25,-.9,.
    danach ist die Stufe ganz da. Der Shader blendet die Stufe li mit Raster-Dither ein, wenn aLv nahe li liegt */
 const BA_GRENZE=[45,100,175],BA_ZEIT=.3;
 function baMat(li){const U={value:li},m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});
-  m.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.uniforms.lvl=U;
+  m.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.uniforms.lvl=U;if(isTouch){s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float luecke,lvl;attribute float aLv;').replace('#include <begin_vertex>','#include <begin_vertex>\n'+baumSchr+'if(abs(floor(aLv+.5)-lvl)>.25)transformed=vec3(0.);');return}
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aLv;varying float vLv;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLv=aLv;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float luecke;uniform float lvl;varying float vLv;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nfloat pd=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));{float f=clamp(1.-abs(lvl-vLv),0.,1.);if(pd>=f)discard;}\nif(vViewPosition.z<luecke){float w=length(vViewPosition.xy-vec2(0.,.4)*vViewPosition.z/max(luecke,1.))/(1.1+2.4*vViewPosition.z/luecke);if(w<.75+pd*.4&&pd>.1)discard;}')};
   return m}

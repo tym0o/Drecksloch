@@ -21,7 +21,7 @@ const DEV={
  hin:['zu einem Ort auf dem Hof oder x z',(a,b)=>{if(a!==undefined&&b!==undefined){const x=devZahl(a,0),z=devZahl(b,0),v=fuss.an?fuss:V[cur];if(!inMap(x,z,-4))return'Liegt nicht auf der Karte';v.x=x;v.z=z;v.v=0;v.gy=undefined;v.y=hAt(x,z)+.6;if(fuss.an)fuss.gy=v.y=rhAt(x,z);else{v.fest=false;v.sunk=v.soft=0}return'Da: '+x+' '+z}const o=plOrte(),n=Object.keys(o),i=devName(n,a);if(i<0)return n.join(', ');const k=o[n[i]];return DEV.hin[1](k[0],k[1])},'händler'],
  tanken:['alle Tanks voll',()=>{for(let i=0;i<TANK.length;i++)if(S.tank)S.tank[i]=TANK[i];return'Voll'}],
  heil:['Maschine befreien und aufstellen',()=>{const v=V[cur];v.fest=false;v.sunk=v.soft=0;v.kx=v.kz=0;if(v===bi){bi.dead=0;bi.pitch=0}return'Läuft wieder'}],
- raub:['Überfallene sofort zurück, Kassen voll',()=>{for(const p of BHLEUTE){if(p.rf)p.rf.t=99;p.rob=-1e9}return'Bereit für die Banane'}],
+ raub:['Überfallene sofort zurück, Kassen voll',()=>{for(const p of BHLEUTE){if(p.rf)p.rf.t=RAUB_WEG;p.rob=-1e9}return'Bereit für die Banane'}],
  info:['Technik',()=>{const i=R.info;return`${WELT[map]}, ${modus}\nx ${V[cur].x.toFixed(1)} z ${V[cur].z.toFixed(1)}\nZeichenaufrufe ${i.render.calls}, Dreiecke ${i.render.triangles}\nShader ${i.programs.length}, Texturen ${i.memory.textures}, Formen ${i.memory.geometries}\nBild ${R.domElement.width}x${R.domElement.height}, Dichte ${R.getPixelRatio().toFixed(2)}`}],
  fps:['FPS Anzeige',()=>{G.fps=!G.fps;$('fps').hidden=!G.fps;return'FPS '+(G.fps?'an':'aus')}],
  aus:['alle Cheats aus',()=>{Object.assign(cheat,OHNE);return'Wieder ehrlich'}],
@@ -35,4 +35,6 @@ $('devSchnell').onclick=e=>{const b=e.target.closest('[data-dev]');if(b)devTu(b.
 $('devZeile').onsubmit=e=>{e.preventDefault();const z=$('devText').value;$('devText').value='';devTu(z)};$('devZu').onclick=()=>panel(null);
 $('devText').onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'||e.code==='Backquote'){e.preventDefault();panel(null)}else if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();devI=clamp(devI+(e.key==='ArrowUp'?-1:1),0,DEV_VOR.length);e.target.value=DEV_VOR[devI]||''}};
 addEventListener('keydown',e=>{if(e.code==='Backquote'&&!e.repeat&&!/INPUT|TEXTAREA/.test(e.target.tagName)&&devDa()&&playing){e.preventDefault();devAuf()}});
-$('bDev').onclick=e=>{e.currentTarget.blur();devAuf()};const devKnopf=()=>{$('bDev').hidden=!devDa()};
+$('bDev').onclick=e=>{e.currentTarget.blur();devAuf()};const devKnopf=()=>{const da=devDa();$('bDev').hidden=!da;$('bDevS').hidden=!da||!playing||BAT.an};
+/* Eigener Knopf oben im Bild, nur wenn „Dev“ angemeldet ist */
+$('bDevS').onclick=e=>{e.currentTarget.blur();devAuf()};setInterval(devKnopf,1000);

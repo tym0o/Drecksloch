@@ -8,8 +8,8 @@ const G=Object.assign({stufe:isTouch&&!istTablet?'':schwach?'mittel':'hoch',...G
 /* Zeilen im Menue: Feld, Name, Werte mit Beschriftung */
 const GWAHL=[['ui','Farben im Menü',[[2,'Wie das Gerät'],[0,'Hell'],[1,'Dunkel']]],['zeit','Tageszeit',[[0,'Tag'],[1,'Abend'],[2,'Nacht'],[3,'Wechselt']]],['wetter','Wetter',[[true,'An'],[false,'Aus']]],['aufl','Auflösung',[[.5,'50 %'],[.75,'75 %'],[1,'100 %']]],['auto','Von allein sparen, wenn es ruckelt',[[true,'An'],[false,'Aus']]],['schatten','Schatten',[[0,'Aus'],[1,'Einfach'],[2,'Schön']]],['gras','Gras',[[0,'Aus'],[1,'Wenig'],[2,'Viel']]],['wehen','Gras weht im Wind',[[false,'Aus'],[true,'An']]],['sicht','Sichtweite',[[0,'Nah'],[1,'Weit']]],['relief','Bodenrelief',[[false,'Aus'],[true,'An']]],['kanten','Dunkle Kanten',[[false,'Aus'],[true,'An']]],['glatt','Kantenglättung (nach Neuladen)',[[false,'Aus'],[true,'An']]],['wackeln','Kamerawackeln',[[0,'Aus'],[1,'Wenig'],[2,'Viel']]],['bild','Bilder pro Sekunde',[[30,'30'],[60,'60'],[0,'Frei']]],['fps','FPS anzeigen',[[false,'Aus'],[true,'An']]],...(isTouch&&!istTablet?[['quer','Automatisch quer',[[true,'An'],[false,'Aus']]]]:[])];
 function grafikMalen(){for(const z of document.querySelectorAll('.grafik'))z.innerHTML='<div class="row"><span><b>Voreinstellung</b></span><div class="wahl">'+Object.keys(GSTUFE).map(s=>`<button data-st="${s}" aria-pressed="${G.stufe===s}">${s[0].toUpperCase()+s.slice(1)}</button>`).join('')+'</div></div>'+
-  GWAHL.map(([f,n,w])=>`<div class="row"><span>${n}</span><div class="wahl">${w.map(([v,t],i)=>`<button data-f="${f}" data-i="${i}" aria-pressed="${G[f]===v}">${t}</button>`).join('')}</div></div>`).join('')}
-document.addEventListener('click',e=>{const b=e.target.closest('.grafik button');if(!b)return;const {st,f,i}=b.dataset;
+  GWAHL.map(([f,n,w])=>`<div class="row"><span>${n}</span><div class="wahl">${w.map(([v,t],i)=>`<button data-f="${f}" data-i="${i}" aria-pressed="${G[f]===v}">${t}</button>`).join('')}</div></div>`).join('')+(typeof leistungTest==='function'?'<div class="row"><span>Leistungstest<small>Zehn Sekunden stillhalten, dann steht da, was bremst</small></span><button data-leistung>Starten</button></div>':'')}
+document.addEventListener('click',e=>{const b=e.target.closest('.grafik button');if(!b||'leistung' in b.dataset)return;const {st,f,i}=b.dataset;
   if(st)Object.assign(G,GSTUFE[st],{stufe:st});else{G[f]=GWAHL.find(z=>z[0]===f)[2][+i][0];if(f in GSTUFE.hoch)G.stufe=''}
   G.spar=0;wr('dreckspatz-grafik',G);grafikAn();grafikMalen();document.querySelector(st?`.grafik:not([hidden]) [data-st="${st}"]`:`.grafik [data-f="${f}"][data-i="${i}"]`)?.focus({preventScroll:true})});
 /* Helles oder dunkles Menü */
@@ -22,12 +22,12 @@ const bildVoll=()=>Math.min(devicePixelRatio,isTouch&&istTablet?(G.stufe==='hoch
 /* Am Touchscreen nie so grob, dass es Matsch wird: Handy 1, Tablet .8 Bildpunkte je CSS-Pixel */
 function sparSetzen(n){sparSt=clamp(n,0,3);const v=bildVoll(),u=isTouch?Math.min(1,(istTablet?.8:1)/v):.55;drossel=Math.max(u,SPARD[sparSt]);size()}
 /* Alle zwei Sekunden: zu langsam heißt eine Stufe sparsamer (bei sehr langsam zwei), lange flüssig heißt eine zurück. Klappt das Zurück nicht, wird die Wartezeit länger.
-   Liegt es fest bei 30 Bildern und Sparen ändert nichts, bremst das Gerät selbst (Stromsparmodus): dann zurück und eine Minute Ruhe, nie länger */
-const DROSS={t:0,s:0,n:0,vor:0,war:0,probe:'',sperre:0,hoch:0,pause:20000};
+   Liegt es fest bei 30 Bildern und auch die letzte Stufe ändert nichts (erst dann, der Bildschirmtakt rundet auf 30, solange es knapp nicht für 60 reicht), bremst das Gerät selbst (Stromsparmodus): dann zurück und eine Minute Ruhe, nie länger */
+const DROSS={anf:0,t:0,s:0,n:0,vor:0,war:0,probe:'',sperre:0,hoch:0,pause:20000};
 function drosseln(t,roh){const D=DROSS;if(!G.auto||roh>200){D.t=t;D.s=D.n=0;return}if(!D.t)D.t=t;D.s+=roh;D.n++;if(t-D.t<2000||D.n<12)return;const m=D.s/D.n,soll=Math.max(21,1000/(G.bild||60)*1.3),fest=q=>Math.abs(q-33.4)<1.2,geh=(n,p)=>{D.war=sparSt;D.vor=m;D.probe=p;sparSetzen(n);G.spar=sparSt;wr('dreckspatz-grafik',G)};D.t=t;D.s=D.n=0;const p=D.probe;D.probe='';
   if(p==='hoch'&&m>soll){D.pause=Math.min(D.pause*2,240000);D.hoch=t+D.pause;return geh(D.war,'')}
-  if(p==='runter'&&fest(m)&&fest(D.vor)){D.sperre=t+60000;return geh(D.war,'')}
-  if(m>soll){D.hoch=t+D.pause;if(sparSt<3&&t>D.sperre)geh(sparSt+(m>soll*1.7?2:1),'runter')}else if(sparSt&&m<soll*.84&&t>D.hoch){D.hoch=t+D.pause;geh(sparSt-1,'hoch')}}
+  if(p==='runter'&&fest(m)&&sparSt===3&&fest(D.anf)){D.sperre=t+60000;return geh(0,'')}
+  if(m>soll){D.hoch=t+D.pause;if(!sparSt)D.anf=m;if(sparSt<3&&t>D.sperre)geh(sparSt+(m>soll*1.7?2:1),'runter')}else if(sparSt&&m<soll*.84&&t>D.hoch){D.hoch=t+D.pause;geh(sparSt-1,'hoch')}}
 /* Soll der Schatten in diesem Bild neu gezeichnet werden? */
 const schattenJetzt=()=>{const j=Math.max(G.schatten>1?1:2,[1,2,2,3][sparSt]);return(schZahl=(schZahl+1)%6)%j===0};
 /* Soll dieses Bild ausfallen? Im Menü und in der Pause reichen am Handy 30 Bilder, das spart Akku und Wärme */
