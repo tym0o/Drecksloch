@@ -6,6 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **1.5 Fotomodus:** freie Kamera, Filter und Tageszeit, Bild speichern oder teilen (Taste O)
 - **1.4 Frischluft:** drehende Lüfter an den Maschinen
 - **1.3.6 bis 1.3.14:** Maschinenpark für Kran, Tankwagen und Co., aufgeräumtes Aktionsmenü am Handy, Pinsel, Presslufthammer und Motorsäge zu Fuß, echte Steine im Löffel, Graben nach Tiefe, schlauere Mitarbeiter, schaukelnde Fahrzeuge, tieferer Hydraulik-Sound, volle Ränge in der Arena
 - **1.3.3 bis 1.3.5:** Bagger-Duell im Mehrspieler, bis zu zehn Leute und gleiche Maschinen mehrfach, lebendiger Hof im Hauptmenü, Schneepflug lässt Straßen liegen, Baggerarme repariert

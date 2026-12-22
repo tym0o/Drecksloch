@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5 Fotomodus (22.12.2026)
+
+- **Fotomodus:** Taste O oder „Foto“ im Aktionsmenü. Die Baustelle bleibt stehen, die Kamera fliegt frei herum
+- **Filter und Licht:** Tag, Abend oder Nacht, fünf Filter, vier Formate, Zoom, Kippen und dunkler Rand
+- Fertige Bilder lassen sich speichern und am Handy direkt teilen
+
 ## 1.4 Frischluft (22.12.2026)
 
 - **Drehende Lüfter:** Bagger, Raupen, Walzen, Holzfäller und Radlader haben sichtbare Lüfter. Sie laufen mit dem Motor an, drehen unter Last schneller und laufen langsam aus, wenn du aussteigst

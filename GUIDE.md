@@ -12,6 +12,7 @@ Vier Tasten reichen, unten rechts steht immer, was sie gerade tun:
 | Q halten | Aktionsrad: Maus auf ein Feld, loslassen. Kurz tippen lässt es offen |
 | C | Kabinensicht an oder aus |
 | M | Karte klein, groß, aus |
+| O | Fotomodus |
 | Maus halten, Leertaste | Arbeiten, siehe unten |
 | Rechte Maustaste ziehen, Mausrad | Kamera drehen, zoomen (auch Bild auf und Bild ab) |
 | Shift, Leertaste zu Fuß | Rennen, springen |
@@ -244,6 +245,10 @@ In der App läuft das Spiel auch ohne Internet. Mehrspieler, Chat, Ideen und Clo
 ### Chat für alle
 
 Im Hauptmenü auf „Chat“ tippen. Lesen kann jeder. Zum Schreiben erst unter „Konto und Sicherung“ ein Konto anlegen oder anmelden, dann steht dein Kontoname an jeder Nachricht.
+
+### Fotomodus
+
+O oder „Foto“ im Aktionsmenü. Die Baustelle bleibt stehen, im Mehrspieler läuft sie weiter. Ziehen dreht die Kamera, das Rad oder zwei Finger zoomen, W A S D und die rechte Maustaste schieben, Q und E gehen runter und hoch. Dazu gibt es Zoom, Kippen, Tageszeit, Filter, Format, dunklen Rand und Stempel. Leertaste oder der runde Knopf knipst, danach speichern oder am Handy teilen. Esc geht zurück.
 
 ### Emotes
 
