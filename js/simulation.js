@@ -47,10 +47,12 @@ function crawl(v,on,dt,top,hl,gap,wheel){let t=0,s=0;const only=v===ex&&isPro(),
   if(TM.an){t=TM.t;s=TM.s}else if(on&&imBattle())[t,s]=btLenken(v);else if(!wheel&&t<0)s=-s; // Ketten rückwärts: A heißt hinten links, wie bei einem Auto
   hebe(v,on&&!TM.an,dt);const climb=clamp(1-Math.max(0,(v.hang||0)*Math.sign(t||1))*.9,.25,1),so=v.soft||0;top*=climb*(1-v.bog*smooth(.05,.75,so))*BT(v.bel||0)*(tot(v)||v.hand?0:1);
   const steil=t?smooth(v.steig,v.steig+.1,(v.hang||0)*Math.sign(t)):0;top*=1-steil;sink(v,on&&(t||s)?1:.08,dt);v.dreh=0;
+  /* Schwung: Wer mit Rädern länger geradeaus auf festem Boden Vollgas gibt, schaltet hoch. Bergab schiebt das Gewicht mit, bei Kurven, Matsch und am Berg ist er gleich wieder weg */
+  const ab=clamp(-(v.hang||0)*Math.sign(v.v||t||1),0,.5);v.gang=damp(v.gang||0,on&&wheel&&!TM.an&&!imBattle()&&t>.9&&v.v>top*.75&&so<.15&&(v.hang||0)<.12?1-Math.min(1,Math.abs(s)*1.4):0,v.gang>.02&&(Math.abs(s)>.3||t<.5)?1.6:.45,dt);top*=1+.4*v.gang+(calm?0:.7*ab);
   if(v.fest){top=0;s*=.06}if(t&&(v.fest||steil>.6)){v.dreh=t*6;v.tl+=t*4*dt;v.tr+=t*4*dt;if(v.fest)wuehl(v,t,hl,gap,dt);else if(Math.random()<dt*8)puff(v.x,v.y+.3,v.z,1.2)}
   v.lenk=damp(v.lenk||0,s*.5,6,dt);
   if(wheel)s*=clamp(v.v/3.5,-1,1);if(tot(v)||v.hand)s=0;
-  const eis=glatt(v)?.22:1;const schwer=v.g*(v===kp?1+.7*(W.fuhre?.6:kp.load/kp.cap)+kp.holz.length*.02:1),zieh=v.hand?7:t*v.v<-.02?2.2:wheel?(t?.75:.6):(t?1.5:2.4); // Masse: zaeh anfahren, lang ausrollen
+  const eis=glatt(v)?.22:1;const schwer=v.g*(v===kp?1+.7*(W.fuhre?.6:kp.load/kp.cap)+kp.holz.length*.02:1),zieh=v.hand?7:t*v.v<-.02?2.2:wheel?(t?.75:.6*(1-1.5*ab)):(t?1.5:2.4); // Masse: zaeh anfahren, lang ausrollen
   v.v=damp(v.v,t*top,(zieh/schwer+(so>.4?4:0)+(wheel?steil*10:steil*4))*eis,dt);if(!t&&Math.abs(v.v)<.04)v.v=0;if(erdwand(v,hl)){const q=Math.abs(v.v);if(q>1.2){const [fx,fz]=fwd(v.yaw),s=Math.sign(v.v)*hl*1.4;kracht(v.x+fx*s,v.z+fz*s,v.y,q,v===V[cur]&&playing)}v.v=0}v.w=damp(v.w,s*(wheel?.85:.72),2.6/v.g*(eis<1?.35:1),dt);v.quer=eis<1?clamp(damp(v.quer||0,-v.w*v.v*.9,1.2,dt),-4,4):damp(v.quer||0,Math.abs(v.v)>.3&&!(v.hoch>.3)?-Math.sign(v.roll)*clamp((Math.abs(v.roll)-.2)*(2.2+3*so),0,1.3):0,4,dt);v.yaw+=v.w*dt;const [fx,fz]=fwd(v.yaw);v.x+=(fx*v.v+fz*v.quer)*dt;v.z+=(fz*v.v-fx*v.quer)*dt;
   v.x=clamp(v.x,-H+4,H-4);v.z=clamp(v.z,Z0-10,Z1-4);
   v.tl+=(v.v-v.w*gap/2)*dt;v.tr+=(v.v+v.w*gap/2)*dt;

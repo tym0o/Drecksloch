@@ -7,6 +7,7 @@ const GROSSW=-1,RASTER=1217;
 const N=RASTER,C=.6,H=(N-1)*C/2,HMAX=78,HFEIN=400,CH=16,CN=Math.ceil(N/CH),ROCK=-9,NN=N*N;
 const Z0=-H,Z1=H,YARD=Z0;
 const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&Math.abs(z)<H+m;
+const RIESE=false,hofD=(x,z)=>z-YARD,YV=YARD; // gehört zum Riesenland im Hauptspiel, js/szene.js fragt danach
 const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN);
 const h=F32(),h0=h,loose=F32(),wild=F32(),tint=F32(),grain=F32(),gr=F32(),mu=F32(),sa=F32(),comp=F32(),mb=F32().fill(999),wl=F32(),bio=U8(),uneb=F32(),pfad=U8(),kies=loose,grT=F32().fill(-99),road=U8(),fix=U8(),mob=U8();
 const wd=F32(),trock=loose; // trock und kies braucht hier keiner, loose bleibt auf dem Hof immer 0 (siehe erdeFest in feld.js)

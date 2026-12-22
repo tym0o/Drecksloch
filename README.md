@@ -1,6 +1,6 @@
 # Drecksloch
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Acht große Welten, eine Sandbox, Mehrspieler mit bis zu vier Freunden, ein Bagger-Battle mit Raketen und ein Hof zum Ackern.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Neun große Welten, darunter das Riesenland, eine Sandbox, Mehrspieler mit bis zu vier Freunden, ein Bagger-Battle mit Raketen und ein Hof zum Ackern.
 
 ![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg)
 
