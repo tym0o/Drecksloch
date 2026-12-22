@@ -81,6 +81,7 @@ const CORE=[
   '../js/trasse.js',
   '../js/wald.js',
   '../js/wasser.js',
+  '../js/werkzeug.js',
   '../js/welten.js',
   '../js/winde.js',
   '../js/ziel.js',

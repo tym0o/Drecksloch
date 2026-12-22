@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.9 Handarbeit (22.12.2026)
+
+- **Werkzeug zu Fuß:** Pinsel, Presslufthammer und Motorsäge. Im Menü auswählen, E schaltet an und aus
+- Der Pinsel malt Linien auf Teer, durchgezogen oder gestrichelt, und wischt sie auch wieder weg
+- Der Presslufthammer zerlegt Steine und Felsen und bricht Teer auf, die Motorsäge fällt Bäume
+- Im Mehrspieler sieht man das Werkzeug in der Hand der anderen
+
 ## 1.3.8 Aufgeräumt (22.12.2026)
 
 - **Drei-Punkte-Menü am Handy und iPad:** Große Kacheln mit Symbolen statt einem Haufen Textknöpfe, sortiert nach Maschine und Baustelle. Was an ist, leuchtet gelb

@@ -17,6 +17,8 @@ Vier Tasten reichen, unten rechts steht immer, was sie gerade tun:
 | Shift, Leertaste zu Fuß | Rennen, springen |
 | Esc | Menü |
 
+Zu Fuß hast du im Menü (Q oder drei Punkte) drei Werkzeuge, E schaltet sie an und aus. Der **Pinsel** malt Linien auf Teer, nochmal auswählen wechselt zwischen Linie, gestrichelt und wegwischen. Der **Presslufthammer** macht Steine und Felsen klein und bricht Teer auf. Die **Motorsäge** fällt Bäume, auch dicke. Im Mehrspieler sehen die anderen, was du in der Hand hast.
+
 Im Aktionsrad steckt alles Seltene: Licht, Handbremse, Sollhöhe, Dynamit, Pumpe, Pflöcke, Brecher, Kran, Schaufelrad, Teermaschine, Ton.
 
 Wer Tasten mag, kann weiter direkt drücken: R befreien (Abschleppdienst 150 €, in Knallhart 500 €), N Motor, H Handbremse, V Licht, L langsam graben, O Planierlöffel, Z Sollhöhe, Y und X Löffel neigen, 8 Pumpe, 9 Dynamit (mit Shift zünden), P Pflock, G Tor oder winken, Tab Maschine daneben, 1 bis 7 direkt wechseln (Sandbox und Mehrspieler), Enter Chat. B und T gibt es nur in der Sandbox.
