@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.14 Volle Ränge (22.12.2026)
+
+- **Bagger-Battle sieht nach Stadion aus:** Auf den Tribünen stehen richtige Leute mit Mützen, Frisuren und Schildern. Kracht es, reißen sie die Arme hoch
+- Tribünen mit Sitzschalen, Geländer, Treppen und Fahnen
+- Als Deckung stehen jetzt dieselben Seecontainer wie am Bauhof, auch die Autowracks und Containerstapel draußen sind neu
+
 ## 1.3.13 Fetter Sound (22.12.2026)
 
 - **Hydraulik klingt nach Bagger:** Die Pumpe brummt jetzt tief, das Öl drückt dumpf durch die Schläuche

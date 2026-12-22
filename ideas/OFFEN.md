@@ -37,7 +37,7 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 
 **Aussehen**
 
-- [ ] Bagger-Battle: Container und Zuschauer detaillierter, passend zum Rest. Maßstab sind die Gebäude am Bauhof.
+- [x] Bagger-Battle: Container und Zuschauer detaillierter, passend zum Rest. Maßstab sind die Gebäude am Bauhof.
 - [ ] Tuning-Werkstatt: Umbauten, die man außen am Bagger sieht.
 
 **Größer**
