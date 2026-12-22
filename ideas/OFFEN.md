@@ -51,7 +51,7 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 - [x] 1.5 Fotomodus.
 - [x] 1.6 Wetter auch auf den anderen Karten.
 - [x] 1.7 Mehr Aufträge.
-- [ ] 1.8 Landwirtschaft verbessern, kein Hauptfokus. Vorschläge: Wetter, das die Ernte verändert, und Aufträge aus dem Dorf mit Frist.
+- [x] 1.8 Landwirtschaft verbessern, kein Hauptfokus. Vorschläge: Wetter, das die Ernte verändert, und Aufträge aus dem Dorf mit Frist.
 - [ ] 1.9 Tutorial. Kommt zuletzt, damit es alles Neue erklären kann.
 
 **Update 2.0: alles zusammen in einem großen Update, erst später dran (22.12.)**

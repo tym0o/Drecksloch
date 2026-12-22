@@ -503,7 +503,7 @@ Er steht im Maschinenpark links vom Bauhof, hinter den Containern. Hinlaufen und
 
 Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 
-## Landwirtschaft (DLC, Beta 0.2)
+## Landwirtschaft (DLC, Beta 0.3)
 
 Tankanhänger: Der „Durstlöscher 3000“ aus dem Landhandel kommt an jeden Traktor. An der Tankstelle macht R ihn voll, auf dem Feld tankt R jede Maschine bis 9 m daneben aus ihm. Den Vorrat siehst du beim Anhänger.
 
@@ -544,6 +544,10 @@ Am Handy und iPad: links die Lenkung (in der Mitte geht es genau geradeaus), rec
 - **Helfer:** mit dem Gerät aufs eigene Feld fahren und H drücken. Er kauft Saatgut und Dünger nach. Mit vollem Korntank wartet er auf deinen Anhänger
 - **Verkaufen:** Preise und dringende Angebote stehen im Menü unter „Lager und Preise“
 - **Zusammen spielen:** auf dem Startbild oder im Menü unter „Mehrspieler“ den Hof aufmachen und Code oder Einladung weitergeben. Bis zu fünf Leute. Geld, Felder, Tiere und Maschinen gehören allen, gespeichert wird nur beim Gastgeber. Tempo und Ziele stellt auch er ein. Macht er zu, hat jeder wieder seinen eigenen Hof
+
+**Wetter auf dem Hof:** Viermal am Tag kann es umschlagen, der Bericht steht im Pausenmenü unter „Hof“. Bei Regen und Gewitter wachsen die Felder 70 % schneller, dafür bringt nasses Korn 20 bis 30 % weniger und Heu trocknet nicht. Sonne bringt beim Dreschen 10 % mehr, Hitze 15 %, aber dann wächst kaum etwas. Wer das Wetter in den Einstellungen ausschaltet, hat immer normale Bedingungen.
+
+**Aufträge vom Dorf:** Biogasanlage, Mühle, Bahnhof, Hafen und Markt bestellen Ware mit einer Frist von 24 bis 40 Minuten. Annehmen im Pausenmenü unter „Aufträge“, bis zu drei auf einmal. Beim Abladen gibt es den normalen Preis, und wenn alles rechtzeitig da ist, kommt eine Prämie dazu. Jeder geschaffte Auftrag macht die nächsten Prämien etwas höher. In Knallhart kostet Zuspätkommen Strafe.
 
 ## Werkstatt
 

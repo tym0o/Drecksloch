@@ -71,6 +71,7 @@ Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5
 | `js/sprengen.js` | Felsen (`felsen`, gesprengte Nummern in `W.felsweg`), Dynamit, Druckwelle (`v.kx`, `v.kz`) |
 | `js/teerer.js` | Teermaschine (`te`): fährt allein die Trasse ab (`W.teer`) oder von Hand (`teFahr()`), abgestellt in `W.teP` |
 | `js/erz.js` | Erz: Brocken (`s.art`), Erzankauf, Lager, Tieflader, Liste im Menü, Übersichtskarte (`karte`) |
+| `js/regen.js` | Bild von Regen, Schnee, Staub und Regenbogen, auch für den Hof |
 | `js/extras.js` | Was jede Welt besonders macht: Ausgrabungen, Crossstrecke, Wetter, Räumen, Lawine, Öl, Sägewerk, Dorf |
 | `js/stoss.js` | Zusammenstöße: Maschinen als gedrehte Kästen (`STOSS`), feste Wände (`BAUTEN`), Fußgänger (`stossFuss()`) |
 | `js/bauhof.js` | Bauhof: Gebäude, Leute, Stationen (`HUB`), Waschplatz |
@@ -176,7 +177,7 @@ Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäume
 - In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie, im Mehrspieler bei jedem für sich. Nie direkt auf `V` anhängen.
 - `id` in `SRM` nie ändern (`S.kauf`, `S.srad`).
 
-## Farming DLC (Version 1.3, Beta 0.2)
+## Farming DLC (Version 1.3, Beta 0.3)
 
 Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „Landwirtschaft“ im Hauptmenü. Mit dem Hauptspiel teilt es nur die Kasse und das Konto.
 
@@ -193,6 +194,8 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 | `farming/arbeit.js` | Feldarbeit, Abladen, Befüllen, Tanken, Preise, Ballen |
 | `farming/tiere.js`, `helfer.js` | Ställe (`TIERE`), Helfer mit Wegplanung (`dubins`) |
 | `farming/anzeige.js`, `menue.js` | Anzeige, Karte, Ziele, Tasten, Menü, Landhandel |
+| `farming/wetter.js` | Wetter (`HWETTER`, `hwArt()`): steht mit Tag und Uhrzeit fest, ändert Wuchs und Ernte. Bild aus `js/regen.js` |
+| `farming/dorf.js` | Aufträge vom Dorf (`FS.dorf`, `FS.lief`), verwaltet der Gastgeber in `dorfTakt()` |
 | `farming/netz.js` | Mehrspieler, erweitert das `NET` aus stand.js |
 | `farming/konto.js` | Cloud-Sicherung vom Hof aus, `KMUSTER` und `CLOUD` wie in `js/konto.js` |
 | `farming/start.js` | Aufbau, Hauptschleife, `window.hof` zum Testen |
@@ -207,6 +210,7 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 - `KMUSTER` und `CLOUD` stehen in `js/konto.js` und `farming/konto.js`, immer beide ändern.
 - Mehrspieler: `meins(v)` sagt, wer eine Maschine rechnet (Fahrer, sonst Gastgeber, Helfer immer Gastgeber). Kaufen, Verkaufen, Versetzen und Helfer laufen bei Gästen über `netzTu()`, Ballen über `balDazu()`/`balWeg()`, Geld, Lager und Tiere gleicht `flach()` von allein ab. Neue Felder in `FS`, die alle teilen, dort und in `pfadOk()` eintragen. Ändert sich eine Nachricht, `HV` hochzählen.
 - Touch im Fahrzeug: Gas, Bremse und Lenkung stehen in `ped`, `G.stick` schaltet auf den alten Stick.
+- `js/ton.js` liest `wetter` und `WETTER`. Beide gibt es auf dem Hof auch (stand.js, wetter.js). Wer an `js/ton.js`, `js/szene.js` oder `js/grafik.js` etwas ändert: danach einmal den Hof mit Ton starten, sonst fällt ein fehlender Name nicht auf (so passiert in 1.6).
 - Felder sind fest (`fix`), gegraben wird im DLC nicht. Wege geben unter Reifen nach, aber nur begrenzt.
 
 ## Ideen für später

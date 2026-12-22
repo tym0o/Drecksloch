@@ -55,8 +55,6 @@ const WETTER={unwetter:{an:'Unwetter! Der Moorboden wird noch weicher',aus:'Das 
   nebel:{an:'Nebel zieht auf. Fahr mit Licht!',aus:'Der Nebel lichtet sich',f:WF(0xc3ccd0),h:[1.35,1.06,.86],w:78,n:.05,s:.5,nass:.35,laut:0},
   staubsturm:{an:'Staubsturm aus der Grube!',aus:'Der Staub legt sich',f:WF(0xa8957c),h:[.95,.85,.72],w:95,n:.05,s:.55,r:[0xd9c7ab,[21,-1,-7]],laut:.7,dreck:1}},
   WPLAN={0:['schauer','nebel','gewitter'],1:['unwetter'],2:['sandsturm'],4:['neuschnee'],5:['nebel','gewitter','schauer'],6:['staubsturm','schauer'],7:['nebel','gewitter','schauer'],8:['staubsturm','gewitter']};
-const regen=(()=>{const n=isTouch?900:2600,p=new Float32Array(n*6),e=new Float32Array(n*2);for(let i=0;i<n;i++){for(let c=0;c<3;c++)p[i*6+c]=p[i*6+3+c]=Math.random()*44;e[i*2+1]=1}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('e',new THREE.BufferAttribute(e,1));
-  const m=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{weg:{value:new THREE.Vector3()},v:{value:new THREE.Vector3()},auge:{value:new THREE.Vector3()},st:{value:0},f:{value:new THREE.Color()}},vertexShader:'attribute float e;uniform vec3 weg,v,auge;uniform float st;varying float a;void main(){vec3 p=mod(position+weg-auge,44.)-22.;a=step(fract(position.x*13.7),st)*smoothstep(22.,14.,length(p))*smoothstep(1.,4.,length(p));p+=v*e*.05;gl_Position=projectionMatrix*viewMatrix*vec4(p+auge,1.);}',fragmentShader:'uniform vec3 f;varying float a;void main(){gl_FragColor=vec4(f,a*.7);}'}),o=new THREE.LineSegments(g,m);o.frustumCulled=false;o.visible=false;scene.add(o);return o})();
 const SCHATZ=(()=>{const g=new THREE.Group();KIND[1][2](g);shade(g);g.scale.setScalar(1.5);g.visible=false;scene.add(g);return g})();
 function wetterTakt(dt){const u=Date.now()/1000,t=u%WZYK-WVON,plan=WPLAN[map];if(plan&&wetter.st<.02)wetter.art=wetter.testArt||plan[Math.floor(u/WZYK)%plan.length];const a=WETTER[wetter.art],soll=a&&plan&&playing&&G.wetter?wetter.test??smooth(0,9,t)*smooth(WDAU,WDAU-9,t):0;wetter.st=damp(wetter.st,soll,1.2,dt);if(wetter.st<.004)wetter.st=0;
   const an=soll>.25;if(an!==wetter.an){wetter.an=an;if(a&&playing&&G.wetter){toast(an?a.an:a.aus,3);if(!an&&a.bogen&&nachtN<.3)wetter.bogen=45;if(!an&&map===2&&!NET.gast)schatzNeu()}}
@@ -68,18 +66,15 @@ function wetterTakt(dt){const u=Date.now()/1000,t=u%WZYK-WVON,plan=WPLAN[map];if
   if(SCHATZ.visible){SCHATZ.position.y=hAt(SCHATZ.position.x,SCHATZ.position.z)+.5;SCHATZ.rotation.y+=dt;const v=fuss.an?fuss:V[cur];if(Math.hypot(v.x-SCHATZ.position.x,v.z-SCHATZ.position.z)<3.6&&playing){SCHATZ.visible=false;earn(800,'Vom Sturm freigeweht!')}}}
 function schatzNeu(){const v=V[cur];for(let i=0;i<40;i++){const a=Math.random()*6.283,r=25+Math.random()*40,x=v.x+Math.cos(a)*r,z=v.z+Math.sin(a)*r,k=cell(x,z);if(k<0||z<YARD+8||fix[k]||bio[k]!==2||wd[k]>.02)continue;SCHATZ.position.set(x,hAt(x,z)+.5,z);SCHATZ.visible=true;return toast('Der Sturm hat eine Truhe freigeweht. Schau auf die Karte!',4)}}
 let wetterAlt=0,nassAlt=0;
-/* Regenbogen nach dem Schauer: ein flacher Ring gegenüber der Sonne, weit weg und durchsichtig */
-const regenbogen=new THREE.Mesh(new THREE.RingGeometry(300,352,72,1,0,Math.PI),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{a:{value:0}},vertexShader:'varying float r,y;void main(){r=(length(position.xy)-300.)/52.;y=position.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying float r,y;uniform float a;void main(){float x=1.-r;vec3 c=clamp(vec3(abs(x*6.-3.)-1.,2.-abs(x*6.-2.),2.-abs(x*6.-4.)),0.,1.);c=mix(c,vec3(.75,.35,1.),smoothstep(.82,1.,x));gl_FragColor=vec4(c,a*smoothstep(0.,.25,r)*smoothstep(1.,.75,r)*smoothstep(10.,120.,y));}'}));regenbogen.visible=false;regenbogen.frustumCulled=false;scene.add(regenbogen);
 /* Läuft nach tageszeit(): die rechnet bei leerem tagK jedes Bild vom Grundwert aus, darum darf hier malgenommen werden */
 function wetterBild(dt){const s=BAT.an?0:wetter.st,k=WETTER[wetter.art],[a,b]=SICHT[G.sicht];regen.visible=s>.02&&!!k.r;
   const ns=Math.round(wetter.nass*40)/40;if(ns!==nassAlt){nassAlt=ns;bodenMat.roughness=1-.5*ns;bodenMat.color.setScalar(1-.26*ns)}
-  const bg=BAT.an?0:Math.min(1,wetter.bogen/8,(45-wetter.bogen)/6)*(1-nachtN);regenbogen.visible=bg>.01;if(regenbogen.visible){regenbogen.material.uniforms.a.value=bg*.42;const w=Math.hypot(SUN.x,SUN.z);regenbogen.position.set(cam.position.x-SUN.x/w*640,cam.position.y-70,cam.position.z-SUN.z/w*640);regenbogen.rotation.y=Math.atan2(SUN.x,SUN.z)}
+  const bg=BAT.an?0:Math.min(1,wetter.bogen/8,(45-wetter.bogen)/6)*(1-nachtN);bogenBild(bg);
   if(!s||!k){if(wetterAlt){scene.fog.near=a;scene.fog.far=b;wetterAlt=0;tagK=''}return}
   wetterAlt=1;const w=Math.min(b,k.w);scene.fog.near=lerp(a,w*k.n,s);scene.fog.far=lerp(b,w,s);
   const nacht=R.toneMappingExposure<.9;scene.fog.color.lerp(tmp.copy(k.f).multiplyScalar(nacht?.16:1),s*.85);const f=sky.material.uniforms.f.value,q=k.h;f.set(f.x*lerp(1,q[0],s),f.y*lerp(1,q[1],s),f.z*lerp(1,q[2],s));sun.intensity*=lerp(1,k.s,s);tagK='';
   wetter.blitz=Math.max(0,wetter.blitz-dt*3.2);if(wetter.blitz>0)R.toneMappingExposure*=1+wetter.blitz*1.6*(Math.sin(wetter.blitz*30)>-.3?1:.2);
-  if(regen.visible){const u=regen.material.uniforms;u.st.value=s;u.f.value.setHex(k.r[0]);u.v.value.set(...k.r[1]);u.weg.value.addScaledVector(u.v.value,dt);for(const c of ['x','y','z'])u.weg.value[c]%=44;u.auge.value.copy(cam.position)}}
+  if(regen.visible)regenBild(s,k.r,dt)}
 function wetterDress(){wetter.neu.length=0;wetter.st=0;wetter.an=false;wetter.nass=wetter.bogen=0;SCHATZ.visible=false;tagK='';if(map===4){const da=new Set();for(let k=0;k<NN;k++)if(pfad[k])da.add(((k/N|0)/CH|0)*CN+(k%N/CH|0));wetter.neu.push(...da)}}
 
 /* ---- Schneeräumen und Lawine ---- */

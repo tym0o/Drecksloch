@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v24';
+const CACHE='drecksloch-app-v25';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -27,6 +27,7 @@ const CORE=[
   '../js/erde.js',
   '../js/erztal.js',
   '../js/erz.js',
+  '../js/regen.js',
   '../js/extras.js',
   '../js/fahrer.js',
   '../js/figur.js',
@@ -88,6 +89,8 @@ const CORE=[
   '../js/winde.js',
   '../js/ziel.js',
   '../js/zug.js',
+  '../farming/wetter.js',
+  '../farming/dorf.js',
   '../farming/anzeige.js',
   '../farming/arbeit.js',
   '../farming/bau.js',

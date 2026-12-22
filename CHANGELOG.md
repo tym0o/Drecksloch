@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.8 Bauernregeln (22.12.2026)
+
+- **Wetter auf dem Hof:** Bei Regen wächst alles schneller, aber nasses Korn bringt weniger und Heu trocknet nicht. Sonne und Hitze bringen mehr beim Dreschen
+- **Wetterbericht:** Im Pausenmenü steht, was heute und morgen kommt
+- **Aufträge vom Dorf:** Mühle, Bahnhof, Hafen, Markt und Biogasanlage bestellen Ware mit Frist und zahlen eine Prämie obendrauf
+- Zwei neue Ziele, und Regen wäscht die Maschinen. Im Mehrspieler müssen alle die neue Version geladen haben
+
 ## 1.7.1 Hof läuft wieder (22.12.2026)
 
 - Bauernhof repariert: Seit 1.6 blieben dort mit Ton Anzeige und Karte stehen

@@ -6,6 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **1.8 Bauernregeln:** Auf dem Hof gibt es jetzt Wetter mit Folgen für die Ernte und Aufträge vom Dorf mit Frist
 - **1.7 Auftragsflut:** 38 neue Aufträge, Schwarzes Brett und jeden Tag ein Auftrag mit doppeltem Lohn
 - **1.6 Dickes Wetter:** Schauer, Gewitter, Nebel und Staubstürme auf allen Karten
 - **1.5 Fotomodus:** freie Kamera, Filter und Tageszeit, Bild speichern oder teilen (Taste O)
@@ -70,7 +71,7 @@ Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0
 - **Chat für alle** direkt im Hauptmenü, schreiben mit Konto
 - **Ideen-Box:** Wünsche und Ideen landen direkt bei uns
 
-## Farming DLC (Beta 0.2)
+## Farming DLC (Beta 0.3)
 
 ![Der Hof im Rotbachtal](screenshots/15-farming-hof.jpg)
 
