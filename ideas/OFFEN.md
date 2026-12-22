@@ -30,7 +30,7 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 **Spiel**
 
 - [ ] Hardcore: kein schneller Wechsel zwischen den Fahrzeugen, man muss hinlaufen. In den anderen Modi bleibt er.
-- [ ] Hub: Tankwagen, Kran, Steinbrecher, Teermaschine und Co. nicht mehr vor die Nase spawnen. Sie stehen an einem festen Platz, man läuft hin und steigt selbst ein.
+- [ ] Hub: Tankwagen, Kran, Steinbrecher, Teermaschine und Co. nicht mehr vor die Nase spawnen. Sie stehen an einem festen Platz, man läuft hin und steigt selbst ein. Stand: gebaut (`js/depot.js`), noch nicht fertig geprüft.
 - [ ] Werkzeuge zu Fuß, neben dem Dynamit: Pinsel für Fahrbahnmarkierungen, Presslufthammer für Steine (ersetzt den Steinbohrer), Motorsäge für Bäume.
 - [ ] Steine aufheben: Sie ploppen einfach auf die Schaufel. Sie sollen sich echt aufladen lassen.
 - [ ] Graben: Nur wo die Schaufel den Boden berührt, kommt Erde mit, je nach Tiefe wenig oder viel. Muss flüssig bleiben.
@@ -53,6 +53,14 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 - [ ] Riesenkarte, die alles vereint: normale Landschaft, Flüsse, Berge zum Hochfahren (Stein wegmeißeln, damit man raufkommt), dichte Wälder, Strände, oben Schnee. Richtig hügelig und uneben. Performance und Größe vom Spielstand beachten.
 - [ ] Riesenkarte: eigener Spawn mit allem, was der Bauhof hat, besser angeordnet, vielleicht in der Mitte. Dazu mehrere Außenposten. Im Mehrspieler vielleicht ein eigener Hof für jeden.
 - [ ] Landwirtschaft weiter verbessern, wenn gute Ideen da sind. Kein Hauptfokus.
+
+**Aus dem Gespräch, noch ohne Einzelheiten**
+
+- [ ] Fotomodus.
+- [ ] Wetter auch auf den anderen Karten.
+- [ ] Mehr Aufträge.
+- [ ] Tutorial.
+- [ ] Landwirtschaft, Vorschläge: Wetter, das die Ernte verändert, und Aufträge aus dem Dorf mit Frist.
 
 **Irgendwann vielleicht**
 
