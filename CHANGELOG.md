@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.6 Maschinenpark (22.12.2026)
+
+- **Maschinenpark:** Kran, Tankwagen, Teermaschine, Brecher und Schaufelrad stehen jetzt auf eigenen Stellplätzen links vom Bauhof. Hinlaufen, einsteigen, losfahren. Vor der Nase taucht nichts mehr auf
+- **Brecher an der Fernbedienung:** Er rollt dir auf Ketten hinterher, bis du ihn anhältst
+- Steht eine Maschine irgendwo im Gelände, holt der Ring an ihrem Stellplatz sie zurück. Die Knöpfe zum Herholen sind aus dem Drei-Punkte-Menü raus
+
 ## 1.3.5 Rüber zum Hof (22.12.2026)
 
 - **Landwirtschaft im Hauptmenü:** Statt eines Standbilds siehst du einen kleinen lebendigen Hof, die Kamera fliegt rein, der Trecker pflügt. Er ist sofort da, ohne Ladepause

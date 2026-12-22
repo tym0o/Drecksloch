@@ -375,7 +375,7 @@ Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, �
 
 - Der Radlader schiebt die Schaufel unten unter den Stein. Leertaste kippt ihn aus.
 - Viele Steine fährst du am besten mit dem Kipper. Den Kies kannst du für Straßen und Dämme nehmen.
-- Steht der Brecher zu weit weg: drei Punkte, „Brecher herholen“. Kostet nichts.
+- Der Brecher steht im Maschinenpark. Geh hin und drück F, dann rollt er dir hinterher. Noch mal F an der Fernbedienung hält ihn an. Steht er zu weit weg, holt ihn der Ring an seinem Stellplatz zurück. Kostet nichts.
 - Steine rollen bergab. Wer am Hang arbeitet, sollte nicht drunter stehen.
 
 ## Festgefahren
@@ -470,7 +470,7 @@ Fahr ihn an die Zapfsäule und bleib stehen: Er füllt sich (bis 3000 Liter), de
 
 ## Schaufelradbagger
 
-Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in anderen Welten holst du ihn über die drei Punkte, „Schaufelrad holen“. Hinlaufen, F steigt ein.
+Beim Händler unter „Schaufelräder“. Im Tagebau steht er an der Wand, in anderen Welten im Maschinenpark. Hinlaufen, F steigt ein.
 
 | Taste | Wirkung |
 |---|---|
@@ -483,7 +483,7 @@ Rad an, langsam ran an die Wand und schwenken. Das Material kommt hinten raus: i
 
 ## Mobilkran
 
-Über die drei Punkte, „Mobilkran holen“, dann hinlaufen und F.
+Er steht im Maschinenpark links vom Bauhof, hinter den Containern. Hinlaufen und F. Hast du ihn irgendwo stehen lassen, holt ihn der Ring an seinem Stellplatz zurück.
 
 | Taste | Wirkung |
 |---|---|

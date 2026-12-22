@@ -62,6 +62,7 @@
 | `js/finale.js` | Finale: Firmenzentrale (`zentrale`), Einweihungsrunde, Abspann (`abspann()`) |
 | `js/bauteile.js` | Baumaterial: Baustofflager, Fuhren je Projekt (`FUHREN`, `W.fuhre`), Aussehen (`MATBAU`), Zusammensetzen am Kran (`pjStuecke`), Bautrupp |
 | `js/mitarbeiter.js` | Mitarbeiter (`TL`): `teamFahr()` steuert die echten Maschinen über `TM`, Wegsuche `teamWeg()`, Stand in `S.leute` und `W.team` |
+| `js/depot.js` | Maschinenpark (`DPARK`): Stellplätze und Ringe für Teermaschine, Tankwagen, Kran, Brecher, Schaufelrad. `dpHolen()` stellt zurück, `depot()` lässt den Brecher hinterherrollen |
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
