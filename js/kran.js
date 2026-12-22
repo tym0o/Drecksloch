@@ -1,18 +1,14 @@
 /* ---------- Sondermaschinen und der Mobilkran ----------
    Sondermaschinen (SM) stehen neben den sieben Plätzen aus V: hinlaufen, U drücken, losfahren. Jede hat fahr, takt und hint.
    Gespeichert: W.sm={id:[x,z,Richtung]}, fehlt der Eintrag, steht sie auf ihrem Heimplatz (heim) oder gar nicht da. Im Mehrspieler hat sie nur der Gastgeber */
-let smMap=-1;
+let smMap=-1,smW=null;
 const smNeu=o=>{SM.push(Object.assign(o,{sm:1,g:1,x:-999,z:0,yaw:0,y:0,v:0,w:0,kx:0,kz:0,p:0,r:0,dr:0,neu:true,da:false}));o.root.visible=false;scene.add(o.root);return o};
 const smFern=f=>{let b=null,bd=99;for(const m of SM)if(m.da){const k=kasten(m,m.stoss),u=(f.x-k.x)*k.fx+(f.z-k.z)*k.fz,w=(f.z-k.z)*k.fx-(f.x-k.x)*k.fz,d=Math.hypot(Math.max(0,Math.abs(u)-k.l),Math.max(0,Math.abs(w)-k.b));if(d<2.2&&d<bd){bd=d;b=m}}return b};
 const smMerk=m=>{if(!W.sm||typeof W.sm!=='object')W.sm={};W.sm[m.id]=[+m.x.toFixed(2),+m.z.toFixed(2),+m.yaw.toFixed(3)];changed=true};
-const smSichern=()=>{if(NET.gast||smMap!==map)return;const c=changed;for(const m of SM)if(m.da)smMerk(m);changed=c}; // ruft merke() beim Speichern
+const smSichern=()=>{if(NET.gast||smMap!==map||smW!==W)return;const c=changed;for(const m of SM)if(m.da)smMerk(m);changed=c}; // ruft merke() beim Speichern
 const smRunter=()=>K.ShiftLeft||K.ShiftRight||ptr.runter; // Ausleger oder Haken runter: nur Shift oder der Knopf, nie ein Klick ins Bild
 function smAuf(m){smIch=m;m.v=0;fuss.auf=true;fuss.v=0;ich.visible=false;orb.d=m.weit;orb.pitch=.4;beep([60,90,70,110],.09,'sawtooth');if(m.auf)m.auf();schalter();hud(true);toast(m.name+': '+m.hint(),4)}
 function smAb(still){const m=smIch;if(!m)return;if(m.ab&&!still&&m.ab()===false)return;smIch=null;m.v=0;fuss.auf=false;smMerk(m);const [fx,fz]=fwd(m.yaw),s=m.stoss[2]*m.g+1;fuss.x=clamp(m.x-fz*s,-H+2,H-2);fuss.z=clamp(m.z+fx*s,Z0+2,Z1-2);fuss.yaw=m.yaw;fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);fuss.luft=fuss.vy=0;ich.visible=fuss.an;orb.d=6;orb.pitch=.28;if(!still){schalter();hud(true)}}
-/* Herholen: stellt die Maschine vor einen hin */
-function smHolen(m){if(!playing||paused)return;if(NET.gast)return toast('Die holt nur der Gastgeber');if(smIch===m)return;if(m===srb&&!srHab())return toast('Kauf dir erst einen beim Händler, unter Schaufelräder',3);if(m.last)return toast('Da hängt noch was am Haken');
-  const o=fuss.an?fuss:V[cur],[fx,fz]=fwd(o.yaw),l=m.stoss[1]*m.g+(fuss.an?3:o.rad+4);for(const w of [0,1.57,-1.57,3.14]){const a=o.yaw+w,[x2,z2]=fwd(a),x=o.x+x2*l,z=o.z+z2*l,k=cell(x,z);if(k<0||wd[k]>.3||!inMap(x,z,-12))continue;const q=kasten({x,z,yaw:a+1.57,g:m.g,y:0},m.stoss);if(BAUTEN.some(b=>kastenStoss(q,bauKasten(b)))||V.some((v,i)=>kastenStoss(q,kasten(v,STOSS[i])))||SM.some(n=>n!==m&&n.da&&kastenStoss(q,kasten(n,n.stoss))))continue;
-    Object.assign(m,{x,z,yaw:a+1.57,v:0,neu:true,da:true});if(m.stand)m.stand();smMerk(m);for(let i=0;i<10;i++)puff(x+(Math.random()-.5)*5,hAt(x,z)+.5,z+(Math.random()-.5)*5,2);beep([330,440,554],.07);return toast(m.name+' ist da. Hinlaufen und '+(isTouch?'Einsteigen':'F')+' drücken',3)}toast('Hier ist kein Platz')}
 const smTasten=()=>{const ok=playing&&!paused;return ok?[clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y,-1,1),clamp((K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-joy.x,-1,1)]:[0,0]};
 /* Fahren: t Gas, s Lenkung, top Tempo, dreh Wendigkeit, kette: dreht auch im Stand */
 function smFahr(m,t,s,dt,top,dreh,kette){const L=m.stoss[1]*m.g,vor=Math.sign(m.v||t)*L;let [fx,fz]=fwd(m.yaw);const k=cell(m.x+fx*vor,m.z+fz*vor),zu=(k<0||wd[k]>.9||rhAt(m.x+fx*vor,m.z+fz*vor)-rhAt(m.x,m.z)>L*.62)&&vor;
@@ -22,7 +18,7 @@ function smFahr(m,t,s,dt,top,dreh,kette){const L=m.stoss[1]*m.g,vor=Math.sign(m.
 /* Auf den Boden stellen, dabei nie mit den Rädern drinstecken */
 function smStellen(m,dt,hl,hw,eben=0){const [fx,fz]=fwd(m.yaw),s=(a,b)=>rhAt(m.x+fx*a-fz*b,m.z+fz*a+fx*b),f=(s(hl,-hw)+s(hl,hw))/2,b=(s(-hl,-hw)+s(-hl,hw))/2,l=(s(hl,-hw)+s(-hl,-hw))/2,r=(s(hl,hw)+s(-hl,hw))/2,p=Math.atan2(f-b,2*hl)*(1-eben),q=-Math.atan2(r-l,2*hw)*(1-eben);let y=(f+b)/2;y+=clamp(steckt(m,hl,hw,y,p,q)-.06*(1-eben),0,1.5);
   const n=m.neu||Math.abs(m.y-y)>2.5;m.y=n?y:damp(m.y,y,9,dt);m.p=n?p:damp(m.p,p+(m.be||0)*.008,7,dt);m.r=n?q:damp(m.r,q,7,dt);m.neu=false;m.root.position.set(m.x,m.y,m.z);m.root.rotation.set(m.r,m.yaw,m.p,'YZX');m.root.updateMatrixWorld(true)}
-function smTakt(dt){if(smMap!==map){if(smIch)smAb(true);smMap=map;schalter();for(const m of SM){const p=W.sm&&tePOk(W.sm[m.id])?W.sm[m.id]:m.heim&&(m.nur===undefined||m.nur===map)?m.heim:null;m.da=!!p&&!NET.gast&&(!m.darf||m.darf());if(p)[m.x,m.z,m.yaw]=p;m.v=0;m.neu=true;if(m.stand)m.stand()}}
+function smTakt(dt){if(smMap!==map||smW!==W){if(smIch)smAb(true);smMap=map;smW=W;schalter();for(const m of SM){const p=W.sm&&tePOk(W.sm[m.id])?W.sm[m.id]:m.heim&&(m.nur===undefined||m.nur===map)?m.heim:null;m.da=!!p&&!NET.gast&&(!m.darf||m.darf());if(p)[m.x,m.z,m.yaw]=p;m.v=0;m.neu=true;if(m.stand)m.stand()}}
   for(const m of SM){if(NET.gast)m.da=false;m.root.visible=m.da;if(!m.da){if(m.weg)m.weg();continue}m.takt(dt,smIch===m);
     if(smIch===m){fuss.x=m.x;fuss.z=m.z;fuss.y=fuss.gy=m.y+m.auge;fuss.yaw=m.yaw;fuss.v=0;ich.visible=false;if(!orb.drag&&orb.hold<0&&Math.abs(m.v)>.6)orb.yaw+=wrap(m.yaw-orb.yaw)*(1-Math.exp(-1.2*dt))}}}
 /* Reifen mit Stollen, Felge und Muttern */
@@ -101,4 +97,3 @@ kran.takt=function(dt,ich2){const k=kran,[t,s]=ich2?smTasten():[0,0];k.st=clamp(
   else if(r&&!(r.hand>pjSt(r).b+1e-3)){const g=r.stG.children[0];g.getWorldPosition(lv);if(Math.hypot(q.x-lv.x,q.z-lv.z)<2.2&&q.y-lv.y<2.1){const i=Math.floor(pjSt(r).b/fuZeit(r.d)*FUHREN[r.d.id].length+1e-4),o=fuBau(FUHREN[r.d.id][i][0]);for(const s of [-1,1])for(const w of [-1,1])limb3(o,[0,1.75,0],[s*1.7,.9,w*.9],.02);k.last={r,i,g:o};scene.add(o);q.y=Math.max(q.y,lv.y+1.75);beep([440,660],.06);klang(300,120,.2,.3,{typ:'square'});toast('Hängt! Jetzt zum grünen Rahmen',2.4)}}
   if(ich2){const a=Math.abs(k.v)/7+Math.abs(k.sv)+Math.abs(k.hv)*.1;crunch=Math.max(crunch,.08+Math.min(.2,a*.2));if(Math.random()<dt*3){lv.set(3.6,2.9,-.95).applyMatrix4(krG.matrixWorld);puff(lv.x,lv.y,lv.z,.4,0x77716a,1.2)}}};
 const KR_OBEN=new THREE.Vector3(0,1,0);
-$('bKran').onclick=e=>{smHolen(kran);e.target.blur()};

@@ -22,6 +22,7 @@ const CORE=[
   '../js/brecher.js',
   '../js/buendel.js',
   '../js/cheats.js',
+  '../js/depot.js',
   '../js/details.js',
   '../js/erde.js',
   '../js/erztal.js',

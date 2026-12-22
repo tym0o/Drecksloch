@@ -23,7 +23,7 @@ const brTrichter=(a,b)=>a>-3.1&&a<-.3&&Math.abs(b)<1.6;
 function brSurf(x,z){if(!W.brPos)return null;const [a,b]=brLokal(x,z);return a>-3.4&&a<7.4&&Math.abs(b)<1.9?BR.y+(a<.2||a>2.4?BR_OBEN:3.2):null}
 function brHoehe(){let y=0;for(const [a,b] of [[-3,-1.2],[-3,1.2],[5,-1.2],[5,1.2]]){const [x,z]=brWelt(a,b);y+=hAt(x,z)/4}BR.y=y}
 
-function steineNeu(){for(const s of steine)s.st=0;stW=W;felsN=0;BR.vol=BR.aus=BR.lauf=0;if(!brOk(W.brPos))W.brPos=BR_HEIM.slice();brHoehe();if(NET.gast)return;
+function steineNeu(){for(const s of steine)s.st=0;stW=W;felsN=0;BR.vol=BR.aus=BR.lauf=0;if(!brOk(W.brPos))W.brPos=dpHeim(DPARK[3]);brHoehe();if(NET.gast)return;
   if(Array.isArray(W.steine)){for(const q of W.steine)if(Array.isArray(q)&&q.length>2&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){const v=clamp(q[2],.08,2),s=stein(q[0],rhAt(q[0],q[1])+radVon(v)*.8,q[1],v);if(s&&ERZ[q[3]])s.art=q[3]}return}
   const mal=(x,z,v)=>{const k=cell(x,z);if(k<0||fix[k]||bio[k]===1||bio[k]===5||bio[k]===7||bio[k]===8||hAt(x,z)<wlAt(x,z)+.3||Math.hypot(hAt(x+1,z)-hAt(x-1,z),hAt(x,z+1)-hAt(x,z-1))>1.1)return false;return !!stein(x,rhAt(x,z)+radVon(v)*.8,z,v)}; // verstreuen mit hash(), damit rnd() gleich bleibt
   for(const [x,z,v] of [[-27,-15.5,.7],[-24.5,-17,.35],[-25,-13.5,1],[-29.5,-13.5,.5],[-21,-14.5,.25]])mal(x,z,v);
@@ -120,10 +120,6 @@ function mahlen(dt){const p=W.brPos;brG.visible=playing;if(!p)return;brHoehe();l
   // niemand fährt durch den Brecher
   for(let i=0;i<V.length;i++){const v=V[i];if(!netzMein(v)||v.air||v.hoch>1)continue;const [a,b]=brLokal(v.x,v.z),r=HULL[i][1]*v.g+.1,da=a<1?a+3.4+r:5.5+r-a,db=1.7+r-Math.abs(b);if(da<=0||db<=0)continue;const n=da<db?[a+(a<1?-da:da),b]:[a,b+Math.sign(b||1)*db];const q=brWelt(...n);v.x=q[0];v.z=q[1];v.v*=.9}}
 /* Umstellen: kostet nichts, braucht nur ebenen Boden */
-$('bBr').onclick=e=>{e.target.blur();if(!playing||paused)return;if(NET.gast)return toast('Das macht der Gastgeber');if(steine.some(s=>s.st===DRIN))return toast('Erst fertig mahlen lassen');
-  const o=fuss.an?fuss:V[cur],[fx,fz]=fwd(o.yaw),x=o.x+fx*9.5,z=o.z+fz*9.5;let lo=1e9,hi=-1e9,ok=true;for(const a of [-3,0,3,6])for(const b of [-1.5,0,1.5]){const px=x+fx*a-fz*b,pz=z+fz*a+fx*b;if(cell(px,pz)<0||bedOf(px,pz,1)){ok=false;break}const y=hAt(px,pz);lo=Math.min(lo,y);hi=Math.max(hi,y);if(y<wlAt(px,pz)+.1)ok=false}
-  if(!ok||hi-lo>1.1)return toast('Hier ist es zu schief oder zu nass');W.brPos=[+x.toFixed(2),+z.toFixed(2),+o.yaw.toFixed(3)];brHoehe();changed=true;beep([520,700]);toast('Brecher steht')};
-
 /* ---- Bagger mit der Maus: Stein anklicken, der Löffel greift hinter ihn und rollt ihn ein ---- */
 function steinZiel(){rc.setFromCamera(ptr,cam);let best=null,bd=1e9;for(const s of steine){if(s.st!==FREI||s.r<.2)continue;stA.set(s.x,s.y,s.z);const r=s.r*(isTouch?1.35:1.1)+.12,t=stA.clone().sub(rc.ray.origin).dot(rc.ray.direction);if((rc.ray.distanceToPoint(stA)<r&&t<bd||cab&&Math.hypot(s.x-aim.x,s.z-aim.z)<r+.4)){const d=Math.hypot(s.x-ex.x,s.z-ex.z)/ex.g;if(d<9.3&&d>3){best=s;bd=t}}}if(best&&!stPlatz(ex,best,cap()*1.6)){toast('Der ist zu groß für den Löffel');return null}ex.ss=0;ex.sT=0;return best}
 /* Liefert Winkel und Zielpunkt der Löffelspitze [Radius, Höhe, phi] oder null, wenn fertig */

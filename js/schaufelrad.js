@@ -59,7 +59,7 @@ function srAn(m){srb.m=m;srb.g=m.g;srb.name=m.id==='sr-nimm'?'Schaufelradbagger'
 /* Welcher gehört mir und steht gerade da? Große stehen im Tagebau längs zur Wand (heim), damit das Band in Reichweite bleibt */
 function srHab(){return SRM.find(m=>m.id===S.srad&&hat(m))||(frei()?SRM[1]:SRM.filter(hat).pop())}
 /* Vom Händler: hinstellen, im Tagebau auf den Heimplatz, sonst vor einen hin */
-function srHin(m){if(NET.gast)return toast('Das macht der Gastgeber');if(smIch===srb)smAb(true);S.srad=m.id;Object.assign(srb,{an:false,sl:0,hb:-.2,v:0,bf:0,aw:Math.PI,druck:0});srAn(m);if(map===8){if(W.sm)delete W.sm.rad;[srb.x,srb.z,srb.yaw]=srb.heim;srb.neu=true;srb.da=true;smMerk(srb);toast(m.name+' steht an der Wand im Tagebau',3)}else smHolen(srb)}
+function srHin(m){if(NET.gast)return toast('Das macht der Gastgeber');if(smIch===srb)smAb(true);S.srad=m.id;Object.assign(srb,{an:false,sl:0,hb:-.2,v:0,bf:0,aw:Math.PI,druck:0});srAn(m);if(map===8){if(W.sm)delete W.sm.rad;[srb.x,srb.z,srb.yaw]=srb.heim;srb.neu=true;srb.da=true;smMerk(srb);toast(m.name+' steht an der Wand im Tagebau',3)}else dpHolen('rad')}
 /* Für den Händler: Kopie mit eigenen Farben */
 function srKopie(m){const alt=srb.m,p=raG.position.clone(),r=raG.rotation.clone(),q=[raO.rotation.y,raA.rotation.z,raB.rotation.y,raT.position.x],sv=raG.visible;srAn(m);raG.visible=true;raG.position.set(0,0,0);raG.rotation.set(0,0,0);raO.rotation.y=0;raA.rotation.z=-.1;raB.rotation.y=2.7;raT.position.x=2.5;srb.f=0;raG.updateMatrixWorld(true);raBild(0);const k=raG.clone(),a=raF.g.clone(),b=raF.b.clone();k.traverse(o=>{if(o.material===raF.g)o.material=a;else if(o.material===raF.b)o.material=b});
   srAn(alt);srb.neu=false;raG.visible=sv;raG.position.copy(p);raG.rotation.copy(r);[raO.rotation.y,raA.rotation.z,raB.rotation.y,raT.position.x]=q;raG.updateMatrixWorld(true);return k}
@@ -107,4 +107,3 @@ let rbMap=-1;function bandTakt(dt){if(rbMap!==map){rbMap=map;const an=raDa();rbG
   if(!raDa())return;rbF=Math.max(0,rbF-dt*.12);rbKl.visible=rbF>0;if(rbKl.visible){for(let i=0;i<60;i++){const u=(i/60+time*.05)%1,z=lerp(clamp(srb.z,RBAND.z0,RBAND.z1-4),RBAND.z1,u),e=raErde[i%46];O.position.set(e[0]*.8,1.5,z);O.rotation.set(e[1],e[1],0);O.scale.setScalar(e[2]*Math.min(1,rbF*2));O.updateMatrix();rbKl.setMatrixAt(i,O.matrix)}O.rotation.set(0,0,0);O.scale.setScalar(1);rbKl.instanceMatrix.needsUpdate=true}}
 /* Im Tagebau wählbar: Abraum aufs Band (bezahlt, aber weg) oder als Haufen liegen lassen. W.halde merkt es sich */
 $('bAbw').onclick=e=>{W.halde=W.halde?0:1;changed=true;schalter();beep([330,440],.05);toast(W.halde?'Abraum bleibt als Haufen liegen':'Abraum geht aufs Förderband',2.4);e.target.blur()};
-$('bRad').onclick=e=>{smHolen(srb);e.target.blur()};

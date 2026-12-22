@@ -28,7 +28,7 @@ function teermaschine(){if(!playing||paused)return;if(te.ich&&teOk(W.teer))retur
 const teWeg=()=>{W.teer=null;if(Array.isArray(W.trassen)&&W.trassen.some(t=>t.auto)){W.trassen=W.trassen.filter(t=>!t.auto);trSync()}}; // die eigene Bahn verschwindet wieder
 /* Automatik aus, ich fahre selbst weiter */
 function teHand(){if(NET.gast){netzSag({t:'tehalt'});W.teer=null}else teWeg();te.v=0;te.warn='';W.teP=[te.x,te.z,te.yaw];changed=true;toast('Du fährst selbst')}
-function teerRuf(o){if(teOk(W.teer)){teWeg();W.teP=null;changed=true;return toast('Teermaschine fährt zurück zum Bauhof')}
+function teerRuf(o){if(teOk(W.teer)){teWeg();W.teP=null;changed=true;return toast('Teermaschine fährt zurück in den Maschinenpark')}
   let best=null,bd=o.nah?9:25;for(const t of W.trassen||[])if(t.p.length>1)for(const q of o.nah?[t.p[0],t.p[t.p.length-1]]:t.p){const d=Math.hypot(q[0]-o.x,q[1]-o.z);if(d<bd){bd=d;best=t}}
   const auto=best?0:1,t=best||teBahn(o);if(!t)return;const a=t.p[0],e=t.p[t.p.length-1],r=Math.hypot(a[0]-o.x,a[1]-o.z)<=Math.hypot(e[0]-o.x,e[1]-o.z)?1:-1,p=tePunkt(t,0,r);
   W.teer=[p.x,p.z,Math.atan2(-p.tz,p.tx),t.id,0,r,auto];W.teP=null;te.v=0;te.warn='';changed=true;beep([440,550,660]);toast(auto?'Teermaschine fährt los und ebnet selbst':'Teermaschine fährt los')}
@@ -43,7 +43,7 @@ const teGeld=m=>{if(frei())return;te.w+=m;if(te.w>=1){const g=Math.floor(te.w);t
 function teerer(dt){teG.visible=true;te.t+=dt;
   if(te.map!==map){te.map=map;if(te.ich)teAb(true);te.wer=null;te.v=te.kx=te.kz=0;te.warn='';te.neu=true}
   if(te.wer!==null&&!(NET.leute.some(l=>l.nr===te.wer)&&performance.now()-te.hoer<4000)){te.wer=null;if(!teOk(W.teer))W.teP=[te.x,te.z,te.yaw]}
-  const da=teOk(W.teer);te.faehrt=te.ich&&!da;$('bTeer').textContent=te.ich?da?'Automatik aus':'Automatik an':da?'Teermaschine weg':'Teermaschine';
+  const da=teOk(W.teer);te.faehrt=te.ich&&!da;$('bTeer').textContent=te.ich?da?'Automatik aus':'Automatik an':'Teermaschine heimschicken';$('bTeer').hidden=!te.ich&&!da;
   if(da)teAuto(dt);else if(te.ich)teFahr(dt);else if(te.wer!==null){const [fx,fz]=fwd(te.yaw),f=te.f,weit=Math.hypot(f[0]-te.x,f[1]-te.z)>6;te.v=f[3];te.x=weit?f[0]:damp(te.x+fx*te.v*dt,f[0],7,dt);te.z=weit?f[1]:damp(te.z+fz*te.v*dt,f[1],7,dt);te.yaw+=wrap(f[2]-te.yaw)*(1-Math.exp(-9*dt));te.an=!!f[4]}
   else{const p=tePOk(W.teP)?W.teP:TE_HEIM;te.x=p[0];te.z=p[1];te.yaw=p[2];te.v=0;te.an=false;te.warn=''}
   teBild(dt,da)}
