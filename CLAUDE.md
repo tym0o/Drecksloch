@@ -71,6 +71,7 @@ Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5
 | `js/sprengen.js` | Felsen (`felsen`, gesprengte Nummern in `W.felsweg`), Dynamit, Druckwelle (`v.kx`, `v.kz`) |
 | `js/teerer.js` | Teermaschine (`te`): fährt allein die Trasse ab (`W.teer`) oder von Hand (`teFahr()`), abgestellt in `W.teP` |
 | `js/erz.js` | Erz: Brocken (`s.art`), Erzankauf, Lager, Tieflader, Liste im Menü, Übersichtskarte (`karte`) |
+| `js/lernen.js` | Tutorial: Kapitel und Schritte in `LERN`, ein Schritt ist geschafft, wenn `ok(a)` stimmt. Neue Funktion im Spiel heißt: hier einen Schritt ergänzen |
 | `js/regen.js` | Bild von Regen, Schnee, Staub und Regenbogen, auch für den Hof |
 | `js/extras.js` | Was jede Welt besonders macht: Ausgrabungen, Crossstrecke, Wetter, Räumen, Lawine, Öl, Sägewerk, Dorf |
 | `js/stoss.js` | Zusammenstöße: Maschinen als gedrehte Kästen (`STOSS`), feste Wände (`BAUTEN`), Fußgänger (`stossFuss()`) |
@@ -91,7 +92,7 @@ Vorher kommen die Versionen 1.4 bis 1.9: 1.4 bewegte Teile an den Maschinen, 1.5
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/flotte.js` | Gleiche Maschinen mehrfach im Mehrspieler: Nummern (`NET.mid`, `p.mid`), wer wo sitzt (`NET.wer`, `netzSitz()`), Kopien mit Fahrer (`flZeig`, `geistPose`), Leihgeräte |
 | `js/hofvorschau.js` | Kleiner 3D-Hof hinter der Landwirtschaft-Seite im Hauptmenü (`HV`, `malBild()` statt `R.render`), Überblenden, Bild für den Seitenwechsel |
-| `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü, Neuigkeiten aus `CHANGELOG.md` (`neuMalen()`, `neuAllesMalen()`), Erste Schritte (`LERN`, `lernStart()`, nichts gespeichert) |
+| `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü, Neuigkeiten aus `CHANGELOG.md` (`neuMalen()`, `neuAllesMalen()`) |
 | `js/konto.js` | Freiwilliges Konto: Profile, Sicherungsdatei, Umzug per Code, Cloud (`CLOUD`, leer heißt aus, siehe `cloud/`) |
 | `js/kran.js` | Sondermaschinen (`SM`, `smIch`, Stand in `W.sm`) und der Mobilkran (`kran`) |
 | `js/schaufelrad.js` | Schaufelradbagger (`srb`), Modelle `SRM`, nachbrechende Wand (`raBruch`), Förderband im Tagebau (`RBAND`) |

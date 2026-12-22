@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9 Fahrschule (22.12.2026)
+
+- **Tutorial:** Sechs kurze Kapitel zum Aussuchen: Erste Schritte, Laden und Geld, Straße bauen, Zu Fuß, Aufträge und Karte, Wetter, Fotos
+- **Schritt für Schritt:** Oben links steht immer nur, was als Nächstes kommt. Es hakt sich von allein ab, überspringen geht jederzeit
+- Zu finden im Menü unter Hilfe, beim allerersten Spiel startet es von selbst
+
 ## 1.8 Bauernregeln (22.12.2026)
 
 - **Wetter auf dem Hof:** Bei Regen wächst alles schneller, aber nasses Korn bringt weniger und Heu trocknet nicht. Sonne und Hitze bringen mehr beim Dreschen

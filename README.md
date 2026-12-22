@@ -6,6 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **1.9 Fahrschule:** Tutorial mit sechs kurzen Kapiteln, jederzeit im Menü unter Hilfe
 - **1.8 Bauernregeln:** Auf dem Hof gibt es jetzt Wetter mit Folgen für die Ernte und Aufträge vom Dorf mit Frist
 - **1.7 Auftragsflut:** 38 neue Aufträge, Schwarzes Brett und jeden Tag ein Auftrag mit doppeltem Lohn
 - **1.6 Dickes Wetter:** Schauer, Gewitter, Nebel und Staubstürme auf allen Karten

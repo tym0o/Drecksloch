@@ -102,7 +102,7 @@ Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „B
 
 ### Erste Schritte und Hilfe
 
-Beim allerersten Start zeigt oben links eine kleine Liste, wie du fährst, gräbst und die Hilfe findest. Sie hakt sich von allein ab, das × macht sie weg. Im Pausenmenü unter „Hilfe“ holt „Erste Schritte zeigen“ sie zurück. Steuerung und alle Hilfethemen gibt es auch im Hauptmenü unter „Hilfe“.
+**Tutorial:** Im Menü unter „Hilfe“ liegen sechs kurze Kapitel: Erste Schritte, Laden und Geld, Straße bauen, Zu Fuß, Aufträge und Karte, Wetter, Fotos. Es zeigt immer einen Schritt oben links und hakt ihn von allein ab, überspringen geht jederzeit. Beim allerersten Spiel startet das erste Kapitel von selbst.
 
 ### Was ist neu?
 

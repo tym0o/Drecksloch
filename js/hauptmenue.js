@@ -48,18 +48,6 @@ function neuMalen(){if(neuKopfP)return;neuKopfP=neuHol(false).then(s=>{const a=n
 function neuAllesMalen(){const d=$('neuAlles');if(neuAllesP)return;d.innerHTML='<p class="klein">Lädt …</p>';
   neuAllesP=neuHol(true).then(s=>{const t=neuTeile(s);if(!t.length)throw Error('Leer');d.innerHTML=t.map((a,i)=>`<details${i?'':' open'}><summary><b>${neuInline(a.v?a.v+(a.name?' '+a.name:''):a.k)}</b>${a.datum?' <small>'+neuInline(a.datum)+'</small>':''}</summary>${neuHtml(a.z)}</details>`).join('')})
   .catch(e=>{neuAllesP=null;d.innerHTML=location.protocol==='file:'?'<p class="klein">Direkt aus dem Ordner geöffnet kann der Browser die Liste nicht lesen. Online steht sie in <a href="https://github.com/tym0o/Drecksloch/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG.md</a>.</p>':'<p class="klein">Gerade nicht erreichbar. Mit Internet klappt’s.</p>'})}
-/* ---------- Erste Schritte: nur beim allerersten Start, haken sich von allein ab ----------
-   Nichts wird gespeichert: Wer schon einen Spielstand hat, sieht sie nicht mehr. Unter Hilfe holt man sie zurück */
-const LERN=[{t:()=>isTouch?'Fahren: linker Hebel':'Fahren: W A S D',ok:l=>V.some((v,i)=>Math.hypot(v.x-l.p[i][0],v.z-l.p[i][1])>4)},
-  {t:()=>isTouch?'Graben: im Bagger der rechte Hebel':'Graben: im Bagger Maus auf den Boden und halten',ok:()=>ex.load>.1},
-  {t:()=>isTouch?'Hilfe: ≡ oben rechts':'Hilfe: Esc oder ≡ oben rechts',ok:l=>l.menu}];
-let lern=null;
-function lernStart(){clearInterval(lern?.iv);lern={p:V.map(v=>[v.x,v.z]),ok:LERN.map(()=>false),menu:false,iv:setInterval(lernTick,400)};$('lern').classList.remove('fertig');lernMalen()}
-function lernMalen(){if(!lern)return;$('lernL').innerHTML=LERN.map((s,i)=>`<li class="${lern.ok[i]?'ok':''}">${kappen(s.t())}</li>`).join('');$('lern').hidden=false}
-function lernAus(){if(!lern)return;clearInterval(lern.iv);lern=null;$('lern').hidden=true}
-function lernTick(){if(!lern)return;if(!playing)return lernAus();if(!$('menu').hidden)lern.menu=true;let neu=false;LERN.forEach((s,i)=>{if(!lern.ok[i]&&s.ok(lern)){lern.ok[i]=true;neu=true}});if(!neu)return;lernMalen();
-  if(lern.ok.every(Boolean)){clearInterval(lern.iv);$('lern').classList.add('fertig');setTimeout(()=>{if(lern&&lern.ok.every(Boolean))lernAus()},4000)}}
-$('lernZu').onclick=e=>{e.stopPropagation();lernAus()};$('lernNochmal').onclick=()=>{panel(null);lernStart();lern.menu=true};
 /* Hilfe im Hauptmenü: dieselben Themen wie im Pausenmenü */
 function hilfeStartMalen(){const h=$('hilfeStart');if(!h.children.length)h.append(...[...document.querySelectorAll('[data-blatt=hilfe] details')].map(d=>d.cloneNode(true)))}
 /* Vom Hof mit „Zurück“ im Browser wiedergekommen: Menü wieder normal */

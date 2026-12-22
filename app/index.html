@@ -26,7 +26,7 @@
 <canvas id="view" aria-label="3D-Baustelle"></canvas>
 
 <div class="hud" id="top">
-  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="lern" hidden><b>Erste Schritte</b><button id="lernZu" aria-label="Erste Schritte schließen">×</button><ol id="lernL"></ol></div><div id="esk" hidden></div><div id="battle" hidden></div><div id="projekt" hidden><span></span><div><i></i></div></div><div id="auftrag" hidden></div><div id="teamruf" hidden></div><div id="ziel" hidden></div></div>
+  <div id="stand"><div id="cash" class="num">0 €</div><div id="goal"></div><div id="lern" hidden><b id="lernK"></b><button id="lernZu" aria-label="Tutorial schließen">×</button><p id="lernT" aria-live="polite"></p><div id="lernB"></div></div><div id="esk" hidden></div><div id="battle" hidden></div><div id="projekt" hidden><span></span><div><i></i></div></div><div id="auftrag" hidden></div><div id="teamruf" hidden></div><div id="ziel" hidden></div></div>
   <button id="bMenu" aria-label="Menü" title="Menü (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div>
 <div class="hud num" id="lap"></div>
@@ -75,7 +75,7 @@
   <div data-blatt="firma" id="firmaSeite" hidden></div>
   <div data-blatt="erz" id="erzListe" hidden></div>
   <div data-blatt="netz" id="netzMenue" hidden></div>
-  <div data-blatt="hilfe" hidden><button id="lernNochmal">Erste Schritte zeigen</button><dl id="keys2"></dl>
+  <div data-blatt="hilfe" hidden><h3>Tutorial</h3><div class="lernListe"></div><h3>Tasten</h3><dl id="keys2"></dl>
     <div class="row"><span><b>Straße bauen</b><small>Kipper unterm Silo mit Schotter füllen, rückwärts an den Sumpf fahren und abkippen. Raupe auf festem Boden davor stellen, Leertaste (oder Knopf) halten und losfahren: Sie hält die Höhe und zieht den Schotter eben. Mit der Walze festfahren, dann mit der Walze teeren. Auf der Wiese reicht Walzen, im Sumpf tragen etwa 40 cm Schotter.</small></span></div>
     <div class="row"><span><b>Straße nach Plan</b><small>Pflöcke setzen, im Aktionsrad oder mit P. Das grüne Gitter zeigt die Sollhöhe: rote Linien müssen weg, blaue brauchen Boden. Raupe draufhalten und fahren, sie folgt dem Gitter. Festwalzen, dann die Teermaschine rufen.</small></span></div>
     <div class="row"><span><b>Teermaschine</b><small>Geht immer. Ohne Pflöcke fährt sie geradeaus, dahin, wo deine Maschine hinguckt, ebnet, walzt und teert bis zu 80 Meter. Nochmal drücken schickt sie heim.</small></span></div>
@@ -140,7 +140,7 @@
   <section data-s="figur" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Deine Figur</h2><div class="karte" id="figStart"><div id="figKiste"><div id="figLinks"><canvas id="figBild" aria-label="Deine Figur in 3D, ziehen zum Drehen"></canvas><button id="figZufall">Überrasch mich</button></div><div id="figReihen"></div></div></div></section>
   <section data-s="grafik" hidden><button class="zurueck" data-zu="einst">Zurück</button><h2>Grafik</h2><div class="karte grafik"></div></section>
   <section data-s="neu" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Alle Änderungen</h2><div class="karte" id="neuAlles"></div></section>
-  <section data-s="steuer" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Steuerung</h2><dl id="keys"></dl><h2>Wie geht was?</h2><div class="karte" id="hilfeStart"></div></section>
+  <section data-s="steuer" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Tutorial</h2><div class="karte lernListe"></div><h2>Steuerung</h2><dl id="keys"></dl><h2>Wie geht was?</h2><div class="karte" id="hilfeStart"></div></section>
 </div><p id="wer">dev: <a href="https://github.com/tym0o" target="_blank" rel="noopener">tym0o</a> · art/sfx: <a href="https://github.com/LW-ventures" target="_blank" rel="noopener">LW Ventures</a> · special thanks: Claude · <a href="https://github.com/tym0o/Drecksloch" target="_blank" rel="noopener">GitHub</a></p></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
@@ -219,6 +219,7 @@
 <script src="../js/battlehud.js"></script>
 <script src="../js/duell.js"></script>
 <script src="../js/foto.js"></script>
+<script src="../js/lernen.js"></script>
 <script src="../js/start.js"></script>
 <script>
 (()=>{
