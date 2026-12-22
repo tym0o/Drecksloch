@@ -24,7 +24,7 @@ function kopie(i,m){const v=V[i],r=v.root,teile=[up.rotation,bm.rotation,stick.r
   teile.forEach((t,n)=>{t.y=alt[n][0];t.z=alt[n][1]});fill.visible=f[0];kp.fill.visible=f[1];bk.scale.copy(bs);r.position.copy(p);r.rotation.copy(q);roh(i);zeig(i,v.m);bak(i);pflug.visible=pv;r.updateMatrixWorld(true);for(const k of pistons)k();return g}
 function aufTeller(i,m){if(lad.dreher)lad.sc.remove(lad.dreher);const k=i===7?srKopie(m):kopie(i,m),d=lad.dreher=new THREE.Group();k.position.x=[-1.2,-.4,0,-.3,0,-1,-.8,-2][i]*m.g;d.add(k);lad.sc.add(d);const t=[5.2,3.8,1.4,5,3.6,5,5.4,14][i]*m.g;lad.teller.scale.set(t,1,t);{const f=i===7?m.g*2.6:Math.max(1,m.g/1.2),c=lad.licht.shadow.camera,q=9*f;Object.assign(c,{left:-q,right:q,top:q,bottom:-q,far:i===7?160:60});c.updateProjectionMatrix();lad.licht.position.set(6,11,8).multiplyScalar(f)}lad.teller.position.y=-.03}
 function knips(i,m,w,hh,dreh){const k=m.g,d=[17.5,13,5.2,17,12.5,16.5,18,64][i]*k*Math.max(1,1.5/(w/hh)),y=[2.1,1.6,.95,1.7,1.8,2.2,2,6.5][i]*k;lad.cam.far=i===7?400:100;lad.cam.aspect=w/hh;lad.cam.updateProjectionMatrix();lad.cam.position.set(0,y+d*.3,d);lad.cam.lookAt(0,y,0);lad.dreher.rotation.y=dreh;lad.r.render(lad.sc,lad.cam)}
-const fotoKey=(i,m)=>i+m.id+'-'+ladLack(i,m);
+const fotoKey=(i,m)=>i+m.id+'-'+ladLack(i,m)+(i<7&&S.tun&&S.tun[lackKey(i,m)]||[]).join('');
 function fotos(i){buehne();if(lad.tot)return;lad.r.setPixelRatio(1);for(const m of ladL(i)){const k=fotoKey(i,m);if(lad.fotos[k])continue;lad.r.setSize(264,160,false);aufTeller(i,m);knips(i,m,264,160,-.65);lad.fotos[k]=$('lBild').toDataURL()}lad.b=0}
 /* Kleine Bilder fuer die Maschinenauswahl, immer vom Modell, das gerade dasteht */
 function bildchen(){buehne();if(lad.tot)return;document.querySelectorAll('#cars button').forEach((b,i)=>{const m=V[i].m,k='k'+fotoKey(i,m);if(b.dataset.bild===k)return;
@@ -34,7 +34,7 @@ function ladenBild(dt){if(!lad.auf||!lad.r)return;const c=$('lBild'),w=c.clientW
   if(lad.zug===null&&!calm)lad.dreh+=dt*.45;knips(lad.art,lad.wahl,w,hh,lad.dreh)}
 
 /* Farbe ansehen kostet nichts: lad.lack ist nur die Vorschau, erst Lackieren schreibt sie fest */
-function lackZu(){if(lad.lack!=null){lad.lack=null;lackAn(lad.art,lad.wahl)}}
+function lackZu(){if(lad.tun){lad.tun=null;tunTeller()}if(lad.lack!=null){lad.lack=null;lackAn(lad.art,lad.wahl)}}
 function lackSehen(j){lad.lack=j;if(!lad.wahl.id&&!lad.wahl.mat!==!j&&lad.r){const s=S.lack;S.lack={...s,[lackKey(lad.art,lad.wahl)]:j};aufTeller(lad.art,lad.wahl);S.lack=s;if(j)lad.wahl.mat=SERIENLACK[lad.art]}lackAn(lad.art,lad.wahl,j);ladenMalen()}
 function lackKaufen(){const i=lad.art,m=lad.wahl,j=lad.lack;if(j==null||j===lackNr(i,m)||!hat(m)||S.cash<preis(LACK_PREIS))return;S.cash-=preis(LACK_PREIS);S.lack={...S.lack,[lackKey(i,m)]:j};lad.lack=null;if(V[i].m===m)nimm(i,m.id);fotos(i);bildchen();lad.b=0;aufTeller(i,m);beep([520,660,780,1040],.07);rausch(2600,1500,.5,.25);toast(j?'Frisch lackiert!':'Wieder wie ab Werk')}
 function waehl(m){lackZu();lad.wahl=m;lad.sicher=false;if(lad.r)aufTeller(lad.art,m);ladenMalen()}
@@ -42,7 +42,7 @@ function ladenMalen(){const i=lad.art,m=lad.wahl,da=ladM(i)===m&&hat(m),mein=hat
   $('lArt').innerHTML=PLATZ.map((p,n)=>`<button data-a="${n}" aria-pressed="${n===i}">${p}</button>`).join('');
   $('lInfo').innerHTML=`<h3>${m.marke} <span>${m.name}</span></h3><p>${m.text}</p>`+wertung(m,i).map(([a,b,c])=>`<div class="lw"><span>${a}</span><i><u style="width:${clamp(c,.06,1)*100}%"></u></i><b>${b}</b></div>`).join('')+
     (i!==7&&lackGeht(i,m)?`<div class="lw lack"><span>Lack</span><div class="farben">${LACKE.map((c,j)=>`<button data-l="${j}" aria-pressed="${j===(lad.lack??lackNr(i,m))}" aria-label="${j?'Farbe '+j:'Ab Werk'}" style="background:#${(c??m.lack??0xffb700).toString(16).padStart(6,'0')}">${j?'':'×'}</button>`).join('')}</div></div>`:'')+
-    `<div class="lk">${da?'<button disabled>Steht auf der Baustelle</button>':mein?'<button class="go" data-tu="nimm">Hinstellen</button>':`<button class="go" data-tu="kauf" ${fehlt>0?'disabled':''}>${fehlt>0?'Dir fehlen '+eur(Math.ceil(fehlt)):'Kaufen für '+eur(preis(m.preis))}</button>`}${mein&&i!==7&&lad.lack!=null&&lad.lack!==lackNr(i,m)?`<button class="go" data-tu="lack" ${NET.gast||S.cash<preis(LACK_PREIS)?'disabled':''}>${NET.gast?'Lackieren darf der Gastgeber':'Lackieren'+(frei()?'':', '+eur(preis(LACK_PREIS)))}</button>`:''}${mein&&m.id&&!frei()&&(i===7||!pkMehr(i,m))?`<button data-tu="weg">${lad.sicher?'Echt jetzt?':'Verkaufen, '+eur(preis(rueck(m))/2)}</button>`:''}${pkKnoepfe(i,m)}</div>`;
+    tunHtml(i,m)+`<div class="lk">${da?'<button disabled>Steht auf der Baustelle</button>':mein?'<button class="go" data-tu="nimm">Hinstellen</button>':`<button class="go" data-tu="kauf" ${fehlt>0?'disabled':''}>${fehlt>0?'Dir fehlen '+eur(Math.ceil(fehlt)):'Kaufen für '+eur(preis(m.preis))}</button>`}${mein&&i!==7&&lad.lack!=null&&lad.lack!==lackNr(i,m)?`<button class="go" data-tu="lack" ${NET.gast||S.cash<preis(LACK_PREIS)?'disabled':''}>${NET.gast?'Lackieren darf der Gastgeber':'Lackieren'+(frei()?'':', '+eur(preis(LACK_PREIS)))}</button>`:''}${tunKnopf(i,m)}${mein&&m.id&&!frei()&&(i===7||!pkMehr(i,m))?`<button data-tu="weg">${lad.sicher?'Echt jetzt?':'Verkaufen, '+eur(preis(rueck(m))/2)}</button>`:''}${pkKnoepfe(i,m)}</div>`;
   $('lListe').innerHTML=ladL(i).map((q,n)=>`<button data-m="${n}" aria-pressed="${q===m}">${lad.fotos[fotoKey(i,q)]?`<img alt="" src="${lad.fotos[fotoKey(i,q)]}">`:''}<b>${q.marke}</b><small>${ladM(i)===q&&hat(q)?'Im Einsatz':hat(q)?'Gehört dir':eur(preis(q.preis))}</small></button>`).join('');$('lListe').scrollLeft=x}
 function ladenArt(i){lad.art=i;fotos(i);waehl(i===7?srb.m:V[i].m);$('lListe').scrollLeft=0}
 function ladenAuf(an){if(an&&!lad.auf){lad.auf=true;ladenArt(cur)}else if(!an&&lad.auf){lackZu();lad.auf=false}}
@@ -51,10 +51,11 @@ function hinstellen(m){const i=lad.art;if(i===7){panel(null);return srHin(m)}con
 $('bLaden').onclick=()=>panel($('laden').hidden?'laden':null);$('ladenX').onclick=()=>panel(null);
 $('lArt').onclick=e=>{const b=e.target.closest('[data-a]');if(b)ladenArt(+b.dataset.a)};
 $('lListe').onclick=e=>{const b=e.target.closest('[data-m]');if(b)waehl(ladL(lad.art)[+b.dataset.m])};
-$('lInfo').onclick=e=>{const f=e.target.closest('[data-l]');if(f){lackSehen(+f.dataset.l);return document.querySelector(`#lInfo [data-l="${f.dataset.l}"]`)?.focus()}const b=e.target.closest('[data-tu]');if(!b||b.disabled)return;const m=lad.wahl,t=b.dataset.tu;
+$('lInfo').onclick=e=>{const f=e.target.closest('[data-l]');if(f){lackSehen(+f.dataset.l);return document.querySelector(`#lInfo [data-l="${f.dataset.l}"]`)?.focus()}const u=e.target.closest('[data-tn]');if(u){tunSehen(...u.dataset.tn.split(',').map(Number));return document.querySelector(`#lInfo [data-tn="${u.dataset.tn}"]`)?.focus()}if(e.target.closest('summary')){lad.tunAuf=!e.target.closest('details').open;return}const b=e.target.closest('[data-tu]');if(!b||b.disabled)return;const m=lad.wahl,t=b.dataset.tu;
   if(t==='kauf'){if(hat(m)||S.cash<preis(m.preis))return;S.cash-=preis(m.preis);S.kauf.push(m.id);(S.bez=S.bez||{})[m.id]=m.preis;hinstellen(m);beep([440,550,660,880,1100]);toast(m.marke+' ist da!')}
   else if(t==='dazu'||t==='noch'||t==='wegx')pkTu(t,lad.art,m);
   else if(t==='lack')lackKaufen();
+  else if(t==='tun')tunKaufen();
   else if(t==='nimm'){hinstellen(m);beep([440,660])}
   else{if(!m.id||!hat(m))return;if(!lad.sicher){lad.sicher=true;return ladenMalen()}lad.sicher=false;S.kauf=S.kauf.filter(q=>q!==m.id);if(lad.art<7)for(const p of PARK.filter(p=>p.i===lad.art&&p.id===m.id))pkWeg(p);S.cash+=preis(rueck(m))/2;if(S.bez)delete S.bez[m.id];if(lad.art===7){if(srb.m===m){if(smIch===srb)smAb(true);S.srad='';srb.stand();if(map!==8){srb.da=false;if(W.sm)delete W.sm.rad}}}else if(V[lad.art].m===m)hinstellen(MODELLE[lad.art][0]);beep([660,440])}
   hud(true);save();ladenMalen()};

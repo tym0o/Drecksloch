@@ -78,6 +78,7 @@ const CORE=[
   '../js/szene.js',
   '../js/teerer.js',
   '../js/ton.js',
+  '../js/tuning.js',
   '../js/trasse.js',
   '../js/wald.js',
   '../js/wasser.js',
