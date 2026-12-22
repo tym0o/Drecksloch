@@ -6,6 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **1.3.3 bis 1.3.5:** Bagger-Duell im Mehrspieler, bis zu zehn Leute und gleiche Maschinen mehrfach, lebendiger Hof im Hauptmenü, Schneepflug lässt Straßen liegen, Baggerarme repariert
 - **1.3.2 „Was ist neu?“:** Bagger-Battle (Beta) mit eigener Arena, Raketen, Gegnerwellen und Ausbau, Chat für alle im Hauptmenü, Ideen-Box, Emotes und Eskalation im Mehrspieler, Konto sichert von allein, Erste Schritte für Neue, aufgeräumtes Hauptmenü, Offline-Hinweis in der App
 - **1.3.1:** neues Hauptmenü, in dem du direkt zwischen Baggern und Landwirtschaft wählst, drei Modi auf dem Hof, getrennte Pedale und Lenkung am Handy und iPad
 - **1.3 „Zusammen ackern“:** Mehrspieler auf dem Hof mit bis zu fünf Leuten, eine Kasse für Baustelle und Hof, 29 neue Maschinen
@@ -74,7 +75,7 @@ Im Hauptmenü auf „Landwirtschaft“. Ein eigener Hof auf einer eigenen große
 - **Viecher und Biogas:** Kühe, Schafe und Schweine füttern, Reste in die Biogasanlage
 - **Maschinen:** 18 Fahrzeuge und 39 Geräte von garantiert erfundenen Marken, darunter der Tankanhänger fürs Feld, dazu Helfer, die allein weiterackern und Hindernisse umfahren
 - **Drei Modi:** Karriere mit derselben Kasse wie beim Baggern, Sandbox und Knallhart
-- **Mehrspieler** mit bis zu fünf Leuten
+- **Mehrspieler** mit bis zu zehn Leuten, dazu Bagger-Duell alle gegen alle
 
 Werkstatt und weitere Karten fehlen noch.
 
