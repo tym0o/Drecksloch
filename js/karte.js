@@ -1,7 +1,11 @@
 /* ---------- Gelaende: Hoehenfeld mit lockerem Material ---------- */
 const GROSSW=7,RASTER=1041; // GROSSW: Nummer vom Erztal. RASTER steht im Spielstand (S.raster), ältere Stände mit 521 behalten nur Kohle, Upgrades, Fahrzeuge und freie Welten
-const N=RASTER,C=.4,H=(N-1)*C/2,HMAX=78,HFEIN=400,CH=16,CN=Math.ceil(N/CH),ROCK=-9,YARD=-25,NN=N*N;
-const Z0=-48,Z1=Z0+2*H;       // x geht von -H bis H, z von Z0 (hinterm Bauhof) bis Z1 (ganz hinten)
+/* Welt 9 (Riesenland) ist größer. Das Raster steht fest, sobald die Seite lädt, darum lädt der Wechsel die Seite neu (groesseWechseln in riese.js) */
+const RIESE=(()=>{try{return localStorage.getItem('dreckspatz-riese')==='1'}catch(e){return false}})();
+const N=RIESE?1537:RASTER,C=.4,H=(N-1)*C/2,HMAX=78,HFEIN=400,CH=16,CN=Math.ceil(N/CH),ROCK=-9,YARD=-25,NN=N*N;
+const Z0=RIESE?-336:-48,Z1=Z0+2*H;       // x geht von -H bis H, z von Z0 (hinterm Bauhof) bis Z1 (ganz hinten)
+/* Abstand zum Bauhof, negativ heißt auf dem Hof. Sonst ist das der ganze Streifen hinter z=YARD, im Riesenland ein Rechteck mitten auf der Karte */
+const hofD=RIESE?(x,z)=>Math.max(z-YARD,-66-z,x-118,-140-x):(x,z)=>z-YARD,YV=RIESE?Z0+4:YARD; // YV: ab hier wird Zeug verstreut
 const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&z>Z0-m&&z<Z1+m;
 const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN);
 const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
@@ -18,19 +22,19 @@ const wd=F32(),trock=F32(); // Wassertiefe und wie trocken ein Bachbett ist, bei
 const live=new Uint8Array(CN*CN),dirty=new Uint8Array(CN*CN),netD=new Uint8Array(CN*CN); // Bloecke, die rutschen, neu gemalt oder uebers Netz geschickt werden muessen
 const ZONE={x:-1,z:35},PORTAL={x:0,z:-900,y:1}; // Zieltor, steht in jeder Welt woanders (weltDaten). Im Erztal gibt es keins
 /* Welt 3 war der Vulkan. Die Nummer bleibt leer, weil Spielstände nur Nummern speichern. REIHE ist die Reihenfolge zum Freischalten */
-const WELT=['Wiese','Sumpftal','Treibsandwüste','','Schneepass','Tiefer Wald','Steinbruch','Erztal','Tagebau'],REIHE=[0,1,2,4,5,6],NACH=['auf die Wiese','ins Sumpftal','in die Wüste','','auf den Schneepass','in den tiefen Wald','in den Steinbruch'];
+const WELT=['Wiese','Sumpftal','Treibsandwüste','','Schneepass','Tiefer Wald','Steinbruch','Erztal','Tagebau','Riesenland'],REIHE=[0,1,2,4,5,6],NACH=['auf die Wiese','ins Sumpftal','in die Wüste','','auf den Schneepass','in den tiefen Wald','in den Steinbruch'];
 const naechsteWelt=m=>REIHE[REIHE.indexOf(m)+1];
-const HART=[1,1,1.3,1,1,1.1,1.1,1.1,1];     // wie schnell man versinkt
+const HART=[1,1,1.3,1,1,1.1,1.1,1.1,1,1];     // wie schnell man versinkt
 /* Wasserstand beim Start der Welt. Danach fliesst das Wasser, wlAt ist der Stand jetzt (-99: trocken) */
 const wl0At=(x,z)=>wl[clamp(Math.round((z-Z0)/C),0,N-1)*N+clamp(Math.round((x+H)/C),0,N-1)];
 /* Fahrbahnen in der Luft (Brücken): dk Höhe je Feld, -99 heißt keine. Darunter bleiben Boden und Wasser, wie sie sind */
 const dk=F32().fill(-99);let dkN=0;const deckY=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C);return i<0||j<0||i>=N||j>=N?-99:dk[j*N+i]};
 const wlAt=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C),k=j*N+i;if(dkN&&dk[k]>-50)return -99;return i<0||j<0||i>=N||j>=N||wd[k]<.02?-99:h[k]+wd[k]};
-const PEGEL=[-1.1,-1.05,-99,-99,-99,-.75,-.9,-1.9,-99],pegel=k=>wl[k]; // PEGEL: Flüsse laufen am Kartenrand auf diese Höhe nach
+const PEGEL=[-1.1,-1.05,-99,-99,-99,-.75,-.9,-1.9,-99,-1.1],pegel=k=>wl[k]; // PEGEL: Flüsse laufen am Kartenrand auf diese Höhe nach
 let wdDa=false; // Wasserstand kam aus dem Spielstand
 function wasserStart(){wdDa=false;for(let k=0;k<NN;k++)wd[k]=Math.max(0,wl[k]-h[k])}
 /* Geländestand `gel`: wird gespeichert, damit spätere Änderungen an den Formeln alte Löcher nicht verschieben. Bisher gibt es nur 1 */
 let gel=1;
 function genesis(){gel=1;weltDaten(map);
   for(const a of [loose,tint,gr,mu,sa,comp,bio,road,fix,mob,pfad])a.fill(0);mb.fill(999);grT.fill(-99);if(dkN){dk.fill(-99);dkN=0}
-  if(map===GROSSW)genesisGross();else genesisWelt(WD[map]);kiesLegen()}
+  if(map===9)genesisRiese();else if(map===GROSSW)genesisGross();else genesisWelt(WD[map]);kiesLegen()}

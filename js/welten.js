@@ -14,18 +14,21 @@ const lawVol=()=>{let v=0;feld(LAWINE.x,LAWINE.z,LAWINE.rz,(k,x)=>{if(Math.abs(x
 /* Crossstrecke auf der Wiese: Punkte der Runde und Sprünge [Meter ab Start, Art] */
 const MX=[[70,20],[110,14],[150,22],[170,50],[158,80],[128,70],[108,92],[140,112],[120,132],[84,122],[66,96],[84,66],[62,44]],MXS=[[26,1],[58,2],[118,1],[168,3],[222,1],[262,2],[318,1],[352,3],[408,1]];
 let mxBahn=null; // [{x,z,y,tx,tz}] jeden Meter ein Punkt, entsteht in genesis
-function mxBauen(){const P=MX,n=P.length,pl=[];for(let i=0;i<n;i++){const [a,b,c,d]=[-1,0,1,2].map(q=>P[(i+q+n)%n]),f=(p0,p1,p2,p3,u)=>.5*(2*p1+(p2-p0)*u+(2*p0-5*p1+4*p2-p3)*u*u+(3*p1-p0-3*p2+p3)*u*u*u);for(let q=0;q<60;q++)pl.push([f(a[0],b[0],c[0],d[0],q/60),f(a[1],b[1],c[1],d[1],q/60)])}
+const mxOrt=()=>map===9?MX.map(([a,b])=>[a+112,b-250]):MX; // im Riesenland liegt die Strecke in den Dünen
+function mxBauen(){const P=mxOrt(),n=P.length,pl=[];for(let i=0;i<n;i++){const [a,b,c,d]=[-1,0,1,2].map(q=>P[(i+q+n)%n]),f=(p0,p1,p2,p3,u)=>.5*(2*p1+(p2-p0)*u+(2*p0-5*p1+4*p2-p3)*u*u+(3*p1-p0-3*p2+p3)*u*u*u);for(let q=0;q<60;q++)pl.push([f(a[0],b[0],c[0],d[0],q/60),f(a[1],b[1],c[1],d[1],q/60)])}
   const l=[];let acc=0,nx=0;for(let i=0;i<pl.length;i++){if(i)acc+=Math.hypot(pl[i][0]-pl[i-1][0],pl[i][1]-pl[i-1][1]);if(acc>=nx){l.push({x:pl[i][0],z:pl[i][1]});nx++}}
   const L=l.length,bo=l.map(p=>h0[cell0(p.x,p.z)]);l.forEach((p,i)=>{let y=0;for(let q=-9;q<10;q++)y+=bo[(i+q+L)%L]/19;p.y=y+.15;const a=l[(i+L-1)%L],b=l[(i+1)%L],m=Math.hypot(b.x-a.x,b.z-a.z)||1;p.tx=(b.x-a.x)/m;p.tz=(b.z-a.z)/m});
   for(const [s,a] of MXS)for(let q=0;q<34;q++){const p=l[(s+q)%L];p.y+=a===1?q<7?2.1*(q/7)**1.3:q<12?2.1:q<21?2.1*(1-(q-12)/9):0:a===2?q<6?1.8*(q/6)**1.2:q<8?1.8-(q-6)*.9:q<13?.2:q<15?.2+(q-13)*.75:q<24?1.7*(1-(q-15)/9):0:q<30?.55*(.5-.5*Math.cos(q*1.047)):0} // Tisch, Doppelsprung, Waschbrett
   return l}
+/* Die Strecke in den Boden drücken */
+function mxLegen(){const d0=F32().fill(99),y0=F32();for(const p of mxBahn)feld(p.x,p.z,9,(k,x,z)=>{const d=Math.abs((x-p.x)*-p.tz+(z-p.z)*p.tx),e=Math.abs((x-p.x)*p.tx+(z-p.z)*p.tz),q=Math.hypot(d,e);if(q<d0[k]){d0[k]=q;y0[k]=p.y}});
+  for(let k=0;k<NN;k++)if(d0[k]<9){h0[k]=lerp(y0[k],h0[k],smooth(3.4,8.6,d0[k]));if(d0[k]<4.4)pfad[k]=2}}
 const cell0=(x,z)=>clamp(Math.round((z-Z0)/C),0,N-1)*N+clamp(Math.round((x+H)/C),0,N-1);
 
 const WD=[
  {s:0,rand:6,y:(x,z,n1,n2)=>.5+n1*2.6+n2*1.1,berge:[{x:-118,z:104,r:58,h:17,p:1.15,s:12},WINDB], // Wiese: Bach, Mühlteich, Windberg, Crossstrecke, Erdwall
   form(){for(let k=0;k<NN;k++){const x=-H+k%N*C,z=Z0+(k/N|0)*C,d=Math.abs(z-276-5*Math.sin(x*.03));if(d<8)h0[k]+=clamp((1.2+4.5/1.6-d)*1.6,0,4.5)*smooth(0,9,Math.min(x+H,H-x))}},erde:(x,z)=>Math.abs(z-276)<16,
-  nach(){const l=mxBahn=mxBauen(),d0=F32().fill(99),y0=F32();for(const p of l)feld(p.x,p.z,9,(k,x,z)=>{const d=Math.abs((x-p.x)*-p.tz+(z-p.z)*p.tx),e=Math.abs((x-p.x)*p.tx+(z-p.z)*p.tz),q=Math.hypot(d,e);if(q<d0[k]){d0[k]=q;y0[k]=p.y}});
-    for(let k=0;k<NN;k++)if(d0[k]<9){h0[k]=lerp(y0[k],h0[k],smooth(3.4,8.6,d0[k]));if(d0[k]<4.4)pfad[k]=2}},
+  nach(){mxBahn=mxBauen();mxLegen()},
   fluss:[{m:x=>172+12*Math.sin(x*.022)+5*Math.sin(x*.06+1),b:4,u:10,bett:-2.3,lv:-1.1,furt:[12,-120]}],
   seen:{muehl:{x:-58,z:222,rx:17,rz:13,lv:1.2,bett:-1,v0:0},tuempel:{x:-74,z:56,rx:8,rz:7,lv:.6,bett:-.5,v0:0}},lager:{x:22,z:206,y:2.4,name:'Windberg'},portal:{x:0,z:336,y:1.2},gipfel:WINDB,
   wege:()=>{const a=wegWind();return[[[0,-23,0],[3,8,1.2],[14,52,2],[18,100,2.2],[12,150,1.4]],[[12,194,1.4],[20,206,2.4],[16,240,2.4],[6,262,2.4]],[[0,292,2],[0,322,1.2]],[[18,92,2.2],[-20,98,2.4],[-58,126,3]],[[20,206,2.4],[40,212,2.6],a[0]],a,[[14,40,1.8],[40,34,1.8],[62,40,1.8]]]},

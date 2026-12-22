@@ -1,8 +1,8 @@
 /* ---------- Spielstand: S gilt fuer alles, W nur fuer die aktuelle Karte ----------
    Drei Modi, jeder mit eigenen Schluesseln. Die Karriere behaelt die alten, damit fruehere Spielstaende laden */
 const MODI={karriere:{name:'Karriere',text:'Aufgaben schaffen, Kohle verdienen, in jede Welt, auf die du Bock hast'},frei:{name:'Sandbox',text:'Alles offen, alles umsonst, Cheats und Pinsel dabei'},hart:{name:'Knallhart',text:'Karriere, aber Welten musst du dir freischalten, du versinkst doppelt so schnell, alles ist teurer und Abschleppen kostet 500 €'}};
-const KEY=['dreckspatz-1','dreckspatz-1-sumpf','dreckspatz-1-wueste','','dreckspatz-1-schnee','dreckspatz-1-wald','dreckspatz-1-steinbruch','dreckspatz-1-erztal','dreckspatz-1-tagebau'];
-const WKEY=['','sumpf','wueste','','schnee','wald','steinbruch','erztal','tagebau'];
+const KEY=['dreckspatz-1','dreckspatz-1-sumpf','dreckspatz-1-wueste','','dreckspatz-1-schnee','dreckspatz-1-wald','dreckspatz-1-steinbruch','dreckspatz-1-erztal','dreckspatz-1-tagebau','dreckspatz-1-riese'];
+const WKEY=['','sumpf','wueste','','schnee','wald','steinbruch','erztal','tagebau','riese'];
 const sKey=(o=modus)=>o==='karriere'?'dreckspatz-s':'dreckspatz-'+o+'-s',wKey=(m,o=modus)=>o==='karriere'?KEY[m]:'dreckspatz-'+o+'-'+m;
 /* Profile: jeder Spieler auf diesem Gerät hat eigene Schlüssel. Das erste Profil (leer) behält die alten ohne Zusatz. Alles andere steht in konto.js */
 let profilId='';try{profilId=(localStorage.getItem('dreckspatz-profil')||'').replace(/[^a-z0-9]/g,'')}catch(e){}
@@ -21,8 +21,8 @@ const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S,offen=m=>!!WELT[m]&&(!hart()||m>=GROSSW||m<=S.frei); // nur in Knallhart muss man sich die Welten freischalten, Erztal und Tagebau sind immer offen
 // S.frei: hoechste freigeschaltete Welt. Pro Welt zusaetzlich: pos (Maschinen), fertig, oel (Quellen als Bits), grab (1, wenn ausgegraben), mx und mxM (Bestzeit und Medaille), zug (mit der Winde befreit), weg (gefaellte Baeume), holz, faell, raum
 function ladeStand(m){modus=MODI[m]?m:'karriere';
-  S={raster:RASTER,cash:0,srad:'',tkw:0,tkwL:0,park:[],mehr:{},lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},tun:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer(),tagebau:leer()};
-  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','tun','erztal','tagebau','firma','leute','hof','srad','park','mehr'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k&&!q.nurHof; // nurHof: Auf dem Hof wurde schon verdient, gebaggert noch nie. Sonst:  nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
+  S={raster:RASTER,cash:0,srad:'',tkw:0,tkwL:0,park:[],mehr:{},lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},tun:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer(),tagebau:leer(),riese:leer()};
+  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','tun','erztal','tagebau','riese','firma','leute','hof','srad','park','mehr'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k&&!q.nurHof; // nurHof: Auf dem Hof wurde schon verdient, gebaggert noch nie. Sonst:  nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
   if(k)S=Object.assign(S,k);
   if(S.frei===undefined)S.frei=k&&k.sumpf?1:0; // wer das Sumpftal schon kannte, behaelt es
   if(!S.lack||typeof S.lack!=='object')S.lack={};
@@ -34,7 +34,9 @@ function ladeStand(m){modus=MODI[m]?m:'karriere';
   for(const i of REIHE)if(weltOf(i).fertig)S.frei=Math.max(S.frei,naechsteWelt(i)||0);
   S.frei=frei()?6:clamp(S.frei|0,0,6);if(S.frei===3)S.frei=4;S.map=offen(S.map)?S.map:0; // Welt 3 war der Vulkan
   cheat={...OHNE};if(frei()){S.lv=[3,3,3];S.cheat=cheat=Object.assign(cheat,{fest:true,sprit:true},S.cheat)}
-  map=S.map;W=weltOf(map)}
+  /* Kommt die Seite gerade mit anderer Kartengröße zurück, steht hier, wohin es gehen soll */
+  const zi=holSitz('dreckspatz-ziel');if(zi!==''){merkSitz('dreckspatz-ziel',null);if(offen(+zi))S.map=+zi}
+  map=S.map;W=weltOf(map);if((map===9)!==RIESE){if(!holSitz('dreckspatz-gast'))groesseWechseln(map);map=RIESE?9:0;W=weltOf(map)}}
 ladeStand(rd('dreckspatz-modus')||'karriere');showKeys();
 
 /* Eng verpackt: kleine Zahlen brauchen ein Byte, dann stecken je 15 Bit in einem Zeichen. Das ist rund dreimal kürzer als base64, so passen alle großen Welten in den Browserspeicher.
@@ -61,7 +63,7 @@ let changed=false,full=false,spar=null;
 const packFeld=(n,a,f)=>{const q=ganz(a,f);for(let k=0;k<NN;k++)q[k]-=snap[n][k];return pack(q)};
 const merke=()=>{smSichern();pkSichern();W.pos=V.map(v=>[+v.x.toFixed(2),+v.z.toFixed(2),+v.yaw.toFixed(3),+(v.sunk||0).toFixed(2)]);W.staemme=stammListe();W.steine=steineListe()};
 const voll=()=>{if(!full){full=true;toast('Speichern klappt hier nicht')}};
-function save(){if(NET.gast||typeof BAT!=="undefined"&&BAT.an)return;spar=null;merke();const o={v:4,gel,S:modus==='karriere'&&!map?S:0};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);
+function save(){if(wechselt||NET.gast||typeof BAT!=="undefined"&&BAT.an)return;spar=null;merke();const o={v:4,gel,S:modus==='karriere'&&!map?S:0};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);
   if(wr(sKey(),S)&wr(wKey(map),o))changed=false;else voll();wr('dreckspatz-modus',modus)}
 /* Nebenbei speichern: erst schnell alles kopieren, dann pro Bild nur ein Feld packen. So ruckelt es nicht */
 const SPAR=FELD.map(([n,a])=>a.slice()),SPAR_N=140000; // so viele Felder je Bild
@@ -70,7 +72,7 @@ const packer=()=>({o:[],z:0,s:-1,n:0});
 function packWert(p,v){if(p.s>=0){p.o.push(v&65535);p.n=v?0:p.n+1;const l=p.o.length-p.s;if(p.n===3){p.o.length-=3;p.o[p.s-1]=l-3;p.s=-1;p.z=3}else if(l===65535){p.o[p.s-1]=l;p.s=-1;p.z=0}}
   else if(v){p.o.push(p.z,0,v&65535);p.s=p.o.length-1;p.n=p.z=0}else if(++p.z===65535){p.o.push(65535,0);p.z=0}}
 const packEnde=p=>{if(p.s>=0)p.o[p.s-1]=p.o.length-p.s;return dicht(p.o)};
-function saveSanft(){if(NET.gast||spar||typeof BAT!=="undefined"&&BAT.an)return;FELD.forEach(([n,a],i)=>SPAR[i].set(a));merke();changed=false;spar={i:0,k:0,p:packer(),o:{v:4,gel,S:modus==='karriere'&&!map?S:0}}}
+function saveSanft(){if(wechselt||NET.gast||spar||typeof BAT!=="undefined"&&BAT.an)return;FELD.forEach(([n,a],i)=>SPAR[i].set(a));merke();changed=false;spar={i:0,k:0,p:packer(),o:{v:4,gel,S:modus==='karriere'&&!map?S:0}}}
 function sparen(){if(!spar)return;if(spar.i<FELD.length){const [n,,f]=FELD[spar.i],a=SPAR[spar.i],alt=snap[n],p=spar.p,e=Math.min(NN,spar.k+SPAR_N);
     for(let k=spar.k;k<e;k++)packWert(p,Math.round(f===255?clamp(a[k],0,1)*f:clamp(a[k]*f,-32767,32767))-alt[k]);
     spar.k=e;if(e===NN){spar.o[n]=packEnde(p);spar.p=packer();spar.k=0;spar.i++}return}

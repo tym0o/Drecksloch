@@ -62,6 +62,7 @@ const CORE=[
   '../js/projekt.js',
   '../js/projekte.js',
   '../js/projekte2.js',
+  '../js/riese.js',
   '../js/riesen.js',
   '../js/schaufelrad.js',
   '../js/schnee.js',

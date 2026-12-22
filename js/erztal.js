@@ -60,7 +60,7 @@ function wegWackeln(l){const out=[];l.forEach((w,wi)=>{const P=[w[0]];let s0=0;c
     for(let j=1;j<=n;j++){const t=j/n,s=s0+L*t,last=i===w.length-1&&j===n;let o=0;if(!last&&j<=n){const f=Math.min(smooth(0,14,s),smooth(0,14,tot-s))*(az+(bz-az)*t<-10?0:1);o=((nz(s*.035+wi*7.1,wi*3.3+1)-.5)*2.3+(nz(s*.11+wi*2.7,5.5)-.5)*.7)*f*5}
       P.push([ax+(bx-ax)*t+nx*o,az+(bz-az)*t+nz2*o,ay+(by-ay)*t])}s0+=L}
   out.push(P)});return out}
-function wegeBauen(l,b=3.4,r=8.5){l=WEGW=wegWackeln(l);pdW.fill(99);for(const w of l)for(let i=0;i<w.length-1;i++){const [ax,az,ay]=w[i],[bx,bz,by]=w[i+1],dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz||1;feld((ax+bx)/2,(az+bz)/2,Math.sqrt(l)/2+9,(k,x,z)=>{const t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1),d=Math.hypot(x-ax-dx*t,z-az-dz*t);if(d<pdW[k]){pdW[k]=d;pyW[k]=ay+(by-ay)*t}})}
+function wegeBauen(l,b=3.4,r=8.5){l=WEGW=wegWackeln(l);pdW.fill(99);for(const w of l)for(let i=0;i<w.length-1;i++){const [ax,az,ay]=w[i],[bx,bz,by]=w[i+1],dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz||1;feld((ax+bx)/2,(az+bz)/2,Math.sqrt(l)/2+r+.5,(k,x,z)=>{const t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1),d=Math.hypot(x-ax-dx*t,z-az-dz*t);if(d<pdW[k]){pdW[k]=d;pyW[k]=ay+(by-ay)*t}})}
   for(let k=0;k<NN;k++)if(pdW[k]<r){h0[k]=lerp(pyW[k],h0[k],smooth(b,r,pdW[k]));if(pdW[k]<4.6)pfad[k]=1}}
 /* Seen und Becken. trocken: ohne Wasser, rund: Ufer ringsum hochziehen */
 function seenBauen(){for(const n in SEEN){const s=SEEN[n],trocken=n==='becken',ufer=s.lv+(n==='berg'?1.1:trocken?.9:.7);feld(s.x,s.z,s.rx*2,(k,x,z)=>{const d=Math.hypot((x-s.x)/s.rx,(z-s.z)/s.rz);if(d>1.8)return;

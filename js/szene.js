@@ -92,21 +92,22 @@ const G1=col(0x5c9a34),G2=col(0x93b94a),LAY=[[0,col(0x5c2c1b)],[.6,col(0x96492a)
 const tmp=new THREE.Color();
 const GRAV=col(0xa3a19c),MUD=col(0x47291a),SAND=col(0xe0b970),STONE=col(0x98918a),STON2=col(0x746d68),CONC=col(0xb9b5ac),TAR=col(0x2f3033),ICE=col(0x9cc7dc),ICE2=col(0xd6ecf4),LINE=col(0xf6f2e6),SW1=col(0x646a2e),SW2=col(0x4d4526);
 const mixCol=(o,g,m,s)=>o.copy(LO).lerp(GRAV,g).lerp(MUD,m).lerp(SAND,s);
+const SCHNEEH=RIESE?26:33; // ab hier liegt oben auf den Bergen Schnee
 const tmp2=new THREE.Color(),FIRN=col(0xeef3f8);
 function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.5,b=bio[k],L=loose[k],o=k*3;
   if(b===4)tmp.copy(CONC);else if(b===2){tmp.copy(SAND);if(pfad[k]&&h[k]>h0[k]-.3)tmp.lerp(LO,.3+.3*g)}else if(b===5)tmp.copy(SAND).multiplyScalar(.62+.1*Math.sin(h0[k]*60+g*4));else if(b===8)tmp.copy(ICE).lerp(ICE2,smooth(.45,.7,g));else if(b===3)tmp.copy(STONE).lerp(STON2,.5+.5*Math.sin(h[k]*5+g*2.5));
   else{let a=LAY[0],q=LAY[1];for(let i=1;i<LAY.length-1&&d>LAY[i][0];i++){a=LAY[i];q=LAY[i+1]}
     tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85-.5*trock[k])}
   if(L>.02)tmp.lerp(mixCol(tmp2,gr[k]*.2,mu[k],sa[k]),clamp(L*(gr[k]>.4?9:5),0,gr[k]+mu[k]+sa[k]>.3?.96:.65));
-  if(z<YARD+1)tmp.lerp(YD,smooth(YARD+1,YARD-.5,z+g)*clamp(1-L*5,0,1));
+  const hd=hofD(-H+k%N*C,z);if(hd<1)tmp.lerp(YD,smooth(1,-.5,hd+g)*clamp(1-L*5,0,1));
   const wv=(ww[k]*.7+wild[k]*.3)*(b===1?1:1-wn[k]*.97); // unter Wasser kein Gras, sondern Erde oder Sand
   if(wv>.05&&b!==2&&b!==4){if(b===1)tmp2.copy(SW2).lerp(SW1,g);else tmp2.copy(G1).lerp(G2,g);tmp.lerp(tmp2,clamp(wv*1.2,0,1)*(b===3?smooth(.5,.62,g)*.8:1))}
   const wet=Math.max(smooth(0,.12,wd[k]),smooth(wl[k]+.55,wl[k]+.05,h[k])*(1-trock[k]));tmp.multiplyScalar((.8+g*.38)*(1-.35*tw[k]*(1-gr[k]*.7))*(1-.5*wet)*(1-.1*comp[k]));
-  {const e=erzHier(k,h[k]);if(e&&L<.05)tmp.lerp(tmp2.setHex(ERZ[e].farbe),smooth(.3,.6,g)*.85+.1);else if(h[k]>33&&L<.3&&b!==1)tmp.lerp(FIRN,smooth(33,41,h[k]+g*7)*(h[k]>h0[k]-.15?.92:0))} // Erz schimmert durch, oben liegt Schnee
+  {const e=erzHier(k,h[k]);if(e&&L<.05)tmp.lerp(tmp2.setHex(ERZ[e].farbe),smooth(.3,.6,g)*.85+.1);else if(h[k]>SCHNEEH&&L<.3&&b!==1)tmp.lerp(FIRN,smooth(SCHNEEH,SCHNEEH+8,h[k]+g*7)*(h[k]>h0[k]-.15?.92:0))} // Erz schimmert durch, oben liegt Schnee
   CO[o]=tmp.r;CO[o+1]=tmp.g;CO[o+2]=tmp.b;const w=k*4;WG[w]=rw[k];WG[w+1]=gw[k];WG[w+2]=cb[k];WG[w+3]=road[k]===2||rw[k]>.2&&(road[k-1]===2||road[k+1]===2||road[k-N]===2||road[k+N]===2)?2:b===4?0:clamp(L*6,0,1)*(1-.75*sa[k])*(1-.5*mu[k])}
 
 /* Grasbueschel */
-const TN0=isTouch?9000:15000,TN=(isTouch?85000:380800),tufts=Array.from({length:CN*CN},()=>[]),halme=[];
+const TN0=isTouch?9000:15000,TN=(isTouch?85000:380800)*(RIESE?1.4:1)|0,tufts=Array.from({length:CN*CN},()=>[]),halme=[];
 const tuftGeo=(()=>{const v=[];for(let i=0;i<7;i++){const a=i*2.4,q=.05+i*.022,x=Math.cos(a)*q,z=Math.sin(a)*q;v.push(x-.04*Math.sin(a),0,z+.04*Math.cos(a),x+.04*Math.sin(a),0,z-.04*Math.cos(a),x*2.6,.4+.09*(i%3),z*2.6)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(v.map((_,i)=>i%3===1?1:0),3));return g})();
 const tuftMat=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,roughness:1,envMapIntensity:.4});
 tuftMat.onBeforeCompile=s=>{s.uniforms.wind=WIND;s.uniforms.fahr=FAHR; // Halme wiegen im Wind und legen sich unter Maschinen flach
@@ -117,8 +118,8 @@ const O=new THREE.Object3D();
 const blOrt=[]; // Blumen sitzen an jedem 12. Halm. Die Zufallszahl kommt aus hash(), damit rnd() in Reihe bleibt
 const halm=(x,z,s,r)=>{const k=cell(x,z);if(k<0)return;const nest=noise(x*.055+11,z*.055-7),bl=hash(halme.length,5.5)<(nest>.66?.5*smooth(.66,.74,nest):.012)?blOrt.length:-1; // Blumen wachsen in Nestern, dazwischen nur ganz vereinzelt
     if(bl>=0)blOrt.push({x,z});tufts[((k/N|0)/CH|0)*CN+((k%N)/CH|0)].push({t:halme.length,x,z,k,s,r,on:true,bl});halme.push({x,z})};
-for(let t=0;t<TN0;t++){let x,z,n=0;do{x=(rnd()*2-1)*(H-2);z=YARD+2+rnd()*(Z1-YARD-4)}while(noise(x*.14,z*.14)<.42&&n++<6);if(cell(x,z)<0)continue;const s=.6+rnd()*1.1,r=rnd()*6;rnd();rnd();halm(x,z,s,r)} // rnd() bleibt in Reihe
-for(let t=TN0;t<TN;t++)halm((hash(t,3.1)*2-1)*(H-1.5),YARD+1.5+hash(t,7.7)*(Z1-YARD-3),.55+hash(t,1.3)*1.15,hash(t,9.2)*6);
+for(let t=0;t<TN0;t++){let x,z,n=0;do{x=(rnd()*2-1)*(H-2);z=YV+2+rnd()*(Z1-YV-4)}while(noise(x*.14,z*.14)<.42&&n++<6);if(cell(x,z)<0)continue;const s=.6+rnd()*1.1,r=rnd()*6;rnd();rnd();halm(x,z,s,r)} // rnd() bleibt in Reihe
+for(let t=TN0;t<TN;t++)halm((hash(t,3.1)*2-1)*(H-1.5),YV+1.5+hash(t,7.7)*(Z1-YV-3),.55+hash(t,1.3)*1.15,hash(t,9.2)*6);
 const tuft=new Kacheln(tuftGeo,tuftMat,halme,{weite:20,hoch:3,duenn:true});
 /* Blumen: dünner Stiel und ein Kranz aus Blütenblättern, die Farbe kommt je Blume aus der Instanzfarbe */
 const blumeGeo=(()=>{const v=[],nv=[],T=6.283,tri=(a,b,c,n)=>{v.push(...a,...b,...c);for(let i=0;i<3;i++)nv.push(...n)};
@@ -213,17 +214,18 @@ tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;s.fragmentShader=s.fragmen
 /* Umgebung */
 /* Himmel, Nebel und Umland je Welt */
 let STAUB=0xc99a68;
-function dressWorld(){ENV.nr=(ENV.nr||0)+1;scene.fog.color.setHex([0xcfe2ee,0xc6d8d4,0xf2cd92,0x6b4038,0xdbe6ee,0xb4c9bd,0xd6d9dc,0xc9dceb,0xdcdcd4][map]);if([0,1,5,7].includes(map))scene.fog.color.multiplyScalar(.8); // grüne Welten: dunklerer Dunst, die fernen Hügel sollen nicht ausbleichen
- sky.material.uniforms.f.value.set(...[[1,1,1],[.95,.97,.9],[1.25,.97,.68],[.7,.36,.28],[1.02,1,.98],[.86,.95,.88],[1,1,1.02],[.96,1,1.03],[1.06,1,.94]][map]);spiegelung();ENV.hemi.intensity=[.6,.6,.7,.7,.75,.55,.65,.62,.64][map];sun.intensity=[3.3,3,3.6,2.5,2.6,2.8,3.1,3.4,3.4][map];sun.color.setHex([0xfff0d4,0xfff0d4,0xffdfae,0xffb48a,0xffe6cc,0xffe9c0,0xfff2e0,0xfff0d4,0xfff0d0][map]);
-  for(const f of ENV.fw)f.visible=map!==2;ENV.gm.color.setHex([0x6f9f3c,0x6c8c40,0xd9b26a,0x47403d,0xe4ebf2,0x4d7433,0x7d8a55,0x64903a,0x7f8c48][map]);for(const m of ENV.mt)m.color.setHex([0x8a9ba6,0x8a9b9c,0xb98a5c,0x4b3f3c,0xc8d6e2,0x7c8f88,0x8f9288,0x7f93a6,0x9a8f7c][map]);const gruen=map!==2;ENV.baum.zeig(gruen);ENV.baum.form(map===4?[BAUM_ARTS]:[BAUM_ART]);ENV.busch.zeig(gruen&&map!==4);ENV.kaktus.visible=map===2;
-  SAND.setHex(map===4?0xf1f5fa:0xe0b970);G1.setHex(map===5?0x3f7a2c:0x5c9a34);G2.setHex(map===5?0x6f9a3a:0x93b94a);STAUB=[0xc99a68,0xa8845c,0xdcb878,0x6f6763,0xf2f6fa,0x9a7650,0xb3aa9c,0xb59a74,0xb8976a][map];
-  LO.setHex([0xa0502c,0x965030,0xb98a50,0x5d524c,0x7a5e4c,0x74462a,0x8a847a,0x8a5634,0x94602e][map]);LEHM.value.setHex([0x82402a,0x52321f,0xa87c48,0x3a322f,0xdde5ec,0x4a3020,0x6b6558,0x6a4028,0x5e3f24][map])}
+function dressWorld(){ENV.nr=(ENV.nr||0)+1;scene.fog.color.setHex([0xcfe2ee,0xc6d8d4,0xf2cd92,0x6b4038,0xdbe6ee,0xb4c9bd,0xd6d9dc,0xc9dceb,0xdcdcd4,0xcfe2ee][map]);if([0,1,5,7,9].includes(map))scene.fog.color.multiplyScalar(.8); // grüne Welten: dunklerer Dunst, die fernen Hügel sollen nicht ausbleichen
+ sky.material.uniforms.f.value.set(...[[1,1,1],[.95,.97,.9],[1.25,.97,.68],[.7,.36,.28],[1.02,1,.98],[.86,.95,.88],[1,1,1.02],[.96,1,1.03],[1.06,1,.94],[1,1,1]][map]);spiegelung();ENV.hemi.intensity=[.6,.6,.7,.7,.75,.55,.65,.62,.64,.62][map];sun.intensity=[3.3,3,3.6,2.5,2.6,2.8,3.1,3.4,3.4,3.3][map];sun.color.setHex([0xfff0d4,0xfff0d4,0xffdfae,0xffb48a,0xffe6cc,0xffe9c0,0xfff2e0,0xfff0d4,0xfff0d0,0xfff0d4][map]);
+  for(const f of ENV.fw)f.visible=map!==2;ENV.gm.color.setHex([0x6f9f3c,0x6c8c40,0xd9b26a,0x47403d,0xe4ebf2,0x4d7433,0x7d8a55,0x64903a,0x7f8c48,0x6f9f3c][map]);for(const m of ENV.mt)m.color.setHex([0x8a9ba6,0x8a9b9c,0xb98a5c,0x4b3f3c,0xc8d6e2,0x7c8f88,0x8f9288,0x7f93a6,0x9a8f7c,0x8296a4][map]);const gruen=map!==2;ENV.baum.zeig(gruen);ENV.baum.form(map===4?[BAUM_ARTS]:[BAUM_ART]);ENV.busch.zeig(gruen&&map!==4);ENV.kaktus.visible=map===2;
+  SAND.setHex(map===4?0xf1f5fa:0xe0b970);G1.setHex(map===5?0x3f7a2c:0x5c9a34);G2.setHex(map===5?0x6f9a3a:0x93b94a);STAUB=[0xc99a68,0xa8845c,0xdcb878,0x6f6763,0xf2f6fa,0x9a7650,0xb3aa9c,0xb59a74,0xb8976a,0xc09a6a][map];
+  LO.setHex([0xa0502c,0x965030,0xb98a50,0x5d524c,0x7a5e4c,0x74462a,0x8a847a,0x8a5634,0x94602e,0x985230][map]);LEHM.value.setHex([0x82402a,0x52321f,0xa87c48,0x3a322f,0xdde5ec,0x4a3020,0x6b6558,0x6a4028,0x5e3f24,0x74422a][map])}
 function sign(t,x,y,z,s=1){const c=document.createElement('canvas');c.width=512;c.height=128;const g=c.getContext('2d');g.fillStyle='#ffb700';g.fillRect(0,0,512,128);g.strokeStyle='#1f1a15';g.lineWidth=10;g.strokeRect(9,9,494,110);g.fillStyle='#1f1a15';g.font='900 76px "Saira Extra Condensed",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(t,256,68);const m=new THREE.Mesh(new THREE.BoxGeometry(4*s,1*s,.1),new THREE.MeshStandardMaterial({map:new THREE.CanvasTexture(c),roughness:.6}));m.material.map.colorSpace=THREE.SRGBColorSpace;m.position.set(x,y,z);return m}
 {const gm=new THREE.MeshStandardMaterial({color:0x93a846,roughness:1,map:tex.clone()});gm.map.repeat.set(60,60);gm.map.needsUpdate=true;ENV.gm=gm;
- for(const [w,d,x,z] of [[2000,700,0,Z1+350],[2000,700,0,Z0-350],[792,2*H,H+396,Z0+H],[792,2*H,-H-396,Z0+H]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gm);m.rotation.x=-Math.PI/2;m.position.set(x,-.02,z);m.receiveShadow=true;scene.add(m)}
+ for(const [w,d,x,z] of [[2000,700,0,Z1+350],...(RIESE?[[792,2*H-66,H+396,Z0+H+33],[792,2*H-66,-H-396,Z0+H+33]]:[[2000,700,0,Z0-350],[792,2*H,H+396,Z0+H],[792,2*H,-H-396,Z0+H]])]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),gm);m.rotation.x=-Math.PI/2;m.position.set(x,-.02,z);m.receiveShadow=true;scene.add(m)}
+ if(RIESE){const m=ENV.meer=new THREE.Mesh(new THREE.PlaneGeometry(2400,900),new THREE.MeshStandardMaterial({color:0x17566e,roughness:.12,metalness:.15}));m.rotation.x=-Math.PI/2;m.position.set(0,-1.13,Z0-449.7);m.receiveShadow=true;scene.add(m);for(const s of [-1,1]){const q=new THREE.Mesh(new THREE.PlaneGeometry(900,76),m.material);q.rotation.x=-Math.PI/2;q.position.set(s*(H+449.8),-1.13,Z0+28);scene.add(q)}} // das Meer hinter dem Kartenrand
  for(const s of [-1,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(250,9),mat(0xb5a48c,{roughness:1,map:tex}));m.rotation.x=-Math.PI/2;m.position.set(s*(H+125),.01,-29);m.receiveShadow=true;scene.add(m)}
  // Baeume und Buesche rundherum
- const aufPlatte=p=>Math.abs(p.x)<92&&p.z>-64&&p.z<-24;
+ const aufPlatte=p=>RIESE&&p.z<-248||Math.abs(p.x)<92&&p.z>-64&&p.z<-24;
  const T0=230,EX=isTouch?260:1000,T=(isTouch?560:1500)+EX,bm=[],bo=[],im=[];
  for(let t=0;t<T;t++){let x,z,s;if(t<T0){do{const a=rnd()*6.283,r=(112+rnd()**1.5*80)*WEIT;x=Math.cos(a)*r;z=Z0+H+Math.sin(a)*r}while(Math.abs(z+29)<9||inMap(x,z,4));s=1+rnd()*1.3;for(let q=0;q<13;q++)rnd()} // rnd() bleibt in Reihe, Berge und Wolken haengen daran
   else if(t>=T-EX){let n=0;do{x=(hash(t,n+31.3)*2-1)*(H+120);z=Z0+H+(hash(t,n+37.7)*2-1)*(H+120);n++}while((Math.abs(z+29)<9||inMap(x,z,6))&&n<40);s=1.5+hash(t,5)*1.5} // Waldgürtel rund um die Karte, damit der Rand nicht nur Wiese ist
