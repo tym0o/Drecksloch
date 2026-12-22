@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.10 Griffig (22.12.2026)
+
+- **Steine laden:** Steine ploppen nicht mehr an ihren Platz. Sie rollen in den Löffel, stoßen aneinander und rutschen beim Kippen wieder raus, auch in Radlader und Mulde
+- **Graben mit Hebeln:** Es kommt nur mit, wodurch die Zähne fahren. Flach angesetzt gibt wenig, tief gibt viel
+- Drückst du nur mit dem Rücken vom Löffel auf den Boden, wird er fest und nichts landet im Löffel
+- Was nicht mehr reinpasst, wölbt sich vor dem Löffel auf
+
 ## 1.3.9 Handarbeit (22.12.2026)
 
 - **Werkzeug zu Fuß:** Pinsel, Presslufthammer und Motorsäge. Im Menü auswählen, E schaltet an und aus

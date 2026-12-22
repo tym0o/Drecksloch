@@ -5,7 +5,7 @@
 const STN=(isTouch?100:180),FREI=1,DRAUF=2,DRIN=3,steine=[]; // st: 0 weg, FREI liegt oder rollt, DRAUF auf einer Maschine (von), DRIN im Brecher
 const stIM=new THREE.InstancedMesh(gestein(isTouch?2:3,11),mat(0xffffff,{roughness:.95,map:null}),STN),stO=new THREE.Object3D(),stM=new THREE.Matrix4(),stQ=new THREE.Quaternion(),stA=new THREE.Vector3(),stL=new THREE.Vector3(),stF=new THREE.Color();
 stIM.castShadow=stIM.receiveShadow=true;stIM.frustumCulled=false;scene.add(stIM);
-for(let i=0;i<STN;i++){stIM.setColorAt(i,stF.setHex(0x888888));steine.push({i,st:0,von:0,x:0,y:0,z:0,a:0,b:0,c:0,v:0,r:0,q:new THREE.Quaternion(),lq:new THREE.Quaternion(),l:new THREE.Vector3(),ruh:0,gA:0,zu:0,v0:0,f:[.9+hash(i,4)*.35,.72+hash(i,5)*.25,.85+hash(i,6)*.3]})}
+for(let i=0;i<STN;i++){stIM.setColorAt(i,stF.setHex(0x888888));steine.push({i,st:0,von:0,x:0,y:0,z:0,a:0,b:0,c:0,v:0,r:0,q:new THREE.Quaternion(),lq:new THREE.Quaternion(),w:new THREE.Vector3(),off:0,l:new THREE.Vector3(),ruh:0,gA:0,zu:0,v0:0,f:[.9+hash(i,4)*.35,.72+hash(i,5)*.25,.85+hash(i,6)*.3]})}
 const radVon=v=>Math.cbrt(v*.239)*1.12;
 let stW=null,felsN=0,stNetz=0,stVoll=0;
 const steinLast=o=>{let s=0;const n=V.indexOf(o);for(const q of steine)if(q.st===DRAUF&&q.von===n)s+=q.v;return s};
@@ -50,17 +50,27 @@ const brG=new THREE.Group(),brWalz=[],brBand=new THREE.InstancedMesh(new THREE.B
 
 /* ---- Was gerade wo mitfährt ---- */
 const stTrag=n=>n===0?bk:n===6?rlSch:bed;
-function stSitz(s,n){let i=0;for(const q of steine){if(q===s)break;if(q.st===DRAUF&&q.von===s.von)i++}return n===0?stL.set(.62+(i>>1)*.1,.42-(i>>1)*.5,i?(i%2?.45:-.45):0):n===6?stL.set(.75,-.1+(i/3|0)*.55,[0,.95,-.95][i%3]):stL.set(4.2-(i>>1)%4*1.15,.15+s.r/V[3].g+(i/8|0)*.8,i%2?.72:-.72)}
-function auf(s,n){const t=stTrag(n);s.st=DRAUF;s.von=n;t.updateWorldMatrix(true,false);s.l.set(s.x,s.y,s.z);t.worldToLocal(s.l);t.getWorldQuaternion(stQ);s.lq.copy(stQ.invert()).multiply(s.q);if(n===cur&&playing){klack(clamp(.3+s.v*.4,0,1),s.x,s.z,true);shake=Math.max(shake,.3)}changed=true}
+/* Steine liegen lose drin: Schwerkraft, Wände, Reibung und Nachbarn, alles im System von Löffel, Schaufel oder Mulde (s.l Ort, s.w Tempo).
+   raus: gekippt genug, die offene Seite hält nicht mehr. Wände schieben mit begrenztem Tempo, damit nichts springt */
+const stG=new THREE.Vector3(),stN=new THREE.Vector3();
+function stWand(s,x,y,z,t,dt,r){if(t<=0)return false;const w=s.w,m=Math.min(t,3.2*dt);s.l.x+=x*m;s.l.y+=y*m;s.l.z+=z*m;const vn=w.x*x+w.y*y+w.z*z;if(vn>=0)return true;if(vn<-1.6)klack(clamp(-vn*.08+s.v*.25,.05,.8),s.x,s.z);const e=vn<-1.6?1.18:1;w.x-=e*vn*x;w.y-=e*vn*y;w.z-=e*vn*z;
+  const v=w.length(),b=Math.max(-vn*.5,.6*dt);if(v<=b){w.set(0,0,0);return true}w.multiplyScalar(1-b/v);stN.set(y*w.z-z*w.y,z*w.x-x*w.z,x*w.y-y*w.x);const l=stN.length();if(l>.03)s.lq.premultiply(stQ.setFromAxisAngle(stN.divideScalar(l),l/r*dt));return true}
+function stLiegen(s,n,raus,dt){const g=V[n].g,r=s.r/g,k=r*.84,l=s.l,w=s.w;stTrag(n).getWorldQuaternion(stQ);stG.set(0,-(cheat.mond?4:13)/g,0).applyQuaternion(stQ.invert());w.addScaledVector(stG,dt).clampLength(0,7);l.addScaledVector(w,dt);
+  if(n===0){const a=Math.max(.05,.64-k),b=Math.max(.05,.86-k-(ex.zf||0)*.3),dx=l.x-.62,dy=l.y-.05;stWand(s,0,0,-Math.sign(l.z),Math.abs(l.z)-Math.max(0,.8-k),dt,r);
+    if(dy>0){const q=Math.hypot(dx/a,dy/b);if(q>1){const nx=dx/a/a,ny=dy/b/b,m=Math.hypot(nx,ny);stWand(s,-nx/m,-ny/m,0,Math.hypot(dx,dy)*(1-1/q),dt,r)}}else if(!raus)stWand(s,-Math.sign(dx),0,0,Math.abs(dx)-a-.1,dt,r);if(!raus)stWand(s,0,1,0,-.1-k*.4-l.y,dt,r)}
+  else if(n===6){stWand(s,.4,.917,0,(.16-.437*l.x-l.y)*.917+k,dt,r);stWand(s,1,0,0,.3+k-l.x,dt,r);if(!raus)stWand(s,-1,0,0,l.x-Math.max(.32+k,1.5-k*.5),dt,r);if(!raus||l.x<1.4)stWand(s,0,0,-Math.sign(l.z),Math.abs(l.z)-Math.max(0,1.36-k),dt,r)}
+  else{stWand(s,0,1,0,.17+(kp.m.boden||0)+clamp(kp.load/kp.cap,0,1)*.7+k-l.y,dt,r);stWand(s,-1,0,0,l.x-5.05+k,dt,r);if(!raus)stWand(s,1,0,0,k-.3-l.x,dt,r);stWand(s,0,0,-Math.sign(l.z),Math.abs(l.z)-Math.max(0,1.42-k),dt,r)}
+  for(const q of steine){if(q===s||q.st!==DRAUF||q.von!==n)continue;const x=l.x-q.l.x,y=l.y-q.l.y,z=l.z-q.l.z,m=(s.r+q.r)/g*.84,d=Math.hypot(x,y,z);if(d>=m||d<1e-4)continue;stWand(s,x/d,y/d,z/d,(m-d)*q.v/(s.v+q.v),dt,r);stWand(q,-x/d,-y/d,-z/d,(m-d)*s.v/(s.v+q.v),dt,q.r/g)}}
+function auf(s,n){const t=stTrag(n);s.st=DRAUF;s.von=n;t.updateWorldMatrix(true,false);s.l.set(s.x,s.y,s.z);t.worldToLocal(s.l);t.getWorldQuaternion(stQ);s.lq.copy(stQ.invert()).multiply(s.q);s.w.set(0,0,0);if(n===3)s.w.set(s.a,s.b,s.c).applyQuaternion(stQ).divideScalar(V[3].g);s.off=0;if(n===cur&&playing){klack(clamp(.3+s.v*.4,0,1),s.x,s.z,true);shake=Math.max(shake,.3)}changed=true}
 function ab(s,a,b,c){s.st=FREI;s.a=a;s.b=b;s.c=c;s.ruh=0;s.gA=-99;s.zu=time+.8;changed=true}
 const stPlatz=(o,s,max)=>{const l=steinLast(o);return !l&&o.load<max*.45||l+o.load+s.v<=max*1.1};
 /* Passt der Stein gerade in die Öffnung? Zählt nur, wo Löffel und Schaufel wirklich sind. So geht es mit Maus, Hebeln, Controller und für Mitspieler gleich */
 function aufnehmen(s){if(s.zu>time)return;
-  if(ex.phi<-1.05&&!ex.loe&&Math.abs(s.x-ex.x)+Math.abs(s.z-ex.z)<14*ex.g){stL.set(s.x,s.y,s.z);bk.worldToLocal(stL);const r=s.r/ex.g;if(stL.x>-.1&&stL.x<1.5+r*.5&&stL.y>-.12-r*.35&&stL.y<.9&&Math.abs(stL.z)<.85&&stPlatz(ex,s,cap()))return auf(s,0)}
+  if(ex.phi<-1.2&&!ex.loe&&Math.abs(s.x-ex.x)+Math.abs(s.z-ex.z)<14*ex.g){stL.set(s.x,s.y,s.z);bk.worldToLocal(stL);const r=s.r/ex.g;if(stL.x>-.1&&stL.x<1.5+r*.5&&stL.y>-.12-r*.35&&stL.y<.9&&Math.abs(stL.z)<.85&&stPlatz(ex,s,cap()))return auf(s,0)}
   if(rl.tilt<.15&&rl.arm<.1&&Math.abs(s.x-rl.x)+Math.abs(s.z-rl.z)<11*rl.g){stL.set(s.x,s.y,s.z);rlSch.worldToLocal(stL);const r=s.r/rl.g;if(stL.x>.1&&stL.x<1.5+r*.3&&stL.y>-.6&&stL.y<.75+r&&Math.abs(stL.z)<1.4&&stPlatz(rl,s,rl.cap))return auf(s,6)}}
-function tragen(s,dt){const n=s.von,t=stTrag(n),o=V[n];stSitz(s,n);s.l.lerp(stL,1-Math.exp(-7*dt));stA.copy(s.l).applyMatrix4(t.matrixWorld);s.x=stA.x;s.y=stA.y;s.z=stA.z;t.getWorldQuaternion(stQ);s.q.copy(stQ).multiply(s.lq);if(NET.gast)return;
-  const [fx,fz]=fwd(o.yaw);if(n===0&&ex.phi>-1.1||n===6&&rl.tilt>.25)ab(s,fx*o.v*.5+(Math.random()-.5)*.5,-.4,fz*o.v*.5+(Math.random()-.5)*.5);
-  else if(n===3&&kp.tilt>.45&&time>(kp.stT||0)){let l=s;for(const q of steine)if(q.st===DRAUF&&q.von===3&&q.l.x<l.l.x)l=q;if(l===s){kp.stT=time+.3;stA.set(-.7,.5,s.l.z).applyMatrix4(bed.matrixWorld);s.x=stA.x;s.y=stA.y;s.z=stA.z;ab(s,-fx*1.6,-.6,-fz*1.6)}}}
+function tragen(s,dt){const n=s.von,t=stTrag(n),raus=n===0?ex.phi>-1.1:n===6?rl.tilt>.25:kp.tilt>.3;for(let i=0;i<2;i++)stLiegen(s,n,raus,Math.min(dt,.05)/2);stA.copy(s.l).applyMatrix4(t.matrixWorld);s.x=stA.x;s.y=stA.y;s.z=stA.z;t.getWorldQuaternion(stQ);s.q.copy(stQ).multiply(s.lq);if(NET.gast)return;
+  s.off=raus?s.off+dt:0;if(!raus)return;const o=V[n],weg=n===0?s.l.y<-.2-s.r/o.g*.5:n===6?s.l.x>1.55:s.l.x<-.45;if(!weg&&s.off<(n===3?kp.tilt>.6?5:99:1.3))return;
+  if(!weg&&n===3){stA.set(-.7,.5,s.l.z).applyMatrix4(bed.matrixWorld);s.x=stA.x;s.y=stA.y;s.z=stA.z}const [fx,fz]=fwd(o.yaw);stL.copy(s.w).applyQuaternion(stQ).multiplyScalar(o.g);ab(s,fx*o.v+stL.x,Math.min(stL.y,0)-.2,fz*o.v+stL.z)}
 
 /* ---- Rollen und Stoßen ---- */
 const stW3=new THREE.Vector3();
