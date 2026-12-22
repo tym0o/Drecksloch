@@ -41,7 +41,7 @@ const LERN=[
  {id:'riese',name:'Das Riesenland',text:'Außenposten, Berge, Meer',geht:()=>map===9&&!NET.gast,nein:'Erst im Menü unter „Welt“ ins Riesenland fahren',l:[
   {t:()=>'Der Bauhof liegt in der Mitte, von hier gehen Wege in alle Richtungen. Schalt auf die große Karte',ok:()=>karte.art===2},
   {t:()=>'Sechs Außenposten warten: tanken, Schotter laden, Pause machen. Fahr zum ersten, dem Steinhof: geradeaus nach vorn über die rote Brücke',ok:()=>(W.posten||[]).length>0},
-  {t:()=>'Wen du einmal gefunden hast, da kommst du sofort wieder hin: im Menü bei der Karte auf „Hin“'},
+  {t:()=>'Wen du einmal gefunden hast, da kommst du sofort wieder hin: im Menü unter „Erz“ einfach antippen'},
   {t:()=>'Auf die zwei Berge führen Wege, aber Felsriegel sperren sie. Stell den Bagger davor und meißel sie weg, die dicken Brocken sprengst du mit Dynamit'},
   {t:()=>'Unten am Meer kauft auch der Hafen dein Erz. Viel Spaß, das Riesenland ist groß'}]},
  {id:'neu2',name:'Pass, Tuning, Spezialmaschinen',text:'Was es seit der 2.0 gibt',l:[

@@ -313,7 +313,7 @@ Alle sind 416 mal 416 m groß, nur das Riesenland ist mit 614 mal 614 m mehr als
 
 Der Bauhof liegt in der Mitte, von dort führen Wege überallhin. Beim Wechsel ins Riesenland oder zurück lädt das Spiel einmal kurz neu, dein Stand bleibt erhalten.
 
-- **Außenposten:** Steinhof, Waldhütte, Bergstation, Südhütte, Oase und Hafen. Wer das erste Mal hinfährt, bekommt 800 €. Danach geht es im Menü bei der Karte direkt hin. Überall gibt es Sprit und ein Schottersilo, der Hafen kauft auch Erz.
+- **Außenposten:** Steinhof, Waldhütte, Bergstation, Südhütte, Oase und Hafen. Wer das erste Mal hinfährt, bekommt 800 €. Danach kommst du im Menü unter „Erz“ direkt hin. Überall gibt es Sprit und ein Schottersilo, der Hafen kauft auch Erz.
 - **Berge:** Auf das Riesenhorn (rund 60 m) und den Zahn führen Wege. Felsriegel sperren sie: Bagger davorstellen und wegmeißeln, ein kleiner Bagger braucht gut zwei Minuten. Die dicken Brocken gehen mit Dynamit oder Presslufthammer weg.
 - **Mehrspieler:** Jeder Gast bekommt einen Außenposten als eigenen Hof, mit seinem Namen und seiner Farbe.
 
