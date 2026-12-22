@@ -49,7 +49,7 @@ function btStart(){if(BAT.an)return;if(NET.an)return toast('Bagger-Battle gibt e
   toast(isTouch?'Linker Stick fährt, rechter zielt und feuert':'W A S D fahren, Maus halten feuert, Leertaste Turbo',4);beep([330,440,660,880],.08)}
 const btWeg=l=>{for(const o of l)if(o.m)scene.remove(o.m);l.length=0};
 function btEnde(t){if(!BAT.an)return;BAT.an=false;for(const d of BAT.drop)if(d.a==='schraube')BAT.schr+=d.n;
-  for(const e of BAT.feinde)btFeindWeg(e);BAT.feinde=[];for(const l of [BAT.rak,BAT.fx,BAT.drop,BAT.mark,BAT.pf,BAT.ringe,BAT.fass,BAT.regen,BAT.kamer])btWeg(l);BAT.zahl=[];BAT.bolzen=[];btTeileAn(false);arenaZu();btKarte(false);document.documentElement.classList.remove('imBattle');btAnbau();btHudAn(false);
+  for(const e of BAT.feinde)btFeindWeg(e);BAT.feinde=[];for(const l of [BAT.rak,BAT.fx,BAT.drop,BAT.mark,BAT.pf,BAT.ringe,BAT.fass,BAT.regen,BAT.kamer])btWeg(l);BAT.zahl=[];BAT.bolzen=[];btTeileAn(false);btAnbau();/* vor btKarte(), sonst verschmilzt der Werfer mit dem eigenen Bagger */arenaZu();btKarte(false);document.documentElement.classList.remove('imBattle');btHudAn(false);
   BAT.schr=Math.round(BAT.schr);const w=BAT.welle-(BAT.hp>0?1:0),rek=w>BS.best;BS.schr+=BAT.schr;BS.best=Math.max(BS.best,w);BS.z.kills+=BAT.kills;BS.z.ramm+=BAT.ramm;BS.z.laeufe++;BS.z.kombo=Math.max(BS.z.kombo,BAT.komboM);const neu=btAbzeichen();btSpeichern();
   BAT.erg={welle:Math.max(0,BAT.welle),schr:BAT.schr,kills:BAT.kills,kombo:BAT.komboM,schaden:Math.round(BAT.schaden),dauer:BAT.dauer,rek,neu};if(t)toast(t+(BAT.schr?' +'+BAT.schr+' Schrauben':''),4)}
 /* Neue Abzeichen gutschreiben, liefert ihre Namen */
@@ -248,7 +248,7 @@ function btKameraden(dt){const v=V[0],g=v.g||1,y=rhAt(v.x,v.z);for(const k of BA
 /* ---- Tasten ---- Liefert true, wenn die Taste im Battle vergeben ist */
 function btTaste(c){const n=/^(?:Digit|Numpad)([1-9])$/.exec(c);if(n){BAT.wahl?btKarteNimm(n[1]-1):btWaffe(n[1]-1);return true}if(c==='Space')btTurbo();else if(c==='KeyR')btRegen();else if(c==='KeyQ')btWaffeWeiter();else if(c==='KeyF')btAufgeben();return c!=='KeyC'}
 function btAufgeben(){if(BAT.auf>performance.now())return btSchluss('Aufgegeben. Der Schrottplatz lacht');BAT.auf=performance.now()+2500;toast('Nochmal F zum Aufgeben',2)}
-const btTasten=()=>[['Maus','Feuer'],['Leertaste','Turbo'],['Q','Waffe'],['R','Schrottregen'],['F','Aufgeben',btAufgeben]];
+const btTasten=()=>[['Maus','Feuer'],['Q','Waffe'],['F','Aufgeben',btAufgeben]]; // Turbo und Schrottregen tragen ihre Taste selbst
 /* Controller: links fahren, rechts zielen und feuern, A Turbo, X Schrottregen, LB und RB Waffe */
 function btPad(p,neu){joy.x=p.lx;joy.y=clamp(-p.ly,-1,1);const m=Math.hypot(p.rx,p.ry);BAT.stick=m>.2?{x:p.rx,y:-p.ry}:null;BAT.auto=true;BAT.feuer=p.b[7]>.4;if(BAT.wahl){if(neu(2))btKarteNimm(0);else if(neu(0))btKarteNimm(1);else if(neu(1))btKarteNimm(2);return}if(neu(0))btTurbo();if(neu(2))btRegen();if(neu(5))btWaffeWeiter();if(neu(4))btWaffeWeiter(-1)}
 /* ---------- Arena: Plattform hoch über der Kartenmitte ----------

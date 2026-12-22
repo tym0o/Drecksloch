@@ -2,9 +2,11 @@
    Das Gerüst entsteht hier, die HTML-Seiten brauchen nur die Menüseite data-s="battle" */
 const btH=document.createElement('div');btH.id='btHud';btH.className='hud';btH.hidden=true;
 btH.innerHTML=`<canvas id="btBild"></canvas><div id="btOben"><b></b><small></small><div id="btBoss" hidden><span></span><div><i></i></div></div></div><div id="btKombo"></div>
-<div id="btUnten"><div id="btWaf"></div><div id="btLeben"><i></i><u></u><b></b></div><div id="btKraft"><button id="btTurbo"><i></i><span>Turbo</span></button><button id="btRegenB"><i></i><span>Schrottregen</span></button></div></div>
+<div id="btUnten"><div id="btWaf"></div><div id="btLeben"><i></i><u></u><b></b></div></div><button id="btTurbo" class="btRund" aria-label="Turbo"><span>💨</span><small>Turbo</small>${isTouch?'':'<kbd>Leer</kbd>'}</button><button id="btRegenB" class="btRund" aria-label="Schrottregen"><span>🚗</span><small>Regen</small>${isTouch?'':'<kbd>R</kbd>'}</button>
 <div id="btKarten" hidden></div>`;document.body.append(btH);
 const btB=$('btBild'),btX=btB.getContext('2d'),btV=new THREE.Vector3(),BTH={};
+/* CSS-Variable nur anfassen, wenn sich sichtbar was tut */
+const btVar=(el,k,q)=>{const w=clamp(q,0,1).toFixed(2);if(el.style.getPropertyValue(k)!==w)el.style.setProperty(k,w)};
 const btSetze=(el,t)=>{if(el.textContent!==t)el.textContent=t},btBreit=(el,q)=>{const w=(clamp(q,0,1)*100).toFixed(1)+'%';if(el.style.width!==w)el.style.width=w};
 $('btTurbo').onclick=e=>{btTurbo();e.currentTarget.blur()};$('btRegenB').onclick=e=>{btRegen();e.currentTarget.blur()};
 $('btWaf').onclick=e=>{const b=e.target.closest('button');if(b){btWaffe(+b.dataset.w);b.blur()}};
@@ -19,8 +21,8 @@ function btHud(dt){const n=BAT.feinde.filter(e=>!e.tot).length+BAT.warte.length,
   const k=$('btKombo');k.classList.toggle('an',BAT.kombo>1);if(BAT.kombo>1){const t=BAT.kombo+'x';if(k.dataset.t!==t){k.dataset.t=t;k.innerHTML=`<b>${t}</b><small>Kombo</small><i></i>`;k.classList.remove('puls');void k.offsetWidth;k.classList.add('puls')}btBreit(k.lastElementChild,BAT.komboT/4.2)}else k.dataset.t='';
   const le=$('btLeben');btBreit(le.children[0],BAT.hp/BAT.max);btBreit(le.children[1],BAT.schild/BAT.max);btSetze(le.children[2],Math.max(0,Math.ceil(BAT.hp))+' / '+BAT.max+(BAT.schild>1?' +'+Math.round(BAT.schild):''));le.classList.toggle('knapp',BAT.hp<BAT.max*.3);
   const wk=BAT.leih.join()+BAT.w;if(BTH.waf!==wk){BTH.waf=wk;$('btWaf').innerHTML=BT_WAFFE.map((w,i)=>BAT.leih[i]?`<button data-w="${i}" aria-label="${w.k}" aria-pressed="${i===BAT.w}">${w.i}${isTouch?'':`<small>${i+1}</small>`}<i></i></button>`:'').join('')}
-  for(const q of $('btWaf').children){const i=+q.dataset.w;btBreit(q.lastElementChild,BT_WAFFE[i].cd<.2?0:BAT.cd[i]/(BT_WAFFE[i].cd*btLaden()))}
-  const tq=1-BAT.turbo/btTurboZeit(),rq=BAT.regenL/btRegenMax();btBreit($('btTurbo').firstElementChild,tq);btBreit($('btRegenB').firstElementChild,rq);$('btTurbo').classList.toggle('voll',tq>=1);$('btRegenB').classList.toggle('voll',rq>=1);
+  for(const q of $('btWaf').children){const i=+q.dataset.w;btVar(q,'--c',BT_WAFFE[i].cd<.2?0:BAT.cd[i]/(BT_WAFFE[i].cd*btLaden()))}
+  const tq=1-BAT.turbo/btTurboZeit(),rq=BAT.regenL/btRegenMax();btVar($('btTurbo'),'--q',tq);btVar($('btRegenB'),'--q',rq);if(isTouch)btVar($('joy2'),'--q',1-BAT.cd[BAT.w]/(BT_WAFFE[BAT.w].cd*btLaden()));$('btTurbo').classList.toggle('voll',tq>=1);$('btRegenB').classList.toggle('voll',rq>=1);
   btMalenBild(dt)}
 /* Zahlen, Lebensbalken, Pfeile zu Gegnern außerhalb, Fadenkreuz, Radar: eine Leinwand über dem Bild */
 function btMalenBild(){const W=innerWidth,Hh=bild.h,q=Math.min(1.5,devicePixelRatio||1),x=btX;if(btB.width!==(W*q|0)||btB.height!==(Hh*q|0)){btB.width=W*q|0;btB.height=Hh*q|0;btB.style.width=W+'px';btB.style.height=Hh+'px'}x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,W,Hh);
@@ -28,7 +30,7 @@ function btMalenBild(){const W=innerWidth,Hh=bild.h,q=Math.min(1.5,devicePixelRa
   cam.updateMatrixWorld();x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';const kl=Math.min(W,Hh)<520;
   for(const e of BAT.feinde){if(e.tot||e.fall>0)continue;const y=rhAt(e.x,e.z)+(e.d.flug||0)+4*e.s,[px,py,da,vorn]=btOrt(e.x,y,e.z,W,Hh);
     if(da){if(e.boss)continue;const w=(kl?34:46)*(e.gold?1.3:1);e.hpS=Math.max(e.hp,e.hpS-e.max*.012);x.fillStyle='rgba(20,14,10,.75)';x.fillRect(px-w/2-2,py-4,w+4,8);x.fillStyle='#fff';x.fillRect(px-w/2,py-2,w*clamp(e.hpS/e.max,0,1),4);x.fillStyle=e.gold?'#ffd034':e.art==='werkstatt'?'#5fe07a':'#ff5a1f';x.fillRect(px-w/2,py-2,w*clamp(e.hp/e.max,0,1),4)}
-    else{/* Pfeil am Rand */let ax=px-W/2,ay=py-Hh/2;if(!vorn){ax=-ax;ay=Math.abs(ay)+Hh}const l=Math.min((W/2-34)/Math.abs(ax||1),(ay>0?Hh/2-(kl?96:136):Hh/2-34)/Math.abs(ay||1)),a=Math.atan2(ay,ax);x.save();x.translate(W/2+ax*l,Hh/2+ay*l);x.rotate(a);x.fillStyle=e.boss?'#ffd400':'rgba(255,90,31,.85)';const s=e.boss?1.6:1;x.beginPath();x.moveTo(12*s,0);x.lineTo(-7*s,-9*s);x.lineTo(-3*s,0);x.lineTo(-7*s,9*s);x.fill();x.restore()}}
+    else{/* Pfeil am Rand */let ax=px-W/2,ay=py-Hh/2;if(!vorn){ax=-ax;ay=Math.abs(ay)+Hh}const l=Math.min((W/2-34)/Math.abs(ax||1),(ay>0?Hh/2-(kl?96:120):Hh/2-34)/Math.abs(ay||1)),a=Math.atan2(ay,ax);x.save();x.translate(W/2+ax*l,Hh/2+ay*l);x.rotate(a);x.fillStyle=e.boss?'#ffd400':'rgba(255,90,31,.85)';const s=e.boss?1.6:1;x.beginPath();x.moveTo(12*s,0);x.lineTo(-7*s,-9*s);x.lineTo(-3*s,0);x.lineTo(-7*s,9*s);x.fill();x.restore()}}
   for(const z of BAT.zahl){const [px,py,da]=btOrt(z.x,z.y,z.z,W,Hh);if(!da)continue;const s=(kl?15:20)*z.g*(z.l>.8?1+(z.l-.8)*4:1);x.globalAlpha=Math.min(1,z.l*2.5);x.font=`900 ${s|0}px "Saira Extra Condensed",Impact,sans-serif`;x.strokeStyle='rgba(20,12,6,.85)';x.lineWidth=s*.2;x.strokeText(z.t,px,py);x.fillStyle=z.c;x.fillText(z.t,px,py)}x.globalAlpha=1;
   /* Fadenkreuz am Ziel */
   if(!BAT.ko&&!BAT.wahl&&(BAT.ziel||BAT.stick||!isTouch)){const e=BAT.ziel,[px,py,da]=btOrt(BAT.zx,rhAt(BAT.zx,BAT.zz)+(e?(e.d.flug||0)+1.3*e.s:.2),BAT.zz,W,Hh);if(da){const r=(e?17:12)+(BAT.cd[BAT.w]>.1?5:0);x.strokeStyle=e?'#ff5a1f':'#fff';x.lineWidth=2.5;x.beginPath();for(let i=0;i<4;i++){const a=i*1.571+(e?time*2:0);x.moveTo(px+Math.cos(a-.5)*r,py+Math.sin(a-.5)*r);x.arc(px,py,r,a-.5,a+.5)}x.stroke()}}
