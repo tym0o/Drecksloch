@@ -38,29 +38,29 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 **Aussehen**
 
 - [x] Bagger-Battle: Container und Zuschauer detaillierter, passend zum Rest. Maßstab sind die Gebäude am Bauhof.
-- [ ] Tuning-Werkstatt: Umbauten, die man außen am Bagger sieht.
-
-**Größer**
-
-- [ ] Baggerpass: Stufen mit exklusiven Belohnungen. Nichts, was es schon gibt, geht dafür verloren.
 
 **Nachtrag vom 22.12.**
 
 - [x] Hydraulik-Sound: soll echter und tiefer nach Bagger klingen. Die Sounds sind im Kern gut, aber noch nicht fett genug.
 - [x] Helfer auf der Baustelle schlauer: Der LKW-Fahrer fährt im Kreis und lädt nicht da ab, wo man es ihm sagt. Insgesamt besser und selbstständiger. Nur im normalen Spiel, nicht in der Landwirtschaft.
 - [x] Fahrverhalten auf allen Karten: Fahrzeuge wackeln und schaukeln auf unebenem Boden, in Schlamm und Matsch.
-- [ ] Bewegte Teile an den Maschinen, zum Beispiel drehende Lüfter. Darf keine Leistung kosten.
+
+**Fahrplan bis 2.0 (22.12.): jeder Punkt wird eine eigene Version**
+
+- [ ] 1.4 Bewegte Teile an den Maschinen, zum Beispiel drehende Lüfter. Darf keine Leistung kosten.
+- [ ] 1.5 Fotomodus.
+- [ ] 1.6 Wetter auch auf den anderen Karten.
+- [ ] 1.7 Mehr Aufträge.
+- [ ] 1.8 Landwirtschaft verbessern, kein Hauptfokus. Vorschläge: Wetter, das die Ernte verändert, und Aufträge aus dem Dorf mit Frist.
+- [ ] 1.9 Tutorial. Kommt zuletzt, damit es alles Neue erklären kann.
+
+**Update 2.0: alles zusammen in einem großen Update, erst später dran (22.12.)**
+
+- [ ] Baggerpass: Stufen mit exklusiven Belohnungen. Nichts, was es schon gibt, geht dafür verloren.
 - [ ] Riesenkarte, die alles vereint: normale Landschaft, Flüsse, Berge zum Hochfahren (Stein wegmeißeln, damit man raufkommt), dichte Wälder, Strände, oben Schnee. Richtig hügelig und uneben. Performance und Größe vom Spielstand beachten.
 - [ ] Riesenkarte: eigener Spawn mit allem, was der Bauhof hat, besser angeordnet, vielleicht in der Mitte. Dazu mehrere Außenposten. Im Mehrspieler vielleicht ein eigener Hof für jeden.
-- [ ] Landwirtschaft weiter verbessern, wenn gute Ideen da sind. Kein Hauptfokus.
-
-**Aus dem Gespräch, noch ohne Einzelheiten**
-
-- [ ] Fotomodus.
-- [ ] Wetter auch auf den anderen Karten.
-- [ ] Mehr Aufträge.
-- [ ] Tutorial.
-- [ ] Landwirtschaft, Vorschläge: Wetter, das die Ernte verändert, und Aufträge aus dem Dorf mit Frist.
+- [ ] Neue Fahrzeuge. Welche, ist noch offen. Vorschläge: Betonmischer, Grader, Mobilkran zum Selberfahren, Teleskoplader, Quad, Tieflader für andere Maschinen.
+- [ ] Tuning-Werkstatt: Umbauten, die man außen an den Maschinen sieht. Erste Fassung ist gebaut und liegt im Zweig `version-2.0`.
 
 **Irgendwann vielleicht**
 
