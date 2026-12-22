@@ -2,7 +2,7 @@
    Das Gerüst entsteht hier, die HTML-Seiten brauchen nur die Menüseite data-s="battle" */
 const btH=document.createElement('div');btH.id='btHud';btH.className='hud';btH.hidden=true;
 btH.innerHTML=`<canvas id="btBild"></canvas><div id="btOben"><b></b><small></small><div id="btBoss" hidden><span></span><div><i></i></div></div></div><div id="btKombo"></div>
-<div id="btUnten"><div id="btWaf"></div><div id="btLeben"><i></i><u></u><b></b></div></div><button id="btTurbo" class="btRund" aria-label="Turbo"><span>💨</span><small>Turbo</small>${isTouch?'':'<kbd>Leer</kbd>'}</button><button id="btRegenB" class="btRund" aria-label="Schrottregen"><span>🚗</span><small>Regen</small>${isTouch?'':'<kbd>R</kbd>'}</button>
+<div id="btUnten"><div id="btWaf"></div><div id="btLeben"><i></i><u></u><b></b></div></div><button id="btTurbo" class="btRund" aria-label="Turbo"><span></span><small>Turbo</small>${isTouch?'':'<kbd>Leer</kbd>'}</button><button id="btRegenB" class="btRund" aria-label="Schrottregen"><span></span><small>Regen</small>${isTouch?'':'<kbd>R</kbd>'}</button>
 <div id="btKarten" hidden></div>`;document.body.append(btH);
 const btB=$('btBild'),btX=btB.getContext('2d'),btV=new THREE.Vector3(),BTH={};
 /* CSS-Variable nur anfassen, wenn sich sichtbar was tut */
@@ -22,7 +22,7 @@ function btHud(dt){const n=BAT.feinde.filter(e=>!e.tot).length+BAT.warte.length,
   const le=$('btLeben');btBreit(le.children[0],BAT.hp/BAT.max);btBreit(le.children[1],BAT.schild/BAT.max);btSetze(le.children[2],Math.max(0,Math.ceil(BAT.hp))+' / '+BAT.max+(BAT.schild>1?' +'+Math.round(BAT.schild):''));le.classList.toggle('knapp',BAT.hp<BAT.max*.3);
   const wk=BAT.leih.join()+BAT.w;if(BTH.waf!==wk){BTH.waf=wk;$('btWaf').innerHTML=BT_WAFFE.map((w,i)=>BAT.leih[i]?`<button data-w="${i}" aria-label="${w.k}" aria-pressed="${i===BAT.w}">${w.i}${isTouch?'':`<small>${i+1}</small>`}<i></i></button>`:'').join('')}
   for(const q of $('btWaf').children){const i=+q.dataset.w;btVar(q,'--c',BT_WAFFE[i].cd<.2?0:BAT.cd[i]/(BT_WAFFE[i].cd*btLaden()))}
-  const tq=1-BAT.turbo/btTurboZeit(),rq=BAT.regenL/btRegenMax();btVar($('btTurbo'),'--q',tq);btVar($('btRegenB'),'--q',rq);if(isTouch)btVar($('joy2'),'--q',1-BAT.cd[BAT.w]/(BT_WAFFE[BAT.w].cd*btLaden()));$('btTurbo').classList.toggle('voll',tq>=1);$('btRegenB').classList.toggle('voll',rq>=1);
+  const tq=1-BAT.turbo/btTurboZeit(),rq=BAT.regenL/btRegenMax();btVar($('btTurbo'),'--q',tq);btVar($('btRegenB'),'--q',rq);$('btTurbo').classList.toggle('voll',tq>=1);$('btRegenB').classList.toggle('voll',rq>=1);
   btMalenBild(dt)}
 /* Zahlen, Lebensbalken, Pfeile zu Gegnern außerhalb, Fadenkreuz, Radar: eine Leinwand über dem Bild */
 function btMalenBild(){const W=innerWidth,Hh=bild.h,q=Math.min(1.5,devicePixelRatio||1),x=btX;if(btB.width!==(W*q|0)||btB.height!==(Hh*q|0)){btB.width=W*q|0;btB.height=Hh*q|0;btB.style.width=W+'px';btB.style.height=Hh+'px'}x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,W,Hh);
