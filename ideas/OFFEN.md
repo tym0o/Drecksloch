@@ -46,7 +46,7 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 
 **Nachtrag vom 22.12.**
 
-- [ ] Hydraulik-Sound: soll echter und tiefer nach Bagger klingen. Die Sounds sind im Kern gut, aber noch nicht fett genug.
+- [x] Hydraulik-Sound: soll echter und tiefer nach Bagger klingen. Die Sounds sind im Kern gut, aber noch nicht fett genug.
 - [x] Helfer auf der Baustelle schlauer: Der LKW-Fahrer fährt im Kreis und lädt nicht da ab, wo man es ihm sagt. Insgesamt besser und selbstständiger. Nur im normalen Spiel, nicht in der Landwirtschaft.
 - [x] Fahrverhalten auf allen Karten: Fahrzeuge wackeln und schaukeln auf unebenem Boden, in Schlamm und Matsch.
 - [ ] Bewegte Teile an den Maschinen, zum Beispiel drehende Lüfter. Darf keine Leistung kosten.

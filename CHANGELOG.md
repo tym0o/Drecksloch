@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.13 Fetter Sound (22.12.2026)
+
+- **Hydraulik klingt nach Bagger:** Die Pumpe brummt jetzt tief, das Öl drückt dumpf durch die Schläuche
+- Unter Last wird sie tiefer und der Motor geht in die Knie. Lässt du los, schlägt das Ventil zu
+
 ## 1.3.12 Schaukelei (22.12.2026)
 
 - **Fahren:** Auf Acker und Schotter rumpeln und schaukeln alle Maschinen spürbar mehr, auf Teer bleiben sie ruhig

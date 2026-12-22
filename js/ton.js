@@ -47,7 +47,8 @@ function tonBau(){const c=AC,r=c.sampleRate,gain=(v,z)=>{const g=c.createGain();
   tn.mG=gain(0,welt);tn.mF=filt('lowpass',600,.7,tn.mG);tn.bG=gain(0,welt);tn.bF=filt('lowpass',1500,1,tn.bG);tn.q=tn_q;tn.R=0;tn.ig=0;{const bau=()=>{const w=arbeit.shift();if(!w)return;const[a,i]=w,A=TN_ART[a],o=tnSchleife(r,A,A.fs[i],4711+i*131+a.length*17),g=gain(0,a==='bike'?tn.bF:tn.mF),b=c.createBuffer(1,o.d.length,r);b.getChannelData(0).set(o.d);tn.q[a][i]={F:o.F,g,src:lauf(b,g)};setTimeout(bau,30)};setTimeout(bau,0)}
   tn.eG=gain(0,welt);tn.e1=osz('triangle',tn.eG);tn.e2=osz('sine',tn.eG);tn.tG=gain(0,welt);tn.tu=osz('sine',tn.tG);
   tn.kG=gain(0,welt);tn.kF=filt('lowpass',1800,.5,tn.kG);lauf(eb,tn.kF);
-  tn.hG=gain(0,welt);tn.hF=filt('bandpass',1400,3,tn.hG);lauf(nb,tn.hF);tn.pG=gain(0,welt);tn.pu=osz('triangle',tn.pG);
+  // Hydraulik: zwei leicht verstimmte Pumpenräder brummen tief, darüber singt es ganz leise, Öl drückt dumpf durch die Schläuche
+  tn.hy=gain(1,welt);tn.hG=gain(0,tn.hy);tn.hF=filt('lowpass',420,.9,tn.hG);lauf(nb,tn.hF).playbackRate.value=.8;tn.pG=gain(0,tn.hy);tn.pF=filt('lowpass',220,1.6,tn.pG);tn.pu=osz('sawtooth',tn.pF);tn.pv=osz('sawtooth',tn.pF);tn.pS=gain(0,tn.hy);tn.ps=osz('triangle',tn.pS);
   tn.wG=gain(0,welt);tn.wF=filt('bandpass',320,.6,tn.wG);lauf(nb,tn.wF).playbackRate.value=.7;tn.gG=gain(0,welt);tn.gF=filt('lowpass',75,.7,tn.gG);lauf(nb,tn.gF).playbackRate.value=.5}
 
 /* ---- Einmalige Geräusche ---- */
@@ -80,7 +81,7 @@ function mix(){if(!AC||!tn)return;const t=AC.currentTime,dt=clamp(t-tn.t,0,.1),s
   const leis=fuss.an?.35:1,M=m.laut*leis,auf=da||tn.dr>.3&&on&&!el;
   // Verbrennungsmotor: je Klangart drei Schleifen, die nach Drehzahl überblendet und verstimmt werden
   {const art=el?'':bk2?'bike':(cur===1||cur===4)?'schwer':'diesel',A=TN_ART[art],ig=tn.ig+=((da?1:0)-tn.ig)*(1-Math.exp(-dt/(da?.55:.25))),r=clamp((tn.dr-(bk2?.4:.5))/(bk2?1.1:.75),0,1),w=[0,0,0];tn.R=r;
-   if(A){const F=(A.lo+(A.hi-A.lo)*r)*m.ton*.8*(1-.1*tn.last)*(.4+.6*ig),rd=[];tn.q[art].forEach((q,i)=>{if(q)rd.push(i)});
+   if(A){const F=(A.lo+(A.hi-A.lo)*r)*m.ton*.8*(1-.1*tn.last-(bk2?0:.07*Math.min(1,hy)))*(.4+.6*ig),rd=[];tn.q[art].forEach((q,i)=>{if(q)rd.push(i)});
     if(rd.length){const P=i=>tn.q[art][i].F;let lo=null,hi=null;for(const i of rd){if(P(i)<=F)lo=i;if(P(i)>F&&hi===null)hi=i}if(lo===null)w[hi]=1;else if(hi===null)w[lo]=1;else{const u=Math.log(F/P(lo))/Math.log(P(hi)/P(lo));w[lo]=Math.cos(u*1.5708);w[hi]=Math.sin(u*1.5708)}}
     for(const k in tn.q)tn.q[k].forEach((q,i)=>{if(!q)return;q.src.playbackRate.setTargetAtTime(clamp(F/q.F,.35,2.4),t,.05);q.g.gain.setTargetAtTime(k===art?w[i]:0,t,.07)})}
    else for(const k in tn.q)tn.q[k].forEach(q=>q&&q.g.gain.setTargetAtTime(0,t,.07));
@@ -88,8 +89,9 @@ function mix(){if(!AC||!tn)return;const t=AC.currentTime,dt=clamp(t-tn.t,0,.1),s
    set(tn.mG.gain,!bk2&&!el&&(da||tn.ig>.05)?(.42*(.55+.45*Math.max(r,tn.last)))*M*(A?A.laut:1)*ig:0,.06);set(tn.bG.gain,bk2&&!el&&(da||tn.ig>.05)?(.42*(.55+.45*Math.max(r,tn.last)))*M*(A?A.laut:1)*ig:0,.05)}
   set(tn.e1.frequency,90+tn.dr*210);set(tn.e2.frequency,(90+tn.dr*210)*6.02);set(tn.eG.gain,el&&da?(.015+tn.last*.05+clamp(sp/5,0,1)*.03)*M:0);
   set(tn.tu.frequency,2100+tn.dr*2300,.25);set(tn.tG.gain,!bk2&&!el&&da?Math.max(0,tn.last-.35)*.014*M:0,.3);
-  // Pumpe singt, Öl rauscht. Beim Loslassen zischt das Ventil
-  const hg=on&&!bk2&&!el?hy:on?hy*.6:0;set(tn.pu.frequency,230+hy*190+tn.dr*60,.05);set(tn.pG.gain,hg*.028,.05);set(tn.hF.frequency,1000+hy*1300);set(tn.hG.gain,hg*.05,.05);if(on&&tn.hv>.45&&hy<.15&&t>(tn.pf||0)){tn.pf=t+.8;rausch(3800,1800,.16,.06,{an:.01})}tn.hv=damp(tn.hv,hy,9,dt);
+  // Unter Last wird die Pumpe tiefer und lauter. Beim Loslassen schlägt das Ventil dumpf zu, dann entspannt sich das Öl
+  const hg=on&&!bk2&&!el?hy:on?hy*.6:0,pf=(50+hy*30+tn.dr*16)*(1-.14*Math.min(1,crunch))*clamp(m.ton,.75,1.15),zit=1+.06*Math.sin(t*37)+.05*Math.sin(t*23);set(tn.pu.frequency,pf,.06);set(tn.pv.frequency,pf*1.013+.7,.06);set(tn.pF.frequency,170+hy*170+crunch*90);set(tn.pG.gain,hg*(.17+.09*crunch)*zit,.05);set(tn.ps.frequency,pf*7,.06);set(tn.pS.gain,hg*.009,.06);set(tn.hF.frequency,300+hy*420);set(tn.hG.gain,hg*.16,.06);
+  if(on&&tn.hv>.4&&hy<.15&&t>(tn.pf||0)){tn.pf=t+.7;klang(88,42,.13,.2,{an:.004});rausch(1300,350,.24,.09,{typ:'lowpass',an:.012})}tn.hv=damp(tn.hv,hy,9,dt);
   // Erde: Graben, Schieben, Schütten. Was im Löffel mehr oder weniger wird, hört man
   const l=v.load||0,dl=dt>0?(l-tn.ll)/dt:0;tn.ll=l;tn.l=damp(tn.l,clamp(Math.abs(dl)*.16,0,.7),dl?12:6,dt);const er=Math.min(1,Math.max(crunch,tn.l));set(tn.kG.gain,on?er*1.1:0,.04);set(tn.kF.frequency,dl<-.2?800:900+er*1000);
   if(dl<-1&&on&&t>(tn.pl||0)){tn.pl=t+.16;klang(95,45,.16,.22);rausch(500,160,.18,.2,{typ:'lowpass'})}
