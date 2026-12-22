@@ -6,6 +6,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 ## Neu
 
+- **1.7 Auftragsflut:** 38 neue Aufträge, Schwarzes Brett und jeden Tag ein Auftrag mit doppeltem Lohn
 - **1.6 Dickes Wetter:** Schauer, Gewitter, Nebel und Staubstürme auf allen Karten
 - **1.5 Fotomodus:** freie Kamera, Filter und Tageszeit, Bild speichern oder teilen (Taste O)
 - **1.4 Frischluft:** drehende Lüfter an den Maschinen

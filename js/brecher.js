@@ -115,7 +115,7 @@ function mahlen(dt){const p=W.brPos;brG.visible=playing;if(!p)return;brHoehe();l
   for(const s of steine)if(s.st===DRIN&&(!unten||s.l.y<unten.l.y))unten=s;
   if(!NET.gast){for(const s of steine)if(s.st===DRIN){const ich=s===unten;s.l.x=damp(s.l.x,clamp(s.l.x,-2.5,-.9),5,dt);s.l.z=damp(s.l.z,ich?0:clamp(s.l.z,-.8,.8),4,dt);let ziel=ich?2.62+s.r*.35:3.1+s.r*.5;for(const q of steine)if(q!==s&&q.st===DRIN&&q.l.y<s.l.y&&Math.hypot(q.l.x-s.l.x,q.l.z-s.l.z)<(q.r+s.r)*.7)ziel=Math.max(ziel,q.l.y+(q.r+s.r)*.75);
       s.l.y=Math.max(ziel,s.l.y-dt*(s.l.y>ziel+.3?5:1.2));if(s.l.y<ziel+.01)s.l.y=damp(s.l.y,ziel,8,dt);
-      if(ich&&s.l.y<ziel+.25){const m=Math.min(s.v,BR_TEMPO*dt);s.v-=m;BR.vol+=m;BR.mx[0]=lerp(BR.mx[0],1,Math.min(1,m*6/BR.vol));BR.mx[1]*=1-Math.min(1,m*4);BR.mx[2]*=1-Math.min(1,m*4);s.r=radVon(Math.max(s.v,.01));s.l.x+=(Math.random()-.5)*.07;s.l.z+=(Math.random()-.5)*.07;s.q.premultiply(stQ.setFromAxisAngle(stW3.set(1,0,0),(Math.random()-.4)*.16));
+      if(ich&&s.l.y<ziel+.25){const m=Math.min(s.v,BR_TEMPO*dt);s.v-=m;BR.vol+=m;W.brech=(W.brech||0)+m;BR.mx[0]=lerp(BR.mx[0],1,Math.min(1,m*6/BR.vol));BR.mx[1]*=1-Math.min(1,m*4);BR.mx[2]*=1-Math.min(1,m*4);s.r=radVon(Math.max(s.v,.01));s.l.x+=(Math.random()-.5)*.07;s.l.z+=(Math.random()-.5)*.07;s.q.premultiply(stQ.setFromAxisAngle(stW3.set(1,0,0),(Math.random()-.4)*.16));
         if(s.v<.015){s.st=0;if(s.art)erzVerkauft(s,ERZ_BRECH);else earn(Math.max(5,Math.round(s.v0*60)),'Stein zerbröselt!')}}
       const [x,z]=brWelt(s.l.x,s.l.z);s.x=x;s.z=z;s.y=BR.y+s.l.y}
     if(unten||BR.vol>.004)BR.lauf=1.2;else BR.lauf=Math.max(0,BR.lauf-dt);

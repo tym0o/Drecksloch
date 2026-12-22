@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.7 Auftragsflut (22.12.2026)
+
+- **38 neue feste Aufträge:** In jeder Welt gibt es mehr zu tun, auch der Tagebau hat jetzt eigene
+- **Auftrag des Tages:** Jeden Tag ein anderer, mit doppeltem Lohn
+- Neue Arten: Maschinen überführen, Schotter brechen, Steine von Hand zerlegen, Bäume fällen und Abraum baggern
+- Am Schwarzen Brett hängen immer drei wechselnde Angebote, „Andere zeigen“ tauscht sie aus
+
 ## 1.6 Dickes Wetter (22.12.2026)
 
 - **Wetter auf allen Karten:** Schauer, Gewitter und Nebel auf der Wiese, im Wald und im Erztal, Staubstürme in Steinbruch und Tagebau
