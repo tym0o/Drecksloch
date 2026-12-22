@@ -19,8 +19,8 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 
 **Fehler**
 
-- [ ] Schneeschieber: Schiebt man über eine Straße, verschwindet die Straße.
-- [ ] Hydraulikzylinder oben am Baggerarm stehen bei manchen Modellen ab.
+- [x] Schneeschieber: Schiebt man über eine Straße, verschwindet die Straße.
+- [x] Hydraulikzylinder oben am Baggerarm stehen bei manchen Modellen ab.
 
 **Menüs**
 

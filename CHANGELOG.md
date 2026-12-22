@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.3.3 (in Arbeit)
+## 1.3.4 Geradegebogen (22.12.2026)
+
+- **Schneepflug:** Teerstraßen bleiben liegen, wenn du mit dem Schild drüberfährst. Vorher hat er sie mit dem Schnee weggekratzt
+- **Baggerarme:** Beim Säbelzahn und der Urgroßmutti stehen keine Zylinder mehr senkrecht aus dem Ausleger, beim großen Katz-Radlader auch nicht. Die Schläuche enden bei allen Baggern am Gelenk statt in der Luft
+
+## 1.3.3 Zu zehnt im Dreck (22.12.2026)
 
 - **Bagger-Duell:** Im Mehrspieler alle gegen alle in der Battle-Arena. Der Gastgeber startet es im Mehrspieler-Fenster und wählt Arena und Punkte. Alle fahren den gleichen Bagger mit allen sechs Waffen, dazu Fässer, Beute und Schrottregen. Danach steht jeder wieder da, wo er vorher war
 - **Gleiche Fahrzeuge für alle:** Im Mehrspieler können mehrere Leute gleichzeitig Bagger oder Kipper fahren. Ist keiner frei, kommt ein Leihgerät. Auch der Fuhrpark vom Gastgeber steht jetzt für alle bereit

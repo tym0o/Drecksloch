@@ -34,7 +34,7 @@ spiegel(up,1.2,1.75,-1.5);spiegel(up,1.1,1.75,1.4);griff(up,-.35,1.2,1.75,1.28);
 const boom=new THREE.Group();boom.position.set(1.15,.85,.12);up.add(boom);
 for(const z of [-.32,.32])ext([[-1,-.6],[.35,-.6],[.25,.2],[-.2,.2]],.12,M.dk,boom,0,0,z);
 const bm=new THREE.Group();boom.add(bm);ext([[-.28,-.22],[2.1,.5],[4.55,-.2],[4.85,0],[4.7,.28],[2.45,1.2],[1.9,1.2],[-.25,.28]],.46,M.y,bm);box(1.4,.2,.48,M.dk,bm,3.4,.42,0).rotation.z=-.36;
-for(const z of [-.27,-.2,.27])schlauch(bm,[[.1,.4,z],[1.2,.95,z],[2.2,1.3,z],[3.6,.75,z],[4.6,.45,z],[5,.55,z*.8]]);
+for(const z of [-.27,-.2,.27])schlauch(bm,[[.1,.4,z],[1.2,.95,z],[2.2,1.3,z],[3.6,.75,z],[4.4,.42,z],[4.75,.05,z*.8]]);
 const stick=new THREE.Group();stick.position.x=L1;bm.add(stick);ext([[-.95,.08],[-.9,.34],[.1,.44],[3.15,.17],[3.3,0],[3.15,-.16],[.1,-.26]],.38,M.y,stick);cyl(.13,.62,M.st,stick,0,0,0);cyl(.11,.55,M.st,stick,L2,0,0);
 const bucket=new THREE.Group();stick.add(bucket);bucket.position.x=L2;
 const bk=new THREE.Group(),bkT=new THREE.Group(),bkP=new THREE.Group();bucket.add(bk);bk.add(bkT,bkP); // bkT Tieflöffel, bkP Planierlöffel
