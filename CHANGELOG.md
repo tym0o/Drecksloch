@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6 Dickes Wetter (22.12.2026)
+
+- **Wetter auf allen Karten:** Schauer, Gewitter und Nebel auf der Wiese, im Wald und im Erztal, Staubstürme in Steinbruch und Tagebau
+- **Regen macht sauber:** Er wäscht den Dreck von den Maschinen, der Boden glänzt nass, und danach steht manchmal ein Regenbogen am Himmel
+- Regen rauscht jetzt auch hörbar. Wer kein Wetter mag, schaltet es in den Einstellungen unter Grafik ab
+
 ## 1.5 Fotomodus (22.12.2026)
 
 - **Fotomodus:** Taste O oder „Foto“ im Aktionsmenü. Die Baustelle bleibt stehen, die Kamera fliegt frei herum

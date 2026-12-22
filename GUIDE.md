@@ -304,6 +304,8 @@ Alle sind 416 mal 416 m groß. Das Erztal ist von Anfang an offen.
 | Steinbruch | Bis zu zwölf Ladungen legen und in Reihe zünden | Marmor, Eisen, Kohle | Ufo |
 | Erztal | Klamm, zwei Berge, Bergsee | Kohle bis Smaragd | |
 
+**Wetter:** Etwa alle sieben Minuten zieht etwas durch: Schauer, Gewitter und Nebel auf Wiese, im Wald und im Erztal, Staubstürme in Steinbruch und Tagebau. Regen wäscht die Maschinen, der Boden glänzt nass, und danach steht manchmal ein Regenbogen am Himmel. Abschalten geht in den Einstellungen unter Grafik.
+
 **Ausgrabungen:** Auf der Karte zeigt das lila Fragezeichen, wo. Erde wegbaggern, bis fast alles frei ist. Das gibt einmal 3.000 bis 10.000 €.
 
 ## Erz und Erztal
