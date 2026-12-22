@@ -73,6 +73,7 @@ const CORE=[
   '../js/battle.js',
   '../js/battlehud.js',
   '../js/duell.js',
+  '../js/pass.js',
   '../js/lernen.js',
   '../js/start.js',
   '../js/steuerung.js',

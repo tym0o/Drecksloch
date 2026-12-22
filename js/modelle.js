@@ -11,7 +11,8 @@ const MODELLE=[
  {id:'katz',marke:'Katz',name:'336 Schnurrer',preis:8500,text:'Schnurrt im Leerlauf, kratzt alles weg',lack:0xffc414,g:1.13,cap:1.7,hyd:1.15,bog:1.1,ton:.88},
  {id:'liebfrau',marke:'Liebfrau',name:'R 9000 Mutti',preis:16000,text:'Der dickste Löffel im Angebot. Mutti räumt auf',lack:0xe9e4d6,g:1.28,cap:2.5,fahr:.85,bog:1.2,ton:.68,laut:1.15},
  {id:'katz-6090',marke:'Katz',name:'6090 Säbelzahn',preis:24000,text:'Bergbaubagger mit Zähnen. Ein Hub, und dein Garten ist weg',lack:0xffc414,g:1.7,cap:6,hyd:1.15,fahr:1,bog:1.3,ton:.6,laut:1.25},
- {id:'liebfrau-9800',marke:'Liebfrau',name:'R 9800 Urgroßmutti',preis:32000,text:'Die größte Schaufel, die es gibt. Da passt ein Kuhbota rein',lack:0xe9e4d6,g:2.05,cap:10,hyd:1.15,fahr:.95,bog:1.35,ton:.52,laut:1.35}],
+ {id:'liebfrau-9800',marke:'Liebfrau',name:'R 9800 Urgroßmutti',preis:32000,text:'Die größte Schaufel, die es gibt. Da passt ein Kuhbota rein',lack:0xe9e4d6,g:2.05,cap:10,hyd:1.15,fahr:.95,bog:1.35,ton:.52,laut:1.35},
+ {id:'karat',pass:'karat',glanz:1,marke:'Katz',name:'24 Karat',preis:0,text:'Gibt es nur im Baggerpass. Schwer wie ein Tresor und trotzdem flink',lack:0xffc132,g:1.3,cap:4,hyd:1.7,fahr:1.4,bog:.8,steig:.1,ton:.7,laut:1.1}],
 [{name:'Schieber',text:'Schiebt, was du ihr vors Schild legst'},
  {id:'kommazu',marke:'Kommazu',name:'D 6,1',preis:2600,text:'Flotte Raupe mit Kabine ganz vorn. Komma schon',lack:0x2b66ad,cap:1.25,fahr:1.4,bog:.85,ton:1.15},
  {id:'liebfrau-pr',marke:'Liebfrau',name:'PR 7 Planierliesel',preis:5500,text:'Breites Schild, breite Ruhe, sinkt wenig ein',lack:0xe9e4d6,g:1.1,cap:1.7,fahr:1.15,bog:.6,steig:.05},
@@ -22,7 +23,8 @@ const MODELLE=[
  {id:'jammerha',marke:'Jammerha',name:'YZ Heulsuse',preis:3000,text:'Heult laut und dreht sich am schnellsten in der Luft',lack:0x1746c8,trikot:0x1746c8,cap:1.3,fahr:1.12,flip:1.4,ton:1.35},
  {id:'surrli',marke:'Surrli',name:'E-Mücke',preis:4500,text:'Elektrisch. Viel Wumms ab Start, kaum Lärm',lack:0x2fbf71,trikot:0x23272b,cap:1.8,fahr:1.05,flip:1.2,bog:.8,ton:3,laut:.35},
  {id:'kathi',marke:'Kathi M',name:'500 Extrem',preis:7500,text:'Das schnellste Bike im Laden. Festhalten',lack:0xff6a00,trikot:0xff6a00,cap:1.65,fahr:1.32,flip:1.15,ton:.85,laut:1.2},
- {id:'harald',marke:'Harald',name:'Fette Elfriede',preis:15000,text:'Reifen wie Baumstämme. Dreht sich langsam, rollt aber über alles',lack:0x7a1420,trikot:0x1b1a19,g:1.35,cap:2,fahr:1.2,flip:.8,bog:.35,ton:.5,laut:1.5}],
+ {id:'harald',marke:'Harald',name:'Fette Elfriede',preis:15000,text:'Reifen wie Baumstämme. Dreht sich langsam, rollt aber über alles',lack:0x7a1420,trikot:0x1b1a19,g:1.35,cap:2,fahr:1.2,flip:.8,bog:.35,ton:.5,laut:1.5},
+ {id:'rakete',pass:'rakete',marke:'Silvester',name:'Raketen-Opa',preis:0,text:'Gibt es nur im Baggerpass. Opa hat die Böller vom letzten Jahr gefunden',lack:0x8a1fd0,trikot:0xffc414,g:1.05,cap:2.1,fahr:1.4,flip:1.35,bog:.7,ton:.75,laut:1.4}],
 [{name:'Kipper',text:'12 m³ und kein Gramm Luxus',cap:12},
  {id:'frau',marke:'Frau',name:'TGS Löwin',preis:2800,text:'Das ist kein Mann, das ist eine Frau',lack:0xb9201d,cap:15,fahr:1.15,ton:.95},
  {id:'merzedich',marke:'Merzedich',name:'Arock 33',preis:5200,text:'Edle Schnauze für dreckige Arbeit',lack:0xc3c9ce,cap:18,fahr:1.2,bog:.9,ton:.9},
@@ -52,7 +54,7 @@ const MODELLE=[
 /* Seit dem Erztal sind Fahrzeuge teurer, große Bagger am meisten: oben steht der alte Preis (alt), hier wird daraus der neue. S.bez merkt sich, was neu gekauft wurde, sonst brächte ein alter Bagger beim Verkauf mehr, als er gekostet hat */
 MODELLE.forEach((l,i)=>{for(const m of l){m.alt=m.preis;m.preis=Math.round(m.alt*(i?2.5:3+m.alt/4000)/100)*100}});
 const rueck=m=>S.bez&&S.bez[m.id]?+S.bez[m.id]||m.preis:m.alt;
-const hat=m=>!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c*(hart()?1.5:1));
+const hat=m=>m.pass?passHat(m.pass):!m.id||frei()||S.kauf.includes(m.id),preis=c=>frei()?0:Math.round(c*(hart()?1.5:1));
 
 /* Schriftzuege. Werden neu gemalt, sobald die Schrift geladen ist */
 const schilder=[];
@@ -123,6 +125,7 @@ liebfrau(n,c){const G=n(up),B=n(bm),U=n(ex.root),q=AN.grau;ext([[-3.1,.3],[-2.9,
   for(const z of [-1.3,1.3])gelaender(G,-2.7,-.6,1.95,z);gelaender(G,-.4,1.3,1.46,1.35);for(const z of [-1.72,1.72])for(let i=0;i<3;i++)box(.7,.05,.22,q,U,0,.4+i*.28,z);for(const z of [-1.1,-.5])strahler(G,1.38,2.42,z);
   beide(B,'LIEBFRAU',1.9,.42,3.35,.46,.236,'#1f1a15','',-.36);schrift(G,'LIEBFRAU',2.1,.5,-3.32,1.05,0,-Math.PI/2,'#f5c400')},
 
+karat(n,c){BAU.katz(n,c);const G=n(up);for(let i=0;i<9;i++){const w=i*.698;cyl(.05,.34,M.gold,G,-1.05+Math.cos(w)*.42,2.05,Math.sin(w)*.42,'y',8);const o=new THREE.Mesh(new THREE.IcosahedronGeometry(.075,1),i%2?AN.rot:AN.gruen);o.position.set(-1.05+Math.cos(w)*.42,2.27,Math.sin(w)*.42);G.add(o)}cyl(.48,.14,M.gold,G,-1.05,1.9,0,'y',24);beide(G,'24 KARAT',1.5,.36,-1.05,1,1.4,'#1f1a15')},
 kommazu(n,c){const G=n(dz.root),A=n(arm);ext([[-1.75,0],[.4,0],[.4,1.2],[-1.6,1.05]],1.5,c,G,0,.75,0,.08);ext([[.35,0],[1.65,0],[1.5,.75],[.35,.95]],1.4,c,G,0,.75,0,.06);kabine(G,c,.45,1.65,0,1.45,1.6,1.5,{schraeg:.3,sockel:.15,holm:AN.schwarz,dach:M.wh});auspuff(G,-.9,1.9,.45,.7);for(const z of [-.84,.84])lamellen(G,-.9,1,z,4,1);cyl(.32,1.2,M.dk,G,-1.75,1.3,0);strahler(G,1,3.45,-.5);strahler(G,1,3.45,.5);
   beide(G,'KOMMAZU',1.15,.3,-.85,1.68,.85,'#ffffff');schrift(A,'D 6,1',1.5,.45,2.96,.05,0,Math.PI/2,'#ffffff')},
 'liebfrau-pr'(n,c){const G=n(dz.root),A=n(arm),q=AN.grau;ext([[-1.6,0],[1.85,0],[1.75,.75],[.3,1.3],[-1.6,1.3]],1.5,c,G,0,.75,0,.12);box(.1,.7,1.1,q,G,1.98,1.1,0);kabine(G,c,-.5,2,0,1.7,1.65,1.55,{schraeg:.12,sockel:.12,holm:q,dach:q});auspuff(G,.9,1.7,-.45,.8,M.ch);for(const z of [-1.15,1.15])box(2.6,.1,.65,q,G,-.2,1.28,z);for(const z of [-1.42,1.42])gelaender(G,-1.4,.2,1.3,z);box(.5,1,1.5,q,G,-1.85,1.2,0);
@@ -137,6 +140,7 @@ jammerha(n,c){const G=n(bb);rahmen(G,c,M.wh,{spitz:true});beide(G,'JAMMERHA',.42
 surrli(n,c){const G=n(bb);rahmen(G,c,AN.schwarz,{strom:true});beide(G,'SURRLI',.42,.15,0,.55,.18,'#35e07a')},
 kathi(n,c){const G=n(bb);rahmen(G,c,AN.schwarz,{spitz:true,doppel:true});beide(G,'KATHI M',.42,.13,.04,.88,.17,'#ffffff')},
 
+rakete(n,c){const G=n(bb);rahmen(G,c,M.gold,{spitz:true,doppel:true});beide(G,'RAKETEN-OPA',.44,.11,.04,.88,.17,'#ffc414');for(const z of [-.24,.24]){cyl(.085,.62,AN.rot,G,-.72,.86,z,'x',16);const k=new THREE.Mesh(new THREE.ConeGeometry(.085,.18,16),M.gold);k.rotation.z=-Math.PI/2;k.position.set(-.32,.86,z);G.add(k);cyl(.1,.05,M.dk,G,-1.04,.86,z,'x',16);cyl(.06,.03,AN.licht,G,-1.07,.86,z,'x',12);for(const w of [0,2.09,4.19])box(.16,.01,.09,M.gold,G,-.92,.86+Math.cos(w)*.11,z+Math.sin(w)*.11).rotation.x=w+1.57}},
 frau(n,c){const G=n(kp.root),D=n(bed);ext([[1.95,0],[4.25,0],[4.3,.9],[4.15,2.35],[1.95,2.35]],2.5,c,G,0,1.1,0,.07);scheibe(G,4.36,4.22,2.35,3.25,2.2);seiten(G,2.6,4,2.2,3.2);box(.08,.75,2.1,AN.schwarz,G,4.38,1.6,0);for(let i=0;i<3;i++)box(.05,.05,2,M.ch,G,4.43,1.35+i*.16,0);stoss(G,4.42);box(.35,.12,2.4,c,G,3.95,3.52,0);
   const o=new THREE.Mesh(new THREE.TorusGeometry(.17,.07,8,18),M.gold);o.position.set(4.44,1.85,-.75);o.rotation.y=Math.PI/2;G.add(o);const k=new THREE.Mesh(new THREE.SphereGeometry(.13,12,8),M.gold);k.position.set(4.44,1.85,-.75);k.scale.x=.4;G.add(k); // Loewenmaehne
   mulde(D,AN.grau,1.35);schrift(G,'FRAU',1.1,.32,4.45,1.83,.1,Math.PI/2,'#ffffff');beide(D,'FRAU',1.8,.7,2.4,.75,1.6,'#ffffff')},
@@ -192,10 +196,10 @@ const KOLBEN=V.map(v=>scene.children.filter(o=>{let w=o.von;if(!w)return false;w
 const LACK=V.map((v,i)=>{const l=[];v.root.traverse(o=>{if(o.isMesh&&o.material===(i===2?M.bl:M.y))l.push(o)});return l.concat(KOLBEN[i].filter(o=>o.material===M.y))});
 const kpRad=kp.wh.slice(),gebaut={};
 /* Lackieren beim Händler. S.lack={Kürzel oder s0 bis s6 für die Serie: Nummer}. 0 ist ab Werk, neue Farben nur hinten anhängen */
-const LACKE=[null,0xd8291b,0xff7a00,0xffc414,0x7ac142,0x146b45,0x27b5c4,0x1f5fc2,0x7a3fc0,0xe85a9c,0xf1eee6,0x8d949b,0x3a3f45,0xd9a520],LACK_PREIS=400;
+const LACKE=[null,0xd8291b,0xff7a00,0xffc414,0x7ac142,0x146b45,0x27b5c4,0x1f5fc2,0x7a3fc0,0xe85a9c,0xf1eee6,0x8d949b,0x3a3f45,0xd9a520,0x1c2070,0xe4e9ee,0xd23a12,0x6fe01a,0xffc132],LACK_PREIS=400;
 const lackKey=(i,m)=>m.id||'s'+i,lackNr=(i,m)=>{const n=S.lack&&S.lack[lackKey(i,m)];return LACKE[n]?n:S.firma&&S.firma.lack&&LACKE[S.firma.farbe]?S.firma.farbe:0},lackGeht=(i,m)=>i!==2||!!m.id;
 const lackLies=o=>{const n={};if(o&&typeof o==='object')for(const k in o)if(/^[a-z0-9-]{1,20}$/.test(k)&&Number.isInteger(o[k])&&LACKE[o[k]])n[k]=o[k];return n},SERIENLACK=[];
-function lackAn(i,m,j=lackNr(i,m)){if(!m.id){if(j&&!SERIENLACK[i])SERIENLACK[i]=mat(LACKE[j],{roughness:.4,lack:true});m.mat=j&&lackGeht(i,m)?SERIENLACK[i]:null}if(!m.mat)return;m.mat.color.setHex(LACKE[j]||m.lack);m.mat.metalness=j===13?.6:.05;m.mat.roughness=j===13?.3:.4;
+function lackAn(i,m,j=lackNr(i,m)){if(!m.id){if(j&&!SERIENLACK[i])SERIENLACK[i]=mat(LACKE[j],{roughness:.4,lack:true});m.mat=j&&lackGeht(i,m)?SERIENLACK[i]:null}if(!m.mat)return;m.mat.color.setHex(LACKE[j]||m.lack);const x=PASS_LACK[j]?.[1]||(j===13?{metalness:.6,roughness:.3}:!j&&m.glanz?PASS_LACK[18][1]:{metalness:.05,roughness:.4});m.mat.metalness=x.metalness;m.mat.roughness=x.roughness;m.mat.emissive.setHex(x.emissive||0);
   for(const g of m.id?gebaut[m.id]:[])g.traverse(o=>{if(!o.schild||!!o.rand===!!j)return;o.rand=!!j;o.malen(j)})}
 function zeig(i,m){ // nur das Aussehen
   if(m.id&&!gebaut[m.id]){const l=gebaut[m.id]=[];m.mat=mat(m.lack,{roughness:.4,lack:true});if(m.trikot)m.stoff=mat(m.trikot);(BAU[m.id]||(()=>0))(p=>{const g=new THREE.Group();p.add(g);l.push(g);return g},m.mat,m);l.forEach(shade);l.forEach(kanten)}

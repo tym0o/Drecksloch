@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=17,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=18,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -231,9 +231,9 @@ function eskTakt(dt){if(!ESK.an)return;if((ESK.t+=dt)<1)return;ESK.t=0;const d=E
   if(NET.gast){if(d>0)netzSag({t:'eskD',m:Math.min(d,200)});return}
   ESK.i+=d+ESK.gm;ESK.gm=0;if(ESK.i>=ESK.z){earn(150*ESK.n,'Stufe '+ESK.n+' geschafft!');ESK.n++;ESK.i=0;ESK.z=eskZiel(ESK.n);toast('Eskalation! Stufe '+ESK.n+': '+ESK.z+' m³',3.5)}eskSag();eskMalen()}
 /* Emotes: kurz statt des Namens über der Maschine, dazu eine Zeile im Chat. Höchstens eins pro Sekunde je Spieler */
-const EMO=['👋 Moin!','😂 Haha','👍 Läuft','😤 Grrr','🎉 Juhu','📯 Tröööt','🙈 Ups','🍺 Feierabend'],emoJetzt=new Map(),emoLetzt=new Map();
+const EMO=['👋 Moin!','😂 Haha','👍 Läuft','😤 Grrr','🎉 Juhu','📯 Tröööt','🙈 Ups','🍺 Feierabend','🔥 Baggerkönig','🕺 Disco!','🏆 Legende'],EMO_PASS={8:'emo1',9:'emo2',10:'emo3'},emoJetzt=new Map(),emoLetzt=new Map();
 const emoZeit=nr=>{const t=performance.now(),a=emoLetzt.get(nr)||0;if(t-a<1000)return true;emoLetzt.set(nr,t);return false};
 function netzEmo(nr,e){e=e|0;if(!EMO[e])return;emoJetzt.set(nr,{e,bis:performance.now()+3500});netzChat(nr,EMO[e])}
 function emoSchick(e){if(!NET.an||emoZeit(NET.nr))return;$('emoWahl').hidden=true;netzSag({t:'emo',nr:NET.nr,e});netzEmo(NET.nr,e)}
-$('emoWahl').innerHTML=EMO.map((t,i)=>`<button data-emo="${i}">${t}</button>`).join('');$('emoWahl').onclick=e=>{const b=e.target.closest('[data-emo]');if(b)emoSchick(+b.dataset.emo)};
+function emoMalen(){$('emoWahl').innerHTML=EMO.map((t,i)=>passFrei(EMO_PASS[i])?`<button data-emo="${i}">${t}</button>`:'').join('')}emoMalen();$('emoWahl').onclick=e=>{const b=e.target.closest('[data-emo]');if(b)emoSchick(+b.dataset.emo)};
 $('bEmo').onclick=()=>{panel(null);$('emoWahl').hidden=!$('emoWahl').hidden};

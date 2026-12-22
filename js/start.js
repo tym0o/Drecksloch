@@ -20,7 +20,7 @@ function camera(dt){if(kinoBild(dt)||fotoBild(dt))return;const v=fuss.an?fuss:V[
 const FAHRT=[digger,dozer,bike,tipper,roller,holzer,lader];
 function step(dt){ddt=dt;padLesen(dt);hebelLesen(dt);
   if(!paused&&!hochkant()||NET.an){time+=dt;const on=playing&&!paused&&!fuss.an&&(!NET.an||NET.duell||NET.sitze[cur]===NET.nr);
-    btTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
+    passTakt(dt);btTakt(dt);for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(!teamFahr(i,dt))FAHRT[i](on&&i===cur,dt)}else netzZeig(i,dt);
     stossen();gehen(dt);pullRope(dt);leben(dt);sprengen(dt);
     /* Im Bagger-Battle ruht die Baustelle, sonst löst die Arena darüber Ziele und Aufträge aus */
     if(!BAT.an){tanken(dt);trasse(dt);auftrag(dt);wachsen(dt);lorry(dt);baeume(dt);staemme(dt);brecher(dt);depot(dt);werkzeug(dt);teerer(dt);smTakt(dt);bandTakt(dt);fuhrpark(dt);erzTakt(dt);extras(dt);projekt(dt);teamBild(dt);finale(dt);bauhof(dt);hof(dt);wechselHud(dt)}particles(dt);pinseln(dt);crumbs=cAct<CL*.7?5:0;rumble=0;settle();settle();wasser(dt);if(rumble>.6)crunch=Math.max(crunch,Math.min(.35,rumble*.06));

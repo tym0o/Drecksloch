@@ -21,3 +21,5 @@ BLATT.dorf=()=>{const l=FS.dorf.l,an=l.filter(o=>o[6]),k=o=>`${DWER[o[1]][1]}. $
 const dorfFrist=o=>Math.round(24+hash(o[0],3.3)*16);
 MTU.dorf=q=>{if(NET.gast)return netzTu('dorf',+q);const o=FS.dorf.l.find(o=>o[0]===+q);if(!o)return;if(o[6])FS.dorf.l.splice(FS.dorf.l.indexOf(o),1);else{if(FS.dorf.l.filter(o=>o[6]).length>=DORFMAX)return toast('Drei Aufträge auf einmal reichen');o[6]=1;o[4]=DORFZEIT()+dorfFrist(o)/20;toast('Abgemacht! Ab damit zu: '+ST(o[1]).name,3);beep([420,560,700],.05)}dorfTakt();hudNeu();save()};
 NTU.dorf=(nr,q)=>MTU.dorf(q);
+/* Baggerpass (js/pass.js): der Hof sammelt für dasselbe Konto, abgeholt wird im Hauptmenü */
+let pHof=null,pHofT=0;function passHof(dt){if((pHofT-=dt)>0)return;pHofT=4;const t=FS.stat,n={id:modus+NET.an,geld:t.verkauft||0,ernte:t.ernte||0,dorf:t.auftraege||0},a=pHof;pHof=n;if(!a||a.id!==n.id||frei())return;const z={};for(const k of ['geld','ernte','dorf'])if(n[k]>a[k])z[k]=Math.min(n[k]-a[k],k==='geld'?24000:k==='ernte'?2400:3);if(Object.keys(z).length)passPlusSanft(z)}
