@@ -13,7 +13,7 @@ const hProbe=document.createElement('div');hProbe.style.cssText='position:fixed;
 function bildHoehe(){const a=innerHeight;if(navigator.standalone!==true)return a;const w=innerWidth,s=screen,voll=Math.abs(w-s.width)<3?s.height:Math.abs(w-s.height)<3?s.width:0;return Math.max(a,...[voll,outerHeight,hProbe.offsetHeight].filter(q=>q-a<130))}
 /* Nach der Bildschirmtastatur lässt Safari die Seite manchmal verschoben stehen */
 if(isTouch)setInterval(()=>{const a=document.activeElement;if((scrollX||scrollY)&&!(a&&/INPUT|TEXTAREA/.test(a.tagName)))scrollTo(0,0)},700);
-const showKeys = () => { for (const id of ['keys','keys2']) $(id).innerHTML = (isTouch?KEYST:[...(S.pro?KEYSP:KEYS),...(frei()?[['B','Pinsel an und aus'],['T','Maschine zur Maus stellen'],['Shift / X','Hoch und runter, wenn Fliegen an ist']]:[]),['Y / X','Planierlöffel neigen, mit Shift drehen'],['Punkt / Komma','Sollhöhe oder Pflock höher und tiefer'],['Enter','Chat im Mehrspieler']]).map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('') };
+const showKeys = () => { for (const id of ['keys','keys2']) $(id).innerHTML = (isTouch?KEYST:[...(S.pro?KEYSP:KEYS),...(frei()?[['B','Pinsel an und aus'],['T','Am Tankwagen tanken, in der Sandbox sonst: Maschine zur Maus stellen'],['Shift / X','Hoch und runter, wenn Fliegen an ist']]:[]),['Y / X','Planierlöffel neigen, mit Shift drehen'],['Punkt / Komma','Sollhöhe oder Pflock höher und tiefer'],['Enter','Chat im Mehrspieler']]).map(k=>`<dt>${k[0]}</dt><dd>${k[1]}</dd>`).join('') };
 $('keys2').style.cssText='display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:15px';
 
 if (!window.THREE) { $('bStart').textContent='3D-Teil lädt nicht. Seite neu laden'; throw new Error('three fehlt'); }

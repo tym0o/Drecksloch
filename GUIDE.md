@@ -439,7 +439,7 @@ Aussteigen (F), hinlaufen, wieder F: Du sitzt in der anderen, die bisherige blei
 
 An der Tanke steht hinter der Zapfsäule ein Ring „Tankwagen kaufen“ (F). Hast du ihn, holt derselbe Ring ihn zu dir, oder der Knopf „Tankwagen“ im Aktionsrad. Einsteigen mit F wie bei jeder Sondermaschine.
 
-Fahr ihn an die Zapfsäule und bleib stehen: Er füllt sich (bis 3000 Liter), der Sprit wird dabei bezahlt. Stell ihn dann irgendwo hin, zum Beispiel an eine Baustelle. Fährt eine Maschine hinten an den Tankwagen heran und bleibt stehen, tankt sie gratis daraus, bis er leer ist. Der Füllstand bleibt gespeichert. Gibt es nur beim Gastgeber.
+Fahr ihn an die Zapfsäule und bleib stehen: Er füllt sich (bis 3000 Liter), der Sprit wird dabei bezahlt. Stell ihn dann irgendwo hin, zum Beispiel an eine Baustelle. Fährt eine Maschine hinten an den Tankwagen heran und bleibt stehen, erscheint „Tanken“ (Taste T). Dann tankt sie gratis daraus, bis sie voll oder er leer ist. Der Füllstand bleibt gespeichert. Gibt es nur beim Gastgeber.
 
 ## Schaufelradbagger
 
