@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.8 Aufgeräumt (22.12.2026)
+
+- **Drei-Punkte-Menü am Handy und iPad:** Große Kacheln mit Symbolen statt einem Haufen Textknöpfe, sortiert nach Maschine und Baustelle. Was an ist, leuchtet gelb
+- Straße bauen hat eine eigene Seite im Menü, daneben tippen schließt es
+
 ## 1.3.7 Knallhart zu Fuß (22.12.2026)
 
 - **Knallhart:** Kein schneller Wechsel zwischen den Fahrzeugen mehr. Aussteigen, hinlaufen, einsteigen. In den anderen Modi bleibt alles wie es war

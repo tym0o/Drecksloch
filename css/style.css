@@ -255,9 +255,8 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 
 .touch:not(.tablet) #goal,.touch:not(.tablet) #auftrag,.touch:not(.tablet) #ziel,.touch:not(.tablet) #projekt span{display:block;max-width:40vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;margin-top:4px}.touch:not(.tablet) #auftrag[hidden],.touch:not(.tablet) #ziel[hidden]{display:none}.touch:not(.tablet) #projekt div{height:4px;width:110px}
 .touch:not(.tablet) #cash{font-size:22px;padding:2px 10px 3px}.touch:not(.tablet) #bMenu{width:42px;height:42px}.touch:not(.tablet) #karte:not(.gross){width:78px;height:78px;top:max(14px,env(safe-area-inset-top));right:calc(max(14px,env(safe-area-inset-right)) + 50px)}.tablet #karte:not(.gross){width:132px;height:132px;top:calc(max(14px,env(safe-area-inset-top)) + 68px)}
 .touch:not(.tablet) #tiefe{top:max(14px,env(safe-area-inset-top))!important;right:calc(max(14px,env(safe-area-inset-right)) + 138px);width:125px;height:78px}.touch:not(.tablet) #toast{font-size:24px;top:30%}
-#arad.eng i{flex:1 0 100%;height:2px}#arad.eng .wagen{padding:0;width:84px;height:54px;overflow:hidden}#arad.eng .wagen img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);display:block;pointer-events:none}#arad.eng .wagen.ist{background:var(--mach)}
-body:not(.tablet) #arad.eng{gap:6px}body:not(.tablet) #arad.eng button{min-height:40px;font-size:14px;padding:0 12px}body:not(.tablet) #arad.eng .wagen{width:68px;height:44px;padding:0}body:not(.tablet) #arad.eng #aradM{display:none}
-.tablet #arad.eng{padding-inline:12vw;gap:10px}.tablet #arad.eng button{min-height:58px;font-size:18px;padding:0 20px}.tablet #arad.eng .wagen{width:100px;height:68px;padding:0}
+#arad.eng i{flex:1 0 100%;height:2px}
+body:not(.tablet) #arad.eng{gap:6px}body:not(.tablet) #arad.eng button{min-height:40px;font-size:14px;padding:0 12px}body:not(.tablet) #arad.eng #aradM{display:none}
 #dreh{display:none}@media(orientation:portrait){.touch.play:not(.tablet) #dreh{display:flex;position:fixed;inset:0;z-index:40;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#1f1a15;color:#fff;font-size:17px}}
 #dreh b{font:900 38px/1 "Saira Extra Condensed",Impact,sans-serif;color:var(--mach)}#dreh svg{width:84px;height:84px;fill:none;stroke:var(--mach);stroke-width:1.6;animation:drehen 2.4s ease-in-out infinite}@keyframes drehen{0%,25%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}@media(prefers-reduced-motion:reduce){#dreh svg{animation:none;transform:rotate(-90deg)}}
 
@@ -410,3 +409,16 @@ body.zumHof #laedt,#laedt.mitBild{display:grid;background:none center/cover;plac
 @keyframes auf{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){#blende.weg{animation:sanft .5s forwards}@keyframes sanft{to{opacity:0}}}
 #mListe>p{grid-column:1/-1;margin:0}
+
+/* Drei-Punkte-Menü am Handy und iPad (js/aktionsrad.js): Blatt von rechts mit Kacheln */
+#arad.blatt3{background:rgba(16,11,8,.35);display:block;overflow:hidden}#arad.blatt3[hidden]{display:none}#arad.blatt3 #aradM{display:none}
+#arad.blatt3::before{content:"";position:absolute;inset:0 0 0 auto;width:var(--bb);background:rgba(28,20,14,.96);box-shadow:-10px 0 30px rgba(0,0,0,.35)}
+#arad.blatt3{--bb:min(100vw,calc(490px + env(safe-area-inset-right)));padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) calc(100vw - var(--bb) + 14px);overflow-y:auto;box-sizing:border-box;animation:blattRein .18s ease-out}.tablet #arad.blatt3{--bb:470px}
+#arad.blatt3::before{position:fixed}@keyframes blattRein{from{transform:translateX(40px);opacity:0}}
+#arad.blatt3 section{position:relative}#arad.blatt3 button{position:static;left:auto;top:auto;min-height:0;margin:0;touch-action:manipulation}
+#arad.blatt3 .kopf{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:#fff}#arad.blatt3 .kopf b{flex:1;font:900 26px/1 "Saira Extra Condensed",Impact,sans-serif}#arad.blatt3 .kopf button{min-height:44px;min-width:44px;padding:0 12px;background:rgba(255,255,255,.12);font-size:16px}
+#arad.blatt3 h3{margin:10px 0 6px;font:700 13px/1 Inter,sans-serif;color:var(--mach)}#arad.blatt3 .kgr>div{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.tablet #arad.blatt3 .kgr>div{grid-template-columns:repeat(4,1fr);gap:8px}
+#arad.blatt3 button.kachel{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px;padding:3px 2px;white-space:normal;background:rgba(255,255,255,.1);border-radius:10px;font:600 11px/1.1 Inter,sans-serif;text-align:center;position:relative;left:auto;top:auto;color:#fff}
+#arad.blatt3 .kachel i{flex:none;height:auto;font:normal 24px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}#arad.blatt3 .kachel em{position:absolute;right:7px;top:3px;font:700 17px/1 Inter,sans-serif;color:var(--mach)}#arad.blatt3 .kachel.an{background:var(--mach);color:var(--tinte)}#arad.blatt3 button:active{filter:brightness(1.3)}
+#arad.blatt3 .wagenreihe{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}#arad.blatt3 .wagen{padding:0;height:46px;width:auto;overflow:hidden;background:rgba(255,255,255,.1)}#arad.blatt3 .wagen img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);pointer-events:none}#arad.blatt3 .wagen.ist{background:var(--mach);box-shadow:none}
+.tablet #arad.blatt3 .kachel{height:86px;font-size:14px}.tablet #arad.blatt3 .kachel i{font-size:30px}.tablet #arad.blatt3 .wagen{height:56px}.tablet #arad.blatt3 h3{margin:18px 0 8px;font-size:15px}
