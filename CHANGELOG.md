@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.5 Weniger zu malen (23.12.2026)
+
+- **Umherschauen kostet weniger:** Schaut man weit über die Karte, muss die Grafikkarte viel weniger zeichnen, je nach Blick bis zur Hälfte. Wasser und Boden in der Ferne sind gröber, kleine Teile an fernen Gebäuden und Maschinen fallen weg
+- **Schatten sparsamer:** Auf Handy, Tablet und schwachen Rechnern werfen Boden und Kleinkram einfachere Schatten
+
 ## 2.1.4 Selber drehen (23.12.2026)
 
 - **Automatisch quer ist wieder weg:** Das Spiel dreht am Handy nichts mehr von allein, du hältst es einfach quer. Das Bild geht wieder über den ganzen Bildschirm

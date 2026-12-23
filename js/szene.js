@@ -1,14 +1,14 @@
 /* ---------- Szene ---------- */
-const R=new THREE.WebGLRenderer({canvas:$('view'),antialias:G.glatt,powerPreference:'high-performance'});
+const R=new THREE.WebGLRenderer({canvas:$('view'),antialias:G.glatt,stencil:false,powerPreference:'high-performance'});
 R.shadowMap.enabled=true;
 R.debug.checkShaderErrors=!location.hostname||/^(localhost|127\.)/.test(location.hostname); // nachfragen hält beim Laden jedes Mal die Grafikkarte an, darum nur beim Testen
 R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(48,1,.3,1500),WEIT=2; // WEIT: Umland und Himmel wachsen mit der Karte
 scene.matrixAutoUpdate=false; // steht immer im Ursprung. Sonst rechnet three jedes Bild die Lage aller paar tausend festen Teile neu
 /* Was im Bild kleiner als ein paar Pixel wäre, wird gar nicht gezeichnet. q ist die Grenze (Radius durch Abstand), 0 heißt aus. Gilt nur für das große Bild, nicht für Händler, Figur und Hofvorschau */
-const KLEIN={q:0,s:new THREE.Sphere()};let SCHF=null; // SCHF: Blickfeld der Sonne, dort fallen kleine Teile (Griffe, Schrauben) ganz weg
+const KLEINS=isTouch?.3:.16,KLEIN={q:0,s:new THREE.Sphere()};let SCHF=null; // SCHF: Blickfeld der Sonne, dort fallen kleine Teile (Griffe, Schrauben) ganz weg
 {const F=THREE.Frustum.prototype,alt=F.intersectsObject;F.intersectsObject=function(o){if(o.geometry&&o.geometry.nurSch&&!this.sonne)return false;if(!KLEIN.q)return alt.call(this,o);const s=KLEIN.s;let b=o.boundingSphere;if(b===undefined){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();b=o.geometry.boundingSphere}else if(b===null){o.computeBoundingSphere();b=o.boundingSphere}
-  s.copy(b).applyMatrix4(o.matrixWorld);const p=cam.position,dx=s.center.x-p.x,dy=s.center.y-p.y,dz=s.center.z-p.z,r=s.radius/KLEIN.q;if(this===SCHF&&s.radius<(isTouch?.3:.16))return false;return dx*dx+dy*dy+dz*dz<r*r&&this.intersectsSphere(s)}}
+  s.copy(b).applyMatrix4(o.matrixWorld);const p=cam.position,dx=s.center.x-p.x,dy=s.center.y-p.y,dz=s.center.z-p.z,r=s.radius/KLEIN.q;if(this===SCHF&&s.radius<KLEINS)return false;return dx*dx+dy*dy+dz*dz<r*r&&this.intersectsSphere(s)}}
 function malen3d(c){konTakt();fusTakt();KLEIN.q=cam.fov<30?0:isTouch?.004:.002;try{R.render(scene,c)}finally{KLEIN.q=0}}
 const SUNP=new THREE.Vector3(-.62,.62,.55).normalize().toArray();
 /* Bild aufhübschen, fast umsonst: Die Bausteine von three ändern, bevor etwas übersetzt wird, dann gilt es für alle Materialien.
@@ -85,6 +85,12 @@ function fusMat(m){const k=fusKey(m);if(!k)return null;let f=FUS.get(k);if(!f){c
 const fusStand=m=>m.color.getHex()+m.roughness*1e8+m.metalness*1e11;
 function fusFarbe(g,m,a,n){const c=g.attributes.color,r=g.attributes.rm,q=v=>Math.round(clamp(v,0,1)*65535),x=q(m.color.r),y=q(m.color.g),z=q(m.color.b),u=Math.round(m.roughness*255),w=Math.round(m.metalness*255);for(let i=a;i<a+n;i++){c.array[i*4]=x;c.array[i*4+1]=y;c.array[i*4+2]=z;r.array[i*4]=u;r.array[i*4+1]=w}c.needsUpdate=r.needsUpdate=true}
 function fusTakt(){for(const [m,e] of FUSW){const s=fusStand(m);if(s===e.s)continue;e.s=s;e.g=e.g.filter(([r,a,n])=>{const g=r.deref();if(g)fusFarbe(g,m,a,n);return!!g});if(!e.g.length)FUSW.delete(m)}}
+/* Verschmolzene Stücke haben ihre großen Teile vorn (grob: Halbmesser und Ende je Teil). Aus der Ferne wird nur der vordere Teil gezeichnet, Griffe und Schrauben sind dort kleiner als ein paar Pixel.
+   onAfterRender macht es wieder ganz, denn Kopien teilen sich die Geometrie */
+const grobV=new THREE.Vector3();
+function grobAn(r,s,c,geo){const g=this.grob;if(!KLEIN.q||c!==cam)return;if(!geo.boundingSphere)geo.computeBoundingSphere();const b=geo.boundingSphere,d=grobV.copy(b.center).applyMatrix4(this.matrixWorld).distanceTo(c.position)-b.radius,q=d*KLEIN.q;if(q<=g.r[g.r.length-1])return;
+  let a=0,e=g.r.length-1;while(a<e){const m=a+e>>1;if(g.r[m]<q)e=m;else a=m+1}geo.drawRange.count=a?g.n[a-1]:g.n[0]}
+const grobAus=(r,s,c,geo)=>{geo.drawRange.count=Infinity};
 const buM=new THREE.Matrix4(),buN=new THREE.Matrix3(),buV=new THREE.Vector3();
 function buendeln(w){w.updateMatrixWorld(true);const weg=[],neu=[];
   const gruppe=g=>{const T=new Map(),inv=new THREE.Matrix4().copy(g.matrixWorld).invert();
@@ -92,14 +98,14 @@ function buendeln(w){w.updateMatrixWorld(true);const weg=[],neu=[];
         if(c.isMesh&&c.geometry.nurSch){weg.push([o,c]);continue}
         if(c.isMesh||c.isLineSegments){const wirft=c.castShadow||!!c.wirft,f=c.isMesh?c.geometry.teile?c.material:fusMat(c.material):null,k=f?f.uuid+wirft+c.receiveShadow:c.material;let e=T.get(k);if(!e)T.set(k,e={mat:f||c.material,fus:!!f,li:!!c.isLineSegments,wirft,emp:c.receiveShadow,l:[]});e.l.push([c,inv.clone().multiply(c.matrixWorld)]);weg.push([o,c])}rein(c)}};rein(g);
     const wirft=[];
-    for(const {mat,fus,li,wirft:wf,emp,l} of T.values()){const gs=l.map(([c])=>c.geometry.index?c.geometry.toNonIndexed():c.geometry);let n=0;for(const q of gs)n+=q.attributes.position.count;
-      const ps=new Float32Array(n*3),no=li?null:new Float32Array(n*3),uv=li||fus?null:new Float32Array(n*2),teile=[];let a=0;
+    for(const {mat,fus,li,wirft:wf,emp,l} of T.values()){const gro=new Map();if(!li){for(const e of l){const q=e[0].geometry;if(!q.boundingSphere)q.computeBoundingSphere();gro.set(e,q.boundingSphere.radius*e[1].getMaxScaleOnAxis())}l.sort((a,b)=>gro.get(b)-gro.get(a))}const gs=l.map(([c])=>c.geometry.index?c.geometry.toNonIndexed():c.geometry);let n=0;for(const q of gs)n+=q.attributes.position.count;
+      const enden=[];const ps=new Float32Array(n*3),no=li?null:new Float32Array(n*3),uv=li||fus?null:new Float32Array(n*2),teile=[];let a=0;
       gs.forEach((q,i)=>{const p=q.attributes.position,m=l[i][1],alt=l[i][0].geometry.teile;for(let k=0;k<p.count;k++){buV.fromBufferAttribute(p,k).applyMatrix4(m).toArray(ps,(a+k)*3)}
-        if(!li){buN.getNormalMatrix(m);const s=q.attributes.normal;for(let k=0;k<p.count;k++)buV.fromBufferAttribute(s,k).applyMatrix3(buN).normalize().toArray(no,(a+k)*3);if(uv&&q.attributes.uv)uv.set(q.attributes.uv.array,a*2)}if(fus)for(const [m2,a2,n2] of alt||[[l[i][0].material,0,p.count]])teile.push([m2,a+a2,n2]);a+=p.count});
+        if(!li){buN.getNormalMatrix(m);const s=q.attributes.normal;for(let k=0;k<p.count;k++)buV.fromBufferAttribute(s,k).applyMatrix3(buN).normalize().toArray(no,(a+k)*3);if(uv&&q.attributes.uv)uv.set(q.attributes.uv.array,a*2)}if(fus)for(const [m2,a2,n2] of alt||[[l[i][0].material,0,p.count]])teile.push([m2,a+a2,n2]);a+=p.count;enden.push(a)});
       const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.BufferAttribute(ps,3));if(!li)G2.setAttribute('normal',new THREE.BufferAttribute(no,3));if(uv)G2.setAttribute('uv',new THREE.BufferAttribute(uv,2));
       if(fus){G2.setAttribute('color',new THREE.BufferAttribute(new Uint16Array(n*4).fill(65535),4,true));G2.setAttribute('rm',new THREE.BufferAttribute(new Uint8Array(n*4),4,true));G2.teile=teile;const r=new WeakRef(G2);for(const [m,a2,n2] of teile){fusFarbe(G2,m,a2,n2);let e=FUSW.get(m);if(!e)FUSW.set(m,e={s:fusStand(m),g:[]});e.g.push([r,a2,n2]);if(e.g.length>200&&e.g.length%64===0)e.g=e.g.filter(q=>q[0].deref())}}
-      const o=li?new THREE.LineSegments(G2,mat):new THREE.Mesh(G2,mat);o.castShadow=!li&&(fus?wf:l[0][0].castShadow||!!l[0][0].wirft);o.receiveShadow=!li&&(fus?emp:l[0][0].receiveShadow);o.von=g;g.add(o);neu.push(o);if(o.castShadow&&mat.side===THREE.FrontSide&&!mat.alphaTest)wirft.push(o)}
-    if(wirft.length>1){let n=0;for(const o of wirft)n+=o.geometry.attributes.position.array.length;const ps=new Float32Array(n);n=0;for(const o of wirft){ps.set(o.geometry.attributes.position.array,n);n+=o.geometry.attributes.position.array.length;o.castShadow=false;o.wirft=true}
+      const o=li?new THREE.LineSegments(G2,mat):new THREE.Mesh(G2,mat);o.castShadow=!li&&(fus?wf:l[0][0].castShadow||!!l[0][0].wirft);o.receiveShadow=!li&&(fus?emp:l[0][0].receiveShadow);if(!li&&l.length>3){o.grob={r:Float32Array.from(l,e=>gro.get(e)),n:Uint32Array.from(enden)};o.onBeforeRender=grobAn;o.onAfterRender=grobAus}o.von=g;g.add(o);neu.push(o);if(o.castShadow&&mat.side===THREE.FrontSide&&!mat.alphaTest)wirft.push(o)}
+    if(wirft.length>1){let n=0;const gross=o=>{const p=o.geometry.attributes.position.array,g=o.grob;if(!g)return p;let e=g.r.length;while(e>1&&g.r[e-1]<KLEINS)e--;return p.subarray(0,g.n[e-1]*3)};for(const o of wirft)n+=gross(o).length;const ps=new Float32Array(n);n=0;for(const o of wirft){const p=gross(o);ps.set(p,n);n+=p.length;o.castShadow=false;o.wirft=true}
       const G3=new THREE.BufferGeometry();G3.setAttribute('position',new THREE.BufferAttribute(ps,3));G3.nurSch=true;const o=new THREE.Mesh(G3,NURSCH);o.castShadow=true;o.von=g;g.add(o);neu.push(o)}};
   gruppe(w);for(const [p,c] of weg)p.remove(c);w.updateMatrixWorld(true);return{weg,neu}}
 /* Erd-Textur */
@@ -131,26 +137,48 @@ bodenMat.onBeforeCompile=s=>{s.uniforms.beln=BELN;s.uniforms.splitt={value:SPLIT
    .replace('#include <color_fragment>','#include <color_fragment>\nfloat mTe=0.;\nif(vBel.x+vBel.y+vBel.z+vBel.w>.02){float nzA=beln>.5?texture2D(map,vWp*1.7).r:.5;float nzB=beln>.5?texture2D(map,vWp*mix(2.6,4.6,vBel.z)+.37).r:.5;\nmTe=smoothstep(.42,.58,vBel.x+(nzA-.5)*.5);float mSc=0.,mFe=smoothstep(.55,.8,vBel.z)*(1.-mTe)*(1.-mSc)*(1.-smoothstep(.2,.6,vBel.y));\nvec4 sp=texture2D(splitt,vWp*.238),sq=texture2D(splitt,vWp.yx*.091+.31);\nmSc=smoothstep(-.05,.05,vBel.y*1.3-.12-(1.-sp.b)*.95)*step(.03,vBel.y)*(1.-mTe);\nfloat lo=smoothstep(-.08,.08,vBel.w*1.35-.1-(1.-sq.b)*.95)*step(.03,vBel.w)*(1.-mSc)*(1.-mTe)*(1.-smoothstep(.45,.75,vBel.z));\nkipp=(sp.rg*2.-1.)*mSc*mix(.95,.2,smoothstep(.55,.95,vBel.z))+(sq.rg*2.-1.)*lo*.85+(sp.gr*2.-1.)*lo*.16;\ndiffuseColor.rgb*=1.-lo*(.5-.8*sq.a*(.55+.45*sq.b));\nvec3 cSc=mix(vec3(.36,.355,.345),vec3(.33,.33,.325),vBel.z)*(.45+.95*sp.a)*(.9+.2*nzB);\n\nfloat bt=smoothstep(1.3,1.8,vBel.w);vec2 fu=abs(fract(vWp*.25)-.5);vec3 cTe=mix(vec3(.065,.068,.075)*(.8+.5*nzB),vec3(.42,.41,.385)*(.86+.28*nzB)*(1.-.35*smoothstep(.487,.495,max(fu.x,fu.y))),bt);\ndiffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.1,1.03,.9),mFe*.7);diffuseColor.rgb=mix(diffuseColor.rgb,cSc,mSc);diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);}')
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(kipp.x,0.,kipp.y,0.)).xyz);')
    .replace('#include <roughnessmap_fragment>','diffuseColor.rgb*=vKon;\n#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,mix(.5,.85,smoothstep(1.3,1.8,vBel.w)),mTe);')};
+/* Ferne Kacheln mit weniger Dreiecken. Innen das Raster der Stufe (2, 4 oder 8 Felder), am Rand gilt die feinere Stufe der beiden Nachbarn, darum passt es immer aneinander.
+   Die Eckpunkte bleiben dieselben, nur die Liste der Dreiecke wechselt. Das Wasser (wasser.js) hat dieselben Kacheln und nimmt dieselben Listen */
+const BLISTE=new Map();
+function bodenListe(w,d,st,r){const key=[w,d,st,...r].join();let l=BLISTE.get(key);if(l)return l;const W=w-1,D=d-1,s=1<<st,ix=[],k=(i,j)=>j*w+i;
+  for(let j=s;j<D-s;j+=s)for(let i=s;i<W-s;i+=s)ix.push(k(i,j),k(i,j+s),k(i+s,j),k(i+s,j),k(i,j+s),k(i+s,j+s));
+  for(let e=0;e<4;e++){const L=e&1?D:W,q=1<<r[e],p=(u,v)=>e===0?k(u,v):e===1?k(W-v,u):e===2?k(W-u,D-v):k(v,D-u);let a=0,b=s;while(a<L||b<L-s){if(b>=L-s||a<L&&a+q-b<=b+s-a){ix.push(p(a,0),p(b,s),p(a+q,0));a+=q}else{ix.push(p(a,0),p(b,s),p(b+s,s));b+=s}}}
+  l=new THREE.BufferAttribute(new Uint16Array(ix),1);BLISTE.set(key,l);return l}
 let bodenVoll=null; // volle Kacheln teilen sich eine Dreiecksliste
 for(let b=0;b<TN2;b++)for(let a=0;a<TN2;a++){const i0=a*TK,j0=b*TK,w=Math.min(TK,N-1-i0)+1,d=Math.min(TK,N-1-j0)+1,g=new THREE.BufferGeometry(),ps=new Float32Array(w*d*3),ix=[];
   for(let j=0;j<d;j++)for(let i=0;i<w;i++){const k=j*w+i;ps[k*3]=-H+(i0+i)*C;ps[k*3+2]=Z0+(j0+j)*C;if(i<w-1&&j<d-1)ix.push(k,k+w,k+1,k+1,k+w,k+w+1)}
-  if(w<=TK||d<=TK)g.setIndex(ix);else if(bodenVoll)g.setIndex(bodenVoll);else{g.setIndex(ix);bodenVoll=g.index}const t={g,i0,j0,w,d,st:0,ix:[g.index],a0:1e9,a1:-1,da:false};
+  if(w<=TK||d<=TK)g.setIndex(ix);else if(bodenVoll)g.setIndex(bodenVoll);else{g.setIndex(ix);bodenVoll=g.index}const t={g,i0,j0,w,d,st:0,key:0,ix:g.index,a0:1e9,a1:-1,da:false};
   t.position=new THREE.BufferAttribute(ps,3);t.normal=new THREE.BufferAttribute(new Int16Array(w*d*2),2,true);t.color=new THREE.BufferAttribute(new Uint8Array(w*d*4).fill(255),4,true);t.belag=new THREE.BufferAttribute(new Uint8Array(w*d*4),4,true);
   t.at=[t.position,t.normal,t.color,t.belag];for(const n of ['position','normal','color','belag'])g.setAttribute(n,t[n].setUsage(THREE.DynamicDrawUsage));t.position.onUpload(()=>t.da=true);
-  g.boundingSphere=new THREE.Sphere(new THREE.Vector3(-H+(i0+w/2)*C,1,Z0+(j0+d/2)*C),TKR+6);const m=new THREE.Mesh(g,bodenMat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=m.matrixWorldAutoUpdate=false;scene.add(m);t.m=m;boden.push(t)}
-/* Ferne Kacheln mit weniger Dreiecken: innen ein groberes Raster, der Rand bleibt fein und passt deshalb immer an die Nachbarn. Die Eckpunkte bleiben dieselben, nur die Liste der Dreiecke wechselt */
-const BSTUFE=[2,4,8].map(s=>{const W=TK+1,ix=[],k=(i,j)=>j*W+i;for(let j=s;j<TK-s;j+=s)for(let i=s;i<TK-s;i+=s)ix.push(k(i,j),k(i,j+s),k(i+s,j),k(i+s,j),k(i,j+s),k(i+s,j+s));
-  for(let e=0;e<4;e++){const p=(u,v)=>e===0?k(u,v):e===1?k(TK-v,u):e===2?k(TK-u,TK-v):k(v,TK-u);let a=0,b=s;while(a<TK||b<TK-s){if(b>=TK-s||a<TK&&a+1-b<=b+s-a){ix.push(p(a,0),p(b,s),p(a+1,0));a++}else{ix.push(p(a,0),p(b,s),p(b+s,s));b+=s}}}
-  return new THREE.BufferAttribute(new Uint16Array(ix),1)});
-const BFERN=schwach?[34,70,135]:[52,105,200];
-function bodenStufen(){const weg=scene.fog.far+14;for(const t of boden){const c=t.g.boundingSphere.center,d=Math.hypot(c.x-cam.position.x,c.y-cam.position.y,c.z-cam.position.z)-TKR;t.m.visible=d<weg;if(t.w<=TK||t.d<=TK||!t.m.visible)continue;let s=0;while(s<3&&d>BFERN[s]+(t.st>s?-3:3))s++;if(s!==t.st){t.st=s;t.g.setIndex(s?BSTUFE[s-1]:t.ix[0])}}}
+  g.boundingSphere=new THREE.Sphere(new THREE.Vector3(-H+(i0+w/2)*C,1,Z0+(j0+d/2)*C),TKR+6);const m=new THREE.Mesh(g,bodenMat);m.castShadow=m.receiveShadow=true;m.matrixAutoUpdate=m.matrixWorldAutoUpdate=false;scene.add(m);t.m=m;boden.push(t);
+  /* Schatten wirft auf schwachen Geräten ein gröberes Stück mit denselben Eckpunkten, ein Viertel der Dreiecke. Im Bild wird es nie gezeichnet (nurSch) */
+  if(schwach){const q=new THREE.BufferGeometry();q.setAttribute('position',t.position);q.setIndex(bodenListe(w,d,1,[0,0,0,0]));q.boundingSphere=g.boundingSphere;q.nurSch=true;const s=new THREE.Mesh(q,NURSCH);s.castShadow=true;m.castShadow=false;s.matrixAutoUpdate=s.matrixWorldAutoUpdate=false;scene.add(s);t.sch=s}}
+/* Boden in der Ferne: Kacheln, die samt allen Nachbarn auf der gröbsten Stufe sind, brauchen nur jeden achten Punkt. Diese Punkte liegen noch einmal in FB (klein), gezeichnet werden je vier mal vier Kacheln mit einem Auftrag.
+   bodenFeld() schreibt mit hinein, die Dreiecke eines Stücks werden nur neu gelegt, wenn eine seiner Kacheln dazukommt oder wegfällt */
+const FBS=8,FBN=(N-1)/FBS+1,FBK=4,FBZ=Math.ceil(TN2/FBK),FB={p:new Float32Array(FBN*FBN*3),n:new Int16Array(FBN*FBN*2),c:new Uint8Array(FBN*FBN*4),b:new Uint8Array(FBN*FBN*4),a0:1e9,a1:-1,da:false,m:[]};
+for(let j=0,o=0;j<FBN;j++)for(let i=0;i<FBN;i++,o+=3){FB.p[o]=-H+i*FBS*C;FB.p[o+2]=Z0+j*FBS*C}
+FB.at=[new THREE.BufferAttribute(FB.p,3),new THREE.BufferAttribute(FB.n,2,true),new THREE.BufferAttribute(FB.c,4,true),new THREE.BufferAttribute(FB.b,4,true)];FB.at.forEach(a=>a.setUsage(THREE.DynamicDrawUsage));FB.at[0].onUpload(()=>FB.da=true);
+for(let n=0;n<FBZ*FBZ;n++){const g=new THREE.BufferGeometry();['position','normal','color','belag'].forEach((k,i)=>g.setAttribute(k,FB.at[i]));g.boundingSphere=new THREE.Sphere();const m=new THREE.Mesh(g,bodenMat);m.matrixAutoUpdate=m.matrixWorldAutoUpdate=m.visible=false;m.stand='';scene.add(m);FB.m.push(m)}
+function bodenFern(){for(let n=0;n<FB.m.length;n++){const m=FB.m[n],a0=n%FBZ*FBK,b0=(n/FBZ|0)*FBK,l=[];for(let b=b0;b<Math.min(TN2,b0+FBK);b++)for(let a=a0;a<Math.min(TN2,a0+FBK);a++)if(boden[b*TN2+a].fern)l.push(b*TN2+a);
+    m.visible=l.length>0;if(!l.length)continue;let lo=1e9,hi=-1e9;for(const q of l){const u=boden[q].g.boundingSphere;lo=Math.min(lo,u.center.y-u.radius+TKR);hi=Math.max(hi,u.center.y+u.radius-TKR)}m.geometry.boundingSphere.set(tmpV.set(-H+(a0+FBK/2)*TK*C,(lo+hi)/2,Z0+(b0+FBK/2)*TK*C),TKR*FBK+(hi-lo)/2+1);
+    const k=l.join();if(k===m.stand)continue;m.stand=k;const ix=[];for(const q of l){const t=boden[q],i0=t.i0/FBS,j0=t.j0/FBS,i1=i0+(t.w-1)/FBS,j1=j0+(t.d-1)/FBS;for(let j=j0;j<j1;j++)for(let i=i0;i<i1;i++){const e=j*FBN+i;ix.push(e,e+FBN,e+1,e+1,e+FBN,e+FBN+1)}}
+    const alt=m.geometry.index;if(alt&&alt.array.length>=ix.length){alt.array.set(ix);alt.needsUpdate=true}else m.geometry.setIndex(new THREE.BufferAttribute(new Uint16Array(FBK*FBK*(TK/FBS)**2*6),1).setUsage(THREE.DynamicDrawUsage)),m.geometry.index.array.set(ix);m.geometry.setDrawRange(0,ix.length)}}
+const tmpV=new THREE.Vector3();
+const BFERN=schwach?[34,70,135]:[52,105,200],bRand=[0,0,0,0];
+function bodenStufen(){const weg=scene.fog.far+14,p=cam.position;for(const t of boden){const c=t.g.boundingSphere.center,d=Math.hypot(c.x-p.x,c.y-p.y,c.z-p.z)-TKR;t.nah=d<weg;let s=0;while(s<3&&d>BFERN[s]+(t.st>s?-3:3))s++;t.st=s}
+  for(let n=0;n<boden.length;n++){const t=boden[n];t.fern=false;t.m.visible=t.nah;if(!t.nah)continue;const a=n%TN2,b=n/TN2|0,s=t.st,f=(da,q)=>da?Math.min(s,boden[q].st):s;
+    if(s){bRand[0]=f(b>0,n-TN2);bRand[1]=f(a<TN2-1,n+1);bRand[2]=f(b<TN2-1,n+TN2);bRand[3]=f(a>0,n-1)}const key=s?1+s+4*(bRand[0]+4*(bRand[1]+4*(bRand[2]+4*bRand[3]))):0;
+    if(key!==t.key){t.key=key;t.g.setIndex(s?bodenListe(t.w,t.d,s,bRand):t.ix)}
+    if(s===3&&bRand[0]+bRand[1]+bRand[2]+bRand[3]===12){t.fern=true;t.m.visible=false}}bodenFern()}
 /* Nur die Zeilen zur Grafikkarte schicken, die sich geändert haben. Steht noch eine alte Meldung aus (Kachel war nicht im Bild), kommen beide zusammen. three setzt count nach dem Hochladen auf -1 */
-function bodenKacheln(){for(const t of boden){if(t.a1<0)continue;const Y=t.position.array;let lo=1e9,hi=-1e9;for(let y=1,e=Y.length;y<e;y+=3){const v=Y[y];if(v<lo)lo=v;if(v>hi)hi=v}
+function bodenKacheln(){if(FB.a1>=0){for(const a of FB.at){if(FB.da){const u=a.updateRange,z=FBN*a.itemSize;let o=FB.a0*z,e=(FB.a1+1)*z;if(u.count>=0){o=Math.min(o,u.offset);e=Math.max(e,u.offset+u.count)}u.offset=o;u.count=e-o}a.needsUpdate=true}FB.a0=1e9;FB.a1=-1}
+  for(const t of boden){if(t.a1<0)continue;const Y=t.position.array;let lo=1e9,hi=-1e9;for(let y=1,e=Y.length;y<e;y+=3){const v=Y[y];if(v<lo)lo=v;if(v>hi)hi=v}
     for(const a of t.at){if(t.da){const u=a.updateRange,z=t.w*a.itemSize;let o=t.a0*z,e=(t.a1+1)*z;if(u.count>=0){o=Math.min(o,u.offset);e=Math.max(e,u.offset+u.count)}u.offset=o;u.count=e-o}a.needsUpdate=true}
     t.a0=1e9;t.a1=-1;const b=t.g.boundingSphere;b.center.y=(lo+hi)/2;b.radius=TKR+.15+(hi-lo)/2}}
 /* Ein Feld in seine Kachel schreiben: Höhe y, Normale (nx, nz), Farbe aus tmp und Belag aus wgT (beides von paint) */
 function bodenFeld(t,i,j,y,nx,nz){const q=(j-t.j0)*t.w+i-t.i0,c=t.color.array,b=t.belag.array,n=t.normal.array;t.position.array[q*3+1]=y;n[q*2]=nx*32767;n[q*2+1]=nz*32767;
-  for(let e=0;e<4;e++)b[q*4+e]=Math.min(255,wgT[e]*127.5+.5);c[q*4]=Math.min(255,Math.sqrt(tmp.r/FMAX)*255+.5);c[q*4+1]=Math.min(255,Math.sqrt(tmp.g/FMAX)*255+.5);c[q*4+2]=Math.min(255,Math.sqrt(tmp.b/FMAX)*255+.5);if(j-t.j0<t.a0)t.a0=j-t.j0;if(j-t.j0>t.a1)t.a1=j-t.j0}
+  for(let e=0;e<4;e++)b[q*4+e]=Math.min(255,wgT[e]*127.5+.5);c[q*4]=Math.min(255,Math.sqrt(tmp.r/FMAX)*255+.5);c[q*4+1]=Math.min(255,Math.sqrt(tmp.g/FMAX)*255+.5);c[q*4+2]=Math.min(255,Math.sqrt(tmp.b/FMAX)*255+.5);if(j-t.j0<t.a0)t.a0=j-t.j0;if(j-t.j0>t.a1)t.a1=j-t.j0;
+  if(!(i%FBS||j%FBS)){const J=j/FBS,f=J*FBN+i/FBS;FB.p[f*3+1]=y;FB.n[f*2]=n[q*2];FB.n[f*2+1]=n[q*2+1];for(let e=0;e<4;e++){FB.b[f*4+e]=b[q*4+e];FB.c[f*4+e]=c[q*4+e]}if(J<FB.a0)FB.a0=J;if(J>FB.a1)FB.a1=J}}
 /* Farbe (linear) und Normale von Feld k zurücklesen, für die Übersichtskarte */
 const bodenLies=[0,0,0,0,0,0];function bodenWert(k){const i=k%N,j=k/N|0,t=boden[Math.min(TN2-1,j/TK|0)*TN2+Math.min(TN2-1,i/TK|0)],q=(j-t.j0)*t.w+i-t.i0,c=t.color.array,n=t.normal.array,L=bodenLies;for(let e=0;e<3;e++)L[e]=(c[q*4+e]/255)**2*FMAX;L[3]=n[q*2]/32767;L[5]=n[q*2+1]/32767;L[4]=Math.sqrt(Math.max(0,1-L[3]*L[3]-L[5]*L[5]));return L}
 const col=x=>new THREE.Color(x);
