@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.3 Bild bis zum Rand (23.12.2026)
+
+- **Keine schwarzen Ränder mehr:** Am Handy füllt das Spiel wieder den ganzen Bildschirm, auch neben Kamera und Home-Balken. Die Knöpfe bleiben davon weg
+
 ## 2.1.2 Abgemeldet heißt abgemeldet (22.12.2026)
 
 - Wer sich abmeldet, während das Spiel gerade in die Cloud sichert, wird nicht mehr von allein wieder angemeldet

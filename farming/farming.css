@@ -3,7 +3,7 @@
 .hofseite #keys:not([hidden]){margin-top:16px}
 body.hofseite:not(.touch) #hint{bottom:150px}
 #uhr{font-weight:700;font-size:15px;margin-top:7px}.hofseite #goal{max-width:36ch}
-#feldinfo{right:max(14px,env(safe-area-inset-right));top:calc(max(14px,env(safe-area-inset-top)) + 220px);min-width:150px;max-width:230px;background:var(--glas);color:#fff;border-radius:8px;padding:9px 12px;line-height:1.35}#feldinfo b{display:block;font:900 22px/1 "Saira Extra Condensed",Impact,sans-serif;margin-bottom:4px}#feldinfo small{font-size:14px}
+#feldinfo{right:max(14px,var(--sar));top:calc(max(14px,var(--sat)) + 220px);min-width:150px;max-width:230px;background:var(--glas);color:#fff;border-radius:8px;padding:9px 12px;line-height:1.35}#feldinfo b{display:block;font:900 22px/1 "Saira Extra Condensed",Impact,sans-serif;margin-bottom:4px}#feldinfo small{font-size:14px}
 #tacho{grid-column:2;color:#fff;text-align:center;text-shadow:0 2px 0 rgba(40,20,5,.65),0 0 14px rgba(20,10,0,.6);font-weight:700}#tacho[hidden]{display:none}#kmh{font-size:64px}#kmh::after{content:' km/h';font-size:20px}#gang{font-size:14px}
 .hofseite.play #karte{pointer-events:auto;cursor:pointer}
 .buch{display:flex;justify-content:space-between;padding:5px 2px;border-top:1px solid var(--knopf)}.buch .minus{color:var(--warn)}.dein{padding:0 10px}.klein.oben{margin:0 0 10px!important}
@@ -11,10 +11,10 @@ body.hofseite:not(.touch) #hint{bottom:150px}
 .tafel{overflow-x:auto}.tafel table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}.tafel th,.tafel td{padding:7px 6px;text-align:right;border-top:1px solid var(--knopf);white-space:nowrap}.tafel th:first-child{text-align:left}.tafel i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;box-shadow:0 0 0 1px currentColor}.tafel .best{background:var(--mach);color:var(--tinte);font-weight:700;border-radius:4px}
 .lw.lg{grid-template-columns:110px 1fr 90px}.tl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:0;font-size:15px}.tl dd{margin:0;align-self:center}.tl kbd{box-shadow:0 0 0 1px #cbbfae}
 .row .kn{flex:none;flex-wrap:wrap;justify-content:flex-end}#stall{width:min(560px,calc(100% - 24px))}#stall .knopfreihe{margin-top:18px}#stall .lw{grid-template-columns:70px 1fr 110px;font-size:15px;margin-bottom:9px}
-.touch #feldinfo{top:calc(max(14px,env(safe-area-inset-top)) + 100px);padding:6px 10px;max-width:190px}.touch:not(.tablet) #feldinfo small{font-size:12px}.touch:not(.tablet) #feldinfo b{font-size:17px}.tablet #feldinfo{top:calc(max(14px,env(safe-area-inset-top)) + 216px)}
+.touch #feldinfo{top:calc(max(14px,var(--sat)) + 100px);padding:6px 10px;max-width:190px}.touch:not(.tablet) #feldinfo small{font-size:12px}.touch:not(.tablet) #feldinfo b{font-size:17px}.tablet #feldinfo{top:calc(max(14px,var(--sat)) + 216px)}
 .touch.play #tacho{position:absolute;left:calc(var(--li) + var(--j) + 14px);bottom:var(--un)}.touch #kmh{font-size:34px}.touch #gang,.touch:not(.tablet) #uhr{font-size:12px}
 .touch.hofseite.play #ctx #tasten{flex-flow:column;align-items:flex-end}
-@media(max-height:500px){.touch:not(.tablet) #feldinfo{left:max(14px,env(safe-area-inset-left));right:auto;top:94px;max-width:40vw}.touch.hofseite.play #ctx #tasten{flex-flow:row wrap;max-width:46vw;justify-content:flex-end}}
+@media(max-height:500px){.touch:not(.tablet) #feldinfo{left:max(14px,var(--sal));right:auto;top:94px;max-width:40vw}.touch.hofseite.play #ctx #tasten{flex-flow:row wrap;max-width:46vw;justify-content:flex-end}}
 @media(orientation:portrait){.touch.hofseite.play:not(.tablet) #gauge{position:fixed;left:14px;right:auto;transform:none;margin:0;bottom:calc(var(--un) + var(--j) + 14px);width:180px}}
 @media(max-width:480px){.hofseite #modusName{display:none}}
 
