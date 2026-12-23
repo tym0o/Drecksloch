@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v35';
+const CACHE='drecksloch-app-v36';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -17,7 +17,6 @@ const CORE=[
   '../js/auftraege.js',
   '../js/baeume.js',
   '../js/basis.js',
-  '../js/quer.js',
   '../js/bauhof.js',
   '../js/bauteile.js',
   '../js/brecher.js',
@@ -184,7 +183,7 @@ self.addEventListener('fetch',event=>{
       }
       return response;
     }catch(error){
-      const saved=await cache.match(request,{ignoreSearch:inApp}); // im Rahmen (quer.js) hängt ?quer=1 dran
+      const saved=await cache.match(request,{ignoreSearch:inApp});
       if(saved)return saved;
       if(request.mode==='navigate')return cache.match('./index.html');
       throw error;

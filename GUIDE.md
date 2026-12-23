@@ -279,8 +279,6 @@ Der Hof aus dem Farming DLC gehört immer dazu.
 
 ## Grafik
 
-Am Handy ist das Bild immer quer, auch mit Drehsperre. Abschalten geht in den Grafikeinstellungen unter „Automatisch quer“.
-
 Ruckelt es, nimm im Hauptmenü oder im Pausenmenü unter „Einstellungen“ die Stufe Niedrig. Am meisten bringen Schatten aus und weniger Auflösung. Bei „Von allein sparen, wenn es ruckelt“ regelt das Spiel Schärfe, Schatten und Gras selbst und dreht sie wieder hoch, sobald es flüssig läuft. „FPS anzeigen“ zeigt auch die Dichte (Bildpunkte) und die Sparstufe von 0 bis 3. Im Stromsparmodus macht das iPad höchstens 30 Bilder. Der „Leistungstest“ darunter misst, was auf deinem Gerät bremst.
 
 Dort steht auch „Farben im Menü“: wie das Gerät, hell oder dunkel.

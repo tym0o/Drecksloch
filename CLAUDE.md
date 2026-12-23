@@ -12,7 +12,6 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 
 | Datei | Inhalt |
 |---|---|
-| `js/quer.js` | Steht im `<head>`, nicht unten: steckt das Spiel am Handy in einen Rahmen (`iframe`), der hochkant um 90 Grad gedreht wird (`G.quer`). Im Rahmen gelten eigene `innerWidth` und Media Queries, `env(safe-area-…)` ist dort 0, darum überall `--sat`, `--sar`, `--sab`, `--sal` nehmen (setzt `querRand`). Vollbild geht über `top` |
 | `js/basis.js` | Hilfsfunktionen, Tastenhilfe, Zufall und Rauschen |
 | `js/karte.js` | Höhenfeld-Arrays, `genesis()` erzeugt die Welten, Rastergröße |
 | `js/erztal.js` | Erzsorten `ERZ`, Daten und Gelände vom Erztal (Karte 7), `ADERN`, `SEEN`, `LAGER` der aktuellen Welt |

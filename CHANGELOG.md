@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.4 Selber drehen (23.12.2026)
+
+- **Automatisch quer ist wieder weg:** Das Spiel dreht am Handy nichts mehr von allein, du hältst es einfach quer. Das Bild geht wieder über den ganzen Bildschirm
+- **Hauptmenü am Handy:** Unten überlappt nichts mehr
+
 ## 2.1.3 Bild bis zum Rand (23.12.2026)
 
 - **Keine schwarzen Ränder mehr:** Am Handy füllt das Spiel wieder den ganzen Bildschirm, auch neben Kamera und Home-Balken. Die Knöpfe bleiben davon weg
