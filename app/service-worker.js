@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v38';
+const CACHE='drecksloch-app-v39';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -76,6 +76,15 @@ const CORE=[
   '../js/battle.js',
   '../js/battlehud.js',
   '../js/dev.js',
+  '../js/abriss.js',
+  '../js/altbau.js',
+  '../js/schutt.js',
+  '../js/stadt.js',
+  '../js/abmaschinen.js',
+  '../js/recycling.js',
+  '../js/neubau.js',
+  '../js/stadtbild.js',
+  '../js/abnetz.js',
   '../js/leistung.js',
   '../js/duell.js',
   '../js/pass.js',

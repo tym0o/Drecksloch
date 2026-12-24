@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3 Abriss! (24.12.2026)
+
+- **Grauhausen:** Neue Welt zum Abreißen. Omas Häuschen, Wasserturm, Fabrik mit Schlot, Plattenbau, Stadtverwaltung, Kühlturm, Garagen und eine alte Brücke, alles innen eingerichtet und alles geht kaputt. Wer unten die Stützen wegnimmt, bringt das ganze Haus zum Einsturz
+- **Vier neue Maschinen:** Langer Lulatsch mit Zange, Hammer und Greifer, die Dicke Berta mit der Abrissbirne, der kleine Abbruchroboter Brocki und der Abroller mit zwei Containern
+- **Schutt wegfahren:** Aus jeder Wand werden Brocken aus Beton, Ziegel, Holz und Stahl. Laden, zum Recyclinghof fahren, abkippen, dort wird sortiert und bezahlt
+- **Aus Alt wird Neu:** Auf jedem freien Platz baust du etwas hin: Spielplatz, Aussichtsturm, Stadion, Wohnhaus, Riesenrad, Freibad und Seilbrücke. Mit jedem Neubau wird die Stadt bunter
+- Dynamit klebt jetzt auch an Wänden, in Grauhausen bis zu zwölf Ladungen in Reihe
+- Auch Bagger, Raupe und Radlader kommen durch Wände, nur langsamer
+- Dreizehn Aufträge, zehn Ziele und ein eigenes Kapitel in der Fahrschule
+- Im Mehrspieler sehen alle dieselben Trümmer. Gäste dürfen mit einreißen und Schutt fahren, die vier Abrissmaschinen fährt der Gastgeber
+
 ## 2.2 Die Wand kommt (24.12.2026)
 
 - **Erdrutsche:** Wer eine Grubenwand höher als gut drei Meter steil stehen lässt, dem kommt sie irgendwann runter. Vorher rieselt es und es gibt eine Warnung, bei Nässe geht es früher los

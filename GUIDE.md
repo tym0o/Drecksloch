@@ -311,6 +311,7 @@ Alle sind 416 mal 416 m groß, nur das Riesenland ist mit 614 mal 614 m mehr als
 | Tiefer Wald | Sägewerk: 140 € pro Stamm. Urwaldriesen geben sechs Stämme | Kupfer, Silber, Kohle | Dampflok |
 | Steinbruch | Bis zu zwölf Ladungen legen und in Reihe zünden | Marmor, Eisen, Kohle | Ufo |
 | Erztal | Klamm, zwei Berge, Bergsee | Kohle bis Smaragd | |
+| Grauhausen | Alte Häuser abreißen, Schutt wegfahren, neu bauen | | |
 | Riesenland | Alles auf einmal: zwei Berge mit Schnee, Strom, Urwald, Dünen, Strand und Meer, dazu sechs Außenposten | alles von Ton bis Smaragd | Raddampfer |
 
 **Wetter:** Etwa alle sieben Minuten zieht etwas durch: Schauer, Gewitter und Nebel auf Wiese, im Wald und im Erztal, Staubstürme in Steinbruch und Tagebau. Regen wäscht die Maschinen, der Boden glänzt nass, und danach steht manchmal ein Regenbogen am Himmel. Abschalten geht in den Einstellungen unter Grafik.
@@ -395,6 +396,27 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 ## Felsen sprengen
 
 Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber.
+
+## Abriss in Grauhausen
+
+1. **Einreißen:** Fahr an ein altes Haus und mach es kaputt, egal womit. Das Haus rechnet mit: Fehlt unten zu viel, kommt oben alles runter. Halt Abstand, herabfallende Teile schubsen dich weg.
+2. **Schutt wegfahren:** Brocken mit Bagger, Radlader oder Greifer in Kipper oder Container laden und auf die Betonfläche vom Recyclinghof kippen. Beton bringt 60 € je m³, Ziegel 70 €, Holz 50 € und Stahl 160 €.
+3. **Neu bauen:** Ist der Platz leer, geht das Bauprojekt weiter wie alle anderen: Boden vorbereiten, Material holen, zusehen.
+
+Das Projekt startet von allein, sobald am Haus etwas fehlt. Sind alle sieben Neubauten fertig, heißt die Stadt Bunthausen. In der Sandbox stellst du im Menü unter „Firma“ mit „Altbau wieder hin“ das alte Haus zurück.
+
+Die vier Abrissmaschinen stehen am Schrottweg rechts vom Bauhof. Hinlaufen und F, beim ersten Mal kosten sie Geld (zweimal drücken).
+
+| Maschine | Preis | So geht sie |
+|---|---|---|
+| Langer Lulatsch | 12.000 € | Maus aufs Haus halten, der Arm fährt hin und arbeitet. E wechselt Zange, Hammer und Greifer, Leertaste lässt den Greifer los |
+| Dicke Berta | 9.000 € | E schaltet auf Abriss. Maus halten zieht die Kugel zurück, loslassen lässt sie schwingen. A D schwenken, W S neigen, Leertaste und Shift: Kugel hoch und runter |
+| Brocki | 4.000 € | Wie der Lulatsch, nur klein und wendig. Gut für drinnen |
+| Abroller | 8.000 € | E stellt den Container ab und lädt ihn wieder auf (rückwärts ran, Haken an Haken), Leertaste kippt ihn aus |
+
+**Sprengen:** Dynamit (Taste 9) klebt in der Nähe von Häusern an der Wand. Bis zu zwölf Ladungen gehen nacheinander hoch. Ein Schlot fällt auf die Seite, auf der das Loch ist.
+
+**Mehrspieler:** Alle sehen dieselben Trümmer. Die vier Abrissmaschinen und das Dynamit gehören dem Gastgeber, Gäste reißen mit Bagger, Raupe und Radlader ein und fahren den Schutt weg.
 
 ## Steine und Brecher
 

@@ -79,7 +79,7 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/depot.js` | Maschinenpark (`DPARK`): Stellplätze und Ringe für Teermaschine, Tankwagen, Kran, Brecher, Schaufelrad. `dpHolen()` stellt zurück, `depot()` lässt den Brecher hinterherrollen |
 | `js/werkzeug.js` | Werkzeug zu Fuß (`WKZ`, `WZEUG`): Pinsel, Presslufthammer, Motorsäge. `wkWirk()` rechnet beim Gastgeber, `wkHand()` hält es fest |
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
-| `js/platz.js` | Der Platz auf dem Bauhof: Bodenfarbe (`hofFarbe`), Pflaster, Denkmal je Welt (`PL_BAU`, zehn Einträge), Hofplan (`plOrte()`, `plHin()`) |
+| `js/platz.js` | Der Platz auf dem Bauhof: Bodenfarbe (`hofFarbe`), Pflaster, Denkmal je Welt (`PL_BAU`, elf Einträge), Hofplan (`plOrte()`, `plHin()`) |
 | `js/raub.js` | Bananenüberfall auf die Leute vom Bauhof (`raubTu()`, der Gastgeber zahlt in `raubChef()`), Platzen nach zu viel Currywurst (`platzen()`) |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
@@ -96,6 +96,15 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/battle.js` | Bagger-Battle, Regeln (`BAT`, `btStart()`, `btTakt()`, `btFeuer()`, `btFeind()`, `btBoss()`), Tasten (`btTaste()`), Controller (`btPad()`), eigene Karte über Kamera-Ebene 1 (`btKarte()`, alles Battle-Sichtbare mit `btAdd()`). Speichert im Battle nichts, Ausbau in `dreckspatz-battle` (`btStand()`): `BT_MOD`, `BT_WAFFE`, `BT_BAGGER`, `BT_ARENA` nur hinten anhängen, `id` in `BT_ABZ` nie ändern. `imBattle()` (steuerung.js) fragt, ob gekämpft wird, dann ruht die Baustelle in `step()` |
 | `js/battlehud.js` | Bagger-Battle, Anzeige: `#btHud`, Zahlen und Radar auf einer Leinwand, Karten, Menüseite (`btMalen()`), Musik (`btMusik()`) |
 | `js/duell.js` | Bagger-Duell im Mehrspieler (`DU`, `NET.duell`), nutzt Arena, Waffen und Anzeige vom Battle. Nachrichten fangen mit `du` an und laufen über `duPost()` |
+| `js/stadt.js` | Grauhausen (Karte 10): Gelände, Straßen, Bauplätze (`PLAETZE`) |
+| `js/abriss.js` | Abriss, die Technik: Gebäude aus Teilen (`abBau()`, `abL`), Statik (`abStatik`), fallende Stücke (`abK`), Schaden (`abSchlag`, `abKnall`), Stand in `W.abr` |
+| `js/altbau.js` | Die alten Gebäude (`ALTBAU`). Reihenfolge und Zahl der Teile nie ändern, `W.abr` speichert je Teil ein Bit |
+| `js/schutt.js` | Schuttbrocken (`sch`, `W.tr`), Haufenraster `shH`, Behälter (`SBE`, für abgestellte Maschinen `sbKopie()`) |
+| `js/abmaschinen.js` | Langer Lulatsch, Brocki, Dicke Berta, Abroller mit Containern (`MU`, `W.mul`), gekauft in `S.abm` |
+| `js/recycling.js` | Recyclinghof (`REC_P`), sortiert in `W.rec`, Preise `REC_PREIS` |
+| `js/neubau.js` | Neubauten als Bauprojekte: Messarten `abriss` und `schutt`, sieben Projekte, alte Brücke befahrbar (`abDeck`) |
+| `js/stadtbild.js` | Häuser drumherum (`SB_HAUS`), Lampen, Ortsschild, wird mit jedem Neubau bunter (`stadtBunt()`, `W.bunt`) |
+| `js/abnetz.js` | Abriss im Mehrspieler: `anSenden()` beim Gastgeber, `anLesen()` beim Gast, Treffer von Gästen `abh` und `abt` |
 | `js/leistung.js` | Leistungstest in den Grafikeinstellungen (`leistungTest()`), solange `LT.an` gilt, steht die Hauptschleife |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
@@ -106,13 +115,13 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 - **Normale Skripte, keine ES-Module.** `index.html` muss per Doppelklick laufen, Module gehen über `file://` nicht.
 - Alle Dateien teilen sich einen globalen Bereich. Jeden Namen auf oberster Ebene nur einmal vergeben, Reihenfolge der Skripte nicht ändern.
 - Das Spiel hieß früher Dreckspatz. Schlüssel und Repository heißen weiter so, alles Sichtbare im Spiel heißt Drecksloch.
-- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch`, `-erztal` und `-tagebau` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-figur`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
+- **Spielstände müssen nach Updates weiter laden.** Die Schlüssel `dreckspatz-s`, `dreckspatz-1`, `dreckspatz-1-sumpf`, `-wueste`, `-schnee`, `-wald`, `-steinbruch`, `-erztal`, `-tagebau`, `-riese` und `-stadt` (Karriere), `dreckspatz-<modus>-s` und `dreckspatz-<modus>-<Karte>` (Sandbox `frei`, Knallhart `hart`), `dreckspatz-modus`, `dreckspatz-grafik`, `dreckspatz-figur`, `dreckspatz-profil`, `dreckspatz-profile` sowie die Feldnamen darin nicht umbenennen. Neue Felder brauchen einen Standardwert. Andere Profile haben dieselben Schlüssel mit `dreckspatz@<id>-`, darum immer über `pKey()`, `sKey()` und `wKey()` gehen. Kommt ein Schlüssel dazu, muss er auch in `KMUSTER` (konto.js).
 - Gelände wird als Unterschied zu `genesis()` gespeichert (Format `v:4`). Wer die Formeln in `karte.js`, `erztal.js` oder `welten.js` ändert, verschiebt gespeichertes Gelände. `v:3` gilt nur noch fürs Erztal, andere alte Stände werden ignoriert, Kohle, Upgrades, Fahrzeuge, Ruf und freie Welten bleiben.
 - Alle Welten haben dasselbe Raster (`N` 1041, 416 mal 416 m). Wege, Adern, Seen und Brocken in den Weltdaten nicht ändern. Neue Erzsorten in `ERZ` nur hinten anhängen.
 - Das Riesenland (Karte 9) ist 614 m groß statt 416. `N` und `Z0` stehen beim Laden fest (`RIESE` in karte.js, gemerkt in `dreckspatz-riese`), darum lädt die Seite beim Wechsel zwischen groß und normal einmal neu (`groesseWechseln`, für Gäste `netzWeltLesen`). Der Bauhof liegt dort mitten auf der Karte: nie `z>YARD` für „außerhalb vom Hof“ nehmen, sondern `hofD(x,z)>0`, und `YV` statt `YARD` als vorderen Rand für alles, was verstreut wird.
 - Karte 3 war der Vulkan und bleibt ein leerer Platz (`WELT[3]` ist leer), damit die Nummern stimmen. Reihenfolge der Welten: `REIHE`, die nächste sagt `naechsteWelt()`.
 - Eigene Felder der Extras im Weltstand: `W.grab`, `W.mx`, `W.mxM`, `W.oel`, `W.feg`.
-- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen zehn Einträge, auch für die leere 3. Gesperrt sind Welten nur in Knallhart. Ob eine Welt offen ist, sagt `offen(i)`.
+- Neue Listen mit einem Eintrag je Welt (`[...][map]`) brauchen elf Einträge, auch für die leere 3. Gesperrt sind Welten nur in Knallhart. Ob eine Welt offen ist, sagt `offen(i)`.
 - Aufträge nur hinten anhängen, die `id` nie ändern. Preise stehen in `MODELLE` als alter Preis, den neuen rechnet die Zeile darunter aus.
 - Felsen: `felsenNeu()` darf nur vom Urgelände (`h0`) und `hash()` abhängen, `W.felsweg` speichert Nummern.
 - Neue Knöpfe im HUD gehören in eine Gruppe in `#mehr` und ins Aktionsrad (`AR_IN` oder `AR_OUT`), keine neuen Einzeltasten. Direkter Maschinenwechsel läuft über `wechsel()`, außerhalb von Sandbox und Mehrspieler nur in die Nachbarmaschine.
@@ -173,6 +182,7 @@ Regeln dazu:
 - `S.firma` ist `null` oder `{name, logo, farbe, lack}`. Logos in `FI_LOGO` nur hinten anhängen. `BH.gelb` trägt die Firmenfarbe, was immer gelb bleiben soll, nimmt `M.y`. Nach jeder Änderung `firmaAn()` rufen.
 - Solange `TM.an` gilt, kommen Gas, Lenken, Kippen und Schild aus `TM` statt von Tasten. Neue Eingaben in Kipper, Walze oder Raupe müssen das beachten. Vor dem Silo (x 30, z bis -10) muss frei bleiben.
 - `S.hof` nennt die gebauten Gebäude. Gebaut wird weiter in bauhof.js, `HOFT` sortiert danach der Lage nach in Gruppen. Neues zu einem Gebäude gehört in seinen Kasten oder direkt in `HOFT[id].g`, Wände bekommen `hof:id`. Nach jeder Änderung `hofZeigen()`.
+- Abriss: Alte Häuser sind keine `BAUTEN`, gegen sie stößt `abWaende()`. Im Mehrspieler rechnet nur der Gastgeber, bei Gästen darf nichts `abBrich()` oder `schNeu()` rufen. `SCHN` ist bei allen gleich, gespart wird über `SCHGR`. Neue Behälter für Schutt in `SBE` eintragen, die `id` steht im Spielstand.
 - Fahrbahnen in der Luft: `deck` im Projekt füllt `dk[k]`. `hAt()` und `rhAt()` liefern dort die Brücke, `h[k]` den Boden darunter. Mit Wänden (`waende`) absperren, sonst springt von unten jemand hoch.
 - `grT[k]` ist der Boden, unter den keiner gräbt. Beton aus Projekten setzt `fix` und `grT` nach jedem Laden neu (`pjFest`).
 - Stationen im Gelände legt `hubNeu({..., frei:1, an:true})` an.

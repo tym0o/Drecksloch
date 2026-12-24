@@ -7,7 +7,7 @@ const smFern=f=>{let b=null,bd=99;for(const m of SM)if(m.da){const k=kasten(m,m.
 const smMerk=m=>{if(!W.sm||typeof W.sm!=='object')W.sm={};W.sm[m.id]=[+m.x.toFixed(2),+m.z.toFixed(2),+m.yaw.toFixed(3)];changed=true};
 const smSichern=()=>{if(NET.gast||smMap!==map||smW!==W)return;const c=changed;for(const m of SM)if(m.da)smMerk(m);changed=c}; // ruft merke() beim Speichern
 const smRunter=()=>K.ShiftLeft||K.ShiftRight||ptr.runter; // Ausleger oder Haken runter: nur Shift oder der Knopf, nie ein Klick ins Bild
-function smAuf(m){if(m.kauf&&!abmHat(m))return abmKauf(m);smIch=m;m.v=0;fuss.auf=true;fuss.v=0;ich.visible=false;orb.d=m.weit;orb.pitch=.4;beep([60,90,70,110],.09,'sawtooth');if(m.auf)m.auf();schalter();hud(true);toast(m.name+': '+m.hint(),4)}
+function smAuf(m){if(m.kauf&&!abmHat(m))return abmKauf(m);smIch=m;m.v=0;fuss.auf=true;fuss.v=0;ich.visible=false;orb.d=m.weit;orb.pitch=.4;beep([60,90,70,110],.09,'sawtooth');if(m.auf)m.auf();schalter();hud(true);toast(isTouch?m.name:m.name+': '+m.hint(),isTouch?2:4)}
 function smAb(still){const m=smIch;if(!m)return;if(m.ab&&!still&&m.ab()===false)return;smIch=null;m.v=0;fuss.auf=false;smMerk(m);const [fx,fz]=fwd(m.yaw),s=m.stoss[2]*m.g+1;fuss.x=clamp(m.x-fz*s,-H+2,H-2);fuss.z=clamp(m.z+fx*s,Z0+2,Z1-2);fuss.yaw=m.yaw;fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);fuss.luft=fuss.vy=0;ich.visible=fuss.an;orb.d=6;orb.pitch=.28;if(!still){schalter();hud(true)}}
 const smTasten=()=>{const ok=playing&&!paused;return ok?[clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y,-1,1),clamp((K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-joy.x,-1,1)]:[0,0]};
 /* Fahren: t Gas, s Lenkung, top Tempo, dreh Wendigkeit, kette: dreht auch im Stand */

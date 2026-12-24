@@ -1,6 +1,6 @@
 # Drecksloch
 
-Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Neun große Welten, darunter das Riesenland, eine Sandbox, Mehrspieler mit bis zu vier Freunden, ein Bagger-Battle mit Raketen und ein Hof zum Ackern.
+Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch den Sumpf bauen, ganze Berge wegbaggern und mit dem Crossbike drüberballern. Gründe deine eigene Baufirma, stell Leute ein und bau Großprojekte wie den Staudamm. Zehn große Welten, darunter das Riesenland und eine Stadt zum Abreißen, eine Sandbox, Mehrspieler mit bis zu vier Freunden, ein Bagger-Battle mit Raketen und ein Hof zum Ackern.
 
 ![Schaufelradbagger im Tagebau](screenshots/09-schaufelradbagger-im-tagebau.jpg)
 
@@ -49,7 +49,7 @@ Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0
 
 ## Was drin ist
 
-- **Acht Welten** mit je 416 mal 416 m: Wiese, Sumpftal, Treibsandwüste, Schneepass, Tiefer Wald, Steinbruch, Erztal und Tagebau. Alle sind von Anfang an offen, nur in Knallhart schaltest du sie frei
+- **Zehn Welten:** Wiese, Sumpftal, Treibsandwüste, Schneepass, Tiefer Wald, Steinbruch, Erztal, Tagebau und Grauhausen mit je 416 mal 416 m, dazu das größere Riesenland. Alle sind von Anfang an offen, nur in Knallhart schaltest du sie frei
 - **Jede Welt hat ihr Ding:** Crossstrecke, Unwetter, Ölquellen und Sandstürme, Lawine, Sägewerk, Sprengungen in Reihe, Förderband
 - **Eigene Baufirma** mit Name, Logo und Farbe, Mitarbeitern und einem Bauhof zum Ausbauen
 - **Großprojekte:** Material hinfahren und zusehen, wie das Bauwerk Stück für Stück wächst, bis zur eigenen Firmenzentrale
