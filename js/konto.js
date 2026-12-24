@@ -82,7 +82,7 @@ function gcMalen(){const l=$('gcListe');if(!l)return;const unten=l.scrollHeight-
 async function gcHol(){if(GC.warte||!CLOUD.url)return;if(!navigator.onLine){GC.fehl='Du bist offline. Der Chat geht nur mit Internet.';GC.hol=performance.now();if(seite==='chat')gcMalen();return}GC.warte=true;try{const n=await cloudRuf('chat_lesen',{p_nach:GC.last});if(n&&n.length){GC.liste=GC.liste.concat(n).slice(-80);GC.last=n[n.length-1].id;GC.neu=1}GC.fehl=''}
   catch(e){GC.fehl=/antwortet/.test(e.message)?'Der Chat ist auf dem Server noch nicht eingerichtet.':'Keine Verbindung zum Chat.'}GC.warte=false;GC.hol=performance.now();
   if(seite==='chat'){try{localStorage.setItem('dreckspatz-gc',GC.last)}catch(e){}gcMalen()}gcZaehler()}
-function gcZaehler(){const b=$('bChat');if(!b)return;const n=seite==='chat'?0:GC.liste.filter(m=>m.id>gcGesehen()).length;b.dataset.n=n?n>9?'9+':n:'';}
+function gcZaehler(){const b=$('bChat');if(!b)return;const n=seite==='chat'?0:GC.liste.filter(m=>m.id>gcGesehen()).length;b.dataset.n=$('bMenuMehr').dataset.n=n?n>9?'9+':n:'';}
 $('gcZeile').onsubmit=async e=>{e.preventDefault();const k=gcKonto(),t=$('gcText').value.trim().slice(0,120);if(!t)return;if(!k)return gcMalen();  $('gcText').disabled=true;try{await cloudRuf('chat_schreiben',{p_name:k.name,p_schluessel:k.schluessel,p_text:t});$('gcText').value='';GC.neu=1;await gcHol()}catch(x){toast(x.message)}$('gcText').disabled=false;$('gcText').focus()};
 $('gcText').onkeydown=e=>e.stopPropagation();
 setInterval(()=>{if(document.hidden||!$('start')||$('start').hidden&&seite!=='chat')return;const t=performance.now()-GC.hol;if(seite==='chat'&&!$('start').hidden?t>4000:seite==='haupt'&&t>30000)gcHol()},1000);

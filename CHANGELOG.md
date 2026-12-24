@@ -7,8 +7,10 @@
 - **Schutt wegfahren:** Aus jeder Wand werden Brocken aus Beton, Ziegel, Holz und Stahl. Laden, zum Recyclinghof fahren, abkippen, dort wird sortiert und bezahlt
 - **Aus Alt wird Neu:** Auf jedem freien Platz baust du etwas hin: Spielplatz, Aussichtsturm, Stadion, Wohnhaus, Riesenrad, Freibad und Seilbrücke. Mit jedem Neubau wird die Stadt bunter
 - Dynamit klebt jetzt auch an Wänden, in Grauhausen bis zu zwölf Ladungen in Reihe
-- Auch Bagger, Raupe und Radlader kommen durch Wände, nur langsamer
-- Dreizehn Aufträge, zehn Ziele und ein eigenes Kapitel in der Fahrschule
+- **Hauptmenü am Handy aufgeräumt:** Vorn stehen nur noch die Spiele, Baggerpass, Mehrspieler und Figur. Chat, Hilfe, Optionen, Neuigkeiten und Ideen liegen hinter „Mehr“
+- Auch Bagger, Raupe und Radlader kommen durch Wände, nur langsamer. Der Baggerarm bleibt an der Wand hängen, bis sie nachgibt
+- Dreizehn Aufträge, zehn Ziele und ein eigenes Kapitel in der Fahrschule. Ist die Stadt sauber, kippt bei Schutt-Aufträgen jemand Nachschub ab
+- Kein Hänger mehr, wenn ein Projektschritt, ein Auftrag oder eine Fuhre fertig wird. Gespeichert wird jetzt nebenbei
 - Im Mehrspieler sehen alle dieselben Trümmer. Gäste dürfen mit einreißen und Schutt fahren, die vier Abrissmaschinen fährt der Gastgeber
 
 ## 2.2 Die Wand kommt (24.12.2026)

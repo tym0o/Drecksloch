@@ -76,6 +76,8 @@ function packWert(p,v){if(p.s>=0){p.o.push(v&65535);p.n=v?0:p.n+1;const l=p.o.le
   else if(v){p.o.push(p.z,0,v&65535);p.s=p.o.length-1;p.n=p.z=0}else if(++p.z===65535){p.o.push(65535,0);p.z=0}}
 const packEnde=p=>{if(p.s>=0)p.o[p.s-1]=p.o.length-p.s;return dicht(p.o)};
 function saveSanft(){if(wechselt||NET.gast||spar||typeof BAT!=="undefined"&&BAT.an)return;FELD.forEach(([n,a],i)=>{if(!SPARK.includes(n))SPAR[i]=a;else if(SPAR[i])SPAR[i].set(a);else SPAR[i]=a.slice()});merke();changed=false;spar={i:0,k:0,p:packer(),o:{v:4,gel,S:modus==='karriere'&&!map?S:0}}}
+/* Mitten im Spiel nach einem Erfolg: sofort anfangen, aber in Häppchen. save() am Stück wären hier 100 bis 300 ms Standbild */
+function saveBald(){changed=true;spar=null;saveSanft()}
 function sparen(){if(!spar)return;if(spar.i<FELD.length){const [n,,f]=FELD[spar.i],a=SPAR[spar.i],alt=snap[n],p=spar.p,e=Math.min(NN,spar.k+SPAR_N);
     for(let k=spar.k;k<e;k++)packWert(p,Math.round(f===255?clamp(a[k],0,1)*f:clamp(a[k]*f,-32767,32767))-alt[k]);
     spar.k=e;if(e===NN){spar.o[n]=packEnde(p);spar.p=packer();spar.k=0;spar.i++}return}

@@ -158,6 +158,8 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 - Handy-Bedienung klein halten: Maße und Farben stehen als `.touch.touch.play:not(.tablet)` am Ende von style.css (`--j`, `--a`, `--k`, `--dg`, `--dr`). Das Geräusch der Erde (`tn.kG`) nie lauter als die Hydraulik.
 - `buendeln()` (szene.js, auch für den Hof) verschmilzt feste Teile über Materialgrenzen: Farbe, Rauheit und Metall stehen je Eckpunkt, Schatten wirft ein eigenes Stück (`geometry.nurSch`). Farbänderungen trägt `fusTakt()` nach. Materialien, die später leuchten oder durchsichtig werden, brauchen `userData.eigen=true`.
 - Geht ein Licht an oder aus, baut three alle Shader neu. Neue Lichter darum nie im Spiel zuschalten, ohne sie in `vorwaermen()` (grafik.js) vorzubereiten.
+- Hauptmenü am Handy: Seltenes liegt hinter „Mehr“ (`menuMehr()`, Klasse `menuMehr` an `#start`, reine CSS-Sache am Ende von style.css). Neue Knöpfe auf der Startseite dort einsortieren.
+- Speichern mitten im Spiel nur mit `saveBald()` oder `saveSanft()` (in Häppchen), `save()` steht 100 bis 300 ms und gehört an Stellen, wo das Spiel sowieso anhält.
 - Touch-Knöpfe neben dem Joystick: Symbol in `TSYM` (aktionsrad.js) eintragen, dann liegt der Knopf im Bogen. Ohne Symbol erscheint er mit Text darüber.
 - Texte im Spiel auf Deutsch, kurz und locker.
 - Spielbare Änderungen kommen in `CHANGELOG.md`, neue Bedienung auch in `GUIDE.md`.

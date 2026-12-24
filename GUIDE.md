@@ -106,7 +106,7 @@ Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „B
 
 ### Was ist neu?
 
-Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version. Ein gelbes „Neu“ heißt: Die hast du noch nicht gesehen. „Alle Änderungen“ zeigt jede Version bis zurück zur 0.1, zum Aufklappen. In der installierten App geht das auch offline.
+Oben im Hauptmenü stehen die wichtigsten Neuheiten der letzten Version. Ein gelbes „Neu“ heißt: Die hast du noch nicht gesehen. „Alle Änderungen“ zeigt jede Version bis zurück zur 0.1, zum Aufklappen. In der installierten App geht das auch offline. Am Handy liegen Neuigkeiten, Chat, Hilfe, Optionen, Mail und Ideen-Box hinter „Mehr“, ein roter Punkt heißt: Da ist was Neues.
 
 ### Cheats in der Sandbox
 
@@ -417,6 +417,10 @@ Die vier Abrissmaschinen stehen am Schrottweg rechts vom Bauhof. Hinlaufen und F
 **Sprengen:** Dynamit (Taste 9) klebt in der Nähe von Häusern an der Wand. Bis zu zwölf Ladungen gehen nacheinander hoch. Ein Schlot fällt auf die Seite, auf der das Loch ist.
 
 **Mehrspieler:** Alle sehen dieselben Trümmer. Die vier Abrissmaschinen und das Dynamit gehören dem Gastgeber, Gäste reißen mit Bagger, Raupe und Radlader ein und fahren den Schutt weg.
+
+Der normale Bagger kann auch einreißen: Löffel gegen die Wand schwingen oder draufhalten. Der Arm bleibt hängen, bis sie nachgibt. Ziegel gehen schnell, Beton dauert.
+
+Bei Schutt-Aufträgen vom Schwarzen Brett zeigt der Strahl erst auf den Haufen, mit Ladung dann auf den Recyclinghof. Liegt in der Stadt nichts mehr rum, wird extra etwas abgekippt.
 
 ## Steine und Brecher
 

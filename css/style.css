@@ -498,3 +498,27 @@ button.zu{position:relative}.farben button.zu{opacity:.45}.farben button.zu::aft
 
 #leistung{left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;max-width:calc(100% - 28px);max-height:calc(100% - 28px);overflow:auto;box-sizing:border-box;padding:14px 18px;border-radius:12px;background:rgba(20,17,14,.92);color:#fff;pointer-events:auto}#leistung pre{margin:0 0 10px;font:600 13px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;user-select:text;-webkit-user-select:text}
 #bDevS{top:max(12px,var(--sat));left:50%;transform:translateX(-50%);z-index:6;pointer-events:auto;padding:7px 14px;min-height:36px;border:0;border-radius:999px;background:rgba(20,23,26,.72);color:#b9f5b0;font-size:14px;font-weight:700}body.pause #bDevS{display:none}
+/* Hauptmenü am Handy: vorn nur Losbaggern, die drei Spiele und eine Reihe, der Rest hinter „Mehr“ (.menuMehr) */
+#bMenuMehr,#bMenuZu,#menuMehrT{display:none!important}
+@media (max-width:560px),(max-height:500px) and (orientation:landscape){
+ #start [data-s="haupt"]:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+ #start [data-s="haupt"]>*{grid-column:1/-1;margin:0!important;width:auto!important}
+ #start [data-s="haupt"]>nav.neben{display:contents}
+ #start #bPass,#start nav.neben button{grid-column:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:6px 2px;font:700 12px/1.1 Inter,sans-serif;text-align:center;border-radius:12px;position:relative}
+ #start #bPass span{flex:none}#start #bPass b{font:inherit}#start #bPass small{display:none}#start #bPass>i:first-child,#start nav.neben i{font-size:20px;font-style:normal;line-height:1}
+ #start #bPass .pz{position:absolute;top:4px;right:6px;padding:3px 6px;font-size:11px}
+ #start:not(.menuMehr) :is([data-s="haupt"]>#rand>:not(#kTipp),#bChat,nav.neben [data-zu="steuer"],nav.neben [data-zu="einst"]),#start:not(.menuMehr) #wer{display:none}
+ #start [data-s="haupt"] #bMenuMehr{display:flex!important}
+ #bMenuMehr[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:4px;right:6px;min-width:18px;padding:1px 5px;border-radius:9px;background:var(--hot);color:#fff;font-size:11px;font-weight:800}
+ #bMenuMehr.neu:not([data-n]:not([data-n=""]))::after{content:"";position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--hot)}
+ #start #rand{display:grid;grid-template-columns:1fr 1fr;gap:8px}#start #rand>#kTipp,#start #rand>#neu{grid-column:1/-1;order:0}
+ /* zweite Ansicht */
+ #start.menuMehr>.blatt>h1,#start.menuMehr :is(#standText,[data-s="haupt"]>nav:not(.neben),.wo,#bPass,nav.neben [data-zu="netz"],nav.neben [data-zu="figur"],#kTipp),#start.menuMehr [data-s="haupt"] #bMenuMehr{display:none!important}
+ #start.menuMehr [data-s="haupt"]:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}
+ #start.menuMehr #bMenuZu{display:block!important;justify-self:start}#start.menuMehr #menuMehrT{display:block!important}
+ #start.menuMehr #rand :is(#bNews,#bIdee){min-height:48px;padding:8px 12px;font-size:14px;justify-content:center;align-items:center;text-align:center}
+ #start.menuMehr #rand #neu{padding:10px 12px}#start.menuMehr #rand #neuKopf{font-size:14px}#start.menuMehr #rand .neuAlle{min-height:34px;font-size:13px;padding:0 12px}
+ #start.menuMehr>.blatt{padding-bottom:30px}#start.menuMehr #wer{left:max(14px,var(--sal));right:14px;font-size:11px;line-height:1.4}
+}
+@media (max-height:500px) and (orientation:landscape){#start [data-s="haupt"]>nav:not(.neben) .go{width:min(320px,100%);min-height:48px;font-size:20px}body:not(.hofseite) #start .wo button{min-height:88px}.hofseite #start [data-s="haupt"]>.wo~nav:not(.neben){display:flex;flex-direction:row;gap:6px}.hofseite #start [data-s="haupt"]>.wo~nav button{flex:1;padding:0 6px;text-align:center;font-size:14px}#start .wo b{font-size:24px}}
+@media (max-width:560px){#start .wo b{font-size:24px}#start .wo button{min-height:104px}}

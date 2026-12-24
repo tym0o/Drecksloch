@@ -64,7 +64,7 @@ function fuLaden(r){if(!r&&(cur!==3||fuss.an))return toast('Komm mit dem Kipper 
   const x=MAT[f[s.l][0]]+' geladen'+(n>1?', gleich für '+n+' Fuhren':'')+'. Ab zur Baustelle!';if(!TM.an)toast(x,2.8);hud(true)}
 function fuAbliefern(r){const s=pjSt(r),w=W.fuhre,d=r.d,F=FUHREN[d.id];W.fuhre=null;changed=true;if(!s||s.f||s.l===undefined||s.l>=F.length)return;const m=F[s.l],n=Math.min(w.n,F.length-s.l),vor=s.l;s.l+=n;
   const neu=Math.max(0,s.l-(s.bl|0));s.bl=Math.max(s.bl|0,s.l);const t=MAT[m[0]]+' da! Jetzt '+(n>1?'geht es richtig los':'kommt '+m[1].replace(/^den /,'der ').replace('goldenen','goldene'));if(neu)earn(fuLohn(d)*neu,t);else toast(t,2.6);if(NET.an)netzSag({t:'toast',x:t});
-  const [x,z]=fuOrt(d);rausch(420,90,.7,.6*nah(x,z,60));klang(170,60,.4,.4*nah(x,z,60),{typ:'triangle'});shake=Math.max(shake,.6*nah(x,z,25));for(let i=0;i<14;i++)puff(x+(Math.random()-.5)*5,hAt(x,z)+.4,z+(Math.random()-.5)*4,2);hud(true);save()}
+  const [x,z]=fuOrt(d);rausch(420,90,.7,.6*nah(x,z,60));klang(170,60,.4,.4*nah(x,z,60),{typ:'triangle'});shake=Math.max(shake,.6*nah(x,z,25));for(let i=0;i<14;i++)puff(x+(Math.random()-.5)*5,hAt(x,z)+.4,z+(Math.random()-.5)*4,2);hud(true);saveBald()}
 
 /* ---- Was man davon sieht: Ladung auf der Pritsche, Stapel auf der Baustelle ---- */
 let fuLast=null,fuK='',fuSagT=0;

@@ -110,6 +110,7 @@ function digger(on,dt){
   up.rotation.y=ex.slew;const a1=Math.atan2(y,r)+Math.acos(clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1)),a2=-(Math.PI-Math.acos(clamp((L1*L1+L2*L2-d*d)/(2*L1*L2),-1,1)));
   if(!pro||ex.a1===undefined){ex.a1=a1;ex.a2=a2;ex.a3=ex.phi-a1-a2}bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;
   bk.scale.set(bs,bs,1+S.lv[0]*.2);tiltrotator(on,dt);ex.root.updateMatrixWorld(true);
+  if(map===10&&typeof abBaggerarm==='function')abBaggerarm(dt); // Hauswände halten den Arm auf
   if(pro){const deep=()=>{let m=-9;for(const p of plan?[[LB,0],[1,.6],[.5,.7]]:[[1.6,0],[1.1,.7],[.5,1],[-.1,.5]]){lv.set(p[0],p[1],0).applyMatrix4(bk.matrixWorld);m=Math.max(m,surf(lv.x,lv.z)-lv.y)}return m};let d=deep();
     const stell=w=>{[ex.slew,ex.a1,ex.a2,ex.a3]=w;up.rotation.y=ex.slew;bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;ex.root.updateMatrixWorld(true)},voll=ex.load>=cap()*.98;
     /* Setzt der Löffel zu flach oder ganz zugedreht auf, drückt ihn der Boden in den Grabwinkel. Sonst klemmt er nur und nichts geht kaputt */

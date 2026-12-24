@@ -288,9 +288,21 @@ function abWaende(dt){if(!abL.length)return;const dran=(v,st,g,mass,ramm,hoch)=>
   if(!NET.gast)for(const m of SM)if(m.da)dran(m,m.stoss,m.g||1,m.stoss[3],m.ramm??1,m.hoehe||2.6);
   if(fuss.an&&!fuss.auf)dran(fuss,[.3,.3,.3,.1],1,.1,0,1.7)}
 /* Der normale Bagger haut mit dem Löffel: je schneller er schwingt, desto mehr bricht. Schwächer als die Abrissmaschinen */
+/* Der Arm geht nicht durch Wände: Steckt der Löffel neu in einem Teil, geht das Gelenk zurück, das schuld ist. Ankommen mit Schwung schlägt zu, danach drückt er, bis die Wand nachgibt */
+const abHP=[[1.35,.25],[.2,.75],[-.05,0]],abHV=new THREE.Vector3(),abHieb={an:false,t:0,x:0,y:0,z:0,vx:0,vy:0,vz:0};let abGut=null;
+const abDrin=(e=.12)=>{for(const p of abHP){bk.localToWorld(abHV.set(p[0],p[1],0));const w=abWo(abHV.x,abHV.y,abHV.z,e*ex.g);if(w&&!w[1].leicht)return w}return null};
+const abArmS=(q,sl,ar)=>{if(sl)ex.slew=q[0];if(ar){ex.r=q[1];ex.y2=q[2];ex.phi=q[3];ex.a1=q[4];ex.a2=q[5];ex.a3=q[6]}up.rotation.y=ex.slew;bm.rotation.z=ex.a1;stick.rotation.z=ex.a2;bucket.rotation.z=ex.a3;ex.root.updateMatrixWorld(true)};
+function abBaggerarm(dt){abHieb.an=false;if(cur!==0||fuss.an||!netzMein(ex)||!abL.length){abGut=null;return}
+  const neu=[ex.slew,ex.r,ex.y2,ex.phi,ex.a1,ex.a2,ex.a3];if(!abGut||!abDrin()){abGut=neu;abHieb.t=0;return}
+  const kx=abHV.x,ky=abHV.y,kz=abHV.z;bk.localToWorld(abLB.set(1,.3,0));const X=abLB.x,Y=abLB.y,Z=abLB.z;abArmS(abGut,1,1);if(abDrin(-.12)){abArmS(neu,1,1);abGut=neu;return} // steckte schon drin (Haus kam zum Bagger): laufen lassen
+  bk.localToWorld(abLB.set(1,.3,0));const d=Math.max(dt,.004);Object.assign(abHieb,{an:true,x:kx,y:ky,z:kz,vx:(X-abLB.x)/d,vy:(Y-abLB.y)/d,vz:(Z-abLB.z)/d});abHieb.t+=dt;
+  abArmS(neu,1,1);abArmS(abGut,1,0);let sl=true,ar=false;if(abDrin()){abArmS(neu,1,1);abArmS(abGut,0,1);sl=false;ar=true;if(abDrin()){abArmS(abGut,1,1);sl=true}}
+  if(sl)ex.sv*=-.1;if(ar){ex.vr=ex.vy2=ex.vp=0;ex.j1=ex.j2=ex.j3=0}abGut=[ex.slew,ex.r,ex.y2,ex.phi,ex.a1,ex.a2,ex.a3]}
 let abLT=0;const abLA=new THREE.Vector3(),abLB=new THREE.Vector3();
-function abLoeffel(dt){if(cur!==0||fuss.an||!netzMein(ex)){abLA.set(0,-99,0);return}bk.localToWorld(abLB.set(1,.3,0));const alt=abLA.y>-90,vx=(abLB.x-abLA.x)/dt,vy=(abLB.y-abLA.y)/dt,vz=(abLB.z-abLA.z)/dt,v=Math.hypot(vx,vy,vz);abLA.copy(abLB);if(!alt||v<.9||v>40||(abLT-=dt)>0)return;const w=abWo(abLB.x,abLB.y,abLB.z,.35*ex.g);if(!w)return;abLT=.13;const g=ex.g,q=Math.min(1.4,5/v);
-  const e=abSchlag(abLB.x,abLB.y,abLB.z,.95*g,Math.min(95,v*26)*g*g,vx*q*.5,vy*q*.4,vz*q*.5,{stahl:.5,beton:.7});if(e.n||NET.gast){shake=Math.max(shake,Math.min(.6,v*.08));crunch=Math.max(crunch,.45);abGeraeusch(abLB.x,abLB.z,Math.min(7,v));for(let i=0;i<2;i++)abStaub(w[0],w[1],.9)}}
+function abLoeffel(dt){if(cur!==0||fuss.an||!netzMein(ex)){abLA.set(0,-99,0);return}bk.localToWorld(abLB.set(1,.3,0));const alt=abLA.y>-90,H=abHieb;let abD=false,vx=(abLB.x-abLA.x)/dt,vy=(abLB.y-abLA.y)/dt,vz=(abLB.z-abLA.z)/dt,v=Math.hypot(vx,vy,vz);abLA.copy(abLB);abLT-=dt;
+  if(H.an){abLB.set(H.x,H.y,H.z);const w=Math.hypot(H.vx,H.vy,H.vz),druck=H.t>.3?Math.min(4.5,2+H.t*.7):0;if(w>40)return;if(druck>w)abD=true;if(w>v||druck>v){const q=Math.max(w,druck)/(w||1);vx=H.vx*q;vy=H.vy*q;vz=H.vz*q;v=w*q}}
+  if(!alt||v<.9||v>40||abLT>0)return;const w=abWo(abLB.x,abLB.y,abLB.z,.35*ex.g);if(!w)return;abLT=abD?.3:.13;const g=ex.g,q=Math.min(1.4,5/v);
+  const e=abSchlag(abLB.x,abLB.y,abLB.z,.95*g,Math.min(95,v*26)*g*g,vx*q*.5,vy*q*.4,vz*q*.5,abD?{stahl:.3,beton:.14}:{stahl:.5,beton:.35});if(e.n||NET.gast){shake=Math.max(shake,Math.min(.6,v*.08));crunch=Math.max(crunch,.45);abGeraeusch(abLB.x,abLB.z,Math.min(7,v));for(let i=0;i<2;i++)abStaub(w[0],w[1],.9)}}
 /* Fällt gerade was auf eine Maschine? Es scheppert, mehr nicht */
 let abAuaT=0;function abTreffer(){if(time<abAuaT)return;const v=fuss.an&&!fuss.auf?fuss:smIch||V[cur];for(const k of abK){if(k.hg||k.v.y>-4)continue;const d=Math.hypot(k.p.x-v.x,k.p.z-v.z);if(d<k.gr*.5+1.5&&k.p.y-k.gr*.5<v.y+3.4&&k.p.y>v.y){abAuaT=time+2.5;shake=Math.max(shake,1.6);kracht(v.x,v.z,v.y,7,true);v.kx=(v.kx||0)+(v.x-k.p.x)/(d||1)*3;v.kz=(v.kz||0)+(v.z-k.p.z)/(d||1)*3;if(v===fuss){fuss.vy=5;fuss.luft=.01;toast('Autsch! Helm auf und Abstand halten',2.4)}else toast('Das hat gescheppert! Halt mehr Abstand',2.4);return}}}
 
