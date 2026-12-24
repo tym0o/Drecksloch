@@ -104,7 +104,7 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/recycling.js` | Recyclinghof (`REC_P`), sortiert in `W.rec`, Preise `REC_PREIS` |
 | `js/neubau.js` | Neubauten als Bauprojekte: Messarten `abriss` und `schutt`, sieben Projekte, alte Brücke befahrbar (`abDeck`) |
 | `js/stadtbild.js` | Häuser drumherum (`SB_HAUS`), Lampen, Ortsschild, wird mit jedem Neubau bunter (`stadtBunt()`, `W.bunt`) |
-| `js/abnetz.js` | Abriss im Mehrspieler: `anSenden()` beim Gastgeber, `anLesen()` beim Gast, Treffer von Gästen `abh` und `abt` |
+| `js/abnetz.js` | Abriss im Mehrspieler: `anSenden()` beim Gastgeber, `anLesen()` beim Gast, Treffer von Gästen `abh` und `abt`, Gäste in Abrissmaschinen `sma`, `smz`, `smh`, `smb` (`anSitze()`, `anGastFahrt()`) |
 | `js/leistung.js` | Leistungstest in den Grafikeinstellungen (`leistungTest()`), solange `LT.an` gilt, steht die Hauptschleife |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
@@ -193,7 +193,7 @@ Regeln dazu:
 
 Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäumen: nicht anfassen, vorher `origin/main` holen.
 
-- Sondermaschinen stehen nicht in `V`, sondern in `SM`. Wer drin sitzt, ist zu Fuß (`fuss.auf`), `smIch` sagt in welcher. Gibt es nur beim Gastgeber.
+- Sondermaschinen stehen nicht in `V`, sondern in `SM`. Wer drin sitzt, ist zu Fuß (`fuss.auf`), `smIch` sagt in welcher. Gibt es nur beim Gastgeber, außer den vier Abrissmaschinen (`ANM`): Die fahren auch Gäste. `m.fahrer` ist ein anderer Fahrer, `smMein(m)` sagt, wer rechnet. Eingaben in `takt()` nur über `smEin()`, nie direkt aus `K` oder `ptr`: Beim Gast läuft `takt()` fürs Bild, beim Gastgeber mit denselben Eingaben für alles, was zählt. Schaden vom Werkzeug über `amSchlag()`.
 - In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie, im Mehrspieler bei jedem für sich. Nie direkt auf `V` anhängen.
 - `id` in `SRM` nie ändern (`S.kauf`, `S.srad`).
 

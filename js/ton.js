@@ -52,7 +52,7 @@ function tonBau(){const c=AC,r=c.sampleRate,gain=(v,z)=>{const g=c.createGain();
   tn.wG=gain(0,welt);tn.wF=filt('bandpass',320,.6,tn.wG);lauf(nb,tn.wF).playbackRate.value=.7;tn.gG=gain(0,welt);tn.gF=filt('lowpass',75,.7,tn.gG);lauf(nb,tn.gF).playbackRate.value=.5;tn.rG=gain(0,welt);tn.rF=filt('bandpass',2600,.35,tn.rG);lauf(nb,tn.rF)}
 
 /* ---- Einmalige Geräusche ---- */
-const nah=(x,z,w=50)=>clamp(1.15-Math.hypot(x-V[cur].x,z-V[cur].z)/w,0,1)**1.5;
+const nah=(x,z,w=50,o=smIch||V[cur])=>clamp(1.15-Math.hypot(x-o.x,z-o.z)/w,0,1)**1.5;
 function stimme(q,g,s,t,echo){stimmen++;q.onended=()=>{stimmen--;g.disconnect()};g.connect(welt);if(echo)g.connect(halle);q.stop(s+t)}
 function huell(g,s,t,v,an=.003){g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+an);g.gain.exponentialRampToValueAtTime(.0001,s+Math.max(t,an+.01))}
 function rausch(f,f2,t,v,{q=.8,typ='bandpass',verz=0,echo=false,an}={}){if(!hoer()||stimmen>26||v<.004)return;const s=AC.currentTime+verz,n=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain();n.buffer=tn.nb;n.loop=true;b.type=typ;b.Q.value=q;b.frequency.setValueAtTime(f,s);b.frequency.exponentialRampToValueAtTime(f2,s+t);huell(g,s,t,v,an);n.connect(b);b.connect(g);n.start(s,Math.random()*1.9);stimme(n,g,s,t+.02,echo)}

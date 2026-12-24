@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=21,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=22,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -143,6 +143,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
    case'wz':return wkPost(m,nr);
    case'geh':m={t:'geh',nr,p:m.p,te:m.te,wz:m.wz};netzAlle(m,nr);return netzSag(m,nr);
    case'abh':case'abt':return anVonGast(m);
+   case'sma':case'smb':case'smz':case'smh':return anGastFahrt(nr,m,c);
    case'erz':if(m.a!==0&&ERZ[m.a]&&[m.v,m.x,m.y,m.z].every(Number.isFinite)&&inMap(m.x,m.z,-2))erzStein(m.a,clamp(m.v,.05,.6),m.x,clamp(m.y,ROCK,HMAX+2),m.z);return;
    case'z':/* Stände gehen gesammelt mit dem nächsten Takt raus, sonst schickt der Gastgeber bei zehn Leuten über tausend Pakete die Sekunde */netzAlle(m,nr);if(m.seil!==undefined)netzSag({t:'z',seil:m.seil},nr);return;
    case'k':case'baum':case'stamm':netzAlle(m,nr);return netzSag(m,nr)}}
@@ -168,7 +169,7 @@ function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FE
 function netzWelt(){for(const nr of NET.verb.keys())if(PARK.includes(flVon(nr)))delete NET.wer[flSitz(nr)];const w=NET.sitze;fuhrpark(0);flNeu();w.forEach((n,i)=>{if(n!=null)NET.wer[i]=n});flSitze();netzRef();for(const [nr,c] of NET.verb)if(NET.leute.some(l=>l.nr===nr)){for(const i in NET.stand)NET.stand[i]=[];schick(c,netzWeltPost(nr))}}
 function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;if((i===9)!==RIESE){/* andere Kartengröße: einmal neu laden und gleich wieder beitreten */merkSitz('dreckspatz-gast',NET.code);merkSitz('dreckspatz-gname',nName());NET.an=false;NET.peer?.destroy();try{localStorage.setItem('dreckspatz-riese',i===9?'1':'')}catch(e){}wechselt=true;location.hash='';location.reload();return}
   NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);modus=m.modus;const s=m.S||{};
-  S.cash=zahl(s.cash);S.loads=zahl(s.loads);S.dug=zahl(s.dug);S.lv=[0,1,2].map(q=>clamp(zahl(s.lv?.[q])|0,0,3));S.kauf=kuerzel(s.kauf);S.lack={};S.tun={};S.frei=6;map=i;W=i?(S[WKEY[i]]=leer()):Object.assign(S,leer());const w=m.W||{};
+  S.cash=zahl(s.cash);S.loads=zahl(s.loads);S.dug=zahl(s.dug);S.lv=[0,1,2].map(q=>clamp(zahl(s.lv?.[q])|0,0,3));S.kauf=kuerzel(s.kauf);S.lack={};S.tun={};S.frei=6;S.abm=[];map=i;W=i?(S[WKEY[i]]=leer()):Object.assign(S,leer());const w=m.W||{};
   Object.assign(W,{goals:zahl(w.goals)|0,found:ganze(w.found),gates:tore(w.gates),trassen:trLies(w.trassen),pumpen:puLies(w.pumpen),best:zahl(w.best),fertig:!!w.fertig,proj:pjLies(w.proj),weg:ganze(w.weg),teP:tePOk(w.teP)?w.teP:null,staemme:Array.isArray(w.staemme)?w.staemme.filter(Array.isArray):[],pos:Array.isArray(w.pos)?w.pos:null});for(const k of NWZ)W[k]=zahl(w[k]);
   cheat={...OHNE};genesis();restore(m.o);for(const p of [...PARK])flRaus(p);flNeu();if(Array.isArray(m.mid)&&m.mid.length===V.length&&m.mid.every(Number.isInteger))NET.mid=m.mid.slice();for(const k in m.wer||{})if(Number.isInteger(m.wer[k]))NET.wer[k]=m.wer[k];flSitze();NET.seq=0;NET.seil=null;dress();netzRef();NET.stand=V.map(()=>[]);{const l=Array.isArray(m.fl)?m.fl.filter(flOk):[];for(const e of l)if(NET.mid.includes(e[1][0]))netzStand(e[1]);for(let q=0;q<V.length;q++)if(NET.stand[q].length)netzZeig(q,.016,true);pkMap=map;flLesen(l)}
   merkAlt();NET.bereit=true;netzStatus('');netzInfoLesen(m.info||{});if(!playing)begin();const meiner=flSitz(NET.nr);if(meiner!==null)flHin(meiner);else flZuFuss();panel(null);toast(WELT[map]+(meiner===null?isTouch?'. Such dir eine Maschine aus: hinlaufen und einsteigen, oder über das Menü':'. Such dir eine Maschine aus: hinlaufen und F, oder 1 bis 7':''),4);netzMalen();cheatsMalen()}
@@ -178,7 +179,7 @@ function peerAuf(id){return new Promise((ja,nein)=>{const p=id?new Peer(id):new 
 async function netzHosten(){if(NET.an)return;netzStatus('Baustelle wird aufgemacht …');const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789',r=crypto.getRandomValues(new Uint8Array(5)),code=[...r].map(q=>A[q%A.length]).join('');
   try{await netzLaden();const p=await peerAuf(NPRE+code);Object.assign(NET,{an:true,gast:false,nr:0,code,leute:[{nr:0,name:nName(),fig:meinAus}],ack:{},fuell:[],klumpen:[],seil:null});flNeu();NET.wer[cur]=0;flSitze();netzRef();
     p.on('connection',c=>{let nr=1;while(NET.verb.has(nr))nr++;if(nr>=NPLATZ){c.on('open',()=>{schick(c,{t:'nein',x:'Die Baustelle ist voll'});setTimeout(()=>c.close(),500)});return}
-      NET.verb.set(nr,c);c.on('data',m=>{try{netzVonGast(nr,m,c)}catch(e){console.warn('Netz',e)}});const weg=()=>{if(NET.verb.get(nr)!==c)return;NET.verb.delete(nr);const l=NET.leute.find(q=>q.nr===nr);NET.leute=NET.leute.filter(q=>q.nr!==nr);flFrei(nr);delete NET.sitzQ[nr];NET.seil=null;flSag();netzSag({t:'leute',l:NET.leute});netzMalen();if(l)toast(l.name+' ist weg')};
+      NET.verb.set(nr,c);c.on('data',m=>{try{netzVonGast(nr,m,c)}catch(e){console.warn('Netz',e)}});const weg=()=>{if(NET.verb.get(nr)!==c)return;NET.verb.delete(nr);const l=NET.leute.find(q=>q.nr===nr);NET.leute=NET.leute.filter(q=>q.nr!==nr);flFrei(nr);anFrei(nr);delete NET.sitzQ[nr];NET.seil=null;flSag();netzSag({t:'leute',l:NET.leute});netzMalen();if(l)toast(l.name+' ist weg')};
       c.on('close',weg);c.on('error',weg);c.on('iceStateChanged',s=>{if(s==='failed'||s==='closed')weg()});
       /* Geister raus: Wer nie richtig ankommt oder ohne Abschied verschwindet (Tab zu, Handy gesperrt), hielt sonst den Platz für immer */
       const seit=performance.now();let lose=0;const iv=setInterval(()=>{if(NET.verb.get(nr)!==c)return clearInterval(iv);const s=c.peerConnection?.iceConnectionState;if(!c.open?performance.now()-seit>20000:s==='disconnected'?(lose+=5)>=20:(lose=0,false)){clearInterval(iv);weg();try{c.close()}catch(e){}}},5000)});
@@ -192,7 +193,7 @@ async function netzBeitreten(code){code=String(code||'').trim().toUpperCase().re
   catch(e){if((S.map===9)!==RIESE){merkSitz('dreckspatz-grund',netzText(e));wechselt=true;return location.reload()}NET.peer?.destroy();NET.peer=null;netzStatus(netzText(e))}}
 /* Gast: alles war nur geliehen, neu laden holt den eigenen Spielstand zurueck */
 function netzEnde(grund){if(!NET.an)return;if(NET.duell)duAus();const gast=NET.gast;if(gast){NET.an=false;try{sessionStorage.setItem('dreckspatz-grund',grund||'')}catch(e){}NET.peer?.destroy();location.hash='';location.reload();return}
-  NET.an=NET.lobby=false;NET.peer?.destroy();NET.peer=null;NET.verb.clear();flEnde();NET.leute=[];NET.seil=null;NET.klumpen=[];zufWeg();NET.stand=V.map(()=>[]);netzMalen();if(grund)toast(grund)}
+  NET.an=NET.lobby=false;NET.peer?.destroy();NET.peer=null;NET.verb.clear();anFrei();flEnde();NET.leute=[];NET.seil=null;NET.klumpen=[];zufWeg();NET.stand=V.map(()=>[]);netzMalen();if(grund)toast(grund)}
 
 /* ---------- Takt ---------- */
 function netz(dt){if(!NET.an)return;eskTakt(dt);if(!NET.duell&&(NET.t+=dt)>.066){NET.t=0;const l=[];for(let i=0;i<V.length;i++)if(netzMein(V[i])){if(i===cur||!NET.gast&&(Math.abs(V[i].v)+Math.abs(V[i].w||0)>.02||(NET.ruhe=(NET.ruhe||0)+1)%9===0))l.push(flEin(netzPack(i)))}

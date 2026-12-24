@@ -416,7 +416,7 @@ Die vier Abrissmaschinen stehen am Schrottweg rechts vom Bauhof. Hinlaufen und F
 
 **Sprengen:** Dynamit (Taste 9) klebt in der Nähe von Häusern an der Wand. Bis zu zwölf Ladungen gehen nacheinander hoch. Ein Schlot fällt auf die Seite, auf der das Loch ist.
 
-**Mehrspieler:** Alle sehen dieselben Trümmer. Die vier Abrissmaschinen und das Dynamit gehören dem Gastgeber, Gäste reißen mit Bagger, Raupe und Radlader ein und fahren den Schutt weg.
+**Mehrspieler:** Alle sehen dieselben Trümmer. Jeder darf in die vier Abrissmaschinen, in jede passt einer. Hinlaufen und einsteigen wie sonst auch. Fehlt sie noch, kaufen auch Gäste sie mit einem zweiten Druck, das Geld kommt aus der gemeinsamen Kasse. Nur das Dynamit gehört dem Gastgeber.
 
 Der normale Bagger kann auch einreißen: Löffel gegen die Wand schwingen oder draufhalten. Der Arm bleibt hängen, bis sie nachgibt. Ziegel gehen schnell, Beton dauert.
 

@@ -285,7 +285,7 @@ function abWaende(dt){if(!abL.length)return;const dran=(v,st,g,mass,ramm,hoch)=>
         if(vn>.6&&mass>2){const q=mass*vn*vn*.55*ramm;if(NET.gast)anRamme(o,t,q,fx*v.v*.6,fz*v.v*.6);else{t.hp-=q;o.wach=3}if(v===V[cur]||v===smIch){crunch=Math.max(crunch,.5);shake=Math.max(shake,Math.min(1.2,vn*.25))}if(time>abRammT){abRammT=time+.16;kracht((k.x+w.x)/2,(k.z+w.z)/2,v.y,vn,false);for(let i=0;i<4;i++)abStaub(o,t,1.1)}if(t.hp<=0){abBrich(o,t.i,fx*v.v*.6,.8,fz*v.v*.6);v.v*=.72;continue}}
         v.x+=nx*d;v.z+=nz*d;k.x+=nx*d;k.z+=nz*d;if(vn>0)v.v*=Math.exp(-dt*18)}}};
   for(let i=0;i<V.length;i++){const v=V[i];if(!netzMein(v)||v.air&&v.y>rhAt(v.x,v.z)+4)continue;dran(v,STOSS[i],v.g||1,STOSS[i][3]*(v.g||1)**2,AB_RAMM[i],2.6*(v.g||1))}
-  if(!NET.gast)for(const m of SM)if(m.da)dran(m,m.stoss,m.g||1,m.stoss[3],m.ramm??1,m.hoehe||2.6);
+  for(const m of SM)if(m.da&&smMein(m))dran(m,m.stoss,m.g||1,m.stoss[3],m.ramm??1,m.hoehe||2.6);
   if(fuss.an&&!fuss.auf)dran(fuss,[.3,.3,.3,.1],1,.1,0,1.7)}
 /* Der normale Bagger haut mit dem Löffel: je schneller er schwingt, desto mehr bricht. Schwächer als die Abrissmaschinen */
 /* Der Arm geht nicht durch Wände: Steckt der Löffel neu in einem Teil, geht das Gelenk zurück, das schuld ist. Ankommen mit Schwung schlägt zu, danach drückt er, bis die Wand nachgibt */

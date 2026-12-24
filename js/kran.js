@@ -1,14 +1,18 @@
 /* ---------- Sondermaschinen und der Mobilkran ----------
    Sondermaschinen (SM) stehen neben den sieben Plätzen aus V: hinlaufen, U drücken, losfahren. Jede hat fahr, takt und hint.
-   Gespeichert: W.sm={id:[x,z,Richtung]}, fehlt der Eintrag, steht sie auf ihrem Heimplatz (heim) oder gar nicht da. Im Mehrspieler hat sie nur der Gastgeber */
+   Gespeichert: W.sm={id:[x,z,Richtung]}, fehlt der Eintrag, steht sie auf ihrem Heimplatz (heim) oder gar nicht da. Im Mehrspieler hat sie nur der Gastgeber, die vier Abrissmaschinen dürfen auch Gäste fahren (abnetz.js): m.fahrer ist dann seine Nummer, m.ein seine Eingaben */
 let smMap=-1,smW=null;
-const smNeu=o=>{SM.push(Object.assign(o,{sm:1,g:1,x:-999,z:0,yaw:0,y:0,v:0,w:0,kx:0,kz:0,p:0,r:0,dr:0,neu:true,da:false}));o.root.visible=false;scene.add(o.root);return o};
+const smNeu=o=>{SM.push(Object.assign(o,{sm:1,g:1,x:-999,z:0,yaw:0,y:0,v:0,w:0,kx:0,kz:0,p:0,r:0,dr:0,neu:true,da:false,fahrer:null,ein:null,soll:null}));o.root.visible=false;scene.add(o.root);return o};
 const smFern=f=>{let b=null,bd=99;for(const m of SM)if(m.da){const k=kasten(m,m.stoss),u=(f.x-k.x)*k.fx+(f.z-k.z)*k.fz,w=(f.z-k.z)*k.fx-(f.x-k.x)*k.fz,d=Math.hypot(Math.max(0,Math.abs(u)-k.l),Math.max(0,Math.abs(w)-k.b));if(d<2.2&&d<bd){bd=d;b=m}}return b};
 const smMerk=m=>{if(!W.sm||typeof W.sm!=='object')W.sm={};W.sm[m.id]=[+m.x.toFixed(2),+m.z.toFixed(2),+m.yaw.toFixed(3)];changed=true};
 const smSichern=()=>{if(NET.gast||smMap!==map||smW!==W)return;const c=changed;for(const m of SM)if(m.da)smMerk(m);changed=c}; // ruft merke() beim Speichern
 const smRunter=()=>K.ShiftLeft||K.ShiftRight||ptr.runter; // Ausleger oder Haken runter: nur Shift oder der Knopf, nie ein Klick ins Bild
-function smAuf(m){if(m.kauf&&!abmHat(m))return abmKauf(m);smIch=m;m.v=0;fuss.auf=true;fuss.v=0;ich.visible=false;orb.d=m.weit;orb.pitch=.4;beep([60,90,70,110],.09,'sawtooth');if(m.auf)m.auf();schalter();hud(true);toast(isTouch?m.name:m.name+': '+m.hint(),isTouch?2:4)}
-function smAb(still){const m=smIch;if(!m)return;if(m.ab&&!still&&m.ab()===false)return;smIch=null;m.v=0;fuss.auf=false;smMerk(m);const [fx,fz]=fwd(m.yaw),s=m.stoss[2]*m.g+1;fuss.x=clamp(m.x-fz*s,-H+2,H-2);fuss.z=clamp(m.z+fx*s,Z0+2,Z1-2);fuss.yaw=m.yaw;fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);fuss.luft=fuss.vy=0;ich.visible=fuss.an;orb.d=6;orb.pitch=.28;if(!still){schalter();hud(true)}}
+/* Eingaben einer Maschine: vom eigenen Fahrer, beim Gastgeber auch vom Gast, sonst nichts */
+const SE0={an:false,t:0,s:0,los:false,auf:false,runter:false,z:null},smEin=(m,ich2)=>{if(!ich2)return m.fahrer!=null&&m.ein&&time-m.ein.zeit<.8?m.ein:SE0;const an=playing&&!paused,[t,s]=smTasten();return{an,t,s,los:an&&!!ptr.down,auf:an&&!!(K.Space||ptr.alt),runter:an&&!!smRunter(),z:null}};
+/* Rechne ich diese Sondermaschine? */
+const smMein=m=>NET.gast?smIch===m:m.fahrer==null;
+function smAuf(m,ok){if(!ok){if(m.fahrer!=null)return toast('Da sitzt schon '+(NET.leute.find(l=>l.nr===m.fahrer)?.name||'jemand'));if(m.kauf&&!abmHat(m))return abmKauf(m);if(NET.gast)return anEin(m)}smIch=m;m.v=0;fuss.auf=true;fuss.v=0;ich.visible=false;orb.d=m.weit;orb.pitch=.4;beep([60,90,70,110],.09,'sawtooth');if(m.auf)m.auf();schalter();hud(true);toast(isTouch?m.name:m.name+': '+m.hint(),isTouch?2:4)}
+function smAb(still){const m=smIch;if(!m)return;if(m.ab&&!still&&m.ab()===false)return;smIch=null;m.v=0;fuss.auf=false;if(NET.gast)anAus();else smMerk(m);const [fx,fz]=fwd(m.yaw),s=m.stoss[2]*m.g+1;fuss.x=clamp(m.x-fz*s,-H+2,H-2);fuss.z=clamp(m.z+fx*s,Z0+2,Z1-2);fuss.yaw=m.yaw;fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);fuss.luft=fuss.vy=0;ich.visible=fuss.an;orb.d=6;orb.pitch=.28;if(!still){schalter();hud(true)}}
 const smTasten=()=>{const ok=playing&&!paused;return ok?[clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+joy.y,-1,1),clamp((K.KeyA||K.ArrowLeft?1:0)-(K.KeyD||K.ArrowRight?1:0)-joy.x,-1,1)]:[0,0]};
 /* Fahren: t Gas, s Lenkung, top Tempo, dreh Wendigkeit, kette: dreht auch im Stand */
 function smFahr(m,t,s,dt,top,dreh,kette){const L=m.stoss[1]*m.g,vor=Math.sign(m.v||t)*L;let [fx,fz]=fwd(m.yaw);const k=cell(m.x+fx*vor,m.z+fz*vor),zu=(k<0||wd[k]>.9||rhAt(m.x+fx*vor,m.z+fz*vor)-rhAt(m.x,m.z)>L*.62)&&vor;
@@ -18,8 +22,8 @@ function smFahr(m,t,s,dt,top,dreh,kette){const L=m.stoss[1]*m.g,vor=Math.sign(m.
 /* Auf den Boden stellen, dabei nie mit den Rädern drinstecken */
 function smStellen(m,dt,hl,hw,eben=0){const [fx,fz]=fwd(m.yaw),s=(a,b)=>rhAt(m.x+fx*a-fz*b,m.z+fz*a+fx*b),f=(s(hl,-hw)+s(hl,hw))/2,b=(s(-hl,-hw)+s(-hl,hw))/2,l=(s(hl,-hw)+s(-hl,-hw))/2,r=(s(hl,hw)+s(-hl,hw))/2,p=Math.atan2(f-b,2*hl)*(1-eben),q=-Math.atan2(r-l,2*hw)*(1-eben);let y=(f+b)/2;y+=clamp(steckt(m,hl,hw,y,p,q)-.06*(1-eben),0,1.5);
   const n=m.neu||Math.abs(m.y-y)>2.5;m.y=n?y:damp(m.y,y,9,dt);m.p=n?p:damp(m.p,p+(m.be||0)*.008,7,dt);m.r=n?q:damp(m.r,q,7,dt);m.neu=false;m.root.position.set(m.x,m.y,m.z);m.root.rotation.set(m.r,m.yaw,m.p,'YZX');m.root.updateMatrixWorld(true)}
-function smTakt(dt){if(smMap!==map||smW!==W){if(smIch)smAb(true);smMap=map;smW=W;schalter();for(const m of SM){const p=W.sm&&tePOk(W.sm[m.id])?W.sm[m.id]:m.heim&&(m.nur===undefined||m.nur===map)?m.heim:null;m.da=!!p&&!NET.gast&&(!m.darf||m.darf());if(p)[m.x,m.z,m.yaw]=p;m.v=0;m.neu=true;if(m.stand)m.stand()}}
-  for(const m of SM){if(NET.gast)m.da=false;m.root.visible=m.da;if(!m.da){if(m.weg)m.weg();continue}m.takt(dt,smIch===m);
+function smTakt(dt){if(smMap!==map||smW!==W){if(smIch)smAb(true);smMap=map;smW=W;schalter();for(const m of SM){const p=W.sm&&tePOk(W.sm[m.id])?W.sm[m.id]:m.heim&&(m.nur===undefined||m.nur===map)?m.heim:null;m.da=!!p&&!NET.gast&&(!m.darf||m.darf());m.fahrer=m.ein=m.soll=null;if(p)[m.x,m.z,m.yaw]=p;m.v=0;m.neu=true;if(m.stand)m.stand()}}
+  for(const m of SM){if(NET.gast){m.da=anDa(m);if(m.da&&smIch!==m)continue}else if(m.fahrer!=null)anZieh(m,dt);m.root.visible=m.da;if(!m.da){if(m.weg)m.weg();continue}m.takt(dt,smIch===m);
     if(smIch===m){fuss.x=m.x;fuss.z=m.z;fuss.y=fuss.gy=m.y+m.auge;fuss.yaw=m.yaw;fuss.v=0;ich.visible=false;if(!orb.drag&&orb.hold<0&&Math.abs(m.v)>.6)orb.yaw+=wrap(m.yaw-orb.yaw)*(1-Math.exp(-1.2*dt))}}}
 /* Reifen mit Stollen, Felge und Muttern */
 function smRad(p,x,r,z,b,felge){const g=new THREE.Group();g.position.set(x,r,z);p.add(g);stollen(g,r,b);cyl(r,b,M.dk,g,0,0,0,'z',26);const s=Math.sign(z);cyl(r*.62,.05,M.st,g,0,0,s*b*.5,'z',22);cyl(r*.5,.08,felge,g,0,0,s*b*.5,'z',22);cyl(r*.2,.16,M.ch,g,0,0,s*b*.5,'z',14);for(let i=0;i<10;i++){const a=i*.628;cyl(.03,.12,M.ch,g,Math.cos(a)*r*.38,Math.sin(a)*r*.38,s*b*.5,'z',6)}g.rotation.order='YXZ';g.r0=r;BEWEGT.add(g);return g}

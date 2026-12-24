@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4 Zusammen abreißen (24.12.2026)
+
+- **Abrissmaschinen für alle:** Im Mehrspieler dürfen jetzt auch Gäste in Langer Lulatsch, Brocki, Dicke Berta und Abroller. Hinlaufen, einsteigen, Wand weg. Einer schwingt die Birne, einer beißt oben, einer fährt den Schutt weg
+- **Gemeinsam kaufen:** Fehlt die Maschine noch, können Gäste sie aus der gemeinsamen Kasse kaufen
+- Abgestellte Container stehen im Mehrspieler jetzt auch Gästen im Weg, und Maschinen vom Gastgeber ebenso
+- Sitzt du in einer Sondermaschine, hörst du die Geräusche von dort und nicht mehr von deinem geparkten Bagger
+- Alle in der Runde brauchen die neue Version
+
 ## 2.3 Abriss! (24.12.2026)
 
 - **Grauhausen:** Neue Welt zum Abreißen. Omas Häuschen, Wasserturm, Fabrik mit Schlot, Plattenbau, Stadtverwaltung, Kühlturm, Garagen und eine alte Brücke, alles innen eingerichtet und alles geht kaputt. Wer unten die Stützen wegnimmt, bringt das ganze Haus zum Einsturz
