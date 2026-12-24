@@ -26,15 +26,15 @@ const wd=F32(),trock=F32(); // Wassertiefe und wie trocken ein Bachbett ist, bei
 const live=new Uint8Array(CN*CN),dirty=new Uint8Array(CN*CN),netD=new Uint8Array(CN*CN); // Bloecke, die rutschen, neu gemalt oder uebers Netz geschickt werden muessen
 const ZONE={x:-1,z:35},PORTAL={x:0,z:-900,y:1}; // Zieltor, steht in jeder Welt woanders (weltDaten). Im Erztal gibt es keins
 /* Welt 3 war der Vulkan. Die Nummer bleibt leer, weil Spielstände nur Nummern speichern. REIHE ist die Reihenfolge zum Freischalten */
-const WELT=['Wiese','Sumpftal','Treibsandwüste','','Schneepass','Tiefer Wald','Steinbruch','Erztal','Tagebau','Riesenland'],REIHE=[0,1,2,4,5,6],NACH=['auf die Wiese','ins Sumpftal','in die Wüste','','auf den Schneepass','in den tiefen Wald','in den Steinbruch'];
+const WELT=['Wiese','Sumpftal','Treibsandwüste','','Schneepass','Tiefer Wald','Steinbruch','Erztal','Tagebau','Riesenland','Grauhausen'],REIHE=[0,1,2,4,5,6],NACH=['auf die Wiese','ins Sumpftal','in die Wüste','','auf den Schneepass','in den tiefen Wald','in den Steinbruch'];
 const naechsteWelt=m=>REIHE[REIHE.indexOf(m)+1];
-const HART=[1,1,1.3,1,1,1.1,1.1,1.1,1,1];     // wie schnell man versinkt
+const HART=[1,1,1.3,1,1,1.1,1.1,1.1,1,1,1];     // wie schnell man versinkt
 /* Wasserstand beim Start der Welt. Danach fliesst das Wasser, wlAt ist der Stand jetzt (-99: trocken) */
 const wl0At=(x,z)=>wl[clamp(Math.round((z-Z0)/C),0,N-1)*N+clamp(Math.round((x+H)/C),0,N-1)];
 /* Fahrbahnen in der Luft (Brücken): dk Höhe je Feld, -99 heißt keine. Darunter bleiben Boden und Wasser, wie sie sind */
 const dk=F32().fill(-99);let dkN=0;const deckY=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C);return i<0||j<0||i>=N||j>=N?-99:dk[j*N+i]};
 const wlAt=(x,z)=>{const i=Math.round((x+H)/C),j=Math.round((z-Z0)/C),k=j*N+i;if(dkN&&dk[k]>-50)return -99;return i<0||j<0||i>=N||j>=N||wd[k]<.02?-99:h[k]+wd[k]};
-const PEGEL=[-1.1,-1.05,-99,-99,-99,-.75,-.9,-1.9,-99,-1.1],pegel=k=>wl[k]; // PEGEL: Flüsse laufen am Kartenrand auf diese Höhe nach
+const PEGEL=[-1.1,-1.05,-99,-99,-99,-.75,-.9,-1.9,-99,-1.1,-.9],pegel=k=>wl[k]; // PEGEL: Flüsse laufen am Kartenrand auf diese Höhe nach
 let wdDa=false; // Wasserstand kam aus dem Spielstand
 function wasserStart(){wdDa=false;for(let k=0;k<NN;k++)wd[k]=Math.max(0,wl[k]-h[k])}
 /* Geländestand `gel`: wird gespeichert, damit spätere Änderungen an den Formeln alte Löcher nicht verschieben. Bisher gibt es nur 1 */

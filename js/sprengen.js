@@ -10,7 +10,7 @@ const feWeg=()=>Array.isArray(W.felsweg)?W.felsweg:W.felsweg=[];
 function felsenNeu(){feW=W;felsen.length=0;for(const l of ladungen)l.o.visible=false;ladungen.length=0;let n0=0;
   for(const [x,z,r] of brockenListe())felsen.push({i:n0,x,z,r,y:hAt(x,z)+r*.3,b:0,f:[1.1,.95,1.05],w:hash(n0++,9)*6}); // versperren Wege und Adern
   for(let i=n0,t=0;i<FE_MAX&&t<400;t++){const nah=i-n0<2,r=nah?1.5+(i-n0)*.5:1.7+hash(t,51+map)*1.7,x=nah?(hash(t,61+map)*2-1)*38:(hash(t,61+map)*2-1)*(H-22),z=nah?YARD+10+hash(t,71+map)*28:YV+30+hash(t,71+map)*(Z1-YV-60),k=cell(x,z);
-    if(k<0||fix[k]||[1,5,7,8].includes(bio[k])||h0[k]<wl[k]+.5||feFern(ZONE,x,z)<16||feFern(PORTAL,x,z)<18||Math.hypot(x-BR_HEIM[0],z-BR_HEIM[1])<13||map!==7&&map!==8&&pfad[k]||GRAB&&feFern(GRAB,x,z)<17||SAEGE&&feFern(SAEGE,x,z)<20||feFern(LAGER,x,z)<18&&map!==7&&map!==8||map===9&&(hofD(x,z)<8||POSTEN.some(p=>feFern(p,x,z)<p.l+3)))continue;
+    if(map===10&&inStadt(x,z)||k<0||fix[k]||[1,5,7,8].includes(bio[k])||h0[k]<wl[k]+.5||feFern(ZONE,x,z)<16||feFern(PORTAL,x,z)<18||Math.hypot(x-BR_HEIM[0],z-BR_HEIM[1])<13||map!==7&&map!==8&&pfad[k]||GRAB&&feFern(GRAB,x,z)<17||SAEGE&&feFern(SAEGE,x,z)<20||feFern(LAGER,x,z)<18&&map!==7&&map!==8||map===9&&(hofD(x,z)<8||POSTEN.some(p=>feFern(p,x,z)<p.l+3)))continue;
     if(Math.abs(h0[k+3]-h0[k-3])+Math.abs(h0[k+3*N]-h0[k-3*N])>2.2||felsen.some(f=>Math.hypot(f.x-x,f.z-z)<12)||HARTE.some(o=>!o.dyn&&Math.hypot(o.x-x,o.z-z)<r+o.r+2)||wald.some(b=>Math.hypot(b.x-x,b.z-z)<r+1.3))continue;
     felsen.push({i,x,z,r,y:hAt(x,z)+r*.3,b:0,f:[.95+hash(i,4+map)*.35,.8+hash(i,5+map)*.35,.95+hash(i,6+map)*.3],w:hash(i,9+map)*6});i++}}
 const felsDa=f=>!feWeg().includes(f.i);

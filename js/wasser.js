@@ -41,7 +41,7 @@ function dressWasser(){if(!wdDa){for(let i=0;i<30&&live.some(x=>x);i++)settle();
   wu.fill(0);wv.fill(0);trock.fill(0);wAn.fill(1);wNeu.fill(1);trListe.length=0;if(bachWelt())for(let c=0;c<CN*CN;c++){if(!hatBett(c))continue;trListe.push(c);trocknen(c,true)}if(!Array.isArray(W.pumpen))W.pumpen=[];pumpenNeu();wasserBild(1e9)} // gleich alle Kacheln, sonst steht kurz das Wasser der alten Welt da
 
 /* ---------- Anzeige: Kacheln mit 32 mal 32 Feldern, nur wo Wasser steht ---------- */
-const WFARBE=[[0x3f93b8,0x1d5878],[0x5c8f80,0x2c5548],[0x3f93b8,0x1d5878],[0,0],[0x62a6c4,0x2d6685],[0x5f9a92,0x27504f],[0x55a3b4,0x1f5f74],[0x4fa6bd,0x17566e],[0x5aa7a0,0x24584f],[0x46a0c0,0x17566e]].map(l=>l.map(x=>new THREE.Color(x)));
+const WFARBE=[[0x3f93b8,0x1d5878],[0x5c8f80,0x2c5548],[0x3f93b8,0x1d5878],[0,0],[0x62a6c4,0x2d6685],[0x5f9a92,0x27504f],[0x55a3b4,0x1f5f74],[0x4fa6bd,0x17566e],[0x5aa7a0,0x24584f],[0x46a0c0,0x17566e],[0x5b9490,0x2a5450]].map(l=>l.map(x=>new THREE.Color(x)));
 const wasserMat=new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.08,metalness:.15,depthWrite:false});
 wasserMat.onBeforeCompile=s=>{s.uniforms.wind=WIND;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWo;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWo=position;');
   /* Touch: eine Welle mit fertiger Steigung, 4 statt 24 Zufallswerte je Bildpunkt, in der Ferne gar keine */

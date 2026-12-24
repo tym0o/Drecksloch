@@ -1,7 +1,7 @@
 /* ---------- Drecksloch-Farming: Cloud-Konto ----------
    Angemeldet wird im Hauptmenü (js/konto.js). Wer dort ein Konto hat, dessen Stand sichert auch der Hof alle drei Minuten, samt allen Baustellen im selben Profil.
    KMUSTER und CLOUD stehen hier ein zweites Mal, weil js/konto.js am Menü vom Hauptspiel hängt. Beides immer an beiden Stellen ändern */
-const CLOUD={url:'https://qnfpslzvktbvhxxymnza.supabase.co',key:'sb_publishable_t--Fkjex0Vq_pSZ9XF7bdw_TBS9O6tM'},KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|pass|gc|kontotipp)$/;
+const CLOUD={url:'https://qnfpslzvktbvhxxymnza.supabase.co',key:'sb_publishable_t--Fkjex0Vq_pSZ9XF7bdw_TBS9O6tM'},KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d+)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|pass|gc|kontotipp)$/;
 const cloudKonto=()=>rd('dreckspatz-cloud');let cloudLauf=false;
 const kEigene=()=>Object.keys(localStorage).filter(k=>KMUSTER.test(k)?!profilId:!!profilId&&k.startsWith('dreckspatz@'+profilId+'-')&&KMUSTER.test(k.replace('@'+profilId,'')));
 async function cloudHoch(laut){const k=cloudKonto();if(!k||!CLOUD.url||!navigator.onLine||cloudLauf||NET.gast||speichernAus)return;cloudLauf=true;try{save();const daten={};for(const q of kEigene())daten[profilId?q.replace('@'+profilId,''):q]=localStorage.getItem(q);const name=profilId?(JSON.parse(localStorage.getItem('dreckspatz-profile')||'[]').find(p=>p.id===profilId)||{}).name||'Spieler':localStorage.getItem('dreckspatz-profil0')||'Spieler 1';

@@ -125,7 +125,7 @@ function genesisWelt(w){const sand=!!w.sand;
   adernLegen();for(let k=0;k<NN;k++)if(ea[k]&&loose[k]>.3){h[k]-=loose[k]-.2;loose[k]=.2}
   if(GRAB){let v=0;feld(GRAB.x,GRAB.z,GRAB.l+12,k=>{if(grT[k]>-50)v+=(h[k]-grT[k])*C*C});GRAB.v0=v}
   if(map===4)lawineVoll=lawVol();
-  seenMessen();genesisEnde()}
+  if(w.ende)w.ende();seenMessen();genesisEnde()}
 
 /* ---------- Kiesvorkommen: Flecken, in denen der Boden selbst Kies ist, bis KTIEF tief ----------
    Höhen bleiben, wie sie sind, darum passen alte Spielstände. Die Orte hängen nur von hash() und dem Urgelände ab. KIESE: {x,z,r} der aktuellen Welt */
