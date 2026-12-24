@@ -18,7 +18,7 @@ const abMoebel={
   tisch(b,x,y,z,c){b.kasten(x-.6,y+.7,z-.4,x+.6,y+.76,z+.4,{f:AF.holz,c});for(const a of [-1,1])for(const e of [-1,1])b.kasten(x+a*.52-.04,y,z+e*.32-.04,x+a*.52+.04,y+.7,z+e*.32+.04,{f:AF.holz,c},false)},
   fernseher(b,x,y,z){b.kasten(x-.4,y,z-.25,x+.4,y+.45,z+.25,{f:AF.holz,c:0x6a4428});b.kasten(x-.36,y+.45,z-.25,x+.36,y+1,z+.2,{f:AF.holz,c:0x7a5030});b.kasten(x-.28,y+.52,z+.19,x+.16,y+.93,z+.22,{f:0,c:0x3a4a48,r:.1,k:.3},false);b.rohr([x,y+1,z],[x-.25,y+1.4,z],.012,abM.chrom,4);b.rohr([x,y+1,z],[x+.25,y+1.4,z],.012,abM.chrom,4)}};
 /* ---- 1. Omas Häuschen: Ziegel mit Putz, Satteldach, Schornstein, Anbau, Garten drumrum ---- */
-ALTBAU.push({map:10,id:'oma',name:'Omas Häuschen',x:-19,y:1,z:55.5,schutt:.62,staub:0xbfae98,bau(b){
+ALTBAU.push({map:10,id:'oma',name:'Omas Häuschen',x:-19,y:1,z:55.5,schutt:.3,staub:0xbfae98,bau(b){
   const X=5.2,Z=4.1,EG=2.9,OG=5.5,pu={f:AF.putz,c:0xe9d3a0,r:.95},so={f:AF.beton,c:0x9a958a,h:.5},inn={f:AF.tapete,c:0xffffff,r:1},in2={f:AF.streifen,c:0xa8c4a0,r:1},m='ziegel',fe=(u,b2=1.15,y=.95,o={})=>({u,b:b2,y,h:1.3,art:'fenster',rc:0xf6f2e8,vh:0xf0e6e6,laden:0x3f7a4a,...o});
   /* Bodenplatte */b.decke({x0:-X-.05,x1:X+.05,z0:-Z-.05,z1:Z+.05,y:-.12,d:.2,nx:4,nz:3,oben:{f:AF.fliesen,c:0xd8c8a8},glatt:true,o:{grund:true}});
   /* Erdgeschoss */
@@ -49,7 +49,7 @@ const abWR=(a,f,s,d)=>a==='x'?{o:[0,0,f+s*d/2],u:[s,0,0],v:[0,1,0],n:[0,0,s],vz:
 function abPlatte(b,a,f,s,u0,u1,y0,y1,loch,aus,inn,o={}){const d=o.d||.22,R=abWR(a,f,s,d),v=R.vz,q=(u,y)=>[u*v,y],g=.02;return b.teil({m:'beton',v:((u1-u0)*(y1-y0)-(loch?(loch[1]-loch[0])*(loch[3]-loch[2]):0))*d,...o.o},()=>{b.tafel({...R,ou:o.ou||0,ov:o.ov||0},[q(u0+g,y0+g),q(u1-g,y0+g),q(u1-g,y1-g),q(u0+g,y1-g)],loch?[[q(loch[0],loch[2]),q(loch[1],loch[2]),q(loch[1],loch[3]),q(loch[0],loch[3])]]:null,d,[aus,{...inn,in:1},{f:AF.bruch,c:0xe8e4da}],[[q(u0+g,y0+g),q(u1-g,y0+g)],[q(u1-g,y0+g),q(u1-g,y1-g)],[q(u0+g,y0+g),q(u0+g,y1-g)],[q(u0+g,y1-g),q(u1-g,y1-g)]]);if(o.dazu)o.dazu(b.inW(R,v,0))})}
 
 /* ---- 2. Wasserturm: Schaft aus Klinker, oben ein rostiger Stahlkessel ---- */
-ALTBAU.push({map:10,id:'turm',name:'Wasserturm',x:45,y:1,z:46,schutt:.55,staub:0xb8a494,schnitte:[1.6,4.4,8.8,13.2],kippBis:.9,knick:true,bau(b){
+ALTBAU.push({map:10,id:'turm',name:'Wasserturm',x:45,y:1,z:46,schutt:.28,staub:0xb8a494,schnitte:[1.6,4.4,8.8,13.2],kippBis:.9,knick:true,bau(b){
   const zi={f:AF.ziegel,c:0xe8c8bc,r:.92},hell={f:AF.ziegel,c:0xffe6d8,r:.92},be={f:AF.beton,c:0xd0ccc2},in1={f:AF.ziegel,c:0xc8b8b0},st={f:AF.blech,c:0x5f8f8a,r:.6,k:.35},st2={f:AF.rost,c:0x8fb0a8,r:.7,k:.3};
   b.teil({m:'beton',v:9,grund:true},()=>b.rohr([0,-.4,0],[0,.3,0],4.1,{f:AF.beton,c:0xbab5a9},16));
   const S=b.ring({y0:.3,y1:14.4,n:10,reihen:10,rad:y=>3.3-y*.045,d:.42,aus:j=>j%5===4?hell:zi,in:in1,grund:true,tuer:[0,2],strich:j=>j%5===4||j%5===3});
@@ -66,7 +66,7 @@ ALTBAU.push({map:10,id:'turm',name:'Wasserturm',x:45,y:1,z:46,schutt:.55,staub:0
 }});
 
 /* ---- 3. Fabrik: Klinkerhalle mit Sheddach, Büro davor. Der Schlot ist ein eigenes Haus, er steht für sich ---- */
-ALTBAU.push({map:10,id:'fabrik',name:'Fabrik Knüppel & Söhne',x:-44,y:1,z:112,schutt:.36,staub:0xb4a08e,bau(b){
+ALTBAU.push({map:10,id:'fabrik',name:'Fabrik Knüppel & Söhne',x:-44,y:1,z:112,schutt:.145,staub:0xb4a08e,bau(b){
   const X=17,Z=10.5,WH=5.6,zi={f:AF.ziegel,c:0xe6d0c6,r:.92},in1={f:AF.putz,c:0xd8dcd0},so={f:AF.beton,c:0xa8a296,h:.8},rst={f:AF.rost,c:0x8aa098,r:.7,k:.35},fg=(u,b2=2.2,o={})=>({u,b:b2,y:1.4,h:3.1,art:'fenster',rc:0x4a5a54,gc:0x7f9a94,sp:3,vh:0,bank:0,kaputt:hash(u,3.3)<.22,...o});
   b.decke({x0:-X,x1:X,z0:-Z,z1:Z,y:-.12,d:.2,nx:7,nz:5,oben:{f:AF.boden,c:0xb8b4a8},glatt:true,o:{grund:true}});
   const W1=(a,f,s,von,bis,oeff)=>b.wand({a,f,von,bis,y:.08,h:WH,d:.4,s,m:'ziegel',aus:zi,aus2:so,in:in1,grund:true,oeff,zeile:1.9,breit:3});
@@ -89,7 +89,7 @@ ALTBAU.push({map:10,id:'fabrik',name:'Fabrik Knüppel & Söhne',x:-44,y:1,z:112,
   K(()=>{b.rohr([12,1.3,-6],[12,1.3,-1],1.2,{f:AF.rost,c:0x9aa8a0,k:.4},14);b.kasten(11,.08,-5.2,13,.4,-4.4,abM.rost);b.kasten(11,.08,-2.6,13,.4,-1.8,abM.rost)},.7,'stahl');for(let i=0;i<5;i++)K(()=>{const x=-14+i*1.4,z=6.6+(i%2)*1.2;b.kasten(x-.55,.08,z-.55,x+.55,1.1,z+.55,{f:AF.holz,c:0xb08a58});if(i%2)b.kasten(x-.4,1.1,z-.4,x+.4,1.85,z+.4,{f:AF.holz,c:0xc09a68})},.12,'holz');
   b.teil({m:'stahl',v:.15,leicht:true,fein:true},()=>{b.rohr([-16,4.6,-9.4],[16,4.6,-9.4],.16,{f:AF.rost,c:0xc0885a,k:.4},8);b.rohr([-16,4.1,-9.4],[16,4.1,-9.4],.11,{f:0,c:0x4a7a9a},8)});
 }});
-ALTBAU.push({map:10,id:'schlot',name:'Fabrikschlot',x:-76,y:1,z:108,schutt:.5,staub:0xb89a88,schnitte:[1.5,4.5,9,14,19,24],reserve:2.5,kippBis:1.25,knick:true,bau(b){
+ALTBAU.push({map:10,id:'schlot',name:'Fabrikschlot',x:-76,y:1,z:108,schutt:.22,staub:0xb89a88,schnitte:[1.5,4.5,9,14,19,24],reserve:2.5,kippBis:1.25,knick:true,bau(b){
   const H1=33,rad=y=>2.35-y/H1*1.05,zi={f:AF.ziegel,c:0xf0d4c6,r:.92},ru={f:AF.ziegel,c:0x8a7a72},be={f:AF.beton,c:0xc0bab0},rot={f:AF.ziegel,c:0xff6a50,r:.9},we={f:AF.putz,c:0xeeeae0};
   b.teil({m:'beton',v:12,grund:true},()=>{b.rohr([0,-.5,0],[0,.5,0],3.1,be,16);b.linie([3.1,.5,0],[3.1,.5,.01])});
   b.ring({y0:.5,y1:H1,n:8,reihen:20,rad,d:.5,aus:(j,y)=>y>29?(j%2?rot:we):zi,in:ru,grund:true,fein:3,strich:j=>j>16});b.ring({y0:H1,y1:H1+.7,n:8,reihen:1,rad:()=>1.62,d:.7,m:'beton',aus:be,gerade:true,strich:()=>1,fein:3});
@@ -99,7 +99,7 @@ ALTBAU.push({map:10,id:'schlot',name:'Fabrikschlot',x:-76,y:1,z:108,schutt:.5,st
 }});
 
 /* ---- 4. Plattenbau: sechs Etagen Waschbeton, bunte Balkone, in jeder Wohnung eine andere Tapete ---- */
-ALTBAU.push({map:10,id:'platte',name:'Plattenbau',x:56,y:1,z:110.5,schutt:.085,staub:0xb9b4aa,schnitte:[.7,3.5,6.3,9.1,11.9],kippBis:.8,bau(b){
+ALTBAU.push({map:10,id:'platte',name:'Plattenbau',x:56,y:1,z:110.5,schutt:.073,staub:0xb9b4aa,schnitte:[.7,3.5,6.3,9.1,11.9],kippBis:.8,bau(b){
   const A=3.6,NA=10,X=A*NA/2,Z=6,E=2.8,Y0=.7,EN=6,be={f:AF.beton,c:0xc9c5ba},pl=c=>({f:AF.platte,c,r:.95}),TAP=[[AF.tapete,0xffffff],[AF.streifen,0xa9c6d8],[AF.streifen,0xe0b0a0],[AF.tapete,0xc8e0b8],[AF.streifen,0xd8cc90],[AF.putz,0xe8d8b8],[AF.tapete,0xf0c0a0],[AF.streifen,0xb8d0a8]],tap=(i,e,s)=>{const t=TAP[Math.floor(hash(i*3+e*7,s+1.5)*TAP.length)];return{f:t[0],c:t[1]}},BUNT=[0xd8752c,0x2f8a8a,0xc9a02c];
   for(let i=0;i<NA;i++)for(const s of [-1,1]){const x0=-X+i*A,z0=s<0?-Z:0;b.teil({m:'beton',v:1.6,grund:true},()=>{b.kasten(x0+.01,Y0-.24,z0+.01,x0+A-.01,Y0,z0+Z-.01,{alle:be,oben:{f:AF.boden,c:0xb89a78}},false);b.kasten(x0+.01,-.3,s*Z-(s>0?.3:0),x0+A-.01,Y0-.24,s*Z+(s>0?0:.3),{f:AF.beton,c:0x8a8880})})}
   for(const s of [-1,1])b.teil({m:'beton',v:1.2,grund:true},()=>b.kasten(s*X-(s>0?.3:0),-.3,-Z+.3,s*X+(s>0?0:.3),Y0-.24,Z-.3,{f:AF.beton,c:0x8a8880}));
@@ -126,7 +126,7 @@ ALTBAU.push({map:10,id:'platte',name:'Plattenbau',x:56,y:1,z:110.5,schutt:.085,s
 }});
 
 /* ---- 5. Das Amt für Formulare: 13 Etagen Sichtbeton, das muss gesprengt werden ---- */
-ALTBAU.push({map:10,id:'amt',name:'Amt für Formulare',x:-40,y:1,z:180.5,schutt:.07,staub:0xb6b2aa,schnitte:[.6,2,4.4,7.4,10.4,13.4,19.4,25.4],reserve:2,kippBis:1.05,knick:true,bau(b){
+ALTBAU.push({map:10,id:'amt',name:'Amt für Formulare',x:-40,y:1,z:180.5,schutt:.064,staub:0xb6b2aa,schnitte:[.6,2,4.4,7.4,10.4,13.4,19.4,25.4],reserve:2,kippBis:1.05,knick:true,bau(b){
   const X=7.6,G1=4.2,E=3,EN=12,S=[-7,-2.5,2.5,7],be={f:AF.beton,c:0xc6c2b8},du={f:AF.beton,c:0xa8a49a},ge={f:AF.putz,c:0xd8b84a,r:.8},gl={rc:0x4a4e50,gc:0x486878};
   b.decke({x0:-X-1,x1:X+1,z0:-X-1,z1:X+1,y:-.25,d:.35,nx:4,nz:4,oben:{f:AF.fliesen,c:0xb8b8b0},glatt:true,o:{grund:true}});
   const etage=(y,hh,e)=>{for(const x of S)for(const z of S){if(Math.abs(x)<3&&Math.abs(z)<3)continue;b.teil({m:'beton',v:.42*hh,grund:!e,kf:1.15},()=>b.kasten(x-.32,y,z-.32,x+.32,y+hh-.3,z+.32,e?be:{f:AF.beton,c:0xb0aca2}))}
@@ -145,7 +145,7 @@ ALTBAU.push({map:10,id:'amt',name:'Amt für Formulare',x:-40,y:1,z:180.5,schutt:
 }});
 
 /* ---- 6. Alte Eisenbrücke: Fachwerk auf zwei Pfeilern. deck: Solange ein Feld da ist, kann man drüber ---- */
-ALTBAU.push({map:10,id:'bruecke',name:'Rostbrücke',x:10,y:1,z:247,schutt:.6,staub:0xa89c90,bau(b){
+ALTBAU.push({map:10,id:'bruecke',name:'Rostbrücke',x:10,y:1,z:247,schutt:.32,staub:0xa89c90,bau(b){
   const L=16.4,BR2=4.5,n=12,D=2*L/n,HT=3.5,ro={f:AF.rost,c:0xc08a6c,r:.75,k:.35},ro2={f:AF.rost,c:0x9a8a80,r:.75,k:.35},st={f:AF.ziegel,c:0xa8a49c,r:.95,s:.32},be={f:AF.beton,c:0xb8b2a6};
   for(const s of [-1,1]){b.teil({m:'beton',v:14,grund:true},()=>{b.kasten(-5.6,-3.4,s*L-(s>0?0:2.4),5.6,-.62,s*L+(s>0?2.4:0),st);b.kasten(-5.8,-.62,s*L-(s>0?.2:2.4),5.8,-.4,s*L+(s>0?2.4:.2),be)});b.teil({m:'beton',v:5,grund:true},()=>{b.kasten(-4,-.4,s*(L+1.3)-1.1,4,0,s*(L+1.3)+1.1,{alle:be,oben:{f:AF.pappe,c:0x9a9a98}})});for(const x of [-1,1])b.teil({m:'ziegel',v:3,grund:true},()=>{b.kasten(x*5.2-.6,-.4,s*(L+.9)-.6,x*5.2+.6,1.5,s*(L+.9)+.6,st);b.kasten(x*5.2-.75,1.5,s*(L+.9)-.75,x*5.2+.75,1.75,s*(L+.9)+.75,be)});
     /* Pfeiler im Fluss */for(let j=0;j<3;j++){const y0=-5.2+j*1.53,y1=y0+1.53;b.teil({m:'ziegel',v:6,grund:!j},()=>{const z=s*5.5;b.kasten(-4.6,y0,z-.85,4.6,y1,z+.85,st);for(const x of [-1,1]){const p=[[x*4.6,z-.85],[x*5.7,z],[x*4.6,z+.85]];b.viereck([p[0][0],y0,p[0][1]],[p[1][0],y0,p[1][1]],[p[1][0],y1,p[1][1]],[p[0][0],y1,p[0][1]],st);b.viereck([p[1][0],y0,p[1][1]],[p[0][0],y0,p[0][1]],[p[0][0],y1,p[0][1]],[p[1][0],y1,p[1][1]],st);b.viereck([p[2][0],y0,p[2][1]],[p[1][0],y0,p[1][1]],[p[1][0],y1,p[1][1]],[p[2][0],y1,p[2][1]],st);b.viereck([p[1][0],y0,p[1][1]],[p[2][0],y0,p[2][1]],[p[2][0],y1,p[2][1]],[p[1][0],y1,p[1][1]],st)}if(j===2)b.kasten(-4.9,y1-.02,z-1,4.9,y1+.18,z+1,be)})}}
@@ -158,7 +158,7 @@ ALTBAU.push({map:10,id:'bruecke',name:'Rostbrücke',x:10,y:1,z:247,schutt:.6,sta
 }});
 
 /* ---- 7. Kühlturm: dünne Schale auf schrägen Beinen ---- */
-ALTBAU.push({map:10,id:'kuehl',name:'Kühlturm',x:60,y:1,z:180.5,schutt:.105,staub:0xbcb8b0,schnitte:[2,4.2,10,18],reserve:2.4,kippBis:.9,bau(b){
+ALTBAU.push({map:10,id:'kuehl',name:'Kühlturm',x:60,y:1,z:180.5,schutt:.09,staub:0xbcb8b0,schnitte:[2,4.2,10,18],reserve:2.4,kippBis:.9,bau(b){
   const n=24,Y0=4,T1=34,rad=y=>10*Math.sqrt(1+((y-25)/16)**2),be={f:AF.beton,c:0xd4d0c6,s:.3},in1={f:AF.beton,c:0xa8a89c,s:.3},P=(w,r,y)=>[Math.cos(w)*r,y,-Math.sin(w)*r];
   b.ring({y0:-.2,y1:1,n:12,reihen:1,rad:()=>17.6,d:.5,m:'beton',aus:{f:AF.beton,c:0xa8a498},grund:true,gerade:true,strich:()=>1,o:{v:1.6}});
   for(let i=0;i<n;i++)for(const s of [0,1]){const w0=(i+.5)/n*6.2832,w1=w0+(s?.5:-.5)/n*6.2832;b.teil({m:'beton',v:1,grund:true,kf:1.2},()=>b.balken(P(w1,17,-.1),P(w0,rad(Y0)-.2,Y0+.1),.42,.42,{f:AF.beton,c:0xc0bcb0}))}
@@ -169,7 +169,7 @@ ALTBAU.push({map:10,id:'kuehl',name:'Kühlturm',x:60,y:1,z:180.5,schutt:.105,sta
 }});
 
 /* ---- Beifang: Garagenhof drüben, ohne Auftrag, einfach zum Kaputtmachen ---- */
-ALTBAU.push({map:10,id:'garagen',name:'Garagenhof',x:-32,y:1,z:272,schutt:.4,staub:0xb4aca0,bau(b){
+ALTBAU.push({map:10,id:'garagen',name:'Garagenhof',x:-32,y:1,z:272,schutt:.24,staub:0xb4aca0,bau(b){
   const n=7,B=3.1,X=n*B/2,Z=3,TF=[0x4a7a5a,0x8a4a3a,0x4a6a8a,0xb08a3a,0x7a7a78,0x5a8a8a,0x9a5a6a],pu={f:AF.putz,c:0xd8d2c0};for(let i=0;i<n;i++){const x0=-X+i*B,x1=x0+B;b.teil({m:'beton',v:1.2,grund:true},()=>b.kasten(x0,-.1,-Z,x1,.08,Z,{f:AF.boden,c:0xb0aca0},false));
     b.tor({l:x0+.12,r:x1-.12,b:B-.24,y:.08,o:2.3,h:2.22,c:TF[i]},{y:0},abWR('x',-Z+.15,-1,.24),-1,true);b.teil({m:'beton',v:.4},()=>b.kasten(x0+.01,2.3,-Z,x1-.01,2.62,-Z+.24,pu));
     b.wand({a:'x',f:Z-.12,von:x0+(i?.0:.0),bis:x1,y:.08,h:2.54,d:.24,s:1,m:'ziegel',aus:i%3===1?{f:AF.bunt,c:0xffffff,s:.3}:pu,in:{f:AF.ziegel,c:0xe0d8d0},grund:true});

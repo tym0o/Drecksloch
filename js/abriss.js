@@ -223,18 +223,27 @@ function abSchritt(k,dt){k.alt+=dt;const o=k.o;
     if(Math.random()<dt*14)abStaubXYZ(h.x+(Math.random()-.5)*3,h.y+.4,h.z+(Math.random()-.5)*3,1.6);abLaut=Math.max(abLaut,.25);
     if(h.a>h.bis||abV1.y<k.gr*.2){k.w.set(h.dz*h.w,0,-h.dx*h.w);k.v.copy(k.w).cross(abV1);k.hg=null;/* lange Türme brechen dabei durch */if(o.d.knick&&k.t.length>20){const y0=k.t.reduce((a,t)=>a+t.c[1],0)/k.t.length+(Math.random()-.5)*4,ob=k.t.filter(t=>t.c[1]>y0),un=k.t.filter(t=>t.c[1]<=y0);if(ob.length&&un.length){abKWeg(k);for(const l of [ob,un]){for(const t of l)t.k=k;const q=abKoerper(o,l,k);q.w.multiplyScalar(l===ob?1.12:.9);q.gross=true}abGeraeusch(k.p.x,k.p.z,8)}}}return}
   k.v.y-=AB_G*dt;const sp=k.v.length();if(sp>38)k.v.multiplyScalar(38/sp);k.p.addScaledVector(k.v,dt);k.w.multiplyScalar(Math.exp(-.15*dt));if(k.w.length()>7)k.w.setLength(7);abDrehen(k,k.w.x,k.w.y,k.w.z,dt);
-  let tief=0,hart=0,hx=0,hy=0,hz=0,ber=0;for(const e of k.s){abR.set(e[0],e[1],e[2]).applyQuaternion(k.q);const rx=abR.x,ry=abR.y,rz=abR.z,x=k.p.x+rx,y=k.p.y+ry,z=k.p.z+rz,g=abGrund(x,z);
-    if(y<g){ber++;const t=g-y;if(t>tief)tief=t;const v=abStoss(k,rx,ry,rz,0,1,0,.05,.6);if(v>hart){hart=v;hx=x;hy=g;hz=z}continue}
+  /* Alle Berührungen sammeln. abV0/abW0: Tempo davor. Zerbricht etwas, geht es damit weiter, denn was gebrochen ist, bremst nicht mehr */
+  let tief=0,hart=0,ber=0;abHits.length=0;abV0.copy(k.v);abW0.copy(k.w);for(const e of k.s){abR.set(e[0],e[1],e[2]).applyQuaternion(k.q);const rx=abR.x,ry=abR.y,rz=abR.z,x=k.p.x+rx,y=k.p.y+ry,z=k.p.z+rz,g=abGrund(x,z);
+    if(y<g){ber++;const t=g-y,v0=-(abV0.y+abW0.z*rx-abW0.x*rz);if(t>tief)tief=t;abStoss(k,rx,ry,rz,0,1,0,.05,.6);if(v0>AB_BRUCH*.7)abHits.push([x,g,z,v0]);if(v0>hart)hart=v0;continue}
     /* stehende Teile darunter oder daneben */const w=abWo(x,y,z,-.03);if(!w)continue;ber++;const [q,u]=w,ox=q.x+u.c[0],oy=q.y+u.c[1],oz=q.z+u.c[2],oben=y>oy+u.h[1]*.2||u.h[1]<.3;let nx=0,ny=1,nz=0;if(!oben){nx=(x-ox)/u.h[0];nz=(z-oz)/u.h[2];ny=0;const l=Math.hypot(nx,nz)||1;nx/=l;nz/=l}
-    const v=abStoss(k,rx,ry,rz,nx,ny,nz,.02,.4),sch=Math.min(k.m,60)*(v*v*.9+(oben?26*dt:0));if(v>1.2||oben){u.hp-=sch;if(u.hp<0&&u.st===0){abBrich(q,u.i,k.v.x*.3,k.v.y*.3,k.v.z*.3);q.wach=3}}if(v>hart){hart=v;hx=x;hy=y;hz=z}}
+    const v=abStoss(k,rx,ry,rz,nx,ny,nz,.02,.4),sch=Math.min(k.m,60)*(v*v*.9+(oben?26*dt:0));if(v>1.2||oben){u.hp-=sch;if(u.hp<0&&u.st===0){abBrich(q,u.i,k.v.x*.3,k.v.y*.3,k.v.z*.3);q.wach=3}}if(v>AB_BRUCH*.7)abHits.push([x,y,z,v]);if(v>hart)hart=v}
   if(tief>0)k.p.y+=Math.min(tief*.7,.5);
-  if(hart>AB_BRUCH){abAufprall(k,hx,hy,hz,hart);return}
-  if(ber&&k.v.length()<.7&&k.w.length()<.5)k.ruh+=dt;else k.ruh=Math.max(0,k.ruh-dt*.5);
-  if(k.ruh>.35||k.alt>14||k.p.y<-25){/* liegt: zerfällt nach und nach zu Schutt */const n=Math.min(k.t.length,isTouch?3:6),raus=new Set(k.t.slice().sort((a,b)=>a.off.y-b.off.y).slice(0,n));for(const t of raus){const p=abOrt(o,t,abV4);abBroesel(o,t,p.x,p.y,p.z,null)}if(n<k.t.length){abRest(k,raus)}else abKWeg(k)}}
-function abAufprall(k,x,y,z,v){const o=k.o,R=1.1+v*.13,nah2=[];for(const t of k.t){const p=abOrt(o,t,abV4);nah2.push([Math.hypot(p.x-x,(p.y-y)*1.25,p.z-z)-Math.max(t.h[0],t.h[1],t.h[2])*.5,t])}nah2.sort((a,b)=>a[0]-b[0]);const max=isTouch?4:9,raus=new Set();for(const [d,t] of nah2){if(raus.size&&(d>R||raus.size>=max))break;raus.add(t)}
-  let m=0;for(const t of raus){m+=t.g;const p=abOrt(o,t,abV4);abBroesel(o,t,p.x,p.y,p.z,k.v)}abGeraeusch(x,z,Math.min(12,m*.5+v*.4));const f=clamp(1-m/k.m*1.5-.04,.25,.94);k.v.multiplyScalar(f);k.w.multiplyScalar(.94);
-  const s=clamp(m*v*.012,.1,2.2)*nah(x,z,60);shake=Math.max(shake,s);const n=isTouch?1:2;for(let i=0;i<n;i++){const a=Math.random()*6.283,q=2+v*.35;wolke(x+Math.cos(a)*1.5,y+.8,z+Math.sin(a)*1.5,2.4+Math.min(5,m*.25+v*.12),Math.cos(a)*q,.7,Math.sin(a)*q,3.2+Math.random()*2,abStaubF(o),.5)}
-  if(raus.size===k.t.length)abKWeg(k);else abRest(k,raus)}
+  if(hart>AB_BRUCH){abAufprall(k,hart);return}
+  if(ber&&k.v.length()<1&&k.w.length()<.6)k.ruh+=dt;else k.ruh=Math.max(0,k.ruh-dt*.5);
+  if(k.ruh>.22||k.alt>14||k.p.y<-25){/* liegt: sackt von unten her in sich zusammen */const n=Math.min(k.t.length,Math.max(isTouch?3:6,Math.ceil(k.t.length*.16))),raus=new Set(k.t.map(t=>[abOrt(o,t,abV4).y,t]).sort((a,b)=>a[0]-b[0]).slice(0,n).map(e=>e[1]));for(const t of raus){const p=abOrt(o,t,abV4);abBroesel(o,t,p.x,p.y,p.z,null)}if(n>12)abWalze(k.p.x,k.p.z,k.gr*.4,.5,o);if(n<k.t.length)abRest(k,raus);else abKWeg(k)}}
+const abHits=[],abV0=new THREE.Vector3(),abW0=new THREE.Vector3();
+/* Staubwalze: rollt rundherum am Boden nach außen */
+let abWalzT=0;function abWalze(x,z,R,s,o){if(time<abWalzT)return;abWalzT=time+.16;const n=Math.round((isTouch?6:14)*Math.min(1.5,s)),w0=Math.random()*6;for(let i=0;i<n;i++){const a=w0+i/n*6.283,q=(5+Math.random()*7)*(.5+s*.6),c=Math.cos(a),e=Math.sin(a),px=x+c*R,pz=z+e*R;wolke(px,abGrund(px,pz)+1.2+Math.random()*1.5,pz,4.5+5*s*(.6+Math.random()*.7),c*q,.8+Math.random()*1.6*s,e*q,3.6+Math.random()*4.5*s,abStaubF(o),.8)}}
+function abAufprall(k,v){const o=k.o,N0=k.t.length,R=1.2+v*.16,nah2=[];let hx=0,hy=0,hz=0,hv=0;for(const h of abHits){hx+=h[0]*h[3];hy+=h[1]*h[3];hz+=h[2]*h[3];hv+=h[3]}hx/=hv;hy/=hv;hz/=hv;
+  for(const t of k.t){const p=abOrt(o,t,abV4),e=Math.max(t.h[0],t.h[1],t.h[2])*.5;let d=99;for(const h of abHits)d=Math.min(d,(Math.hypot(p.x-h[0],(p.y-h[1])*1.25,p.z-h[2])-e)*v/Math.max(1,h[3]));nah2.push([d,t])}nah2.sort((a,b)=>a[0]-b[0]);
+  const max=Math.round((isTouch?5:9)+N0*.02*Math.min(v,9)),raus=new Set();for(const [d,t] of nah2){if(raus.size&&(d>R||raus.size>=max))break;raus.add(t)}
+  let m=0;for(const t of raus){m+=t.g;const p=abOrt(o,t,abV4);abBroesel(o,t,p.x,p.y,p.z,abV0)}abGeraeusch(hx,hz,Math.min(12,m*.4+v*.4));const f=clamp(1-m/k.m*1.3-.03,.2,.95);k.v.copy(abV0).multiplyScalar(f);k.w.copy(abW0).multiplyScalar(.95);
+  const s=clamp(m*v*.01,.1,2.6)*nah(hx,hz,70);shake=Math.max(shake,s);if(m>8)abWalze(hx,hz,Math.min(9,k.gr*.3),clamp(m*v/260,.35,1.6),o);else for(let i=0;i<(isTouch?1:2);i++){const a=Math.random()*6.283,q=2+v*.35;wolke(hx+Math.cos(a)*1.5,hy+.8,hz+Math.sin(a)*1.5,2.4+Math.min(5,m*.25+v*.12),Math.cos(a)*q,.7,Math.sin(a)*q,3.2+Math.random()*2,abStaubF(o),.5)}
+  if(raus.size===N0){abKWeg(k);return}
+  /* Große Stücke zerbersten in ein paar kleinere, jedes fällt für sich weiter */
+  const nS=N0>34&&v>4.5&&abK.length<ABK_MAX*.7?Math.min(5,2+(N0/110|0)):1;if(nS<2)return abRest(k,raus);const l=k.t.filter(t=>!raus.has(t)),S=[];for(let i=0;i<nS;i++)S.push(l[Math.random()*l.length|0].off.clone());const G2=S.map(()=>[]);for(const t of l){let b=0,bd=1e9;S.forEach((c,i)=>{const d=c.distanceToSquared(t.off)*(1+.2*hash(t.i,i));if(d<bd){bd=d;b=i}});G2[b].push(t)}
+  abKWeg(k);for(const g of G2)if(g.length)abStuecke(o,g,q=>{q.alt=k.alt;q.v.multiplyScalar(.9+Math.random()*.16);q.w.x+=(Math.random()-.5)*.35;q.w.z+=(Math.random()-.5)*.35},k)}
 const abStaubF=o=>o.d.staub||0xb8afa2;
 const abStaubXYZ=(x,y,z,g)=>puff(x,y,z,g,0xb0a89c,.4);
 const abStaub=(o,t,g)=>puff(o.x+t.c[0]+(Math.random()-.5)*t.h[0],o.y+t.c[1]-t.h[1],o.z+t.c[2]+(Math.random()-.5)*t.h[2],g,abStaubF(o),-.4);

@@ -3,7 +3,7 @@
    Haufen: statt jeden Brocken gegen jeden zu rechnen, merkt sich ein grobes Raster (shH), wie hoch der Schutt liegt. Wer liegt, schläft und kostet nichts.
    Behälter (SBE): Löffel, Schaufel, Mulde, Container, Greifer. Brocken darin bekommen einen festen Platz (l) und fahren mit, bis gekippt wird.
    Gespeichert in W.tr (x, z, Sorte, Größe je vier Zahlen) und W.trL (was gerade auf einer Maschine liegt). Der Gastgeber rechnet */
-const SCHN=isTouch?320:760,SCH_NAME=['Beton','Ziegel','Holz','Stahl'],SCH_MAX=[.4,.24,.17,.2],SCH_ZOOM=[1.14,1.18,1.6,1.6],sch=[],schRest=[0,0,0,0],schO=new THREE.Object3D(),schV=new THREE.Vector3(),schQ=new THREE.Quaternion(),schA=new THREE.Vector3();
+const SCHN=isTouch?320:760,SCH_NAME=['Beton','Ziegel','Holz','Stahl'],SCH_MAX=[.5,.28,.2,.2],SCH_MIN=[.17,.1,.07,.07],SCH_ZOOM=[1.2,1.24,1.65,1.6],sch=[],schRest=[0,0,0,0],schO=new THREE.Object3D(),schV=new THREE.Vector3(),schQ=new THREE.Quaternion(),schA=new THREE.Vector3();
 const LIEGEN=1,FAEHRT=2,ANLAGE=3; // st: 0 frei, LIEGEN liegt oder rollt, FAEHRT in einem Behälter, ANLAGE auf dem Band vom Recyclinghof
 const SH_C=.8,SH_X=-128,SH_Z=0,SH_W=320,SH_H=410;let shH=null,schW=null,schAnz=0,schNr=0;
 const shK=(x,z)=>{const i=Math.floor((x-SH_X)/SH_C),j=Math.floor((z-SH_Z)/SH_C);return i<1||j<1||i>=SH_W-1||j>=SH_H-1?-1:j*SH_W+i};
@@ -31,7 +31,7 @@ function schNeu(t,x,y,z,v,a=0,b=0,c=0){let s=null;for(let i=0;i<SCHN;i++){schNr=
   if(!s){/* voll: der nächste Brocken derselben Sorte wird größer, damit nichts verschwindet */let bd=1e9;for(const q of sch)if(q.st===LIEGEN&&q.t===t&&q.v<1.4){const d=Math.hypot(q.x-x,q.z-z)+q.v*14;if(d<bd){bd=d;s=q}}if(!s)return null;schLoesen(s);s.v+=v;schGroesse(s);s.ruh=0;return s}
   s.st=LIEGEN;s.t=t;s.nr=++schAnz;Object.assign(s,{x,y,z,a,b,c,v,k:-1,schlaf:false,ruh:0,be:null,zu:0,alt:0});schGroesse(s);s.q.set(hash(s.i,x)-.5,hash(s.i,z)-.5,hash(x,z)-.5,hash(s.i,v)-.5).normalize();s.w.set((Math.random()-.5)*7,(Math.random()-.5)*7,(Math.random()-.5)*7);schRein(s);schZeig(s);return s}
 /* Ein Bauteil mit Volumen v wird zu Brocken, verteilt über seine Größe */
-function schuttAus(t,x,y,z,v,hh,vx,vy,vz){if(t<0)return;v+=schRest[t];schRest[t]=0;if(v<.05){schRest[t]=v;return}const n=Math.min(5,Math.ceil(v/SCH_MAX[t]));for(let i=0;i<n;i++){const f=(i+.5)/n*2-1,g=hh[0]>hh[2];schNeu(t,x+(g?f*hh[0]*.8:(Math.random()-.5)*hh[0]),y+(Math.random()-.5)*hh[1],z+(g?(Math.random()-.5)*hh[2]:f*hh[2]*.8),v/n,vx+(Math.random()-.5)*2.4,vy+Math.random()*1.6,vz+(Math.random()-.5)*2.4)}changed=true}
+function schuttAus(t,x,y,z,v,hh,vx,vy,vz){if(t<0)return;if(t===0&&Math.random()<.12){schRest[3]+=v*.5;v*=.5;if(schRest[3]>.12){schNeu(3,x,y,z,schRest[3],vx,vy+1,vz);schRest[3]=0}}v+=schRest[t];schRest[t]=0;if(v<SCH_MIN[t]){schRest[t]=v;return}const n=Math.min(5,Math.ceil(v/SCH_MAX[t]));for(let i=0;i<n;i++){const f=(i+.5)/n*2-1,g=hh[0]>hh[2];schNeu(t,x+(g?f*hh[0]*.8:(Math.random()-.5)*hh[0]),y+(Math.random()-.5)*hh[1],z+(g?(Math.random()-.5)*hh[2]:f*hh[2]*.8),v/n,vx+(Math.random()-.5)*2.4,vy+Math.random()*1.6,vz+(Math.random()-.5)*2.4)}changed=true}
 
 /* ---- Behälter ---- */
 /* {id, o Maschine, node(), auf: 1 Haufen wächst nach +y, -1 nach -y, x:[von,bis], z halbe Breite, boden(x) Höhe, max() m³, raus() kippt gerade, kante: [x,y] wo es rausfällt, tempo m³ je Sekunde} */
@@ -49,9 +49,9 @@ function schAuf(s,b){schLoesen(s);const n=b.node();n.updateWorldMatrix(true,fals
 function schAusBe(s){const i=schIn.indexOf(s);if(i>=0)schIn.splice(i,1);s.be=null}
 function schAb(s,a,b,c){schAusBe(s);s.st=LIEGEN;s.schlaf=false;s.a=a;s.b=b;s.c=c;s.ruh=0;s.alt=0;s.zu=time+.7;s.w.set((Math.random()-.5)*5,(Math.random()-.5)*5,(Math.random()-.5)*5);changed=true}
 function schFahren(dt){for(const b of SBE){b.t=(b.t||0)+dt*(b.raus()?b.tempo*b.g():0);if(!b.raus())b.t=0}
-  for(let i=schIn.length-1;i>=0;i--){const s=schIn[i],b=s.be,n=b.node(),r=b.raus()&&!NET.gast;if(r){/* rutscht zur Kante und fällt */const w=b.kante;s.lz.x=damp(s.lz.x,w[0],b.id===3?1.1:3,dt);if(Math.abs(s.l.x-w[0])<.3||b.id!==3&&b.t>s.v)s.lz.y=damp(s.lz.y,w[1],6,dt)}
+  for(let i=schIn.length-1;i>=0;i--){const s=schIn[i],b=s.be,n=b.node(),r=b.raus()&&!NET.gast;if(r){/* rutscht zur Kante und fällt */const w=b.kante;s.lz.x=damp(s.lz.x,w[0],b.id===3||b.lang?1.1:3,dt);if(Math.abs(s.l.x-w[0])<.3||b.id!==3&&!b.lang&&b.t>s.v)s.lz.y=damp(s.lz.y,w[1],6,dt)}
     s.l.x=damp(s.l.x,s.lz.x,9,dt);s.l.y=damp(s.l.y,s.lz.y,9,dt);s.l.z=damp(s.l.z,s.lz.z,9,dt);schV.copy(s.l).applyMatrix4(n.matrixWorld);s.x=schV.x;s.y=schV.y;s.z=schV.z;n.getWorldQuaternion(schQ);s.q.copy(schQ).multiply(s.lq);schZeig(s);
-    if(r&&b.t>s.v*.8&&Math.abs(s.l.x-b.kante[0])<(b.id===3?.9:.6)){b.t-=s.v*.8;const [fx,fz]=fwd(b.o.yaw||0),v=b.o.v||0;schAb(s,fx*v*.8+(Math.random()-.5)*.8,-.6,fz*v*.8+(Math.random()-.5)*.8)}}}
+    if(r&&b.t>s.v*.8&&Math.abs(s.l.x-b.kante[0])<(b.id===3||b.lang?.9:.6)){b.t-=s.v*.8;const [fx,fz]=fwd(b.o.yaw||0),v=b.o.v||0;schAb(s,fx*v*.8+(Math.random()-.5)*.8,-.6,fz*v*.8+(Math.random()-.5)*.8)}}}
 
 /* ---- Fliegen, rollen, liegen ---- */
 const schMasch=[];
@@ -85,7 +85,7 @@ function schutt(dt){if(schW!==W)return;if(!schAnz)return;schFahren(dt);schMasch.
     const nahM=schMasch.filter(m=>Math.abs(m[0].v||0)>.05||m[1]===0||m[1]===6||m[0]===smIch);
     for(let i=0;i<SCHN;i++){const s=sch[i];if(s.st!==LIEGEN)continue;let da=false;for(const m of nahM){const v=m[0],r=(m[1]===0?14:8)*(v.g||1);if(Math.abs(s.x-v.x)<r&&Math.abs(s.z-v.z)<r){da=true;break}}if(da){const x=s.x,y=s.y,z=s.z;if(schGreifen(s)){schNach(x,y,z);continue}schSchieben(s,dt)}if(!s.schlaf)schuttRoll(s,dt)}}
   else for(const s of sch)if(s.st===LIEGEN&&!s.schlaf)schGast(s,dt);
-  if((schKugelT-=dt)<0){schKugelT=.5;for(const m of schMesh){m.visible=false;const w=isTouch?110:190;for(const s of m.liste)if(Math.abs(s.x-cam.position.x)<w&&Math.abs(s.z-cam.position.z)<w){m.visible=true;break}}}
+  if((schKugelT-=dt)<0){schKugelT=.5;for(const m of schMesh){m.visible=false;const w=isTouch?150:260;for(const s of m.liste)if(Math.abs(s.x-cam.position.x)<w&&Math.abs(s.z-cam.position.z)<w){m.visible=true;break}}}
   for(const m of schMesh)if(m.neu){m.neu=false;m.instanceMatrix.updateRange.count=m.count*16;m.instanceMatrix.needsUpdate=true}}
 function schGast(s,dt){schuttRoll(s,dt)}
 const netzSch=s=>{if(typeof NET!=='undefined'&&NET.an&&!NET.gast)NET.sch?.add(s.i)};
