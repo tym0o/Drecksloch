@@ -281,12 +281,16 @@ const abVon=id=>abL.find(o=>o.id===id);
 const AB_RAMM=[1,1.9,.02,1.1,1.2,.8,1.1];let abRammT=0;
 function abWaende(dt){if(!abL.length)return;const dran=(v,st,g,mass,ramm,hoch)=>{const [fx,fz]=fwd(v.yaw),k=kasten(v,st,g),R=k.l+k.b;for(const o of abL){if(k.x<o.x+o.lo[0]-R||k.x>o.x+o.hi[0]+R||k.z<o.z+o.lo[2]-R||k.z>o.z+o.hi[2]+R||v.y>o.y+o.hi[1])continue;const y0=v.y-o.y+.45,y1=v.y-o.y+hoch;
       for(const t of o.T){if(t.st||t.a[1]>y1||t.e[1]<y0)continue;const w={x:o.x+t.c[0],z:o.z+t.c[2],fx:1,fz:0,l:t.h[0]*(t.rund?.7:1),b:t.h[2]*(t.rund?.7:1)};if(Math.abs(w.x-k.x)>R+w.l||Math.abs(w.z-k.z)>R+w.b)continue;const s=kastenStoss(k,w);if(!s)continue;const [d,nx,nz]=s,vn=-(((v.v||0)*fx+(v.kx||0))*nx+((v.v||0)*fz+(v.kz||0))*nz);
-        if(t.leicht&&mass>2){abBrich(o,t.i,fx*(v.v||0)*.7,1,fz*(v.v||0)*.7);continue}
-        if(vn>.6&&mass>2){const q=mass*vn*vn*.55*ramm;t.hp-=q;o.wach=3;if(v===V[cur]||v===smIch){crunch=Math.max(crunch,.5);shake=Math.max(shake,Math.min(1.2,vn*.25))}if(time>abRammT){abRammT=time+.16;kracht((k.x+w.x)/2,(k.z+w.z)/2,v.y,vn,false);for(let i=0;i<4;i++)abStaub(o,t,1.1)}if(t.hp<=0){abBrich(o,t.i,fx*v.v*.6,.8,fz*v.v*.6);v.v*=.72;continue}}
+        if(t.leicht&&mass>2){if(NET.gast){anRamme(o,t,99,fx*(v.v||0)*.7,fz*(v.v||0)*.7);continue}abBrich(o,t.i,fx*(v.v||0)*.7,1,fz*(v.v||0)*.7);continue}
+        if(vn>.6&&mass>2){const q=mass*vn*vn*.55*ramm;if(NET.gast)anRamme(o,t,q,fx*v.v*.6,fz*v.v*.6);else{t.hp-=q;o.wach=3}if(v===V[cur]||v===smIch){crunch=Math.max(crunch,.5);shake=Math.max(shake,Math.min(1.2,vn*.25))}if(time>abRammT){abRammT=time+.16;kracht((k.x+w.x)/2,(k.z+w.z)/2,v.y,vn,false);for(let i=0;i<4;i++)abStaub(o,t,1.1)}if(t.hp<=0){abBrich(o,t.i,fx*v.v*.6,.8,fz*v.v*.6);v.v*=.72;continue}}
         v.x+=nx*d;v.z+=nz*d;k.x+=nx*d;k.z+=nz*d;if(vn>0)v.v*=Math.exp(-dt*18)}}};
   for(let i=0;i<V.length;i++){const v=V[i];if(!netzMein(v)||v.air&&v.y>rhAt(v.x,v.z)+4)continue;dran(v,STOSS[i],v.g||1,STOSS[i][3]*(v.g||1)**2,AB_RAMM[i],2.6*(v.g||1))}
   if(!NET.gast)for(const m of SM)if(m.da)dran(m,m.stoss,m.g||1,m.stoss[3],m.ramm??1,m.hoehe||2.6);
   if(fuss.an&&!fuss.auf)dran(fuss,[.3,.3,.3,.1],1,.1,0,1.7)}
+/* Der normale Bagger haut mit dem Löffel: je schneller er schwingt, desto mehr bricht. Schwächer als die Abrissmaschinen */
+let abLT=0;const abLA=new THREE.Vector3(),abLB=new THREE.Vector3();
+function abLoeffel(dt){if(cur!==0||fuss.an||!netzMein(ex)){abLA.set(0,-99,0);return}bk.localToWorld(abLB.set(1,.3,0));const alt=abLA.y>-90,vx=(abLB.x-abLA.x)/dt,vy=(abLB.y-abLA.y)/dt,vz=(abLB.z-abLA.z)/dt,v=Math.hypot(vx,vy,vz);abLA.copy(abLB);if(!alt||v<.9||v>40||(abLT-=dt)>0)return;const w=abWo(abLB.x,abLB.y,abLB.z,.35*ex.g);if(!w)return;abLT=.13;const g=ex.g,q=Math.min(1.4,5/v);
+  const e=abSchlag(abLB.x,abLB.y,abLB.z,.95*g,Math.min(95,v*26)*g*g,vx*q*.5,vy*q*.4,vz*q*.5,{stahl:.5,beton:.7});if(e.n||NET.gast){shake=Math.max(shake,Math.min(.6,v*.08));crunch=Math.max(crunch,.45);abGeraeusch(abLB.x,abLB.z,Math.min(7,v));for(let i=0;i<2;i++)abStaub(w[0],w[1],.9)}}
 /* Fällt gerade was auf eine Maschine? Es scheppert, mehr nicht */
 let abAuaT=0;function abTreffer(){if(time<abAuaT)return;const v=fuss.an&&!fuss.auf?fuss:smIch||V[cur];for(const k of abK){if(k.hg||k.v.y>-4)continue;const d=Math.hypot(k.p.x-v.x,k.p.z-v.z);if(d<k.gr*.5+1.5&&k.p.y-k.gr*.5<v.y+3.4&&k.p.y>v.y){abAuaT=time+2.5;shake=Math.max(shake,1.6);kracht(v.x,v.z,v.y,7,true);v.kx=(v.kx||0)+(v.x-k.p.x)/(d||1)*3;v.kz=(v.kz||0)+(v.z-k.p.z)/(d||1)*3;if(v===fuss){fuss.vy=5;fuss.luft=.01;toast('Autsch! Helm auf und Abstand halten',2.4)}else toast('Das hat gescheppert! Halt mehr Abstand',2.4);return}}}
 
@@ -308,9 +312,9 @@ function abHeil(o){for(const t of o.T){if(t.k)abKWeg(t.k);t.st=0;t.k=null;t.hp=t
 function abTakt(dt){if(abW!==W||BAT.an)return;wolken(dt);schutt(dt);if(!abL.length)return;
   abLaut=Math.max(0,abLaut-dt*1.4);if(abLaut>0)crunch=Math.max(crunch,Math.min(.6,abLaut*.6*nah(look.x,look.z,99)));
   const v=fuss.an?fuss:V[cur];abAuge.value.copy(cam.position);let nahB=false;for(const o of abL)if(o.wach>0||o.weg<o.n&&Math.abs(v.x-o.x)<o.r0+30&&Math.abs(v.z-o.z)<o.r0+30)nahB=true;
-  abWaende(dt);
+  abWaende(dt);abLoeffel(dt);
   for(const o of abL){if(o.wach>0&&!NET.gast){o.wach-=dt;o.t=(o.t||0)-dt;if(o.t<=0){o.t=.12;if(abStatik(o,.12))o.wach=Math.max(o.wach,1.5)}}}
-  if(abK.length){const n=dt>.02?2:1;for(let q=0;q<n;q++)for(const k of abK.slice())if(abK.includes(k))abSchritt(k,dt/n);for(const k of abK)for(const t of k.t)abSetz(k.o,t.i);abTreffer()}
+  if(NET.gast&&abK.length){anFlug(dt);abTreffer()}else if(abK.length){const n=dt>.02?2:1;for(let q=0;q<n;q++)for(const k of abK.slice())if(abK.includes(k))abSchritt(k,dt/n);for(const k of abK)for(const t of k.t)abSetz(k.o,t.i);abTreffer()}
   for(const o of abL)abBild(o);
   /* Durchblick: Steht ein Haus zwischen Kamera und Maschine? */const f=smIch||v,z=!cab&&playing&&nahB?(smIch?3.4:fuss.an?1.6:3):0;abS.value.set(f.x,(f.y||0)+1.4,f.z,damp(abS.value.w,z,6,dt));if(abS.value.w<.05)abS.value.w=0}
 function abBild(o){if(o.neu){o.neu=false;o.tex.needsUpdate=true}const w=abK.some(k=>k.o===o),r=o.r0*(w?2.4:1),d=Math.hypot(cam.position.x-o.x,cam.position.z-o.z)-o.r0;o.li.visible=d<(isTouch?70:130);o.G.setDrawRange(0,d<(isTouch?26:55)||w?Infinity:o.G.grob);o.G.boundingSphere.radius=o.L.boundingSphere.radius=r;o.g.visible=o.weg<o.n||w}

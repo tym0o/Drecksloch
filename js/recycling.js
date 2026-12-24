@@ -13,7 +13,7 @@ function recTakt(dt){if(map!==10){if(recMa)recMa.visible=false;recL.length=0;ret
   if(recG>0&&(recT-=dt)<0){const g=Math.round(recG/10)*10;recG=0;recT=2.4;if(g>0&&!NET.gast)earn(g,'Schutt sortiert')}
   for(const [i,h2] of recMa.haufen.entries()){const v=Math.cbrt(Math.min(60,W.rec[i])/60);h2.visible=v>.12;h2.scale.set(v*2.9,v*2.3,v*2.9)}}
 const recMenge=()=>(W.rec||[]).reduce((a,b)=>a+(+b||0),0);
-function recZahl(s){W.rec[s.t]+=s.v;S.schutt=(S.schutt||0)+s.v;recG+=s.v*REC_PREIS[s.t]*(hart()?.7:1);recT=Math.max(recT,.8);if(s.t===3)klang(500+Math.random()*300,160,.12,.2*nah(-89,34,60),{typ:'square'});schWeg(s);changed=true}
+function recZahl(s){if(NET.gast)return schWeg(s);W.rec[s.t]+=s.v;S.schutt=(S.schutt||0)+s.v;recG+=s.v*REC_PREIS[s.t]*(hart()?.7:1);recT=Math.max(recT,.8);if(s.t===3)klang(500+Math.random()*300,160,.12,.2*nah(-89,34,60),{typ:'square'});schWeg(s);changed=true}
 function recBauen(){const g=recMa=new THREE.Group(),b=BH.boden,y=1,st=M.st,ge=BH.gelb,X=REC_P[0],Z=REC_P[1];scene.add(g);
   klotz(g,17.4,.16,17.4,b,X,y+.02,Z);for(let i=0;i<7;i++){const f=smGruppe(g,X-7.5+i*2.5,y+.13,Z);box(.5,.07,15.6,st,f,0,0,0);f.x0=f.position.x;f.ph=i%2*3.14;recF.push(f)}
   for(let i=0;i<14;i++)for(const s of [-1,1])klotz(g,1.24,.05,.5,i%2?M.dk:ge,X-8.1+i*1.24,y+.12,Z+s*8.4);

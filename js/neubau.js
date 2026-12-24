@@ -39,7 +39,7 @@ Object.assign(FUHREN,{spielplatz:[['beton','die Wege und den Sandkasten',1],['ho
   freibad:[['beton','das Becken',1],['rohre','die Wasserrutschen',1],['stahl','den Sprungturm',1],['holz','Kiosk und Kabinen',1],['technik','Liegewiese und Schirme',1]],
   seilbruecke:[['beton','die Pfeiler',1],['stahl','die Fahrbahn',1],['stahl','die Pylone',2],['stahl','die Seile',1],['technik','die Lampen',1]]});
 Object.assign(FU_ORT,{spielplatz:[-8,66,4.5],aussicht:[34,56,4.5],stadion:[-20,131,5],wohnhaus:[33,122,5],riesenrad:[-24,196,5],freibad:[40,199,5],seilbruecke:[10,224,5]});
-nbNeu({id:'spielplatz',name:'Abenteuerspielplatz',titel:'Der Spielplatz',giver:'Oma Hilde',lohn:26000,ruf:4,schild:[-2,64],dreh:.6,mitte:[-19,4,55.5],r:24,kran:[-32,66],alt:['oma'],
+nbNeu({id:'spielplatz',name:'Spielplatz',titel:'Der Spielplatz',giver:'Oma Hilde',lohn:26000,ruf:4,schild:[-2,64],dreh:.6,mitte:[-19,4,55.5],r:24,kran:[-32,66],alt:['oma'],
   text:'Oma Hilde zieht ans Meer. Ihr altes Haus darf weg, sie wünscht sich dafür einen Spielplatz für die ganze Straße.',
   schritte:[nbAb('Omas Häuschen abreißen','Rammen, baggern, Birne: alles erlaubt. Die tragenden Wände unten zuerst, dann kommt der Rest von allein',[-19,55.5]),nbSchutt(),{art:'hoch',t:'Rodelhügel aufschütten',kurz:'bis zum gelben Rahmen',tipp:'Ein Hügel aus Erde, gut einen Meter hoch',z:[-27,48,2.4,2.4,0,2.3]}],
   sperren:[[-15,56,8,7,0,1]],waende:[[-19,60,0,4.6,1.5,5],[-11,50,0,1.2,1.2,7]],

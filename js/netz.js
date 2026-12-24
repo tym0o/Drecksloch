@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=20,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=21,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -75,7 +75,7 @@ function zufuss(dt){const a=fuss.an&&NET.nr>=0;NET.gT+=dt;if(a){const ruhig=!te.
   const jetzt=performance.now();for(const [nr,z] of NET.zuf){const l=NET.leute.find(q=>q.nr===nr),L=z.l;if(!l||jetzt-L[L.length-1].t>6000){zufRaus(nr);continue}const k=String(l.fig);if(z.k!==k){if(z.g)figurWeg(z.g);z.k=k;z.g=figurBauen(l.fig);scene.add(z.g)}
     const s=jetzt-130;let A=L[0],B=L[L.length-1];for(let q=L.length-1;q>0;q--)if(L[q-1].t<=s){A=L[q-1];B=L[q];break}const t=A===B?1:clamp((s-A.t)/Math.max(1,B.t-A.t),0,1),m=i=>lerp(A.p[i],B.p[i],t);
     z.auf=!!B.p[8];if(z.auf&&te.wer===nr){teG.updateMatrixWorld();teSitz(z.g,dt);z.x=te.x;z.y=te.y;z.z=te.z;continue}
-    z.x=m(0);z.y=m(1);z.z=m(2);z.g.position.set(z.x,z.y+m(6)+.02,z.z);z.g.rotation.set(0,A.p[3]+wrap(B.p[3]-A.p[3])*t,0);figurLauf(z.g,m(4),m(5),m(6),B.p[7],dt);wkHand(z.g,z.wz?z.wz[0]:0,!!(z.wz&&z.wz[1]),dt)}}
+    z.x=m(0);z.y=m(1);z.z=m(2);z.g.position.set(z.x,z.y+m(6)+.02,z.z);z.g.visible=!(z.auf&&map===10);z.g.rotation.set(0,A.p[3]+wrap(B.p[3]-A.p[3])*t,0);figurLauf(z.g,m(4),m(5),m(6),B.p[7],dt);wkHand(z.g,z.wz?z.wz[0]:0,!!(z.wz&&z.wz[1]),dt)}}
 
 /* ---------- Sitze ---------- */
 /* netzSitz() und wer wo sitzt: flotte.js */
@@ -142,6 +142,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
    case'tief':{const o=flVon(nr);if(o&&flArt(o)===3&&tiefDa(o))tiefTaste(o);return}case'fig':ich.fig=figLies(m.f);return netzSag({t:'leute',l:NET.leute});
    case'wz':return wkPost(m,nr);
    case'geh':m={t:'geh',nr,p:m.p,te:m.te,wz:m.wz};netzAlle(m,nr);return netzSag(m,nr);
+   case'abh':case'abt':return anVonGast(m);
    case'erz':if(m.a!==0&&ERZ[m.a]&&[m.v,m.x,m.y,m.z].every(Number.isFinite)&&inMap(m.x,m.z,-2))erzStein(m.a,clamp(m.v,.05,.6),m.x,clamp(m.y,ROCK,HMAX+2),m.z);return;
    case'z':/* Stände gehen gesammelt mit dem nächsten Takt raus, sonst schickt der Gastgeber bei zehn Leuten über tausend Pakete die Sekunde */netzAlle(m,nr);if(m.seil!==undefined)netzSag({t:'z',seil:m.seil},nr);return;
    case'k':case'baum':case'stamm':netzAlle(m,nr);return netzSag(m,nr)}}
@@ -155,13 +156,14 @@ function netzVonChef(m){if(!m||typeof m!=='object')return;
    case'wasser':if(NET.bereit&&m.d)wasserLesen(m.d);return;
    case'bumm':if([m.x,m.y,m.z,m.g].every(Number.isFinite))knallBild(m.x,m.y,m.z,clamp(m.g,1,5));return;
    case'steine':if(NET.bereit)steineLesen(m);return;
+   case'abr':if(NET.bereit)anLesen(m);return;
    case'leute':if(Array.isArray(m.l))NET.leute=leuteLies(m.l);return netzMalen();
    case'sitze':return flSitzeLesen(m);
    case'flotte':if(NET.bereit&&!NET.duell)flLesen(m.l);return;
    case'info':if(NET.bereit)netzInfoLesen(m);return;
    default:if(NET.bereit)netzAlle(m)}}
 /* Ganze Welt fuer Neue */
-function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);merke();NET.ack[nr]=0;wGesagt?.fill(-1);
+function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);merke();NET.ack[nr]=0;wGesagt?.fill(-1);anVoll();
   return{t:'welt',nr,map,modus,S:JSON.parse(JSON.stringify(S)),W:JSON.parse(JSON.stringify(W)),o,leute:NET.leute,mid:NET.mid,wer:NET.wer,info:netzInfo(),fl:flListe()}}
 function netzWelt(){for(const nr of NET.verb.keys())if(PARK.includes(flVon(nr)))delete NET.wer[flSitz(nr)];const w=NET.sitze;fuhrpark(0);flNeu();w.forEach((n,i)=>{if(n!=null)NET.wer[i]=n});flSitze();netzRef();for(const [nr,c] of NET.verb)if(NET.leute.some(l=>l.nr===nr)){for(const i in NET.stand)NET.stand[i]=[];schick(c,netzWeltPost(nr))}}
 function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;if((i===9)!==RIESE){/* andere Kartengröße: einmal neu laden und gleich wieder beitreten */merkSitz('dreckspatz-gast',NET.code);merkSitz('dreckspatz-gname',nName());NET.an=false;NET.peer?.destroy();try{localStorage.setItem('dreckspatz-riese',i===9?'1':'')}catch(e){}wechselt=true;location.hash='';location.reload();return}
