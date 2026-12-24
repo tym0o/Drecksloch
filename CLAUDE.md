@@ -46,6 +46,7 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/wasser.js` | Fließendes Wasser (`wd` Tiefe je Zelle), Pumpen (`W.pumpen`), trockenes Bachbett (`trock`), Wasserkacheln |
 | `js/loeffel.js` | Planierlöffel mit Tiltrotator (`ex.loe`, `ex.kipp`, `ex.ldreh`), Sollhöhe (`ex.soll`), Tiefenanzeige `profil()` |
 | `js/zug.js` | Voller Hub beim Baggern (`ex.hz`), `zugSchnitt()` nimmt genau das aus dem Boden, was im Löffel landet, langsam graben (`langsam()`) |
+| `js/rutsch.js` | Erdrutsche: Wand suchen (`ruWand`), Vorwarnung, Rutsch, verschüttete Maschinen (`v.zu`), abschaltbar über `G.rutsch`. Soll nicht nerven, Zeiten nicht verkürzen |
 | `js/gamepad.js` | Controller und Joysticks (`pad`) |
 | `js/auftraege.js` | Aufträge: feste und zufällige, Messen, Lohn, Sterne und Ruf (`W.auf`, `W.jetzt`, `S.ruf`) |
 | `js/ziel.js` | Zieltor, Welten freischalten, Weltenliste |
@@ -227,7 +228,7 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 
 ## Testen
 
-`index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
+`node tests/start.cjs` startet alle Welten und den Hof und meldet Fehler in der Konsole (einzelne Welten: `node tests/start.cjs 0,9`). Von Hand: `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
 
 Die installierbare App liegt unter `app/`. Ihre HTML-Gerüste laden `js/`, `css/` und `farming/` gemeinsam mit der Website; Änderungen an diesen Dateien gelten automatisch auch in der App. Änderungen an den HTML-Gerüsten oder neue für den Start nötige Dateien müssen zusätzlich in `app/index.html`, `app/farming.html` und der `CORE`-Liste in `app/service-worker.js` nachgezogen werden. Der Fortschrittsbalken muss bis 100 % laufen, bevor der Offline-Start geprüft wird. Die Seite sucht den Fortschritt im neuesten Speicher `drecksloch-app-v…`, darum reicht es, `CACHE` im Service Worker hochzuzählen.
 

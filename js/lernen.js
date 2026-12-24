@@ -40,6 +40,7 @@ const LERN=[
  {id:'extra',name:'Karte, Wetter, Fotos',text:'Was sonst noch geht',l:[
   {t:lernBlatt('Karte','Schalt die Karte um'),d:()=>'Schalt die Karte um: Taste M',ok:a=>karte.art!==a.ka},
   {t:()=>'Alle paar Minuten schlägt das Wetter um. Regen wäscht die Maschinen, Nebel und Staub nehmen dir die Sicht. Abschalten geht in den Einstellungen'},
+  {t:()=>'Steile Wände über drei Meter kommen irgendwann runter. Rieselt es, fahr weg oder schräg sie ab. Verschüttet? Gas geben'},
   {t:lernBlatt('Foto','Mach ein Foto'),d:()=>'Mach ein Foto: Taste O',ok:()=>FO.an},
   {t:()=>'Bilder kannst du speichern und teilen. Und auf dem Hof (Hauptmenü, Landwirtschaft) führen dich die Ziele oben links durch alles'}]},
  {id:'riese',name:'Das Riesenland',text:'Außenposten, Berge, Meer',geht:()=>map===9&&!NET.gast,nein:'Erst im Menü unter „Welt“ ins Riesenland fahren',l:[

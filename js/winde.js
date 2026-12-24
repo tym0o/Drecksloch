@@ -5,10 +5,11 @@ let rope=null,ropeMsg=0;
 function sink(v,rate,dt){ // rate 0 bis 1: wie heftig gerade gewuehlt wird
   if(cheat.fest||v.hoch>.3){v.sunk=0;v.fest=false;return}const so=v.soft||0,was=v.fest;
   if(so>.4&&!seilAn(v))v.sunk=Math.min(1,(v.sunk||0)+dt*(so-.25)*v.wuehl*rate*HART[map]*(hart()?2:1)*(map===1?1+wetter.st*.8:1));
-  else if(so<.25)v.sunk=Math.max(0,(v.sunk||0)-dt*.5); // fester Boden drunter: sie kommt von allein wieder hoch
+  else if(so<.25&&!v.zu)v.sunk=Math.max(0,(v.sunk||0)-dt*.5); // fester Boden drunter: sie kommt von allein wieder hoch
   v.fest=v.sunk>FEST||!!(was&&v.sunk>.08);
   if(v.fest&&!was&&playing){if(V[cur]===v){toast('Festgefahren!',2.2);beep([160,110,75],.15,'sawtooth')}hud(true)}}
 function wuehl(v,t,hl,gap,dt){ // Raeder drehen durch, Matsch fliegt
+  if(v.zu){v.sunk=Math.max(0,v.sunk-dt*(hart()?.08:.16));v.zu.gas=true}
   const [fx,fz]=fwd(v.yaw),g=Math.sign(t)||1;if(V[cur]===v){shake=Math.max(shake,.3);crunch=Math.max(crunch,.35)}
   if(Math.random()<dt*34){const s=(Math.random()<.5?-1:1)*gap/2,x=v.x-fx*hl*g-fz*s,z=v.z-fz*hl*g+fx*s,y=hAt(x,z)+.25;
     clump(x,y,z,-fx*g*(2+Math.random()*4)+(Math.random()-.5)*2,3+Math.random()*3.5,-fz*g*(2+Math.random()*4)+(Math.random()-.5)*2,0,.07+Math.random()*.13,0,map===1||map===5?1:0,map===2||map===4?1:0);

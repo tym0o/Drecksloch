@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2 Die Wand kommt (24.12.2026)
+
+- **Erdrutsche:** Wer eine Grubenwand höher als gut drei Meter steil stehen lässt, dem kommt sie irgendwann runter. Vorher rieselt es und es gibt eine Warnung, bei Nässe geht es früher los
+- **Verschüttet:** Stehst du drunter, steckst du kurz fest. Gas geben, freigraben oder Seilwinde, dann geht es weiter
+- Schräg abgegrabene Wände halten. Straßen, Trassen, Bauprojekte und Gebäude bleiben verschont, und nach einem Rutsch ist erst mal Ruhe. Abschalten geht in den Einstellungen unter Grafik
+
 ## 2.1.5 Weniger zu malen (23.12.2026)
 
 - **Umherschauen kostet weniger:** Schaut man weit über die Karte, muss die Grafikkarte viel weniger zeichnen, je nach Blick bis zur Hälfte. Wasser und Boden in der Ferne sind gröber, kleine Teile an fernen Gebäuden und Maschinen fallen weg

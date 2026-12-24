@@ -62,10 +62,6 @@ Jeder Punkt wird einzeln fertig gemacht, getestet und committet, als kleine Unte
 - [x] Neue Fahrzeuge: Quad, Grader, Betonmischer, Tieflader, Teleskoplader, Schwimmbagger.
 - [x] Tuning-Werkstatt: Umbauten, die man außen an den Maschinen sieht. Zu finden beim Händler.
 
-**Irgendwann vielleicht**
-
-- Erdrutsche, wenn man zu steil gräbt.
-
 ## So arbeiten
 
 - Einen Punkt pro Auftrag, ganz fertig machen: umsetzen, `CHANGELOG.md`, bei neuer Bedienung `GUIDE.md`, kurz gezielt testen. Erledigtes hier löschen.

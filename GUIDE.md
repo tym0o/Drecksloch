@@ -426,6 +426,15 @@ Alternative: Schotter drunterkippen oder mit R den Abschleppdienst rufen.
 
 Auf der Wiese reicht Walzen, da braucht es keinen Schotter.
 
+## Erdrutsche
+
+Gräbst du mit dem Bagger eine Wand steiler und höher als gut drei Meter, kommt sie irgendwann runter. Bei nassem Boden reichen knapp drei.
+
+- Erst rieselt es, dann kommt die Warnung. Ab da hast du vier Sekunden (Knallhart: zweieinhalb), wegzufahren oder die Wand abzuschrägen.
+- Verschüttet? Gas geben, nach ein paar Sekunden bist du raus. Mit dem Bagger freigraben oder der Seilwinde geht es schneller.
+- Danach ist drei Minuten Ruhe. Straßen, abgesteckte Trassen, Bauprojekte, Gebäude, Fels und Sand rutschen nie.
+- Keine Lust drauf? Einstellungen, Grafik, „Erdrutsche: Aus“. Im Mehrspieler zählt, was der Gastgeber eingestellt hat.
+
 ## Wasser ablassen
 
 Wasser fließt dahin, wo es tiefer ist. Auf der Lava geht das nicht.

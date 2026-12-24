@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v37';
+const CACHE='drecksloch-app-v38';
 const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
@@ -98,6 +98,7 @@ const CORE=[
   '../js/winde.js',
   '../js/ziel.js',
   '../js/zug.js',
+  '../js/rutsch.js',
   '../farming/wetter.js',
   '../farming/dorf.js',
   '../farming/anzeige.js',
