@@ -21,18 +21,19 @@ const felsOben=(x,z)=>{let m=-99;for(const f of felsen){const d=Math.hypot(f.x-x
 const feStab=new THREE.Group();for(const [y,z] of [[0,-.09],[0,.09],[.15,0]])cyl(.085,.5,mat(0xc8201c,{roughness:.5}),feStab,0,.1+y,z,'x',10);box(.1,.36,.34,M.dk,feStab,0,.16,0);
 {const u=cyl(.06,.08,new THREE.MeshBasicMaterial({color:0xffd23a}),feStab,0,.4,0,'y',8);u.name='licht'}
 const feGlut=new THREE.Sprite(new THREE.SpriteMaterial({map:dt64,color:0xffb050,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));feGlut.visible=false;scene.add(feGlut);
-function dynamit(){if(!playing||paused)return;if(NET.gast)return toast('Sprengen darf nur der Gastgeber');const reihe=map===6;if(ladungen.length>=(reihe?12:5))return toast('Erst mal die hier hochgehen lassen');
+function dynamit(){if(!playing||paused)return;if(NET.gast)return toast('Sprengen darf nur der Gastgeber');const reihe=map===6||map===10;if(ladungen.length>=(reihe?12:5))return toast('Erst mal die hier hochgehen lassen');
   if(!frei()&&S.cash<FE_PREIS)return toast('Dynamit kostet '+eur(FE_PREIS));const o=fuss.an?fuss:V[cur],[fx,fz]=fwd(o.yaw);let best=null,bd=9;
   for(const f of felsen){if(!felsDa(f)||ladungen.some(l=>l.f===f))continue;const d=Math.hypot(f.x-o.x,f.z-o.z)-f.r;if(d<bd){bd=d;best=f}}
-  let x=o.x+fx*6,z=o.z+fz*6,y;if(best){const d=Math.hypot(o.x-best.x,o.z-best.z)||1;x=best.x+(o.x-best.x)/d*best.r*.85;z=best.z+(o.z-best.z)/d*best.r*.85;y=Math.max(hAt(x,z),best.y)+best.r*.15}else y=hAt(x,z);
-  const k=cell(x,z);if(k<0||!best&&(fix[k]||road[k]))return toast('Hier lieber nicht');if(!frei()){S.cash-=FE_PREIS;hud(true)}
-  const g=feStab.clone();g.position.set(x,y,z);g.rotation.y=o.yaw;scene.add(g);ladungen.push({o:g,f:best,x,y,z,t:FE_ZEIT,p:0,wart:reihe});changed=true;toast(reihe?ladungen.length+' von 12 Ladungen. Zünden mit '+(isTouch?'dem Knopf':'Shift + 9'):best?'Dynamit dran. Weg da!':'Dynamit liegt. Weg da!',2.4)}
+  /* Steht ein Haus davor? Dann klebt die Ladung an der Wand */let wand=null;if(!best&&typeof abStrahl==='function'&&abL.length)for(let i=0;i<9&&!wand;i++){const a=o.yaw+(i%2?1:-1)*Math.ceil(i/2)*.35,[p,q]=fwd(a);wand=abStrahl({x:o.x,y:(o.y||hAt(o.x,o.z))+1.1,z:o.z},{x:p,y:0,z:q},fuss.an?4.5:9)}
+  let x=o.x+fx*6,z=o.z+fz*6,y;if(best){const d=Math.hypot(o.x-best.x,o.z-best.z)||1;x=best.x+(o.x-best.x)/d*best.r*.85;z=best.z+(o.z-best.z)/d*best.r*.85;y=Math.max(hAt(x,z),best.y)+best.r*.15}else if(wand){x=wand.x-(wand.x-o.x)*.02;z=wand.z-(wand.z-o.z)*.02;y=wand.y-.2}else y=hAt(x,z);
+  const k=cell(x,z);if(k<0||!best&&!wand&&(fix[k]||road[k]))return toast('Hier lieber nicht');if(!frei()){S.cash-=FE_PREIS;hud(true)}
+  const g=feStab.clone();g.position.set(x,y,z);g.rotation.y=o.yaw;scene.add(g);ladungen.push({o:g,f:best,haus:!!wand,x,y,z,t:FE_ZEIT,p:0,wart:reihe});changed=true;toast(reihe?ladungen.length+' von 12 Ladungen. Zünden mit '+(isTouch?'dem Knopf':'Shift + 9'):best?'Dynamit dran. Weg da!':'Dynamit liegt. Weg da!',2.4)}
 function zuenden(){const l=ladungen.filter(q=>q.wart);if(!l.length||!playing||paused)return;l.forEach((q,i)=>{q.wart=false;q.t=2.2+i*.38});zuendMax=Math.max(zuendMax,l.length);toast(l.length>1?l.length+' Ladungen in Reihe. Deckung!':'Deckung!',2);beep([600,600,900],.08)}
 let knallT=0;
 /* Was jeder sieht und hört, auch Gäste */
 function knallBild(x,y,z,gross){const d=Math.hypot(x-V[cur].x,z-V[cur].z);knall(d);shake=Math.max(shake,clamp(2.2-d/22,0,1.8));feGlut.position.set(x,y+1,z);knallT=1;feGlut.userData.g=gross*5;
   for(let i=0;i<(isTouch?16:28);i++){const a=i*2.4,r=Math.random()*gross*1.3;puff(x+Math.cos(a)*r,y+.4+Math.random()*gross*1.2,z+Math.sin(a)*r,2.4+Math.random()*2.6,i%5?0xa89c8c:0x57504a,2+Math.random()*2.4)}}
-function bumm(l){const f=l.f&&felsDa(l.f)?l.f:null,R=f?f.r*.95+.6:2.5,x=f?f.x:l.x,z=f?f.z:l.z,y=f?f.y:l.y;scene.remove(l.o);if(NET.an)netzSag({t:'bumm',x:auf3(x),y:auf3(y),z:auf3(z),g:auf3(R)});knallBild(x,y,z,R);
+function bumm(l){const f=l.f&&felsDa(l.f)?l.f:null,R=f?f.r*.95+.6:2.5,x=f?f.x:l.x,z=f?f.z:l.z,y=f?f.y:l.y;scene.remove(l.o);if(NET.an)netzSag({t:'bumm',x:auf3(x),y:auf3(y),z:auf3(z),g:auf3(R)});knallBild(x,y,z,R);if(map===10&&typeof abKnall==='function'){abKnall(x,y+.3,z,l.haus?2.9:2.4,900);if(l.haus)return}
   // Krater: Erde fliegt als Brocken raus und landet drumherum
   const tief=f?.55:1.25,n=Math.ceil(R/C);let vol=0;const A=[0,0,0],m=cell(x,z);if(m>=0)for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const q=(i*i+j*j)*C*C/(R*R),k=m+j*N+i;if(q>=1||k<0||k>=NN||cell(x+i*C,z+j*C)<0||fix[k])continue;road[k]=0;const w=cut(k,ROCK,tief*(1-q));if(w>0){vol+=w;for(let e=0;e<3;e++)A[e]+=(CM[e]-A[e])*w/vol}comp[k]=0;wild[k]=0;mob[k]=14;wake(k)}
   vol*=C*C;const kl=isTouch?22:40;for(let i=0;i<kl;i++){const a=i*2.399,v=2.5+Math.random()*5;clump(x+Math.cos(a)*R*.5,y+.6,z+Math.sin(a)*R*.5,Math.cos(a)*v,4+Math.random()*6,Math.sin(a)*v,vol/kl,.12,...A)}
@@ -44,7 +45,7 @@ function bumm(l){const f=l.f&&felsDa(l.f)?l.f:null,R=f?f.r*.95+.6:2.5,x=f?f.x:l.
   V.forEach((v,i)=>{const dx=v.x-x,dz=v.z-z,d=Math.hypot(dx,dz)-v.rad*.5;if(d<R+5&&netzMein(v)){const w=(1-Math.max(0,d)/(R+5))*[6,5,13,5,6,5,5][i];v.kx=(v.kx||0)+dx/(d+v.rad)*w;v.kz=(v.kz||0)+dz/(d+v.rad)*w;v.v*=.3}});changed=true}
 
 function sprengen(dt){if(feW!==W)felsenNeu();const bz=$('bZuend'),zn=ladungen.some(l=>l.wart);if(bz.hidden===zn)bz.hidden=!zn;
-  for(let i=ladungen.length-1;i>=0;i--){const l=ladungen[i],a=Math.ceil(l.t*2);if(!l.wart)l.t-=dt;if(Math.ceil(l.t*2)!==a)beep([l.t<1?1200:800],.04);l.o.getObjectByName('licht').visible=l.wart?time%1>.5:l.t*(l.t<1.5?8:3)%1>.45;if(!l.f)l.o.position.y=hAt(l.x,l.z);if(l.t<=0){ladungen.splice(i,1);bumm(l)}}
+  for(let i=ladungen.length-1;i>=0;i--){const l=ladungen[i],a=Math.ceil(l.t*2);if(!l.wart)l.t-=dt;if(Math.ceil(l.t*2)!==a)beep([l.t<1?1200:800],.04);l.o.getObjectByName('licht').visible=l.wart?time%1>.5:l.t*(l.t<1.5?8:3)%1>.45;if(!l.f&&!l.haus)l.o.position.y=hAt(l.x,l.z);if(l.t<=0){ladungen.splice(i,1);bumm(l)}}
   knallT=Math.max(0,knallT-dt*2.6);feGlut.visible=knallT>0;if(knallT>0){feGlut.material.opacity=knallT;feGlut.scale.setScalar(feGlut.userData.g*(1.5-knallT*.8))}
   let n=0;for(const f of felsen){if(!felsDa(f))continue;const yz=hAt(f.x,f.z)+f.r*.3;if(f.y>yz+.01){f.b-=13*dt;f.y=Math.max(yz,f.y+f.b*dt);if(f.y===yz){if(f.b<-1.5){puff(f.x,f.y,f.z,2);shake=Math.max(shake,.4)}f.b=0}}else f.y=yz; // untergraben? Dann sackt er nach
     feO.position.set(f.x,f.y,f.z);feO.rotation.set(f.w*.3,f.w,f.w*.2);feO.scale.set(f.r*1.18*f.f[0],f.r*1.18*f.f[1],f.r*1.18*f.f[2]);feO.updateMatrix();feIM.setMatrixAt(n,feO.matrix);feIM.setColorAt(n++,feF.setHSL(.07+hash(f.i,1)*.04,.07,.2+hash(f.i,3)*.08));

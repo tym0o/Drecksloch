@@ -12,11 +12,11 @@ const strasseBei=(x,z,m=0)=>STRASSEN.some(s=>x>s[0]-m&&x<s[2]+m&&z>s[1]-m&&z<s[3
 const inStadt=(x,z)=>Math.abs(x)<112&&z>-14&&z<228||Math.abs(x)<96&&z>260&&z<320;
 const GEHWEG=2.2;
 WD[10]={s:310,rand:13,y:(x,z,n1,n2)=>{const d=Math.max(Math.abs(x)-124,2-z,z-326);return 1+smooth(0,30,d)*(n1*3+n2*1.1-.4)},berge:[{x:-150,z:330,r:62,h:20,p:1,s:14},{x:160,z:300,r:56,h:17,p:1,s:71}],
-  seen:{},fluss:[{m:FLUSSX,b:7.5,u:15,bett:-3.2,lv:-.9,furt:[-88]}],lager:{x:-72,z:34,y:1,name:'Recyclinghof'},wege:()=>[[[-60,287,1],[-88,276,1],[-88,214,1]],[[10,316,1],[14,345,1.6]]],brocken:()=>[],adern:[],
-  nach(){for(const k in PLAETZE){const [x,z,a,b]=PLAETZE[k];feld(x,z,Math.max(a,b)+2,(i,p,q)=>{if(Math.abs(p-x)<=a&&Math.abs(q-z)<=b){h0[i]=1;pfad[i]=2}})}
+  seen:{},fluss:[{m:FLUSSX,b:7.5,u:15,bett:-3.2,lv:-.9,furt:[-88]}],lager:{x:-80,z:22.5,y:1,name:'Recyclinghof'},wege:()=>[[[-60,287,1],[-88,276,1],[-88,214,1]],[[10,316,1],[14,345,1.6]]],brocken:()=>[],adern:[],
+  nach(){for(const k in PLAETZE){const [x,z,a,b]=PLAETZE[k];feld(x,z,Math.max(a,b)+2,(i,p,q)=>{if(Math.abs(p-x)<=a&&Math.abs(q-z)<=b){h0[i]=1;if(k==='recycling'){pfad[i]=1;bio[i]=4;fix[i]=1;comp[i]=1}else pfad[i]=2}})}
     for(const s of STRASSEN){const g=GEHWEG+.8,cx=(s[0]+s[2])/2,cz=(s[1]+s[3])/2;feld(cx,cz,Math.max(s[2]-s[0],s[3]-s[1])/2+g+1,(k,x,z)=>{const d=Math.max(s[0]-x,x-s[2],s[1]-z,z-s[3]);if(d>g||z<-13.9||wl[k]>-50)return;const y=1;
       if(d<=0){h0[k]=y;road[k]=1;bio[k]=0;fix[k]=1;pfad[k]=1;comp[k]=1}else if(d<=GEHWEG&&!road[k]){h0[k]=y+.12;bio[k]=4;fix[k]=1;pfad[k]=1}else if(!fix[k])h0[k]=lerp(h0[k],y,.7)})}
     /* Vom Bauhof hoch: breite Zufahrt vor dem Tor */
     feld(4,-19,24,(k,x,z)=>{if(z<-25||z>-13.6||x<-10||x>18)return;const t=smooth(-24.5,-14.5,z);if(x>lerp(-7,5.6,t)&&x<14.4){h0[k]=t;road[k]=1;bio[k]=0;fix[k]=1;pfad[k]=1;comp[k]=1}})},
   /* nach dem Boden: Asphalt ist glatt, auf den Plätzen wächst nur ein bisschen was */
-  ende(){for(let k=0;k<NN;k++){if(road[k]){wild[k]=0;comp[k]=1;uneb[k]=0}else if(pfad[k]===2){uneb[k]*=.25;const x=-H+k%N*C,z=Z0+(k/N|0)*C;wild[k]=.7*smooth(.6,.75,nz(x*.13+4,z*.13))}}}};
+  ende(){for(let k=0;k<NN;k++){if(road[k]||fix[k]){wild[k]=0;comp[k]=1;uneb[k]=0}else if(pfad[k]===2){uneb[k]*=.25;const x=-H+k%N*C,z=Z0+(k/N|0)*C;const p=PLAETZE[platzBei(x,z)];wild[k]=p?.7*smooth(.6,.75,nz(x*.13+4,z*.13))*smooth(.72,.9,Math.max(Math.abs(x-p[0])/p[2],Math.abs(z-p[1])/p[3])):0}else if(!bio[k]&&wild[k]<1&&Math.abs(-H+k%N*C+80)<16&&Math.abs(Z0+(k/N|0)*C-15)<9)wild[k]=1}}};

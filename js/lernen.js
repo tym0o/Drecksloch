@@ -53,7 +53,16 @@ const LERN=[
   {t:()=>'Alles, was du tust, bringt Punkte für den Baggerpass. Öffne das Menü und schau rein',ok:()=>!$('menu').hidden},
   {t:()=>'30 Stufen mit Sachen, die es sonst nirgends gibt, dazu jeden Tag drei Aufgaben. Belohnungen musst du abholen'},
   {t:()=>'Beim Händler baust du unter „Tuning“ Lampen, Auspuff und mehr an deine Maschinen, jede Maschine für sich'},
-  {t:()=>'Neu beim Händler: Quad, Grader, Betonmischer, Tieflader, Teleskoplader und ein Bagger, der schwimmt. Der Tieflader nimmt andere Maschinen huckepack: danebenstellen und E'}]}];
+  {t:()=>'Neu beim Händler: Quad, Grader, Betonmischer, Tieflader, Teleskoplader und ein Bagger, der schwimmt. Der Tieflader nimmt andere Maschinen huckepack: danebenstellen und E'}]},
+ {id:'abriss',name:'Abriss in Grauhausen',text:'Birne, Zange, Dynamit, Recyclinghof',geht:()=>map===10&&!NET.gast,nein:'Erst im Menü unter „Welt“ nach Grauhausen fahren',l:[
+  {t:()=>'Die ganze graue Stadt darf weg und wird neu gebaut. Fahr mit irgendeiner Maschine gegen Omas Häuschen, es steht links hinter dem Tor',ok:()=>abProz(abVon('oma'))>.03},
+  {t:()=>'Häuser fallen von allein, wenn unten zu viel fehlt. Mach es ganz platt: rammen, mit dem Bagger graben oder sprengen',ok:()=>abProz(abVon('oma'))>=.9||abWeit('spielplatz',1)},
+  {t:()=>'Jetzt den Schutt aufladen, mit Bagger oder Radlader auf den Kipper',ok:()=>sbLast(kp)>1||sbLast(rl)>.6||recMenge()>0},
+  {t:()=>'Bring ihn auf die Betonfläche vom Recyclinghof, gleich gegenüber. Beton, Ziegel, Holz und Stahl werden sortiert und bezahlt, Stahl am besten',ok:()=>recMenge()>.5},
+  {t:()=>'Rechts vom Tor stehen die Spezialisten: Langer Lulatsch, Dicke Berta, Brocki und der Abroller. Hingehen, einsteigen, in der Karriere erst kaufen',ok:()=>!!smIch&&!!smIch.kauf},
+  {t:()=>'Lulatsch, Brocki: Maus aufs Haus halten, E wechselt das Werkzeug. Berta: E, dann halten und loslassen. Abroller: E stellt den Container ab',d:()=>'Lulatsch, Brocki: Maus aufs Haus halten, E wechselt das Werkzeug. Berta: E, dann Maus halten und loslassen. Abroller: E stellt den Container ab'},
+  {t:()=>'Hohe Häuser sprengst du: Dynamit (Aktionsrad oder Taste 9) unten auf einer Seite an die Wand, dann zünden. Das Haus kippt dahin, wo das Loch ist'},
+  {t:()=>'Ist der Platz leer, geht es weiter wie bei jedem Bauprojekt: Boden machen, Material holen, neu bauen. Sieben Neubauten, und die Stadt wird bunt'}]}];
 let lern=null;const lernDurch=()=>{const l=rd('dreckspatz-lern');return Array.isArray(l)?l:[]};
 const lernFoto=()=>({p:V.map(v=>[v.x,v.z]),kp:kp.load,ex:ex.load,pf:pfZahl(),ka:karte.art});
 function lernStart(id='start'){const k=LERN.find(k=>k.id===id);if(!k)return;lernAus();lern={k,i:0,a:lernFoto(),iv:setInterval(lernTick,300)};lernMalen()}
