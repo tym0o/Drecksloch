@@ -119,6 +119,7 @@ const CORE=[
   '../farming/anzeige.js',
   '../farming/arbeit.js',
   '../farming/technik.js',
+  '../farming/forst.js',
   '../farming/bau.js',
   '../farming/fahren.js',
   '../farming/bauten.js',

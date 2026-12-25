@@ -11,7 +11,7 @@ const ort=(v,a,b)=>{const [fx,fz]=fwd(v.yaw);return[v.x+fx*a-fz*b,v.z+fz*a+fx*b]
 const BOD={teer:[.95,.013],beton:[.9,.014],wiese:[.7,.035],weg:[.66,.04],matsch:[.46,.085],acker:[.62,.075],gepfluegt:[.54,.105],wasser:[.4,.2]};
 function bodenArt(x,z){if(deckY(x,z)>-50)return BOD.beton;const k=cell(x,z);if(k<0)return BOD.wiese;if(h[k]<WASSER)return BOD.wasser;if(road[k])return BOD.teer;if(fnr[k])return fz[k]===Z_PFLUG?BOD.gepfluegt:fz[k]===Z_WIESE?BOD.wiese:BOD.acker;if(bio[k]===4)return BOD.beton;return pfad[k]===2?BOD.matsch:pfad[k]?BOD.weg:BOD.wiese}
 const ladT=m=>(m.load||0)*(m.d.art==='ballenwagen'?250:m.ware==='gras'||m.ware==='heu'||m.ware==='stroh'?.16:m.ware==='haecksel'||m.ware==='misch'?.32:m.ware==='silage'||m.ware==='mist'?.6:m.ware==='guelle'?1:.75)/1000;
-const ladTb=m=>m.d.art==='ballenwagen'?m.ballenA.length*.28:ladT(m);
+const ladTb=m=>m.d.art==='ballenwagen'?m.ballenA.length*(m.d.holz?.42:.28):ladT(m);
 
 /* Welches Gerät arbeitet? Beim Lader ist vorn nur Werkzeug dran, da zählt, was hinten hängt */
 const werkG=v=>v.lader?v.hinten:v.kopf||v.hinten;
@@ -80,7 +80,7 @@ function geraetOrt(G,dt){const v=G.an,d=G.d,r=G.root;G.tief=clamp(G.tief+(G.soll
   const an=G.lauf&&v&&!v.aus;G.dz=damp(G.dz||0,an?1:0,2.5,dt);if(G.dz>.02)for(const [o,ax,s] of G.dreh)o.rotation[ax]+=s*G.dz*dt;if(G.pick)G.pick.position.y=lerp(.55,.3,G.tief);if(G.arme)armZeig(G);
   if(G.mulde)G.mulde.rotation.z=.82*smooth(0,1,G.kipp);if(G.klappe)G.klappe.rotation.z=d.art==='presse'?1.15*smooth(0,1,G.auf):-.95*smooth(0,.35,G.kipp);
   if(G.rohr){G.rohrAus=clamp(G.rohrAus+(G.rohrAn?1:-1)*dt*.45,0,1);G.rohr.rotation.y=-Math.PI/2*smooth(0,1,G.rohrAus)}if(G.rutsche)G.rutsche.rotation.x=lerp(-1.35,-.28,G.kipp||0);if(G.wBal){G.wBal.visible=G.lauf&&G.load>d.cap*.12;G.wBal.rotation.y+=dt*(an?2.2:0)}if(G.heap)heapZeig(G.heap,G.load/d.cap,G.ware);ballenZeig(G)}
-function ballenZeig(G){if(G.ballen)G.ballen.forEach((b,i)=>{const a=G.ballenA[i];b.visible=!!a;if(a&&b.material!==BALMAT[a]){b.material=BALMAT[a];b.geometry=balGeo(a);b.rotation.y=a[0]==='q'?Math.PI/2:0}})}
+function ballenZeig(G){if(G.ballen)G.ballen.forEach((b,i)=>{const a=G.ballenA[i];b.visible=!!a;if(a&&b.material!==BALMAT[a]){b.material=BALMAT[a];b.geometry=balGeo(a);b.rotation.y=a[0]==='q'||a==='stamm'&&G.d.holz?Math.PI/2:0}})}
 function koppelPunkt(G){return G.d.an==='zug'?ort(G,G.d.L,0):[G.x,G.z]}
 function koppelZiel(v){let b=null,bd=2.1;for(const G of GL){if(G.an)continue;const kopf=G.d.an==='kopf';if(kopf?v.kopf||kopfArt(G.d)!==kopfVon(v):v.hinten||v.d.kat==='drescher'||!!G.d.sattel!==!!v.d.sattel||(v.d.nurZug||v.d.kat==='lader')&&G.d.an!=='zug')continue;const [x,z]=koppelPunkt(G),[a,c]=ort(v,kopf?v.lader?laderStand(v)[0]:v.kx+v.kl:G.d.an==='zug'?v.kugel:v.hh,0),d=Math.hypot(x-a,z-c),w=Math.abs(wrap(G.yaw-v.yaw));if(d<bd&&w<(G.d.an==='zug'?1.3:.75)){bd=d;b=G}}return b}
 function ankoppeln(v,G,still){G.an=v;if(G.d.an==='kopf'){v.kopf=G}else v.hinten=G;G.soll=false;G.lauf=false;G.kippt=false;if(!still){beep([240,180],.05,'square',.1);rausch(900,300,.12,.3);shake=.25;toast(G.d.marke+' '+G.d.name+' dran');if(G.d.ps&&G.d.ps>v.d.ps)hinweis(`${G.d.name} will ${G.d.ps} PS, dein Traktor hat ${v.d.ps}. Das wird zäh`,5)}}

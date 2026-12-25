@@ -28,6 +28,8 @@ const KARTEN=[{id:'rotbach',name:'Rotbachtal',
   wiese:[[248,-304,302,-260,21000],[-312,24,-256,94,30000],[244,22,298,78,26000],[-6,150,50,206,0]],
   platz:[[88,26,166,118,4],[64,164,101,212,0],[146,-66,190,-18,0],[204,-304,240,-264,0],[-190,-306,-96,-262,4],[-128,166,-84,202,1],[62,-206,90,-168,1],[-112,-58,-84,-24,1],[320,-44,352,-2,4],[318,168,356,232,4],[-316,264,-236,344,1],[-312,180,-290,226,1],[-206,192,-164,238,1],[84,30,106,60,1]],
   bruecken:[[-75,90,-75,131,11,0],[95,-114,95,-76,8.5,0],[-190,-203,-230,-162,8.5,0],[262,239,216,284,8.5,0],[-226,5,-182,5,6,1],[-3,5,36,5,6,1],[190,5,234,5,6,1]],
+  /* Wald zum Fällen und Hof vom Sägewerk: nur Bodenfarbe, die Höhen bleiben. einfahrt wie wege */
+  forst:[27,-152,73,-100],saege:[245,-124,291,-66],einfahrt:[[5,288,-82,303,-82],[4,30,-126,96,-126]],
   bahn:5}];
 const KARTE=KARTEN[0];
 
@@ -60,6 +62,9 @@ function genesis(){const K=KARTE,st=linien(K.strassen),we=linien(K.wege),fl=lini
   /* Höfe: Beton, Teer oder Matsch */
   for(const r of K.platz)malen([r[0]-7,r[1]-7,r[2]+7,r[3]+7],(k,x,z)=>{const d=rechteck(x,z,r)+(r[4]===0?(noise(x*.4,z*.4)-.5)*5:(noise(x*.8,z*.8)-.5)*.5);if(nass(k))return;const y=grund((r[0]+r[2])/2,(r[1]+r[3])/2);h[k]=lerp(h[k],y,smooth(7,1,d));if(d<0){wild[k]=0;if(r[4]===0){pfad[k]=2;comp[k]=.2;tint[k]=.8;uneb[k]*=1.3}else{pfad[k]=0;uneb[k]=0;if(r[4]===4){bio[k]=4;fix[k]=1}else road[k]=1}}});
   for(const s of we)malen([Math.min(s[1],s[3])-9,Math.min(s[2],s[4])-9,Math.max(s[1],s[3])+9,Math.max(s[2],s[4])+9],(k,x,z)=>{if(nass(k)||bio[k]===4||road[k])return;const d=strecke(x,z,s[1],s[2],s[3],s[4]),b=s[0]+(noise(x*.35,z*.35)-.5)*1.3;h[k]=lerp(h[k],grund(x,z),smooth(b+4,b,d)*(pfad[k]===2?0:1));if(d<b){wild[k]=d<.55?.75:0;pfad[k]=1;bio[k]=0;tint[k]=.35+.5*(Math.abs(d-1.15)<.5);uneb[k]=uneb[k]*1.7-(Math.abs(d-1.15)<.5?.07:0)}});
+  malen([K.saege[0]-3,K.saege[1]-3,K.saege[2]+3,K.saege[3]+3],(k,x,z)=>{if(!nass(k)&&rechteck(x,z,K.saege)+(noise(x*.4,z*.4)-.5)*5<0){wild[k]=0;pfad[k]=2;bio[k]=0;tint[k]=.6}});
+  malen(K.forst,(k,x,z)=>{if(!nass(k)&&!road[k]){wild[k]=noise(x*.3+3,z*.3)>.56?.7:.2;tint[k]=.55;bio[k]=0}});
+  for(const s of linien(K.einfahrt))malen([Math.min(s[1],s[3])-4,Math.min(s[2],s[4])-4,Math.max(s[1],s[3])+4,Math.max(s[2],s[4])+4],(k,x,z)=>{const d=strecke(x,z,s[1],s[2],s[3],s[4]);if(!nass(k)&&d<s[0]+(noise(x*.35,z*.35)-.5)*1.3){wild[k]=d<.5?.6:0;pfad[k]=1;bio[k]=0;tint[k]=.35+.5*(Math.abs(d-1.15)<.5)}});
   for(const s of st)malen([Math.min(s[1],s[3])-s[0]-6,Math.min(s[2],s[4])-s[0]-6,Math.max(s[1],s[3])+s[0]+6,Math.max(s[2],s[4])+s[0]+6],(k,x,z)=>{if(nass(k))return;const d=strecke(x,z,s[1],s[2],s[3],s[4]);if(!road[k]&&bio[k]!==4)h[k]=lerp(h[k],grund(x,z)+.06,smooth(s[0]+5,s[0]+1,d));if(d<s[0]){road[k]=1;wild[k]=0;bio[k]=0;pfad[k]=0}else if(d<s[0]+1.2&&!road[k]&&bio[k]!==4)wild[k]*=.3});
   malen([-H,K.bahn-9,H,K.bahn+9],(k,x,z)=>{if(nass(k)||road[k])return;const d=Math.abs(z-K.bahn);h[k]=lerp(h[k],grund(x,z)+.12,smooth(8,3,d));if(d<2.6){wild[k]=0;gr[k]=1;comp[k]=.8;uneb[k]*=.3}});
   for(const f of FELDER)malen([f.x0-7,f.z0-7,f.x1+7,f.z1+7],(k,x,z)=>{if(road[k]||nass(k))return;const d=rechteck(x,z,[f.x0,f.z0,f.x1,f.z1]);h[k]=lerp(h[k],ebene(f,x,z),smooth(7,.6,d)*(pfad[k]&&d>0?.5:1));if(d<.3){fix[k]=1;wild[k]=0;bio[k]=0;pfad[k]=0;uneb[k]=0;tint[k]=0}});

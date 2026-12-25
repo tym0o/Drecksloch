@@ -15,7 +15,7 @@ const S={lack:{},kauf:[],wahl:['','','','','','',''],pro:false,firma:null,lv:[0,
 const NET={an:false,gast:false,fuell:[]}/* wächst in netz.js */,netzMein=()=>true,pjL=[],brSurf=()=>null,aufKlumpen=()=>false,brKlumpen=()=>false,wetter={st:0,art:""},WETTER={},satt=0;
 let changed=false;
 const HOFKEY='dreckspatz-hof'+(modus==='karriere'?'':'-'+modus),STARTGELD=hart()?6000:18000;
-const FSTART={v:1,karte:KARTE.id,geld:STARTGELD,zeit:.3,tag:1,tempo:1,lauf:0,ziel:0,dorf:null,lief:{},land:[10,16,21],maschinen:null,lager:{weizen:9000,raps:3000,mais:3000,sonne:0,guelle:6000,heu:0,stroh:0,gras:0,mist:12000},silo:[{l:0,m:0,v:0,a:0,t:0},{l:0,m:0,v:0,a:0,t:0}],tiere:{},felder:null,uhr:[],ballen:[],bio:0,kraut:1,buch:{},stat:{ernte:0,verkauft:0,milch:0,gesaet:0,geduengt:0,gemaeht:0,ballen:0}};
+const FSTART={v:1,karte:KARTE.id,geld:STARTGELD,zeit:.3,tag:1,tempo:1,lauf:0,ziel:0,dorf:null,lief:{},land:[10,16,21],maschinen:null,lager:{weizen:9000,raps:3000,mais:3000,sonne:0,guelle:6000,heu:0,stroh:0,gras:0,mist:12000},silo:[{l:0,m:0,v:0,a:0,t:0},{l:0,m:0,v:0,a:0,t:0}],tiere:{},felder:null,uhr:[],ballen:[],forst:null,bio:0,kraut:1,buch:{},stat:{ernte:0,verkauft:0,milch:0,gesaet:0,geduengt:0,gemaeht:0,ballen:0}};
 if(frei())FSTART.land=[...KARTE.feld,...KARTE.wiese].map((_,i)=>i);if(hart()){FSTART.land=[10];Object.assign(FSTART.lager,{weizen:0,raps:0,mais:0,guelle:2000})}
 const FSALT=rd(HOFKEY),FS=Object.assign(JSON.parse(JSON.stringify(FSTART)),FSALT||{});for(const f of ['lager','stat','tiere','buch'])FS[f]={...FSTART[f],...FS[f]}; // neue Felder bekommen so einen Standardwert
 const neuerHof=!(FSALT&&FSALT.maschinen);
