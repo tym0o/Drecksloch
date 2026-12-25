@@ -10,6 +10,7 @@
 - „Deine Figur“ lässt sich auch auf dem Hof wieder öffnen
 - Lange Namen bei Händler, Landhandel, Tuning und Weltauswahl sind am Handy ganz zu lesen
 - Ist ein Spielstand beschädigt, startet das Spiel trotzdem und behält alles, was noch heil ist
+- **Welten wechseln ohne Ballast:** Bäume und Schilder der alten Welt blieben bisher auf der Grafikkarte liegen, bei jedem Wechsel kamen welche dazu. Jetzt wird aufgeräumt, das hilft vor allem am Handy
 - Mehrspieler: Alle brauchen diese Version, also einmal neu laden
 
 ## 2.5.8 Aufgeräumt (25.12.2026)

@@ -98,4 +98,5 @@ class BaumK{
         const f=Math.floor(v[i]);an[f]++;if(v[i]>f)an[f+1]++}
       g.neu=false;if(ch)g.lv.needsUpdate=true;
       g.m.forEach((m,li)=>m.visible=an[li]>0&&!(m.count===0))}}
-  weg(){for(const m of this.m){scene.remove(m);m.dispose()}}}
+  /* Die Hüllen gehören nur dieser Gruppe, die Daten darin teilen sich alle: Die bleiben auf der Grafikkarte, frei wird nur der Rest */
+  weg(){for(const m of this.m){const g=m.geometry;scene.remove(m);m.dispose();for(const k in g.attributes)if(k!=='aLv')g.deleteAttribute(k);g.setIndex(null);g.dispose()}}}
