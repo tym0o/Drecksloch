@@ -697,3 +697,6 @@ body:not(.touch) #tasten:not(:empty){gap:7px;padding:10px 12px;border-radius:var
 @media (max-width:480px){#nWas b{font-size:13px}#nWas small{font-size:12px}}
 #start #btTabs button:not([aria-pressed=true]){background:var(--glas);box-shadow:var(--kante)}#start #btTabs button:not([aria-pressed=true]):hover{background:rgba(58,46,36,.86)}
 #start [data-s="battle"] .lk,#start [data-s="battle"] nav{gap:8px}
+/* PC: Was hier mit F geht, steht gelb in der Tastenliste (anklickbar), der Knopf darunter wäre doppelt. Die Maschinen bleiben in der Mitte, auch ohne Füllstand */
+body:not(.touch) #ctx #bHub:not([hidden]){display:none!important}#tasten .nutz{margin:-3px -5px;padding:3px 5px 3px 10px;border-radius:var(--rund-k);background:var(--mach);color:var(--tinte);pointer-events:auto;cursor:pointer}
+@media(min-width:641px){body:not(.touch) #cars{grid-column:2}}

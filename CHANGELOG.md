@@ -4,10 +4,15 @@
 
 - **Eigene Häuser:** In Grauhausen sind sechs Bauplätze frei. Am Schild suchst du dir aus, was hinkommt: Häuschen, Fachwerkhaus, Giebelreihe, Bäckerei, Villa, Hochhaus, Windmühle oder Burg. Dazu Wandfarbe, Dachfarbe und Garten, alles sofort in 3D zu sehen
 - **Richtig selber bauen:** Fundament ausbaggern, Material mit dem Kipper holen und dann ran. Mit dem Baukran hängst du Wände, Balken und Dachteile an, drehst sie passend zum Umriss und lässt sie ab. Ziegel mauerst du zu Fuß mit der Kelle. Bringt die Hälfte mehr, und wer genau absetzt, bekommt am meisten
-- **Oder bauen lassen:** Der Bautrupp macht es auch ohne dich, umschalten geht jederzeit am Schild
+- **Neuer Look:** Alle Anzeigen, Knöpfe und Fenster sehen jetzt aus wie aus einem Guss, am PC, am Handy, auf dem Hof und im Battle. Dazu eine neue Schrift. Gelb heißt immer gewählt, orange ist immer der wichtigste Knopf
+- **Menü ohne Scrollen:** Startseite, Welten und Landwirtschaft passen immer ganz auf den Bildschirm, auch am kleinen Handy
 - **Alles wieder abreißen:** Dein Haus geht genauso kaputt wie die alten. Danach baust du was Neues hin, reparierst es oder streichst es um. Die Leute, die drin wohnen, finden Abriss nicht so lustig
 - **Abrissmaschinen für alle:** Im Mehrspieler dürfen jetzt auch Gäste in Langer Lulatsch, Brocki, Dicke Berta und Abroller. Hinlaufen, einsteigen, Wand weg. Einer schwingt die Birne, einer beißt oben, einer fährt den Schutt weg
 - **Gemeinsam kaufen:** Fehlt die Maschine noch, können Gäste sie aus der gemeinsamen Kasse kaufen
+- Keine Lust zu bauen? Der Bautrupp macht es auch ohne dich, umschalten geht jederzeit am Schild
+- Das Aktionsrad am PC hat jetzt Bilder. Was du mit F gerade tun kannst, steht gelb unten rechts und lässt sich anklicken
+- Am iPad überdecken sich Karte und Aussteigen nicht mehr
+- Die Schrift liegt jetzt beim Spiel und kommt nicht mehr von Google
 - Abgestellte Container stehen im Mehrspieler jetzt auch Gästen im Weg, und Maschinen vom Gastgeber ebenso
 - Sitzt du in einer Sondermaschine, hörst du die Geräusche von dort und nicht mehr von deinem geparkten Bagger
 - Im Mehrspieler baut ihr zusammen: Einer holt Ziegel, einer mauert, einer sitzt im Kran
