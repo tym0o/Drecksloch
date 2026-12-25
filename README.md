@@ -73,7 +73,7 @@ Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0
 - **Chat für alle** direkt im Hauptmenü, schreiben mit Konto
 - **Ideen-Box:** Wünsche und Ideen landen direkt bei uns
 
-## Farming DLC (Beta 0.3)
+## Farming DLC (Beta 0.4)
 
 ![Der Hof im Rotbachtal](screenshots/15-farming-hof.jpg)
 

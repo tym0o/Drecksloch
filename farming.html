@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Drecksloch-Farming (Beta 0.3)</title>
+<title>Drecksloch-Farming (Beta 0.4)</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="icon/favicon-48.png" sizes="48x48" type="image/png"><link rel="icon" href="icon/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="icon/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Drecksloch">
@@ -37,21 +37,24 @@
 <div class="hud" id="act"><button id="bAct">Gerät</button></div>
 
 <div class="panel" id="laden" hidden>
-  <div id="lKopf"><h2>Landhandel</h2><b id="lCash" class="num"></b><button id="ladenX">Zurück</button></div>
-  <div id="lArt" role="group" aria-label="Art"></div>
-  <div id="lBuehne"><canvas id="lBild" aria-label="Maschine in 3D, ziehen zum Drehen"></canvas><div id="lInfo"></div></div>
-  <div id="lListe"></div>
+  <div class="kopf" id="lKopf"><h2>Landhandel</h2><b id="lCash" class="num"></b><button id="ladenX">Zurück</button></div>
+  <div id="lRaum">
+    <div id="lArt" role="group" aria-label="Art"></div>
+    <div id="lBuehne"><canvas id="lBild" aria-label="Maschine in 3D, ziehen zum Drehen"></canvas><div id="lTitel"></div></div>
+    <div id="lListe"></div>
+    <div id="lInfo"></div>
+  </div>
 </div>
 <div class="panel" id="stall" hidden></div>
 <div class="panel" id="menu" hidden>
-  <div class="kopf"><h2>Pause</h2><span id="modusName">Farming, Beta 0.3</span><button id="menuX" class="go">Weiterackern</button></div>
+  <div class="kopf"><h2>Pause</h2><span id="modusName">Farming, Beta 0.4</span><button id="menuX" class="go">Weiterackern</button></div>
   <div class="tabs"><button data-tab="hof" aria-pressed="true">Hof</button><button data-tab="dorf" aria-pressed="false">Aufträge</button><button data-tab="land" aria-pressed="false">Land</button><button data-tab="preise" aria-pressed="false">Lager und Preise</button><button data-tab="maschinen" aria-pressed="false">Maschinen</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
   <div data-blatt="hof"></div><div data-blatt="dorf" hidden></div><div data-blatt="land" hidden></div><div data-blatt="preise" hidden></div><div data-blatt="maschinen" hidden></div>
   <div data-blatt="netz" id="netzMenue" hidden></div>
-  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd">Ton an</button></div><div class="row" id="stickZeile" hidden><span><b>Lenkung</b><small>Gilt nur auf diesem Gerät</small></span><div class="wahl" id="stickWahl"></div></div><div class="row"><span><b>Wachstum</b><small>Wie schnell die Felder reif werden</small></span><div class="wahl" id="tempoWahl"></div></div><div class="row"><span><b>Neuer Hof</b><small>Felder, Maschinen und Tiere auf Anfang. In der Karriere bleibt deine Kohle</small></span><button id="bNeu">Neu anfangen</button></div><h3>Grafik</h3><div class="grafik"></div></div>
+  <div data-blatt="einst" hidden><div class="row"><span><b>Ton</b></span><button id="bSnd">Ton an</button></div><div class="row" id="stickZeile" hidden><span><b>Lenkung</b><small>Gilt nur auf diesem Gerät</small></span><div class="wahl" id="stickWahl"></div></div><div class="row"><span><b>Wachstum</b><small>Wie schnell die Felder reif werden</small></span><div class="wahl" id="tempoWahl"></div></div><div class="row"><span><b>Unkraut</b><small>Wächst zwischen den Reihen und kostet Ernte</small></span><div class="wahl" id="krautWahl"></div></div><div class="row"><span><b>Verkehr</b><small>Autos, Bus und Trecker auf der Straße</small></span><div class="wahl" id="lebenWahl"></div></div><div class="row"><span><b>Neuer Hof</b><small>Felder, Maschinen und Tiere auf Anfang. In der Karriere bleibt deine Kohle</small></span><button id="bNeu">Neu anfangen</button></div><h3>Grafik</h3><div class="grafik"></div></div>
   <div data-blatt="hilfe" hidden></div>
 </div>
-<div id="start" data-seite="haupt"><div class="blatt"><h1>Drecks&shy;loch</h1><div id="dlcZeile"><b>Farming</b><i>DLC · Beta 0.3</i></div>
+<div id="start" data-seite="haupt"><div class="blatt"><h1>Drecks&shy;loch</h1><div id="dlcZeile"><b>Farming</b><i>DLC · Beta 0.4</i></div>
   <section data-s="haupt">
     <p id="standText"></p>
     <nav><button id="bStart" class="go" disabled>Lädt …</button></nav>

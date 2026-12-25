@@ -587,7 +587,7 @@ Er steht im Maschinenpark links vom Bauhof, hinter den Containern. Hinlaufen und
 
 Haken auf das Baumaterial runterlassen, dann hängt es. Über dem grünen Rahmen absetzen.
 
-## Landwirtschaft (DLC, Beta 0.3)
+## Landwirtschaft (DLC, Beta 0.4)
 
 Tankanhänger: Der „Durstlöscher 3000“ aus dem Landhandel kommt an jeden Traktor. An der Tankstelle macht R ihn voll, auf dem Feld tankt R jede Maschine bis 9 m daneben aus ihm. Den Vorrat siehst du beim Anhänger.
 

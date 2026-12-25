@@ -17,6 +17,7 @@ const HFL=Object.assign({},AF),HFT=flaechenBauen(({g,e,F,HF,fleck,korn,grau,r,Q,
 
 /* Oberfläche: Lage, Farbe, {r rau, m Metall, l Licht bei Nacht, s Maßstab, d 1 heißt Muster quer} */
 const OBF=new Map();
+const DAECHER=[];
 function ob(fl,farbe=0xffffff,o={}){const k=fl+farbe+(o.r||'')+'_'+(o.m||'')+'_'+(o.l||'')+'_'+(o.s||'')+'_'+(o.d||'');let q=OBF.get(k);if(!q){const c=new THREE.Color(farbe);q={f:HFL[fl]??0,c:[c.r,c.g,c.b].map(v=>Math.sqrt(v)*255),r:(o.r??({fenster:.08,blech:.5,trapez:.5,solar:.12,fliesen:.35,plane:.6}[fl]??.9))*255,m:(o.m??({fenster:.25,blech:.35,trapez:.25,solar:.4}[fl]??0))*255,l:(o.l||0)*255,s:.5/(o.s||1),d:o.d||0};OBF.set(k,q)}return q}
 /* Farben, die überall wiederkommen */
 const OB={putz:ob('putz',0xefe8d8),putzG:ob('putz',0xe8cf96),putzR:ob('putz',0xd9a184),putzB:ob('putz',0xa9bcc4),ziegel:ob('ziegel',0xd9c4b8,{s:.72}),ziegelD:ob('ziegel',0x9c8880,{s:.72}),ziegelH:ob('ziegel',0xf0dcb8,{s:.72}),stein:ob('stein',0xcfc6b6),feld:ob('feldstein',0xc9c2b4),beton:ob('beton',0xc7c4bc),platte:ob('platte',0xc4c0b6),
@@ -90,6 +91,7 @@ class Bauer{
   /* ---- Schilder ---- t Text oder fertiger Platz. Vorderseite zeigt nach +z */
   schild(t,w,hh,x,y,z,ry=0,o={}){const uv=Array.isArray(t)?t:schildText(t,w,hh,o),tun=()=>{const n=[[-w/2,-hh/2],[w/2,-hh/2],[w/2,hh/2],[-w/2,hh/2]],i=this.SP.length/3,a=this.m;n.forEach(([p,q],j)=>{this.SP.push(...this.p(p,q,0));this.SN.push(a[2],a[5],a[8]);this.SU.push(j===0||j===3?uv[0]:uv[2],j<2?uv[1]:uv[3])});this.SI.push(i,i+1,i+2,i,i+2,i+3)};this.in(x,y,z,ry,tun,o.rx||0);return this}
   /* Feste Wand für Zusammenstöße, Maße in Metern */
+  dachOrt(m,l,b,rund=0){const [a,c]=this.welt(0,0),e=this.m;DAECHER.push({x:a,z:c,yaw:this.yaw+Math.atan2(-e[6],e[0]),l:l/2,b:b/2,f:`rgb(${m.c.map(Math.round)})`,rund})} // nur für die Übersichtskarte
   fest(x,z,l,b,hh=3,ry=0){const [a,c]=this.welt(x,z),e=this.m;BAUTEN.push({x:a,z:c,yaw:this.yaw+Math.atan2(-e[6],e[0])+ry,l:l/2,b:b/2,h:hh});return this}
   fertig({mat:mm=bauMat,eltern=scene}={}){const g=new THREE.BufferGeometry(),ix=[...this.I[0]];const e0=ix.length;for(const i of this.I[1])ix.push(i);const e1=ix.length;for(const i of this.I[2])ix.push(i);
     g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(this.P),3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(this.Q),4,true));{const c=new Uint8Array(this.n*4),r=new Uint8Array(this.R);for(let i=0;i<this.n;i++){c[i*4]=this.C[i*3];c[i*4+1]=this.C[i*3+1];c[i*4+2]=this.C[i*3+2];c[i*4+3]=255}g.setAttribute('color',new THREE.BufferAttribute(c,4,true));g.setAttribute('rm',new THREE.BufferAttribute(r,4,true))}g.setAttribute('uvl',new THREE.BufferAttribute(new Int16Array(this.U.map(v=>clamp(v,-32767,32767))),4));g.setIndex(new THREE.BufferAttribute(this.n>65535?new Uint32Array(ix):new Uint16Array(ix),1));

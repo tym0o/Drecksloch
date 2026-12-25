@@ -19,9 +19,18 @@ const ZIELE=[
  ['Verdien insgesamt 150.000 €',10000,()=>FS.stat.verkauft>=150000],
  ['Werd Großbauer: zehn Felder und Wiesen',30000,()=>FS.land.length>=10],
  ['Liefer einen Auftrag vom Dorf rechtzeitig ab, im Menü unter Aufträge',4000,()=>FS.stat.auftraege>0],
- ['Werd Stammlieferant: zehn Aufträge vom Dorf',20000,()=>FS.stat.auftraege>=10]];
+ ['Werd Stammlieferant: zehn Aufträge vom Dorf',20000,()=>FS.stat.auftraege>=10],
+ ['Hilf einem Nachbarn auf dem Feld, im Menü unter Aufträge',3000,()=>FS.stat.lohn>0],
+ ['Hol zwanzig Eier bei den Hühnern hinterm Wohnhaus',1500,()=>FS.stat.eier>=20],
+ ['Reite eine Runde. Der Ponyhof ist gegenüber vom Hof',1500,()=>FS.stat.geritten],
+ ['Fäll fünf Bäume im Forst. Zu Fuß geht das mit der Motorsäge',2500,()=>FS.stat.baeume>=5],
+ ['Bau deinen Hof aus, im Menü unter Land',4000,()=>FS.bau.length>0],
+ ['Mach Silage: Häckselgut ins Fahrsilo, festfahren, zudecken und warten',6000,()=>FS.stat.silage>0],
+ ['Werkstatt oder Waschplatz: Tu einer Maschine was Gutes',1000,()=>FS.stat.repariert||FS.stat.gewaschen],
+ ['Zehn Felder für die Nachbarn',15000,()=>FS.stat.lohn>=10],
+ ['Bau alles aus, was der Hof hergibt',40000,()=>FS.bau.length>=AUSBAU.length]];
 /* Wo das Ziel liegt, für den Punkt auf der Karte */
-const zielOrt=()=>{const f=n=>[FELDER[n-1].cx,FELDER[n-1].cz],s=id=>[ST(id).x,ST(id).z],d=FL.find(v=>v.rohr);return[f(17),d&&[d.x,d.z],s('silo'),f(11),f(17),s('laden'),f(22),s('fKuh'),0,0,0,s('bio')][FS.ziel]};
+const zielOrt=()=>{const f=n=>[FELDER[n-1].cx,FELDER[n-1].cz],s=id=>[ST(id).x,ST(id).z],d=FL.find(v=>v.rohr);return[f(17),d&&[d.x,d.z],s('silo'),f(11),f(17),s('laden'),f(22),s('fKuh'),0,0,0,s('bio'),0,0,0,0,0,[131,113],s('fPferd'),[50,-126],0,s('fahr1'),s('werk')][FS.ziel]};
 function ziele(){const z=ZIELE[FS.ziel];if(!z||!z[2]())return;FS.ziel++;FS.geld+=z[1];toast('Geschafft! +'+eur(z[1]),3);netzSag({t:'toast',x:'Geschafft! +'+eur(z[1])});beep([520,660,780,1040],.08);hudNeu();save()}
 
 /* ---- Was die Tasten gerade tun. Daraus entstehen die Tastenleiste und die Knöpfe am Tablet ---- */
@@ -46,18 +55,28 @@ function hud(dt){if(tt>0&&(tt-=dt)<=0)$('toast').classList.remove('on');if(hinT>
   const t=ortInfo(v);$('feldinfo').hidden=!t;setz('feldinfo',t)}
 
 /* ---- Übersichtskarte: Grundbild einmal, Felder alle paar Sekunden neu ---- */
-const kb=document.createElement('canvas');kb.width=kb.height=609;let kartT=0,kartAn=true,kartGross=false,kartF=null;
-function karteGrund(){const g=kb.getContext('2d'),d=g.createImageData(609,609),a=d.data;for(let y=0;y<609;y++)for(let x=0;x<609;x++){const k=Math.min(N-1,y*2)*N+Math.min(N-1,x*2),o=(y*609+x)*4;let c;if(dk[k]>-50)c=[150,146,138];else if(h[k]<WASSER)c=[38,130,140];else if(road[k])c=[66,66,70];else if(bio[k]===4)c=[176,171,160];else if(bio[k]===3)c=[146,82,52];else if(pfad[k])c=[132,84,54];else{const s=clamp(.84+.018*h[k],.75,1.08)+.08*grain[k];c=[104*s,150*s,62*s]}a[o]=c[0];a[o+1]=c[1];a[o+2]=c[2];a[o+3]=255}g.putImageData(d,0,0);g.fillStyle='rgba(38,80,34,.8)';for(const t of BAUMST.values())for(const q of t){g.beginPath();g.arc((q.x+H)/C/2,(q.z+H)/C/2,2.4,0,7);g.fill()}}
+const KBS=isTouch?2:1,KBN=Math.ceil(N/KBS),kb=document.createElement('canvas');kb.width=kb.height=KBN;let kartT=0,kartAn=true,kartGross=false,kartF=null;
+/* Hänge bekommen Licht von links oben, Felswände Grau, das Wasser wird zur Mitte hin dunkler. Dazu Gleise, Bäume und Dächer */
+function karteGrund(){const g=kb.getContext('2d'),d=g.createImageData(KBN,KBN),a=d.data,m=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t];
+  for(let y=0;y<KBN;y++)for(let x=0;x<KBN;x++){const i=clamp(x*KBS,2,N-3),j=clamp(y*KBS,2,N-3),k=j*N+i,o=(y*KBN+x)*4,sx=h[k+2]-h[k-2],sz=h[k+2*N]-h[k-2*N],l=clamp(1+(sx+sz)*.09,.66,1.26),steil=Math.hypot(sx,sz)/(4*C);let c;
+    if(dk[k]>-50)c=[172,167,156];else if(h[k]<WASSER)c=m([74,172,176],[30,108,130],clamp((WASSER-h[k])/2.2,0,1));else if(road[k])c=[84,84,88];else if(bio[k]===4)c=[190,185,174];
+    else{c=pfad[k]?[158,120,80]:m([118,166,74],[146,176,86],clamp(h[k]/14,0,1)+.25*(grain[k]-.5));if(!fix[k])c=m(c,[140,128,106],clamp((steil-.55)*1.5,0,.9));if(h[k]<WASSER+.7&&!pfad[k])c=m(c,[206,190,142],.55);c=[c[0]*l,c[1]*l,c[2]*l]}
+    a[o]=c[0];a[o+1]=c[1];a[o+2]=c[2];a[o+3]=255}
+  g.putImageData(d,0,0);g.save();g.scale(1/C/KBS,1/C/KBS);g.translate(H,H);
+  g.strokeStyle='#5b5048';g.lineWidth=2.6;g.beginPath();g.moveTo(-H,KARTE.bahn);g.lineTo(H,KARTE.bahn);g.stroke();g.strokeStyle='#e8e0d2';g.lineWidth=1.3;g.setLineDash([4,4]);g.stroke();g.setLineDash([]);
+  for(const [f,r,v] of [['rgba(20,46,16,.35)',2.7,.9],['#3f7a34',2.3,0],['#5c9a45',1.2,-.6]]){g.fillStyle=f;g.beginPath();for(const t of BAUMST.values())for(const q of t){g.moveTo(q.x+v+r,q.z+v);g.arc(q.x+v,q.z+v,r,0,7)}g.fill()}
+  const da=DAECHER.filter(o=>o.l*o.b>3),dach=(o,f)=>{if(o.rund){for(const [v,q] of [[.8,'rgba(20,14,8,.35)'],[0,f],[-.5,'rgba(255,255,255,.22)']]){g.fillStyle=q;g.beginPath();g.arc(o.x+v,o.z+v,o.l*(v<0?.6:1),0,7);g.fill()}return}for(const v of [1.1,0]){g.save();g.translate(o.x+v,o.z+v);g.rotate(-(o.yaw||0));g.fillStyle=v?'rgba(20,14,8,.35)':f;g.fillRect(-o.l,-o.b,2*o.l,2*o.b);if(!v){g.fillStyle='rgba(255,255,255,.16)';g.fillRect(-o.l,-o.b,2*o.l,o.b)}g.restore()}};
+  for(const o of BAUTEN)if((o.h||9)>=2.4&&o.l*o.b>3.5&&o.l<40&&!da.some(q=>Math.hypot(q.x-o.x,q.z-o.z)<Math.max(q.l,q.b)))dach(o,'#a9a298');for(const o of da)dach(o,o.f);g.restore();kb.da=true}
 /* Auf der großen Karte kürzer, sonst stapeln sich die Namen */
-const KNAME={silo:'Dein Hof',hoftank:'',saat:'',heu:'',guelleK:'',guelleB:'',fKuh:'Kühe',fSchaf:'Schafe',fSau:'Schweine',fPferd:'Pferde',zapf1:'Sprit-Schorsch',zapf2:'Diesel-Dörte',muehle:'Wassermühle',markt:'Hofmarkt',hafen:'Hafen',saege:'Sägewerk'};
+const KNAME={silo:'',hoftank:'',saat:'',heu:'',guelleK:'',guelleB:'',fKuh:'Kühe',fSchaf:'Schafe',fSau:'Schweine',fPferd:'Ponyhof',zapf1:'Sprit-Schorsch',zapf2:'Diesel-Dörte',muehle:'Wassermühle',markt:'Hofmarkt',hafen:'Hafen',saege:'Sägewerk',miete:'',mistK:'',fahr1:'',fahr2:'Fahrsilos',werk:'',wasch:'',kurt:'Schrauben-Kurt',laden:'Landhandel',bio:'Biogas'};
 const hex=c=>'#'+c.toString(16).padStart(6,'0'),feldFarbe=s=>s.z===Z_STOPPEL?'#b99450':s.z===Z_PFLUG?'#4a2618':s.z===Z_GRUBBER?'#7a4227':s.z===Z_WIESE?(s.reif>.5?'#4f9a2c':'#86b455'):s.reif>.5?hex(FRUCHT[s.fr].farbe):['#7a5a30','#7a7a34','#6f9036','#62a038','#8aa83a'][Math.min(4,s.stufe)];
 function karteBild(dt){const c=$('karte');c.hidden=!kartAn&&!kartGross;if(c.hidden||(kartT-=dt)>0)return;kartT=.12;const w=Math.round(c.clientWidth*Math.min(devicePixelRatio,2));if(!w)return;if(c.width!==w){c.width=c.height=w;kartF=null}const g=c.getContext('2d'),o=drin||fuss,zo=kartGross?w/(2*H):w/200,cx=kartGross?0:clamp(o.x,100-H,H-100),cz=kartGross?0:clamp(o.z,100-H,H-100),X=x=>(x-cx)*zo+w/2,Y=z=>(z-cz)*zo+w/2,u=w/(kartGross?620:150);
   g.drawImage(kb,X(-H),Y(-H),2*H*zo,2*H*zo);if(!kartF||time-kartF.t>3)kartF={t:time,s:FELDER.map(feldStand)};g.textAlign='center';g.textBaseline='middle';
-  FELDER.forEach((f,i)=>{const r=[X(f.x0),Y(f.z0),(f.x1-f.x0)*zo,(f.z1-f.z0)*zo];g.fillStyle=feldFarbe(kartF.s[i]);g.fillRect(...r);g.lineWidth=(f.mein?2.4:f.lohn?3:1)*u;g.strokeStyle=f.mein?'#ffb700':f.lohn?'#ff5a1f':'rgba(255,255,255,.55)';g.strokeRect(...r);g.font=`900 ${(kartGross?17:13)*u}px ${TITEL}`;g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.65)';g.lineWidth=3*u;g.strokeText(f.nr+1,X(f.cx),Y(f.cz));g.fillText(f.nr+1,X(f.cx),Y(f.cz))});
+  FELDER.forEach((f,i)=>{const r=[X(f.x0),Y(f.z0),(f.x1-f.x0)*zo,(f.z1-f.z0)*zo];g.fillStyle=feldFarbe(kartF.s[i]);g.fillRect(...r);if(zo>1){g.strokeStyle='rgba(30,16,4,.13)';g.lineWidth=1.6*zo;g.beginPath();if(!f.dir)for(let x=f.x0+3;x<f.x1;x+=5){g.moveTo(X(x),r[1]);g.lineTo(X(x),r[1]+r[3])}else for(let z=f.z0+3;z<f.z1;z+=5){g.moveTo(r[0],Y(z));g.lineTo(r[0]+r[2],Y(z))}g.stroke()}g.lineWidth=(f.mein?2.4:f.lohn?3:1)*u;g.strokeStyle=f.mein?'#ffb700':f.lohn?'#ff5a1f':'rgba(255,255,255,.55)';g.strokeRect(...r);g.font=`900 ${(kartGross?17:13)*u}px ${TITEL}`;g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.65)';g.lineWidth=3*u;g.strokeText(f.nr+1,X(f.cx),Y(f.cz));g.fillText(f.nr+1,X(f.cx),Y(f.cz))});
   const punkt=(x,z,r,f)=>{for(const [q,c2] of [[r+1,'#1f1a15'],[r,f]]){g.fillStyle=c2;g.beginPath();g.arc(X(x),Y(z),q*u,0,7);g.fill()}};
-  for(const s of STAT){if(!kartGross&&!s.kauf&&!s.laden&&!s.lager)continue;punkt(s.x,s.z,kartGross?4:3,s.kauf?'#7cc96b':s.sprit?'#ff5a1f':s.laden?'#ffb700':s.tier?'#ffb6a0':'#cfe6f2');if(FS.dorf.l.some(o=>o[6]&&o[1]===s.id))punkt(s.x,s.z,6,'#ffb700');const name=KNAME[s.id]??s.name;if(!kartGross||!name)continue;g.font=`700 ${11*u}px ${SCHRIFT}`;g.textAlign=s.x>250?'right':s.x<-250?'left':'center';g.lineWidth=3*u;g.strokeStyle='rgba(20,14,8,.85)';const z=Y(s.z)+(['saat','guelleB','heu','guelleK'].includes(s.id)?13:-11)*u;g.strokeText(name,X(s.x),z);g.fillStyle='#fff';g.fillText(name,X(s.x),z)}
+  for(const s of STAT){if(!kartGross&&!s.kauf&&!s.laden&&!s.lager)continue;punkt(s.x,s.z,kartGross?4:3,s.kauf?'#7cc96b':s.sprit?'#ff5a1f':s.laden?'#ffb700':s.tier?'#ffb6a0':'#cfe6f2');if(FS.dorf.l.some(o=>o[6]&&o[1]===s.id))punkt(s.x,s.z,6,'#ffb700');const name=KNAME[s.id]??s.name;if(!kartGross||!name)continue;g.font=`700 ${11*u}px ${SCHRIFT}`;g.textAlign=s.x>250?'right':s.x<-250?'left':'center';g.lineWidth=3*u;g.strokeStyle='rgba(20,14,8,.85)';const z=Y(s.z)+(['saat','guelleB','heu','guelleK','fahr2','fPferd'].includes(s.id)?13:-11)*u;g.strokeText(name,X(s.x),z);g.fillStyle='#fff';g.fillText(name,X(s.x),z)}
   for(const G of GL)if(!G.an)punkt(G.x,G.z,kartGross?2:1.6,'#9aa0a6');for(const v of FL)if(v!==drin)punkt(v.x,v.z,kartGross?3:2.4,hex(v.d.farbe));if(NET.an)for(const [nr,q] of NET.zuf)if(q.g.visible)punkt(q.x,q.z,kartGross?4:3.2,NFARBE[nr]);const zi=zielOrt();if(zi){const r=12*u,x=clamp(X(zi[0]),r,w-r),y=clamp(Y(zi[1]),r,w-r),q=(5+Math.sin(time*5)*1.2)*u;g.lineWidth=5*u;g.strokeStyle='#1f1a15';g.beginPath();g.arc(x,y,q,0,7);g.stroke();g.lineWidth=2.6*u;g.strokeStyle='#ff5a1f';g.stroke()}
-  if(kartGross){g.font=`700 ${11*u}px ${SCHRIFT}`;g.textAlign='center';g.lineWidth=3*u;g.strokeStyle='rgba(20,14,8,.85)';g.strokeText('Forst',X(50),Y(-126));g.fillStyle='#fff';g.fillText('Forst',X(50),Y(-126))}
+  if(kartGross){g.font=`700 ${11*u}px ${SCHRIFT}`;g.textAlign='center';g.lineWidth=3*u;g.strokeStyle='rgba(20,14,8,.85)';for(const [t,x,z] of [['Forst',50,-126],['Dein Hof',120,12],['Rotbach',-258,352]]){g.strokeStyle='rgba(20,14,8,.85)';g.strokeText(t,X(x),Y(z));g.fillStyle='#fff';g.fillText(t,X(x),Y(z))}}
   g.save();g.translate(X(o.x),Y(o.z));g.rotate(-o.yaw);g.fillStyle='#fff';g.strokeStyle='#1f1a15';g.lineWidth=1.5*u;g.beginPath();g.moveTo(8*u,0);g.lineTo(-5*u,5*u);g.lineTo(-2.5*u,0);g.lineTo(-5*u,-5*u);g.closePath();g.fill();g.stroke();g.restore()}
 const karteUm=()=>{kartGross=!kartGross;$('karte').classList.toggle('gross',kartGross);kartT=0;kartF=null};$('karte').addEventListener('click',karteUm);
 

@@ -63,6 +63,7 @@ body:not(.play) .hud{visibility:hidden}
 .lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 #lInfo .lk{flex:none;margin:0;padding:12px 18px 16px;border-top:2px solid var(--knopf)}#lInfo .lk .go{flex:1 1 100%;min-height:52px;font-size:19px}#lInfo .lk button:not(.go){flex:1 1 auto;min-height:42px;padding:0 12px;font-size:14.5px}#lInfo .lk small{flex:1 1 100%;color:var(--leise)}
 #laden .farben button{background-clip:padding-box}
+@media(min-width:721px) and (min-height:501px){.hofseite #lArt button{flex:0 0 66px}}#lCash{white-space:nowrap}
 @media(max-width:1000px){#lRaum{grid-template-columns:104px minmax(0,1fr) 288px}#lArt{padding:10px 8px}#lArt button{font-size:12px}}
 @media(max-width:640px){#top #menuBtns{margin-left:0}}
 /* iPad hochkant: Werte unter die Reihe */
