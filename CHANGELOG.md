@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.5 Rotbach lebt (25.12.2026)
+
+- **Volles Rotbachtal:** Dieselbe Karte, aber nichts ist mehr leer. Fachwerk, Dorfplatz, Läden, Hecken, Bushalte, Strommasten, Schrebergärten und Hochsitze, dazu Texturen auf jeder Wand. Autos, Bus und Trecker fahren herum, Leute spazieren, ein Hund wohnt auf dem Hof
+- **Neue Felder:** Gerste, Hafer, Soja, Kartoffeln und Zuckerrüben. Halme, Blätter und Furchen sind jetzt richtig zu sehen, Reifen hinterlassen Spuren, und zwischen den Reihen wächst Unkraut
+- **Sieben neue Fahrzeuge, 21 neue Geräte:** Roder, Vollernter, Teleskoplader, Radlader, Sattelzug, Überlader, Miststreuer und viele mehr. Alle alten Maschinen haben mehr Details
+- **Ponyhof:** Aufsteigen, losreiten, galoppieren, springen. Und hinterm Wohnhaus legen Hühner Eier
+- **Forst:** Bäume fällen mit Motorsäge oder Vollernter, Stämme aufladen und ab zum Sägewerk
+- **Arbeit bei den Nachbarn:** Kein Geld für Maschinen? Hilf auf fremden Feldern, die Maschine leihen sie dir
+- **Hof ausbauen:** Hofladen, Gewächshaus, Bienen, Sonnendach, Windrad, großes Silo und ein Pool mit Rutsche
+- **Silage und Mischfutter:** Fahrsilo füllen, festfahren, zudecken, warten. Kühe lieben es, die Biogasanlage zahlt gut
+- **Landhandel aufgeräumt:** 13 Gruppen mit Bildern, jede Maschine in 3D. Alles lässt sich auch mieten, und die Bank hilft mit Kredit
+- Die Übersichtskarte zeigt jetzt Berge, Dächer, Bäume und Gleise
+- Werkstatt und Waschplatz auf dem Hof: Maschinen verschleißen bei der Arbeit und werden langsamer, bis du sie reparierst
+- Kühe, Schafe und Schweine sehen jetzt nach Kühen, Schafen und Schweinen aus
+- Mist aufladen und streuen, Ballen mit der Gabel stapeln, beim Nachbarn ein Drittel der Ernte behalten
+- Neun neue Ziele und eine neue Hilfe im Menü, die alles erklärt
+- Unkraut und Verkehr lassen sich in den Einstellungen ausschalten
+- Behoben: Furchen und Saatreihen auf den Feldern waren seit einer Weile unsichtbar
+- Behoben: Im Landhandel lag alles übereinander
+- Mehrspieler: Alle in der Runde brauchen die neue Version
+
 ## 2.4 Stein auf Stein (25.12.2026)
 
 - **Eigene Häuser:** In Grauhausen sind sechs Bauplätze frei. Am Schild suchst du dir aus, was hinkommt: Häuschen, Fachwerkhaus, Giebelreihe, Bäckerei, Villa, Hochhaus, Windmühle oder Burg. Dazu Wandfarbe, Dachfarbe und Garten, alles sofort in 3D zu sehen

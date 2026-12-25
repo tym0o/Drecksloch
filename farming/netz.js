@@ -18,7 +18,7 @@ const gPack=G=>[G.nr,r3(G.x),r3(G.z),r3(G.yaw),r3(G.load),G.ware||'',G.frucht,r3
 const vPack=v=>[v.nr,r3(v.x),r3(v.z),r3(v.yaw),r3(v.v),r3(v.steer),Math.round(v.rpm*20)/20,r3(v.tank),r3(v.load),v.ware||'',r3(v.dreck),(v.aus?1:0)|(v.licht?2:0)|(v.rohrAn?4:0)|(v.schl>.35?8:0),v.helfer?v.helfer.n:-1,v.hinten?gPack(v.hinten):0,v.kopf?gPack(v.kopf):0,v.d.id,r3(v.rohrAus)];
 const gOk=a=>Array.isArray(a)&&a.length>13&&gut(a,0,4)&&gut(a,6,11)&&Array.isArray(a[12]),vOk=a=>Array.isArray(a)&&a.length>16&&gut(a,0,8)&&gut(a,10,12)&&Number.isFinite(a[16])&&(!a[13]||gOk(a[13]))&&(!a[14]||gOk(a[14]));
 const wareOk=w=>WARE[w]?w:'';
-function gSetzen(G,a,ort2){G.load=clamp(a[4],0,G.d.cap||0);G.ware=wareOk(a[5]);G.frucht=clamp(a[6]|0,1,FRUCHT.length-1);G.dreck=clamp(a[7],0,1);G.soll=!!(a[8]&1);G.lauf=!!(a[8]&2);G.kippt=!!(a[8]&4);G.rohrAn=!!(a[8]&8);if(G.d.art==='misch'&&a[14]&&typeof a[14]==='object'){G.mix={};for(const w of G.d.was)if(a[14][w]>0)G.mix[w]=Math.min(G.d.cap,+a[14][w])}G.kipp=clamp(a[9],0,1);G.auf=clamp(a[10],0,1);G.ballenA=a[12].filter(b=>BALMAT[b]).slice(0,10);G.ruht=false;G.rt=0;if(ort2){G.x=clamp(a[1],-H,H);G.z=clamp(a[2],-H,H);G.yaw=a[3];G.tief=clamp(a[11],0,1);G.fed=false}}
+function gSetzen(G,a,ort2){G.load=clamp(a[4],0,G.d.cap||0);G.ware=wareOk(a[5]);G.frucht=clamp(a[6]|0,1,FRUCHT.length-1);G.dreck=clamp(a[7],0,1);G.soll=!!(a[8]&1);G.lauf=!!(a[8]&2);G.kippt=!!(a[8]&4);G.rohrAn=!!(a[8]&8);if(G.d.art==='misch'&&a[14]&&typeof a[14]==='object'){G.mix={};for(const w of G.d.was)if(a[14][w]>0)G.mix[w]=Math.min(G.d.cap,+a[14][w])}G.kipp=clamp(a[9],0,1);G.auf=clamp(a[10],0,1);G.ballenA=a[12].filter(b=>BALMAT[b]).slice(0,Math.max(10,G.d.cap||0));G.ruht=false;G.rt=0;if(ort2){G.x=clamp(a[1],-H,H);G.z=clamp(a[2],-H,H);G.yaw=a[3];G.tief=clamp(a[11],0,1);G.fed=false}}
 const loesen=(v,G)=>{if(v.kopf===G)v.kopf=null;if(v.hinten===G)v.hinten=null;Object.assign(G,{an:null,soll:false,lauf:false,kippt:false,fed:false,ruht:false,rt:0});v.tief=0;if(v.hub)v.hub.rotation.z=.2};
 function koppelGleich(v,fach,a,von){const alt=v[fach],nr=a?a[0]:0;if((alt?alt.nr:0)!==nr){if(alt)loesen(v,alt);const G=nr&&vonNr(GL,nr);if(!G)return;
     if(G.an&&G.an!==v){if(!NET.gast){schick(NET.verb.get(von),{t:'lose',v:v.nr,g:nr});return}loesen(G.an,G)}if((G.d.an==='kopf')!==(fach==='kopf'))return;G.x=a[1];G.z=a[2];G.yaw=a[3];ankoppeln(v,G,true)}if(v[fach])gSetzen(v[fach],a)}
@@ -122,8 +122,8 @@ function netzVonChef(m){if(!m||typeof m!=='object')return;switch(m.t){
    case'voll':for(const v of FL){v.tank=1;if(v===drin)v.aus=false}return;
    case'info':return infoLesen(m);
    default:netzAlle(m)}}
-const infoPost=()=>({t:'info',f:flach(),a:NET.ack,land:FS.land,d:FS.dorf.l,u:[FS.zeit,FS.tag,FS.lauf,FS.tempo,FS.ziel],zug:[r3(zug.x),zug.r,r3(zug.v),r3(zug.warte)],b:betriebPost()});
-function infoLesen(m){if(m.f&&typeof m.f==='object')netzStand(m.f,+(m.a||{})[NET.nr]||0);if(Array.isArray(m.u)&&gut(m.u,0,4)){const [z,t,l,te,zi]=m.u;FS.zeit=clamp(z,0,1);FS.tag=t|0;FS.lauf=l;FS.tempo=clamp(te,1,8);FS.ziel=zi|0}
+const infoPost=()=>({t:'info',f:flach(),a:NET.ack,land:FS.land,d:FS.dorf.l,u:[FS.zeit,FS.tag,FS.lauf,FS.tempo,FS.ziel,FS.kraut?1:0],zug:[r3(zug.x),zug.r,r3(zug.v),r3(zug.warte)],b:betriebPost()});
+function infoLesen(m){if(m.f&&typeof m.f==='object')netzStand(m.f,+(m.a||{})[NET.nr]||0);if(Array.isArray(m.u)&&gut(m.u,0,4)){const [z,t,l,te,zi]=m.u;FS.zeit=clamp(z,0,1);FS.tag=t|0;FS.lauf=l;FS.tempo=clamp(te,1,8);FS.ziel=zi|0;FS.kraut=m.u[5]?1:0}
   if(Array.isArray(m.d)){const l=m.d.slice(0,12).filter(dorfOk),neu=JSON.stringify(l)!==JSON.stringify(FS.dorf.l);FS.dorf.l=l;if(neu&&offen==='menu'&&blatt==='dorf')blattMalen()}
   if(Array.isArray(m.land)){const l=m.land.filter(n=>FELDER[n]);if(l.length!==FS.land.length){FS.land=l;for(const f of FELDER){f.mein=l.includes(f.nr);f.st=null}kartF=null}}
   if(Array.isArray(m.zug)&&gut(m.zug,0,3)){const [x,r,v,w]=m.zug;if(Math.abs(zug.x-x)>7||zug.r!==r)zug.x=x;zug.r=r<0?-1:1;zug.v=v;zug.warte=w}

@@ -79,13 +79,15 @@ Wie alles geht, steht im [Guide](GUIDE.md) und im [Wiki](https://github.com/tym0
 
 Im Hauptmenü auf „Landwirtschaft“. Ein eigener Hof auf einer eigenen großen Karte:
 
-- **Ackern:** pflügen, säen, düngen, dreschen, Heu machen, Ballen pressen
-- **Viecher und Biogas:** Kühe, Schafe und Schweine füttern, Reste in die Biogasanlage
-- **Maschinen:** 18 Fahrzeuge und 39 Geräte von garantiert erfundenen Marken, darunter der Tankanhänger fürs Feld, dazu Helfer, die allein weiterackern und Hindernisse umfahren
+- **Ackern:** zehn Früchte von Weizen bis Zuckerrüben, pflügen, säen, düngen, dreschen, roden, Heu und Silage machen, Ballen pressen
+- **Viecher:** Kühe, Schafe, Schweine, Hühner und ein Ponyhof mit Pferden zum Reiten
+- **Forst:** Bäume fällen, Stämme fahren, Sägewerk
+- **Hof:** ausbauen, den Nachbarn helfen, Maschinen mieten, reparieren und waschen
+- **Maschinen:** 25 Fahrzeuge und 60 Geräte von garantiert erfundenen Marken, darunter der Tankanhänger fürs Feld, dazu Helfer, die allein weiterackern und Hindernisse umfahren
 - **Drei Modi:** Karriere mit derselben Kasse wie beim Baggern, Sandbox und Knallhart
 - **Mehrspieler** mit bis zu zehn Leuten, dazu Bagger-Duell alle gegen alle
 
-Werkstatt und weitere Karten fehlen noch.
+Weitere Karten fehlen noch.
 
 ## Screenshots
 

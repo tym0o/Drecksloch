@@ -27,7 +27,7 @@ function feldStart(){for(const f of FELDER){f.i0=Math.ceil((f.x0+H)/C);f.i1=Math
 const feldLies=(f,s)=>laufLies(s,(n,v)=>{const k=(f.j0+(n/f.w|0))*N+f.i0+n%f.w;if(n>=f.w*f.d)return;fz[k]=v&7;ff[k]=v>>3&7|(v>>17&1)<<3;fw[k]=v>>6&7;fd[k]=v>>9&3;lt[k]=v>>11&3;lm[k]=(v>>13&15)*17;fu[k]=v>>18&3});
 const texel=(k,D,o)=>{D[o]=fz[k]|(FELDER[fnr[k]-1].dir<<4);D[o+1]=ff[k]|fw[k]<<4;D[o+2]=lm[k];D[o+3]=lt[k]|fd[k]<<2|fu[k]<<4};
 const feldPack=f=>laufPack(f.w*f.d,n=>{const k=(f.j0+(n/f.w|0))*N+f.i0+n%f.w;return fz[k]|(ff[k]&7)<<3|fw[k]<<6|fd[k]<<9|lt[k]<<11|Math.round(lm[k]/17)<<13|ff[k]>>3<<17|(fu[k]&3)<<18});
-function zaehl(t){let p=0,l=0;const art=new Array(16).fill(0);for(let j=t.j0;j<t.j0+t.d;j++)for(let i=t.i0;i<t.i0+t.w;i++){const k=j*N+i;if((fz[k]===Z_SAAT&&fw[k]>0)||fz[k]===Z_WIESE&&fw[k]>0){p++;art[ff[k]]++}if(lm[k]>8||fz[k]===Z_STOPPEL||fu[k]&3)l++}t.pfl=p;t.lag=l;t.art=art.indexOf(Math.max(...art))||1}
+function zaehl(t){let p=0,l=0;const art=new Array(16).fill(0);for(let j=t.j0;j<t.j0+t.d;j++)for(let i=t.i0;i<t.i0+t.w;i++){const k=j*N+i;if((fz[k]===Z_SAAT&&fw[k]>0)||fz[k]===Z_WIESE&&fw[k]>0){p++;art[ff[k]]++}if(fz[k]===Z_STOPPEL)l|=1;if(lm[k]>8)l|=2;if(fu[k]&3)l|=4}t.pfl=p;t.lag=l;t.art=art.indexOf(Math.max(...art))||1}
 /* Jede Änderung an einer Zelle meldet ihre Kachel an, einmal je Bild geht nur dieses Stück zur Grafikkarte */
 const merk=k=>{const n=kNr[k];if(n>=0)kNeu.add(n);changed=true;if(NET.an&&!NET.still)NET.zellen.add(k)};
 /* Reifenspur auf dem Acker: nur fürs Auge, darum weder im Spielstand noch in der Leitung. Jeder malt sie für alle Maschinen selbst */
@@ -49,16 +49,20 @@ function feldStand(f){const n=[0,0,0,0,0,0];let reif=0,w=0,d=0,q=0,un=0;const fr
   const z=n.indexOf(Math.max(...n)),fm=fr.indexOf(Math.max(...fr)),g=n[z]||1;return{z,fr:fm,reif:reif/q,stufe:z>=4?Math.round(w/(n[4]+n[5]||1)):0,duenger:d/q/2,anteil:g/q,kraut:un/q,text:z===Z_STOPPEL?'Stoppeln':z===Z_PFLUG?'Gepflügt':z===Z_GRUBBER?'Gegrubbert, bereit zum Säen':z===Z_WIESE?(reif/q>.5?'Gras ist hoch, mähen':'Gras wächst'):fm?(reif/q>.5?FRUCHT[fm].name+', erntereif':FRUCHT[fm].name+', wächst '+Math.round(w/(n[4]||1)/REIF*100)+' %'):'Leer'}}
 
 /* ---- Boden: Furchen, Saatreihen, Stoppeln ---- */
-const FELDU={ft:{value:FT},fk:{value:new THREE.Vector2(-H,C)}};
-{const alt=bodenMat.onBeforeCompile;bodenMat.onBeforeCompile=s=>{alt(s);s.uniforms.ft=FELDU.ft;s.uniforms.fk=FELDU.fk;
+/* Vier Rauschmuster in einer Textur, 7,27 m groß: grob, fein, Krümel, Rand. Früher las der Boden dafür neunmal je Bildpunkt, das bremst am Tablet */
+const FRAU=(()=>{const n=512,o=new Uint8Array(n*n*4),c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';[4,17,10,2].forEach((w,q)=>{const s=n/w;for(let j=0;j<w;j++)for(let i=0;i<w;i++)g.drawImage(tex.image,i*s,j*s,s,s);const d=g.getImageData(0,0,n,n).data;for(let k=0;k<n*n;k++)o[k*4+q]=d[k*4]});
+  const t=new THREE.DataTexture(o,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=isTouch?2:4;t.needsUpdate=true;return t})();
+const FELDU={fr:{value:FRAU},ft:{value:FT},fk:{value:new THREE.Vector2(-H,C)}};
+{const alt=bodenMat.onBeforeCompile;bodenMat.onBeforeCompile=s=>{alt(s);s.uniforms.ft=FELDU.ft;s.uniforms.fk=FELDU.fk;s.uniforms.fra=FELDU.fr;
   /* Genau ans Ende vom Block für den Belag. Innerhalb der Klammer würde es auf Feldern nie laufen */const ziel='diffuseColor.rgb=mix(diffuseColor.rgb,cTe,mTe);}';if(!s.fragmentShader.includes(ziel))console.warn('Boden-Shader hat sich geändert, Felder bleiben kahl');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform highp sampler2D ft;uniform vec2 fk;')
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform highp sampler2D ft;uniform sampler2D fra;uniform vec2 fk;')
    .replace(ziel,ziel+`
-{vec2 fj=vec2(texture2D(map,vWp*.31).r,texture2D(map,vWp.yx*.37+.2).r)-.86;vec2 fc=(vWp-fk.x)/fk.y+.5;ivec2 fi=ivec2(floor(fc+clamp(fj*2.2,-.45,.45)));vec4 fq=texelFetch(ft,fi,0)*255.;int fs=int(fq.r+.5);int fst=fs&15;
+{vec2 fc=(vWp-fk.x)/fk.y+.5;vec4 fq=texelFetch(ft,ivec2(floor(fc)),0)*255.;int fs=int(fq.r+.5);int fst=fs&15;
+vec4 rr;if(fst>0){rr=texture2D(fra,vWp*.1375);fq=texelFetch(ft,ivec2(floor(fc+clamp((rr.ar-.86)*2.2,-.45,.45))),0)*255.;fs=int(fq.r+.5);fst=fs&15;}
 if(fst>0){bool fd2=fs>15;float u=fd2?vWp.y:vWp.x,v=fd2?vWp.x:vWp.y,nah=length(vViewPosition);int fg=int(fq.g+.5);int fr=fg&15;float gw=float(fg>>4)/5.;int fa4=int(fq.a+.5);float dg=float((fa4>>2)&3)*.5;
- float n1=texture2D(map,vWp*.55).r,n2=texture2D(map,vWp*2.3+.4).r,n3=texture2D(map,vWp*.043+.1).r,wob=(texture2D(map,vWp*.06).r-.86)*.5;
+ float n1=rr.r,n2=rr.g,n3=texture2D(map,vWp*.05).r,wob=(n3-.86)*.5;
  vec3 erd=mix(vec3(.112,.066,.036),vec3(.225,.142,.08),n1*n1)*(.72+.5*n2)*(.72+.42*smoothstep(.7,1.,n3));float ph=0.,st=0.,fa=1.;vec3 c=erd;float reihe=(u-fk.x)/fk.y*6.2832;bool damm=fr>8;
- float kr=(n1-.86)*2.6+(texture2D(map,vWp*1.31+.7).r-.86)*1.6; // Krümel: nichts ist schnurgerade
+ float kr=(n1-.86)*2.6+(rr.b-.86)*1.6; // Krümel: nichts ist schnurgerade
  if(fst==2){ph=(u+wob*.35)*13.2+kr;st=1.35;}else if(fst==3){ph=(u+wob*.25)*25.+kr*1.4;st=.5;}else if(fst==4){if(damm){ph=reihe+1.5708+kr*.4;st=fr==9?1.4:.55;}else{ph=u*20.94+kr*.8;st=.3;}}else{ph=fr==3||fr==4?reihe+1.5708+kr*.4:u*31.4+kr*.7;st=.35;}
  fa=1.-smoothstep(.35,1.5,fwidth(u)*(fst==2?13.2:fst==3?25.:damm?10.47:fst==4?20.94:31.4));float s1=sin(ph)*fa;
  if(fst==2){c=erd*(.62+.48*smoothstep(-.85,.95,s1))*(.8+.5*n2)*(.9+.35*(n1-.86));c+=vec3(.04,.026,.014)*smoothstep(.6,1.,s1)*n1;}
@@ -74,16 +78,17 @@ if(fst>0){bool fd2=fs>15;float u=fd2?vWp.y:vWp.x,v=fd2?vWp.x:vWp.y,nah=length(vV
  int un=(fa4>>4)&3;if(un>0){float uf=smoothstep(.55,.85,n1*.6+n2*.5);c=mix(c,un==3?vec3(.3,.23,.1):vec3(.09,.16,.04),uf*(un==2?.55:.35));}
  c*=1.-.16*dg*(1.-gw);
  float lg=fq.b/255.;int la=fa4&3;if(lg>.02){vec3 lc=la==1?vec3(.2,.31,.06):la==2?vec3(.42,.4,.13):vec3(.7,.53,.22);c=mix(c,lc*(.6+.6*n2),smoothstep(0.,.5,lg*(.6+n2*.6)));}
- diffuseColor.rgb=c;kipp=kk*(.8+.5*n2)+(vec2(n2,texture2D(map,vWp.yx*2.3).r)-.86)*(fst==2?2.4:fst<4?1.5:.7)*fa;}}`)};
- bodenMat.customProgramCacheKey=()=>'hofboden'}
+ diffuseColor.rgb=c;kipp=kk*(.8+.5*n2)+(rr.gb-.86)*(fst==2?2.4:fst<4?1.5:.7)*fa;}}`)};
+ bodenMat.customProgramCacheKey=()=>'hofboden2'}
 
 /* ---- Pflanzen: eine Handvoll Halme je Zelle, 576 Zellen je Kachel ---- */
-const PV=(()=>{const a=new Float32Array(ZT*ZT*2);for(let j=0;j<ZT;j++)for(let i=0;i<ZT;i++){a[(j*ZT+i)*2]=i;a[(j*ZT+i)*2+1]=j}return a})();
+// Erst jede zweite Zelle im Schachbrett, dann der Rest: In der Ferne reicht am Tablet die erste Hälfte mit breiteren Pflanzen
+const PV=(()=>{const a=[];for(const q of [0,1])for(let j=0;j<ZT;j++)for(let i=0;i<ZT;i++)if((i+j)%2===q)a.push(i,j);return new Float32Array(a)})();
 class Halme{constructor(){this.p=[];this.n=[];this.c=[];this.a=[]}
   tri(A,B,D,c,a=0,n=[0,1,0]){this.p.push(...A,...B,...D);for(let i=0;i<3;i++){this.n.push(...n);this.c.push(...c);this.a.push(a)}}
   blatt(x,z,w,hh,dx,dz,b,c,a=0,y=0){const s=Math.sin(w)*b/2,q=Math.cos(w)*b/2,n=[-Math.sin(w)*.5,.85,Math.cos(w)*.5];this.tri([x-q,y,z-s],[x+q,y,z+s],[x+dx,y+hh,z+dz],c,a,n)} // ein Dreieck, unten breit
   band(x,z,w,y0,y1,b0,b1,c,a=0,dx=0,dz=0){const q=Math.cos(w),s=Math.sin(w),n=[-s*.6,.75,q*.6],A=[x-q*b0/2,y0,z-s*b0/2],B=[x+q*b0/2,y0,z+s*b0/2],D=[x+dx-q*b1/2,y1,z+dz-s*b1/2],E=[x+dx+q*b1/2,y1,z+dz+s*b1/2];this.tri(A,B,D,c,a,n);this.tri(B,E,D,c,a,n)}
-  geo(){const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));g.setAttribute('art',new THREE.Float32BufferAttribute(this.a,1));g.setAttribute('zelle',new THREE.InstancedBufferAttribute(PV,2));g.instanceCount=ZT*ZT;g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,1,0),ZT*C*.75+1.5);return g}}
+  geo(halb){if(halb)for(let i=0;i<this.p.length;i+=3){this.p[i]*=1.45;this.p[i+2]*=1.45}const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(this.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(this.n,3));g.setAttribute('color',new THREE.Float32BufferAttribute(this.c,3));g.setAttribute('art',new THREE.Float32BufferAttribute(this.a,1));g.setAttribute('zelle',new THREE.InstancedBufferAttribute(PV,2));g.instanceCount=ZT*ZT/(halb?2:1);g.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,1,0),ZT*C*.75+1.5);return g}}
 /* art je Dreieck: 0 immer, 1 erst kurz vor der Reife (Ähren, Kolben), 2 nur bis zur Reife (Laub, das abfällt), 3 nur in der Blüte, 4 Mohn und Kornblumen, die nur in wenigen Zellen stehen */
 /* Schmales Blatt, das nach außen überhängt: ein Viereck und eine Spitze */
 function hBlatt(F,x,y,z,a,r,auf,b,c,art=0){const ca=Math.cos(a),sa2=Math.sin(a),q=(e,yy,w)=>[[x+ca*e-sa2*w,yy,z+sa2*e+ca*w],[x+ca*e+sa2*w,yy,z+sa2*e-ca*w]],[A,B]=q(.02,y,b*.35),[D,E]=q(r*.55,y+auf,b*.5),S=[x+ca*r,y+auf*.35,z+sa2*r],n1=[-ca*.45,.85,-sa2*.45],n2=[ca*.4,.85,sa2*.4];F.tri(A,B,D,c,art,n1);F.tri(B,E,D,c,art,n1);F.tri(D,E,S,c.map(q=>q*1.12),art,n2)}
@@ -96,7 +101,8 @@ function hKorn(F,l,o){const m=[9,5,2][l],{st,ae,h0,al,ab,neig=.16,gran=0,saat=0}
   if(l>1){F.band(x+k,z+k,w,hh-.1,hh+.12,.3,.2,A,1);continue}
   F.band(x+k,z+k,w,hh-.03,hh+al,ab*(l?1.9:1),ab*.45,A,1,k*1.2,k*1.2);if(!l){F.band(x+k,z+k,w+1.57,hh-.03,hh+al,ab,ab*.45,A,1,k*1.2,k*1.2);F.blatt(x,z,w+1,.5,.16*Math.cos(w),.16*Math.sin(w),.035,S)}
   if(gran)for(let q=0;q<(l?1:3);q++){const e=w+q*2.1;F.blatt(x+k,z+k,e,al+.13,k*2+Math.cos(e)*.07,k*2+Math.sin(e)*.07,l?.05:.014,A.map(q=>q*1.15),1,hh+.02)}}}
-const PFL=[]; // PFL[Frucht][Stufe 0 nah, 1 mittel, 2 fern]
+const PFL=[],PLG=[]; // PFL[Frucht][Stufe 0 nah, 1 mittel, 2 fern]. PLG[Stufe]: Liegendes, dazu liegt() je nachdem, was auf der Kachel vorkommt (Bits 1 Stoppeln, 2 Schwade, 4 Unkraut)
+function liegt(l,w){const q=PLG[l];if(q[w])return q[w];const F=new Halme();for(let i=0;i<q.F.a.length;i++)if(w>>q.F.a[i]&1){F.a.push(q.F.a[i]);for(const k of ['p','n','c'])F[k].push(...q.F[k].slice(i*3,i*3+3))}return q[w]=F.geo()}
 for(const [nr,bau] of [
  [1,(F,l)=>{hKorn(F,l,{st:[.6,.41,.12],ae:[.74,.49,.14],h0:.78,al:.17,ab:.05});hMohn(F,l,.82)}],
  [6,(F,l)=>{hKorn(F,l,{st:[.66,.5,.17],ae:[.78,.61,.24],h0:.62,al:.15,ab:.045,neig:.3,gran:1,saat:.4});hMohn(F,l,.66)}],
@@ -115,7 +121,7 @@ for(const [nr,bau] of [
  [10,(F,l)=>{const la=[.13,.34,.05],ri=[.42,.5,.2],nb=[11,6,4][l];for(let q=0;q<nb;q++){const a=q*2.4,r=.24+.12*hash(q,101),y=.34*(1-q/nb*.25)+.1*hash(q,102);hBlatt(F,0,.06,0,a,r,y,[.13,.2,.34][l],la.map(e=>e*(.8+.45*hash(q,103))));if(!l)F.band(Math.cos(a)*.02,Math.sin(a)*.02,a+1.57,.05,y*.9,.03,.01,ri,0,Math.cos(a)*r*.45,Math.sin(a)*r*.45)}if(l<2)for(let q=0;q<(l?3:6);q++){const n2=l?3:6,a=q/n2*6.283,e=(q+1)/n2*6.283;F.tri([Math.cos(a)*.09,-.02,Math.sin(a)*.09],[Math.cos(e)*.09,-.02,Math.sin(e)*.09],[0,.13,0],[.72,.6,.4],1,[Math.cos(a),.4,Math.sin(a)])}}],
  [LIEGT,(F,l)=>{for(let i=0;i<[8,4,0][l];i++){const x=(hash(i,61)-.5)*.6,z=(hash(i,62)-.5)*.6;F.blatt(x,z,hash(i,63)*6,.15+hash(i,64)*.08,(hash(i,65)-.5)*.06,0,l?.05:.028,[.66,.49,.2],0)} // Stoppeln
    for(let i=0;i<[20,10,5][l];i++){const a=hash(i,66)*6.28,r=hash(i,67)*.42,y=hash(i,68)*.8*(1-r*1.4),s=[.05,.09,.2][l],L=.3+hash(i,69)*.3,x=Math.cos(a)*r,z=Math.sin(a)*r,q=hash(i,70)*6.28,u=.75+.5*hash(i,71);F.tri([x-Math.cos(q)*L/2,y,z-Math.sin(q)*L/2],[x+Math.cos(q)*L/2,y+.1,z+Math.sin(q)*L/2],[x-Math.sin(q)*s,y+.12,z+Math.cos(q)*s],[u,u,u],1,[0,1,0])}
-   /* Unkraut: Disteln und Melde */for(let i=0;i<[3,2,1][l];i++){const x=(hash(i,72)-.5)*.5,z=(hash(i,73)-.5)*.5,w=hash(i,74)*6,hh=.26+hash(i,75)*.42;F.band(x,z,w,0,hh,.022,.012,[.17,.26,.07],2);for(let q=0;q<[6,3,3][l];q++)hLaub(F,x,.08+q*hh/7,z,w+q*2.4,[.17,.24,.4][l],[.035,.07,.14][l],.09,[.13,.25,.055],2);if(!l&&i===0)for(let q=0;q<3;q++){const a=q*2.1;F.tri([x,hh-.02,z],[x+Math.cos(a)*.026,hh+.045,z+Math.sin(a)*.026],[x+Math.cos(a+2)*.026,hh+.045,z+Math.sin(a+2)*.026],[.42,.2,.4],2)}}}]]){PFL[nr]=[0,1,2].map(l=>{const F=new Halme();bau(F,l);return F.geo()})}
+   /* Unkraut: Disteln und Melde */for(let i=0;i<[3,2,1][l];i++){const x=(hash(i,72)-.5)*.5,z=(hash(i,73)-.5)*.5,w=hash(i,74)*6,hh=.26+hash(i,75)*.42;F.band(x,z,w,0,hh,.022,.012,[.17,.26,.07],2);for(let q=0;q<[6,3,3][l];q++)hLaub(F,x,.08+q*hh/7,z,w+q*2.4,[.17,.24,.4][l],[.035,.07,.14][l],.09,[.13,.25,.055],2);if(!l&&i===0)for(let q=0;q<3;q++){const a=q*2.1;F.tri([x,hh-.02,z],[x+Math.cos(a)*.026,hh+.045,z+Math.sin(a)*.026],[x+Math.cos(a+2)*.026,hh+.045,z+Math.sin(a+2)*.026],[.42,.2,.4],2)}}}]]){PFL[nr]=[0,1,2].map(l=>{const F=new Halme();bau(F,l);if(nr===LIEGT)PLG[l]={F};return F.geo(isTouch&&l>1&&nr!==LIEGT)})}
 /* Material je Frucht. LIEGT ist alles, was zwischen den Pflanzen ist: Stoppeln (art 0), Schwade (art 1) und Unkraut (art 2) */
 const REIHE2={3:1,4:1,8:1,9:1,10:1}; // steht in Reihen: kaum quer verschoben, der Mais auch nicht gedreht
 const pflMat=[];for(const nr of [1,2,3,4,5,6,7,8,9,10,LIEGT]){const lg=nr===LIEGT,korn=nr===1||nr===6||nr===7,m=new THREE.MeshStandardMaterial({vertexColors:true,side:THREE.DoubleSide,roughness:nr===10?.6:.95,envMapIntensity:.4});
@@ -139,7 +145,7 @@ diffuseColor.rgb=pf*vTon*(.42+.7*smoothstep(0.,${nr===3?'1.6':nr===4?'1.4':lg?'.
 const kMat4=(m,t)=>{const f=t.f,o=m.matrix;o.identity();o.elements[12]=t.x;o.elements[14]=t.z;o.elements[13]=f.y0+f.gx*(t.x-f.cx)+f.gz*(t.z-f.cz)-.02;o.elements[1]=f.gx;o.elements[9]=f.gz;m.matrixWorldNeedsUpdate=true};
 function kachelnBauen(){for(const t of KACHEL){for(const n of ['mp','ml']){const m=t[n]=new THREE.Mesh(PFL[1][2],pflMat[1]);m.matrixAutoUpdate=false;kMat4(m,t);m.receiveShadow=true;m.visible=false;scene.add(m)}t.ml.material=pflMat[LIEGT]}}
 /* Welche Kacheln, wie genau? Fern malt nur der Boden */
-const PWEIT=[[0,55],[16,95],[34,150]];
-function feldSicht(){const [a,b]=PWEIT[G.gras]||PWEIT[1];for(const t of KACHEL){const d=Math.hypot(t.x-cam.position.x,t.z-cam.position.z,(cam.position.y-t.f.y0)*.8)-ZT*C*.6,l=d<a?0:d<a+(b-a)*.42?1:2,an=d<b*(t.art===3||t.art===4?1.35:1);t.mp.visible=an&&t.pfl>0;if(t.mp.visible){t.mp.geometry=PFL[t.art][l];t.mp.material=pflMat[t.art]}t.ml.visible=d<b*.8&&t.lag>0;if(t.ml.visible)t.ml.geometry=PFL[LIEGT][l]}}
+const PWEIT=isTouch?[[0,55],[9,90],[26,130]]:[[0,55],[16,95],[34,150]],PMITTE=isTouch?.2:.42;
+function feldSicht(){const [a,b]=PWEIT[G.gras]||PWEIT[1];for(const t of KACHEL){const d=Math.hypot(t.x-cam.position.x,t.z-cam.position.z,(cam.position.y-t.f.y0)*.8)-ZT*C*.6,l=d<a?0:d<a+(b-a)*PMITTE?1:2,an=d<b*(t.art===3||t.art===4?1.35:1);t.mp.visible=an&&t.pfl>0;if(t.mp.visible){t.mp.geometry=PFL[t.art][l];t.mp.material=pflMat[t.art]}const q=d<a?0:d<a+(b-a)*.42?1:2;t.ml.visible=d<b*.8&&t.lag>0&&!(q>1&&t.lag===1);if(t.ml.visible)t.ml.geometry=liegt(q,t.lag)}}
 /* Schutz für die Felder: Was herunterfällt, verschwindet dort, statt den Boden zu erhöhen */
 pour=()=>{};settle=()=>{};

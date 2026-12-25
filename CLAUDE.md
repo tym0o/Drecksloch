@@ -17,6 +17,7 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/erztal.js` | Erzsorten `ERZ`, Daten und Gelände vom Erztal (Karte 7), `ADERN`, `SEEN`, `LAGER` der aktuellen Welt |
 | `js/welten.js` | Daten und Gelände der anderen Welten (`WD`): Wege, Seen, Adern, Ausgrabung, Ölfelder, Lawine |
 | `js/riese.js` | Das Riesenland (Karte 9): Gelände, Berge (`HORN`, `ZAHN`), Wege, Felsriegel, Außenposten (`POSTEN`, `W.posten`), Bauwerke, Wechsel der Kartengröße (`groesseWechseln`) |
+| `js/flaechen.js` | Gemalte Oberflächen (`AF`, `HFL`) als Lagen in einer Textur, für Abriss und Hof. Nummern nie ändern |
 | `js/spielstand.js` | `S` (alles), `W` (aktuelle Karte), `modus`, `cheat`, `restore()`, `save()`, `saveSanft()` (in Häppchen) |
 | `js/erde.js` | Erdphysik: graben, schütten, rutschen. Lädt beim Start die Karte |
 | `js/grafik.js` | Grafikeinstellungen `G`, Stufen, `drossel` (automatische Auflösung) |
@@ -211,7 +212,7 @@ Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäume
 - Standbilder: Wer Teile einer Maschine umbaut, kopiert oder umfärbt, ruft vorher `standWeg(root)`. Das Original ist solange über `layers.mask=0` unsichtbar, `visible` bleibt, wie es ist.
 - Ruinen: Orte und Teile nie ändern (wie `ALTBAU`). `W.ruin`: 1 weg und bezahlt, 2 steht, 3 nie hingestellt. Felsen knacken läuft über `felsHau()` (sprengen.js), `amSchlag()` fragt sie zuerst.
 
-## Farming DLC (Version 1.3, Beta 0.3)
+## Farming DLC (seit Version 1.3, jetzt Beta 0.4)
 
 Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „Landwirtschaft“ im Hauptmenü. Mit dem Hauptspiel teilt es nur die Kasse und das Konto.
 
@@ -220,13 +221,21 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 | `farming/karte.js` | Raster (`N` 1217, `C` 0.6), Kartendaten in `KARTEN`, `FELDER`, Gelände. Ersetzt `js/karte.js` |
 | `farming/stand.js` | Spielstand `FS` unter `dreckspatz-hof` (`HOFKEY`), `save()`. Ersetzt `js/spielstand.js` |
 | `farming/bau.js` | Bauhelfer für Modelle: `klotz`, `box`, `ext`, `stab`, `bew`, `toast` |
+| `farming/bauten.js`, `hausbau.js`, `dinge.js` | Baukasten für alles, was fest steht (`Bauer`, Oberflächen `OB`): ein Ort ist ein Mesh mit einem Material und drei Stufen für die Ferne. Häuser und Hallen, dazu Kleinkram |
+| `farming/orte.js`, `dorfbau.js`, `landschaft.js` | Hof und Ställe, Dorf und Läden, dazu Schilder, Masten, Hecken und Brücken (aus den Kartendaten berechnet, nichts gespeichert) |
+| `farming/leben.js` | Verkehr, Leute, Hofhund, Vögel. Nur Kulisse, bei jedem Spieler eigene. Abschaltbar mit `G.verkehr` |
 | `farming/feld.js` | Feldzellen (`fz` Zustand, `ff` Frucht, `fw` Wuchs, `fd` Dünger, `lm`/`lt` Liegendes), Wachstum, Halme auf der Grafikkarte |
 | `farming/maschinen.js`, `geraete.js` | Werte und Modelle (`FAHRZEUGE`, `GERAETE`), `fahrzeugNeu()`, `geraetNeu()` |
 | `farming/neue.js` | Maschinen aus 1.3, Muster für neue: hängt an `FAHRZEUGE`, `GERAETE`, `BAUF` und `BAUG` an |
+| `farming/neue2.js`, `technik.js` | Maschinen aus 2.5 und was sie tun: Lader (`v.lader`), Roder, Mist, Mischfutter, Überladen, Fahrsilos (`FS.silo`), Reparieren (`v.schaden`), Waschen. `technikInfo()` sagt, was R gerade macht |
+| `farming/forst.js` | Forst (`FBAUM`, `FS.forst`), Motorsäge, Vollernter. Stämme sind Ballen mit der Art `stamm` |
 | `farming/fahren.js` | Eingaben, Fahrphysik, Federung, Anhänger, Zusammenstöße, Figur, Kamera |
 | `farming/hofbau.js` | Gebäude, Stationen `STAT`, Bäume, Güterzug |
 | `farming/arbeit.js` | Feldarbeit, Abladen, Befüllen, Tanken, Preise, Ballen |
 | `farming/tiere.js`, `helfer.js` | Ställe (`TIERE`), Helfer mit Wegplanung (`dubins`) |
+| `farming/tiermodelle.js`, `reiten.js` | Tiermodelle mit einfacher Fassung für die Ferne, Pferde und Reiten (`fuss.reit`, `RITT`) |
+| `farming/betrieb.js` | Lohnarbeit bei den Nachbarn (`FS.lohn`, `f.lohn`, `LARB`), Leihmaschinen, Mieten (`FS.miete`), Kredit (`FS.kredit`), Abrechnung viermal am Tag |
+| `farming/ausbau.js` | Hof ausbauen (`AUSBAU`, `FS.bau`, `bauDa()`), Plätze dafür hält `ausOrt()` frei |
 | `farming/anzeige.js`, `menue.js` | Anzeige, Karte, Ziele, Tasten, Menü, Landhandel |
 | `farming/wetter.js` | Wetter (`HWETTER`, `hwArt()`): steht mit Tag und Uhrzeit fest, ändert Wuchs und Ernte. Bild aus `js/regen.js` |
 | `farming/dorf.js` | Aufträge vom Dorf (`FS.dorf`, `FS.lief`), verwaltet der Gastgeber in `dorfTakt()` |
@@ -239,6 +248,10 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 - Modi auf dem Hof: `HOFMODI` und `modus` (stand.js), gemerkt in `dreckspatz-hofmodus`, Stände in `dreckspatz-hof` (Karriere), `-hof-frei` und `-hof-hart`. Wechseln lädt die Seite neu. Gemeinsame Kasse gilt nur in der Karriere. Preise je Modus setzt `preiseSetzen()` (Grundpreis `p0`), Geld immer über `geld()`, anzeigen mit `kohle()`. Gäste übernehmen den Modus vom Gastgeber.
 - Hauptmenüs: Auswählen lädt nie etwas, erst „Los“ (`wahlM`, `wahlW`, `wahlH`). Die Hofseite in `index.html` zeigt nur das Bild `farming/hof.jpg`. Hinüber geht es mit `#wahl` (Moduswahl) und `#sicherung` (Konto), `dreckspatz-zuletzt` (`bau` oder `hof`) sagt, wohin „Weiterspielen“ führt.
 - Was E, R, Q, G, H und F gerade tun, steht nur in `aktionen()` (anzeige.js). Daraus entstehen Tastenleiste und Knöpfe.
+- Die Form der Karte bleibt, wie sie ist: Straßen, Felder, Fluss und Orte in `KARTEN` nicht verschieben, nur füllen.
+- `fu` je Zelle: Bits 0 und 1 Unkraut (0 bis 3), Bit 2 Reifenspur (nur Bild, wird nicht gespeichert). Ändert sich das Zellenformat, auch `feldPack`, `feldLies`, `zellenPack` und `zellenLies` anpassen.
+- Der Acker im Boden-Shader liest alle Rauschmuster aus `FRAU` (feld.js). Keine weiteren `texture2D` dazu, das kostet am iPad sofort. Pflanzen in der Ferne stehen am Touchgerät nur in jeder zweiten Zelle.
+- Der Landhandel hat denselben Aufbau wie das Händlerfenster in `index.html` (`#lRaum`, `#lTitel`, `#lText`). Wer dort etwas ändert, ändert `farming.html` und `app/farming.html` mit.
 - Nach jeder Änderung an einer Feldzelle `merk(k)` rufen, sonst sieht man sie nicht.
 - Gemeinsame Kasse: Das Geld liegt in `cash` in `dreckspatz-s`. `FS.geld` ist eine Kopie, `kasseSchreiben()` und im Hauptspiel `kasseNeu` verrechnen nur Unterschiede. Nie absolut überschreiben. `nurHof:1` heißt: noch nie gebaggert.
 - `KMUSTER` und `CLOUD` stehen in `js/konto.js` und `farming/konto.js`, immer beide ändern.
@@ -250,7 +263,7 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 ## Ideen für später
 
 - Anzeige im Spiel klein halten: Händler, Werkstatt und Ton im Pausenmenü, seltene Knöpfe hinter `bMehr`, Tipps verschwinden von allein (`hinweis()`).
-- Farming DLC ausbauen: Reparieren und Waschen, weitere Karten, Aufträge, Wetter.
+- Farming DLC ausbauen: weitere Karten, eigene Hofnamen.
 
 ## Testen
 
