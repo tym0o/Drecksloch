@@ -4,14 +4,14 @@
 const streut=a=>a==='streuer'||a==='fass'||a==='spritze'||a==='mist';
 const LE=6/255,DUENG=.25,LOHN=.42; // Ertrag je Düngerstufe, Lohn vom Helfer je Sekunde
 const geld=(n,grund='')=>{if(n>0)FS.stat.verkauft+=n;if(frei())return;FS.geld+=n;if(grund)FS.buch[grund]=(FS.buch[grund]||0)+n};
-const fz2=fz,lagerMax=w=>w==='guelle'?120000:w==='mist'?90000:KORNW.includes(w)||w==='kartoffel'||w==='ruebe'?200000:300000;
+const fz2=fz,lagerMax=w=>w==='guelle'?120000:w==='mist'?90000:KORNW.includes(w)||w==='kartoffel'||w==='ruebe'?200000+(bauDa('silo')?200000:0):300000;
 const lagerRein=(w,n)=>{const l=FS.lager,a=l[w]||0,m=Math.max(0,Math.min(n,lagerMax(w)-a));l[w]=a+m;return m};
 /* Preise: Grundpreis mal Ort, dazu schwankt es von Tag zu Tag. Ab und zu will einer unbedingt etwas haben */
 const PREISF=2.4,GRUND={weizen:.46,raps:.82,mais:.4,sonne:.78,gras:.11,heu:.19,stroh:.17,haecksel:.17,gerste:.43,hafer:.57,soja:1.02,kartoffel:.3,ruebe:.24,silage:.2,holz:.28},EINKAUF={saat:.55,duenger:.42,knolle:.42,mittel:.75};
 const nachfrage=()=>{const q=Math.floor(FS.lauf/420),s=STAT.filter(o=>o.kauf),o=s[Math.floor(hash(q,3.1)*s.length)],w=Object.keys(o.kauf);return hash(q,8.8)<.55?{o,w:w[Math.floor(hash(q,5.7)*w.length)],f:1.35,rest:420-FS.lauf%420}:null};
 const preisVon=(o,w)=>{if(!o.kauf||!o.kauf[w])return 0;const t=FS.lauf/300,i=STAT.indexOf(o)*7.3+Object.keys(GRUND).indexOf(w)*2.1,n=nachfrage();return GRUND[w]*PREISF*(hart()?.8:1)*o.kauf[w]*(1+.13*Math.sin(t+i)+.07*Math.sin(t*2.7+i*3))*(n&&n.o===o&&n.w===w?n.f:1)};
 const einkaufPreis=w=>EINKAUF[w]*(hart()?1.4:1.05);
-const ertragVon=k=>FRUCHT[ff[k]].ertrag*FC*(1+DUENG*fd[k])*(1-.15*((fu[k]&3)%3))*(ff[k]===5?1:hwErnte());
+const ertragVon=k=>FRUCHT[ff[k]].ertrag*FC*(1+DUENG*fd[k])*(1-.15*((fu[k]&3)%3))*(ff[k]===5?1:hwErnte())*(FELDER[fnr[k]-1].lohn?1/3:1)*((ff[k]===2||ff[k]===4||ff[k]===8)&&bauDa('bienen')?1.1:1); // beim Nachbarn bleibt ein Drittel für dich
 const saatL=d=>FRUCHT.map((f,i)=>i).filter(i=>i&&FRUCHT[i].kann&&FRUCHT[i].kann.includes(d.sae||'saat')); // was diese Sämaschine kann
 
 /* Arbeitet die Maschine gerade? Dann ihr Höchsttempo in km/h */
@@ -20,7 +20,7 @@ const FEHLT={};function melde(v,t,s=6){const k=v.nr+t;if(v!==drin||(FEHLT[k]||0)
 function arbeiten(v,dt){const G=werkG(v);if(v.rohr)abtanken(v,dt);technikTakt(v,dt);if(!G)return;const d=G.d,a=d.art;G.staubT=(G.staubT||0)-dt;G.n=0;
   if(G.kippt&&a!=='ballenwagen')(a==='misch'?mischAb:kippen)(v,G,dt);else G.kipp=Math.max(0,(G.kipp||0)-dt*.5);if(a==='presse')G.auf=Math.max(0,(G.auf||0)-dt*.6);if(a==='ballenwagen')return ballenLaden(v,G,dt);
   if(!G.lauf||v.aus||(!streut(a)||a==='spritze')&&G.tief<.8||v.v<.2)return;
-  const sx=d.seite||0,[x,z]=ort(G,d.xa,sx),[fx,fz]=fwd(G.yaw),f=feldBei(x,z)||feldBei(...ort(G,d.xa,sx+d.b*.4))||feldBei(...ort(G,d.xa,sx-d.b*.4));if(!f)return;if(!f.mein)return melde(v,'Das Feld gehört dir nicht. Kaufen kannst du es im Menü unter Land');
+  const sx=d.seite||0,[x,z]=ort(G,d.xa,sx),[fx,fz]=fwd(G.yaw),f=feldBei(x,z)||feldBei(...ort(G,d.xa,sx+d.b*.4))||feldBei(...ort(G,d.xa,sx-d.b*.4));if(!f)return;if(!f.mein){if(!f.lohn)return melde(v,'Das Feld gehört dir nicht. Kaufen kannst du es im Menü unter Land, Arbeit gibt es unter Aufträge');if(!LARB[f.lohn[2]].geraete.includes(a))return melde(v,`Hier ist nur ${LARB[f.lohn[2]].name} dran`)}
   const b=d.b,schritt=Math.max(.5,v.v*dt+.35);let n=0,fremd=0;const staub=(c,g=1.5,m=1)=>{if(G.staubT<0&&n){G.staubT=.05;const [px,pz]=ort(G,d.xa-.4,sx+(Math.random()-.5)*b*.9);puff(px,rhAt(px,pz)+.3,pz,g,c,.8,.3*m,1.4)}},fetzen=(c,s=.06,form=0,q=2)=>{if(n)for(let i=0;i<q;i++){const [px,pz]=ort(G,d.xa,sx+(Math.random()-.5)*b);krume(px,rhAt(px,pz)+.15,pz,fx*v.v*.3+(Math.random()-.5)*1.5,1+Math.random()*1.6,fz*v.v*.3+(Math.random()-.5)*1.5,c,s,form)}};
   if(a==='pflug'||a==='grubber'){const z2=a==='pflug'?Z_PFLUG:Z_GRUBBER,vorher=a==='pflug'?Z_GRUBBER:Z_PFLUG;zellen(x,z,fx,fz,Math.max(schritt,.8),b+.12,k=>{const s=fz2[k];if(s===Z_WIESE){fremd=1;return}if(s!==Z_STOPPEL&&s!==vorher)return;fz2[k]=z2;if(a==='pflug')fd[k]=Math.max(fd[k],1);ff[k]=fw[k]=lt[k]=lm[k]=fu[k]=0;merk(k);n++});staub(0x8a6f50,2.2);fetzen(0x4a3420,.07,0,a==='pflug'?4:3);if(fremd)melde(v,'Auf der Wiese wird nicht gebuddelt, da wächst dein Heu')}
   else if(a==='saat'){if(G.load<=0)return melde(v,(d.sae==='leger'?'Die Pflanzkartoffeln sind':'Saatgut ist')+' alle. Am Hof gibt es neues');const fr=FRUCHT[G.frucht];zellen(x,z,fx,fz,schritt,b+.1,k=>{if(G.load<=0)return;if(fz2[k]===Z_GRUBBER||fz2[k]===Z_PFLUG||d.direkt&&fz2[k]===Z_STOPPEL){fz2[k]=Z_SAAT;ff[k]=G.frucht;fw[k]=lm[k]=lt[k]=fu[k]=0;G.load=Math.max(0,G.load-fr.saat*FC);merk(k);n++}else if(fz2[k]===Z_STOPPEL)fremd=1});staub(0xa87a52,1.3,.7);if(fremd&&!n)melde(v,'Erst grubbern, dann säen');if(n)FS.stat.gesaet+=n}

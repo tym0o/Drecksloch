@@ -40,7 +40,7 @@ function zellen(x,z,fx,fz2,l,b,fn){const r=Math.hypot(l,b)+C,i0=Math.max(3,Math.
   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=-H+i*C-x,dz2=Z0+j*C-z,a=dx*fx+dz2*fz2,s=dz2*fx-dx*fz2;if(Math.abs(a)<=l&&Math.abs(s)<=b){const k=j*N+i;if(fnr[k])fn(k,a,s)}}}
 /* Wachstum in Schüben wie beim Vorbild: alle paar Minuten eine Stufe weiter. Sehr viel läuft im Hintergrund, darum je Bild nur ein Feld */
 let wuchsN=0;const WUCHS=75; // Sekunden je Stufe bei Tempo 1
-function wachsen(dt){for(const f of FELDER)f.uhr=(f.uhr||0)+dt;const f=FELDER[wuchsN=(wuchsN+1)%FELDER.length];if(f.uhr<WUCHS*(f.wiese?1.3:1))return;f.uhr=0;netzWuchs(f);wuchsFeld(f,f.mein?REIF:4)}
+function wachsen(dt){for(const f of FELDER)f.uhr=(f.uhr||0)+dt;const f=FELDER[wuchsN=(wuchsN+1)%FELDER.length];if(f.uhr<WUCHS*(f.wiese?1.3:1))return;f.uhr=0;if(!f.mein&&nachbarFeld(f))return;netzWuchs(f);wuchsFeld(f,REIF)}
 function wuchsFeld(f,max){NET.still=true;for(let j=f.j0;j<=f.j1;j++)for(let i=f.i0;i<=f.i1;i++){const k=j*N+i;if((fz[k]===Z_SAAT||fz[k]===Z_WIESE)&&fw[k]<max){fw[k]++;if(fz[k]===Z_WIESE)fu[k]=0;else if(f.mein&&FS.kraut)unkraut(k,i,j,f.nr);merk(k)}}NET.still=false}
 /* Unkraut kommt in Nestern, immer an denselben Stellen vom Feld, darum rechnet es im Mehrspieler jeder gleich */
 function unkraut(k,i,j,nr){const w=fw[k],u=fu[k]&3;if(w===2&&!u&&noise(i*.11+nr*9.7,j*.11+3)>.6)fu[k]|=1;else if(w===3&&u===1)fu[k]=fu[k]&4|2}

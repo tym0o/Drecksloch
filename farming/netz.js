@@ -54,7 +54,7 @@ function netzStand(f,ack){NET.offen=NET.offen.filter(o=>o.nr>ack);const jetzt=fl
 /* ---------- Feldzellen: 6 Byte je Zelle (Nummer 3, Zustand 2, Menge 1) ---------- */
 function zellenPack(max=5000){const l=[];for(const k of NET.zellen){l.push(k);if(l.length>=max)break}const u=new Uint8Array(l.length*6);l.forEach((k,i)=>{NET.zellen.delete(k);const v=fz[k]|(ff[k]&7)<<3|fw[k]<<6|fd[k]<<9|lt[k]<<11|ff[k]>>3<<13|(fu[k]&3)<<14,o=i*6;u[o]=k>>16;u[o+1]=k>>8;u[o+2]=k;u[o+3]=v>>8;u[o+4]=v;u[o+5]=lm[k]});return u}
 function zellenLies(d){const u=d instanceof ArrayBuffer?new Uint8Array(d):new Uint8Array(d.buffer,d.byteOffset,d.byteLength);NET.still=true;for(let o=0;o+5<u.length;o+=6){const k=u[o]<<16|u[o+1]<<8|u[o+2],v=u[o+3]<<8|u[o+4];if(k>=NN||!fnr[k])continue;fz[k]=clamp(v&7,1,5);ff[k]=Math.min(FRUCHT.length-1,v>>3&7|(v>>13&1)<<3);fu[k]=v>>14&3;fw[k]=Math.min(5,v>>6&7);fd[k]=Math.min(2,v>>9&3);lt[k]=v>>11&3;lm[k]=u[o+5];merk(k)}NET.still=false}
-const netzWuchs=f=>{if(NET.an&&!NET.gast)netzSag({t:'wuchs',f:f.nr,m:f.mein?REIF:4})};
+const netzWuchs=f=>{if(NET.an&&!NET.gast)netzSag({t:'wuchs',f:f.nr,m:REIF})};
 
 /* ---------- Ballen ---------- */
 const balOk=b=>Array.isArray(b)&&(b.length===4||b.length===5&&b[4]>0&&b[4]<6)&&gut(b,0,2)&&!!BALMAT[b[3]]&&inMap(b[0],b[1],-2);
@@ -73,8 +73,9 @@ const netzTu=(a,x,y)=>{netzBeitrag();if(drin&&meins(drin))netzSag({t:'z',l:[vPac
 const NTU={
  land(nr,q){const f=FELDER[q];if(f)MTU.land(String(f.nr))},
  kauf(nr,q,l){const d=[...FAHRZEUGE,...GERAETE].find(o=>o.id===q);if(d)kaufen(!!l,d)},
+ miete(nr,q,l){const d=[...FAHRZEUGE,...GERAETE].find(o=>o.id===q);if(d)kaufen(!!l,d,true)},
  hof(nr,q){const m=vonNr([...FL,...GL],q);if(!m||m.an)return;if(m.wer!=null&&m.wer!==nr||m===drin)return toast('Da sitzt gerade jemand drin');if(m.wer===nr)return toast('Steig erst aus');MTU.hof('',m)},
- weg(nr,q){const m=vonNr([...FL,...GL],q);if(!m)return;const v=m.d.kat?m:m.an;if(v&&(v===drin||v.wer!=null))return toast('Da sitzt gerade jemand drin');if(FL.length<2&&m.d.kat)return toast('Eine Maschine brauchst du noch');verkaufen(m)},
+ weg(nr,q){const m=vonNr([...FL,...GL],q);if(!m)return;const v=m.d.kat?m:m.an;if(v&&(v===drin||v.wer!=null))return toast('Da sitzt gerade jemand drin');if(FL.length<2&&m.d.kat)return toast('Eine Maschine brauchst du noch');if(!leihVon(m))verkaufen(m)},
  tank(){MTU.tankwagen()},
  helf(nr,q){const v=vonNr(FL,q);if(v&&v.wer===nr&&!v.helfer){ueber(v);helferStart(v);if(!v.helfer)v.nach=2}},
  helfweg(nr,q){const v=vonNr(FL,q);if(v&&v.helfer)helferWeg(v,'Danke, reicht')},
@@ -116,20 +117,22 @@ function netzVonChef(m){if(!m||typeof m!=='object')return;switch(m.t){
    case'sitze':if(Array.isArray(m.l)){const M=new Map(m.l);for(const v of FL){const w=M.get(v.nr);if(v===drin&&w==null)continue;v.wer=Number.isInteger(w)?w:null}}return netzMalen();
    case'raus':if(drin&&drin.nr===m.nr){const n=drin;n.wer=null;aussteigen(true);toast('Da sitzt schon jemand')}return;
    case'lose':{const v=vonNr(FL,m.v),G=vonNr(GL,m.g);if(v&&G&&G.an===v)loesen(v,G);return}
-   case'wuchs':{const f=FELDER[m.f];if(f)wuchsFeld(f,m.m===4?4:REIF);return}
+   case'wuchs':{const f=FELDER[m.f];if(f)wuchsFeld(f,REIF);return}
+   case'nach':{const f=FELDER[m.f];if(f&&LARB[m.a]&&FRUCHT[m.fr])feldSchritt(f,m.a,m.fr|0);return}
    case'voll':for(const v of FL){v.tank=1;if(v===drin)v.aus=false}return;
    case'info':return infoLesen(m);
    default:netzAlle(m)}}
-const infoPost=()=>({t:'info',f:flach(),a:NET.ack,land:FS.land,d:FS.dorf.l,u:[FS.zeit,FS.tag,FS.lauf,FS.tempo,FS.ziel],zug:[r3(zug.x),zug.r,r3(zug.v),r3(zug.warte)]});
+const infoPost=()=>({t:'info',f:flach(),a:NET.ack,land:FS.land,d:FS.dorf.l,u:[FS.zeit,FS.tag,FS.lauf,FS.tempo,FS.ziel],zug:[r3(zug.x),zug.r,r3(zug.v),r3(zug.warte)],b:betriebPost()});
 function infoLesen(m){if(m.f&&typeof m.f==='object')netzStand(m.f,+(m.a||{})[NET.nr]||0);if(Array.isArray(m.u)&&gut(m.u,0,4)){const [z,t,l,te,zi]=m.u;FS.zeit=clamp(z,0,1);FS.tag=t|0;FS.lauf=l;FS.tempo=clamp(te,1,8);FS.ziel=zi|0}
   if(Array.isArray(m.d)){const l=m.d.slice(0,12).filter(dorfOk),neu=JSON.stringify(l)!==JSON.stringify(FS.dorf.l);FS.dorf.l=l;if(neu&&offen==='menu'&&blatt==='dorf')blattMalen()}
   if(Array.isArray(m.land)){const l=m.land.filter(n=>FELDER[n]);if(l.length!==FS.land.length){FS.land=l;for(const f of FELDER){f.mein=l.includes(f.nr);f.st=null}kartF=null}}
   if(Array.isArray(m.zug)&&gut(m.zug,0,3)){const [x,r,v,w]=m.zug;if(Math.abs(zug.x-x)>7||zug.r!==r)zug.x=x;zug.r=r<0?-1:1;zug.v=v;zug.warte=w}
+  betriebLesen(m.b);
   const k=Math.round(FS.geld);if(k!==NET.kAlt){NET.kAlt=k;if(offen==='laden')ladenMalen();if(offen==='stall')stallMalen()}}
 
 /* ---------- Ganzer Hof für Neue ---------- */
 const weltPost=nr=>({t:'welt',nr,modus,karte:KARTE.id,leute:NET.leute,felder:FELDER.map(feldPack),ballen:FS.ballen,forst:FS.forst,flotte:flotte(),sitze:sitzListe(),info:infoPost()});
-function weltLesen(m){if(m.karte!==KARTE.id||!Array.isArray(m.felder))return netzEnde('Andere Karte, ladet beide neu');if(drin)aussteigen(true);modus=Object.hasOwn(HOFMODI,m.modus)?m.modus:'karriere';preiseSetzen();NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);NET.seq=0;NET.offen=[];NET.alt={};NET.zellen.clear();FS.geld=FS.bio=0;FS.lager={};FS.lief={};FS.dorf={n:0,l:[]};for(const s of FS.silo)Object.assign(s,{l:0,m:0,v:0,a:0,t:0});FS.buch={};FS.stat={};FS.land=[];for(const a in TIERE)Object.assign(FS.tiere[a],{n:0,futter:0,stroh:0,mist:0,ware:0,wachs:0,gut:0});
+function weltLesen(m){if(m.karte!==KARTE.id||!Array.isArray(m.felder))return netzEnde('Andere Karte, ladet beide neu');if(drin)aussteigen(true);modus=Object.hasOwn(HOFMODI,m.modus)?m.modus:'karriere';preiseSetzen();NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);NET.seq=0;NET.offen=[];NET.alt={};NET.zellen.clear();FS.geld=FS.bio=0;FS.lager={};FS.lief={};FS.dorf={n:0,l:[]};FS.lohn={n:0,l:[]};FS.miete=[];FS.kredit=0;FS.bau=[];ausbauZeigen();lohnFlagge();for(const s of FS.silo)Object.assign(s,{l:0,m:0,v:0,a:0,t:0});FS.buch={};FS.stat={};FS.land=[];for(const a in TIERE)Object.assign(FS.tiere[a],{n:0,futter:0,stroh:0,mist:0,ware:0,wachs:0,gut:0});
   FELDER.forEach((f,i)=>{f.mein=false;f.st=null;if(typeof m.felder[i]==='string')feldLies(f,m.felder[i])});KACHEL.forEach((_,n)=>kNeu.add(n));FS.ballen=Array.isArray(m.ballen)?m.ballen.filter(balOk).slice(0,BMAX):[];balNeu=true;FS.forst=FBAUM.map((_,i)=>clamp(+(m.forst||[])[i]||0,0,FZEIT));FBAUM.forEach((_,i)=>fSetz(i));
   for(const v of [...FL]){helferFigWeg(v);v.hinten=v.kopf=null;maschineWeg(v)}for(const G of [...GL]){G.an=null;maschineWeg(G)}NET.alt=flach();infoLesen(m.info||{});NET.alt=flach();flotteLesen(m.flotte||{});const M=new Map(Array.isArray(m.sitze)?m.sitze:[]);for(const v of FL)v.wer=Number.isInteger(M.get(v.nr))?M.get(v.nr):null;
   NET.bereit=true;netzStatus('');if(!playing)losAckern();fuss.x=93+NET.nr*1.4;fuss.z=90;fuss.y=rhAt(fuss.x,fuss.z);look.set(fuss.x,fuss.y+1.5,fuss.z);panel(null);kartF=null;netzMalen();hudNeu();toast('Willkommen auf dem Hof von '+(NET.leute[0]||{}).name,3)}

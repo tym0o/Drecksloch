@@ -116,6 +116,8 @@ const CORE=[
   '../js/rutsch.js',
   '../farming/wetter.js',
   '../farming/dorf.js',
+  '../farming/ausbau.js',
+  '../farming/betrieb.js',
   '../farming/anzeige.js',
   '../farming/arbeit.js',
   '../farming/technik.js',
