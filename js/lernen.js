@@ -20,7 +20,7 @@ const LERN=[
   {t:lernBlatt('Straße bauen“ und „Pflock setzen','Setz einen Pflock'),d:()=>'Setz einen Pflock: Taste P',ok:a=>pfZahl()>a.pf},
   {t:()=>'Fahr ungefähr zehn Meter weiter und setz noch einen. Das grüne Gitter ist deine Straße',ok:a=>pfZahl()>a.pf},
   {t:()=>'Blaue Linien am Boden: Da fehlt was. Rote: Da muss was weg. Die Raupe hält sich beim Ebnen von allein ans Gitter, die Walze macht fest'},
-  {t:lernBlatt('Teermaschine','Keine Lust auf Handarbeit? Ruf die Teermaschine'),ok:()=>teOk(W.teer)},
+  {t:()=>spHat('teer')?lernBlatt('Teermaschine','Keine Lust auf Handarbeit? Ruf die Teermaschine')():'Keine Lust auf Handarbeit? Beim Händler unter „Helfer“ gibt es die Teermaschine. Hast du eine, ruf sie hier',ok:()=>teOk(W.teer)},
   {t:()=>'Sie ebnet, walzt und teert die ganze Strecke. Auf Teer fährst du 50 % schneller'}]},
  {id:'fuss',name:'Zu Fuß',text:'Aussteigen und Werkzeug benutzen',l:[
   {t:()=>isTouch?'Halt an und steig aus':'Halt an und steig aus: Taste F',ok:()=>fuss.an},
@@ -30,6 +30,8 @@ const LERN=[
   {t:()=>isTouch?'Lauf zu einer Maschine und steig ein':'Lauf zu einer Maschine und steig mit F ein',ok:()=>!fuss.an||fuss.auf}]},
  {id:'platz',name:'Der Bauhof',text:'Hofplan, Händler und eine Banane',l:[
   {t:lernBlatt('Hofplan','Werkstatt links, Händler rechts, Büro und Currywurst hinten. Mach den Hofplan auf'),ok:()=>!$('hofplan').hidden},
+  {t:()=>'Der Händler hat jedes Fahrzeug, vom Quad bis zur Abrissbirne. Schau rein: Kreis vor dem Laden oder Menü',ok:()=>!$('laden').hidden},
+  {t:()=>'Gekauftes rollt auf den Abholplatz neben dem Laden, der Pfeil zeigt hin. Ist dir ein Weg zu weit: Im Menü stehen alle deine Maschinen, antippen, und der Bauwagen bringt dich hin'},
   {t:()=>isTouch?'Steig aus und lauf zu einem vom Bauhof. „Ausrauben“ taucht von allein auf':'Steig aus und lauf zu einem vom Bauhof. Mit E raubst du ihn aus',ok:()=>raubHand>0},
   {t:()=>'Eine Currywurst macht dich schneller. Von der zweiten lass lieber die Finger'}]},
  {id:'auftrag',name:'Aufträge',text:'Womit du richtig Kohle machst',geht:()=>!frei(),nein:'Gibt es nur in Karriere und Knallhart',l:[
@@ -41,6 +43,7 @@ const LERN=[
   {t:lernBlatt('Karte','Schalt die Karte um'),d:()=>'Schalt die Karte um: Taste M',ok:a=>karte.art!==a.ka},
   {t:()=>'Alle paar Minuten schlägt das Wetter um. Regen wäscht die Maschinen, Nebel und Staub nehmen dir die Sicht. Abschalten geht in den Einstellungen'},
   {t:()=>'Steile Wände über drei Meter kommen irgendwann runter. Rieselt es, fahr weg oder schräg sie ab. Verschüttet? Gas geben'},
+  {t:()=>'Irgendwo steht eine alte Ruine mit gelbem Schild. Reiß sie ab, womit du willst, dann gibt es die Prämie. Birne, Hammer und Zange vom Händler knacken auch Felsen'},
   {t:lernBlatt('Foto','Mach ein Foto'),d:()=>'Mach ein Foto: Taste O',ok:()=>FO.an},
   {t:()=>'Bilder kannst du speichern und teilen. Und auf dem Hof (Hauptmenü, Landwirtschaft) führen dich die Ziele oben links durch alles'}]},
  {id:'riese',name:'Das Riesenland',text:'Außenposten, Berge, Meer',geht:()=>map===9&&!NET.gast,nein:'Erst im Menü unter „Welt“ ins Riesenland fahren',l:[
@@ -59,7 +62,7 @@ const LERN=[
   {t:()=>'Häuser fallen von allein, wenn unten zu viel fehlt. Mach es ganz platt: rammen, mit dem Bagger graben oder sprengen',ok:()=>abProz(abVon('oma'))>=.9||abWeit('spielplatz',1)},
   {t:()=>'Jetzt den Schutt aufladen, mit Bagger oder Radlader auf den Kipper',ok:()=>sbLast(kp)>1||sbLast(rl)>.6||recMenge()>0},
   {t:()=>'Bring ihn auf die Betonfläche vom Recyclinghof, gleich gegenüber. Beton, Ziegel, Holz und Stahl werden sortiert und bezahlt, Stahl am besten',ok:()=>recMenge()>.5},
-  {t:()=>'Rechts vom Tor stehen die Spezialisten: Langer Lulatsch, Dicke Berta, Brocki und der Abroller. Hingehen, einsteigen, in der Karriere erst kaufen',ok:()=>!!smIch&&!!smIch.kauf},
+  {t:()=>'Für dicke Wände gibt es Spezialisten: Langer Lulatsch, Dicke Berta, Brocki und den Abroller. Hol dir einen beim Händler unter „Abriss“ und steig ein',ok:()=>!!smIch&&SPEZ[0].some(m=>m.sm===smIch)},
   {t:()=>'Lulatsch, Brocki: Maus aufs Haus halten, E wechselt das Werkzeug. Berta: E, dann halten und loslassen. Abroller: E stellt den Container ab',d:()=>'Lulatsch, Brocki: Maus aufs Haus halten, E wechselt das Werkzeug. Berta: E, dann Maus halten und loslassen. Abroller: E stellt den Container ab'},
   {t:()=>'Hohe Häuser sprengst du: Dynamit (Aktionsrad oder Taste 9) unten auf einer Seite an die Wand, dann zünden. Das Haus kippt dahin, wo das Loch ist'},
   {t:()=>'Ist der Platz leer, geht es weiter wie bei jedem Bauprojekt: Boden machen, Material holen, neu bauen. Sieben Neubauten, und die Stadt wird bunt'}]},

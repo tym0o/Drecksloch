@@ -76,7 +76,7 @@ function aufSchutt(id,a,j){let da=0;for(const s of sch)if(s.st)da+=s.v;let v=a.m
   for(let i=0;v>0&&i<120;i++){const t=[0,1,0,1,2,0,3][i%7],q=Math.min(v,SCH_MAX[t]*(.6+hash(i,3.1)*.4)),w=i*2.4,r=Math.sqrt(i%24)*.75,s=schNeu(t,x+Math.cos(w)*r,rhAt(x,z)+.6+(i/24|0)*.7,z+Math.sin(w)*r,q);if(!s)break;v-=q}toast('Da hat einer seinen Schutt wild abgekippt. Der Strahl zeigt, wo',3.4)}
 function aufAnnehmen(id){const a=aufInfo(id,map);if(!aufAn())return;const [x,z,y]=aufOrt(id,a);
   const base=a.tp==='strasse'?(W.trassen||[]).reduce((s,t)=>s+(t.bez||0),0):a.tp==='bergen'?(W.zug||0):a.tp==='holz'?(W.holz||0):a.tp==='erz'?erzListe()[a.extra]:a.tp==='sprengen'?feWeg().length:a.tp==='raeumen'?(W.feg||0):a.tp==='oel'?oelZahl():a.tp==='schutt'&&a.fest?(S.schutt||0)-recMenge():aufZaehler(a);
-  W.jetzt={id,stand:0,t:0,x,z,solh:y,base,paid:0,gut:0};if(a.tp==='schutt'&&!a.fest)aufSchutt(id,a,W.jetzt);aufMalen();aufHud(true);toast('Auftrag angenommen: '+a.titel,2.2);beep([520,700,880],.06);changed=true}
+  W.jetzt={id,stand:0,t:0,x,z,solh:y,base,paid:0,gut:0};if(a.tp==='schutt'&&!a.fest)aufSchutt(id,a,W.jetzt);aufMalen();aufHud(true);toast('Auftrag angenommen: '+a.titel+(a.tp==='brechen'&&!brDa()?'. Einen Brecher gibt es beim Händler unter „Helfer“':''),a.tp==='brechen'&&!brDa()?4.5:2.2);beep([520,700,880],.06);changed=true}
 function aufAbbrechen(){W.jetzt=null;aufStrahl.visible=false;aufMalen();aufHud(true);changed=true}
 /* Messen, einmal pro Sekunde (Liefern kommt aus den Klumpen) */
 function aufMessen(a,j){const k0=cell(j.x,j.z);

@@ -22,7 +22,7 @@ Zu Fuß hast du im Menü (Q oder drei Punkte) drei Werkzeuge, E schaltet sie an 
 
 Im Aktionsrad steckt alles Seltene: Licht, Handbremse, Sollhöhe, Dynamit, Pumpe, Pflöcke, Brecher, Kran, Schaufelrad, Teermaschine, Ton.
 
-Wer Tasten mag, kann weiter direkt drücken: R befreien (Abschleppdienst 150 €, in Knallhart 500 €), N Motor, H Handbremse, V Licht, L langsam graben, O Planierlöffel, Z Sollhöhe, Y und X Löffel neigen, 8 Pumpe, 9 Dynamit (mit Shift zünden), P Pflock, G Tor oder winken, Tab Maschine daneben, 1 bis 7 direkt wechseln (Sandbox und Mehrspieler), Enter Chat. B und T gibt es nur in der Sandbox.
+Wer Tasten mag, kann weiter direkt drücken: R befreien (Abschleppdienst 150 €, in Knallhart 500 €), N Motor, H Handbremse, V Licht, L langsam graben, O Planierlöffel, Z Sollhöhe, Y und X Löffel neigen, 8 Pumpe, 9 Dynamit (mit Shift zünden), P Pflock, G Tor oder winken, Tab Maschine daneben, 1 bis 7 zur Maschine (Sandbox: direkt rein, sonst mit dem Bauwagen hin), Enter Chat. B und T gibt es nur in der Sandbox.
 
 Am Handy und iPad: Unten rechts stehen Einsteigen und das Besondere der Maschine als Knöpfe, die drei Punkte öffnen alles andere, in der Sandbox auch die Maschinenauswahl. Am Handy wird quer gespielt, hochkant hält das Spiel an. Joystick zum Fahren, Finger halten zum Arbeiten, zwei Finger für die Kamera.
 
@@ -387,7 +387,7 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 1. Mit P Pflöcke entlang der Strecke setzen. „Gefälle glätten“ zieht die Höhen dazwischen gerade.
 2. Raupe auf die Trasse stellen, Maus halten und fahren. Sie hält das grüne Gitter. Rote Linien müssen weg, blaue brauchen Boden. Rechne mit mehreren Zügen.
 3. Mit der Walze festfahren, bis „Fest“ links voll ist. Im Sumpf vorher Schotter drunter.
-4. Am Anfang der Trasse „Teermaschine“ holen. Sie fährt allein bis zum letzten Pflock und kostet 5 € pro Meter. Bleibt sie stehen, sagt sie warum.
+4. Am Anfang der Trasse „Teermaschine“ holen (gibt es beim Händler unter „Helfer“). Sie fährt allein bis zum letzten Pflock und kostet 5 € pro Meter. Bleibt sie stehen, sagt sie warum.
 
 **Ohne Pflöcke:** Stell dich dahin, wo die Straße anfangen soll, schau in die Richtung und drück „Teermaschine“. Sie ebnet, walzt und teert bis zu 80 m geradeaus, für 8 € pro Meter. Vor Wasser, Sumpf und steilen Hängen hört sie auf. Nochmal drücken schickt sie zum Bauhof.
 
@@ -397,6 +397,8 @@ Der Boden ist bucklig, schnelle Fahrt schaukelt. Glatt wird er mit der Raupe, de
 
 Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, „Dynamit“) und in vier Sekunden Abstand nehmen. Ein Stück kostet 20 €, der Fels bringt 60 €. Die Trümmer kannst du aufheben und im Brecher zu Kies machen. Ohne Felsen in der Nähe gibt es nur einen Krater. Im Mehrspieler sprengt der Gastgeber.
 
+**Ohne Dynamit:** Die Abrissbirne, der Hammer und die Zange von Lulatsch und Brocki knacken Felsen auch. Draufhalten oder dagegen schwingen, bis er zerfällt. Bringt genauso 60 €.
+
 ## Abriss in Grauhausen
 
 1. **Einreißen:** Fahr an ein altes Haus und mach es kaputt, egal womit. Das Haus rechnet mit: Fehlt unten zu viel, kommt oben alles runter. Halt Abstand, herabfallende Teile schubsen dich weg.
@@ -405,7 +407,7 @@ Bis auf ein paar Meter an den Felsen ranfahren, 9 drücken (oder drei Punkte, �
 
 Das Projekt startet von allein, sobald am Haus etwas fehlt. Sind alle sieben Neubauten fertig, heißt die Stadt Bunthausen. In der Sandbox stellst du im Menü unter „Firma“ mit „Altbau wieder hin“ das alte Haus zurück.
 
-Die vier Abrissmaschinen stehen am Schrottweg rechts vom Bauhof. Hinlaufen und F, beim ersten Mal kosten sie Geld (zweimal drücken).
+Die vier Abrissmaschinen gibt es beim Händler unter „Abriss“, in jeder Welt. In Grauhausen stehen sie danach am Schrottweg rechts vom Bauhof, sonst auf dem Abholplatz.
 
 | Maschine | Preis | So geht sie |
 |---|---|---|
@@ -416,11 +418,15 @@ Die vier Abrissmaschinen stehen am Schrottweg rechts vom Bauhof. Hinlaufen und F
 
 **Sprengen:** Dynamit (Taste 9) klebt in der Nähe von Häusern an der Wand. Bis zu zwölf Ladungen gehen nacheinander hoch. Ein Schlot fällt auf die Seite, auf der das Loch ist.
 
-**Mehrspieler:** Alle sehen dieselben Trümmer. Jeder darf in die vier Abrissmaschinen, in jede passt einer. Hinlaufen und einsteigen wie sonst auch. Fehlt sie noch, kaufen auch Gäste sie mit einem zweiten Druck, das Geld kommt aus der gemeinsamen Kasse. Nur das Dynamit gehört dem Gastgeber.
+**Mehrspieler:** Alle sehen dieselben Trümmer. Jeder darf in die vier Abrissmaschinen, in jede passt einer. Hinlaufen und einsteigen wie sonst auch. Kaufen dürfen auch Gäste, das Geld kommt aus der gemeinsamen Kasse. Nur das Dynamit gehört dem Gastgeber.
 
 Der normale Bagger kann auch einreißen: Löffel gegen die Wand schwingen oder draufhalten. Der Arm bleibt hängen, bis sie nachgibt. Ziegel gehen schnell, Beton dauert.
 
 Bei Schutt-Aufträgen vom Schwarzen Brett zeigt der Strahl erst auf den Haufen, mit Ladung dann auf den Recyclinghof. Liegt in der Stadt nichts mehr rum, wird extra etwas abgekippt.
+
+## Ruinen
+
+In jeder Welt außer Grauhausen steht ein altes Gebäude mit gelbem Schild „Darf weg!“. Reiß es ab, egal womit: rammen, graben, Birne, Zange oder Dynamit. Sind gut vier Fünftel unten, gibt es die Prämie, je nach Welt 900 bis 3.500 €. Den Schutt nimmt die Abladefläche vor dem Tor, für gut die Hälfte von dem, was der Recyclinghof zahlt. „Platt machen“ stellt die Ruine wieder hin. Hast du an der Stelle in einem alten Spielstand schon gegraben, bleibt sie weg.
 
 ## Eigenes Haus bauen
 
@@ -445,7 +451,7 @@ Am Schild (oder im Menü unter „Firma“) kannst du mitten im Bau zwischen dir
 
 - Der Radlader schiebt die Schaufel unten unter den Stein. Leertaste kippt ihn aus.
 - Viele Steine fährst du am besten mit dem Kipper. Den Kies kannst du für Straßen und Dämme nehmen.
-- Der Brecher steht im Maschinenpark. Geh hin und drück F, dann rollt er dir hinterher. Noch mal F an der Fernbedienung hält ihn an. Steht er zu weit weg, holt ihn der Ring an seinem Stellplatz zurück. Kostet nichts.
+- Den Brecher gibt es beim Händler unter „Helfer“ (2.900 €). Danach steht er auf dem Abholplatz. Geh hin und drück F, dann rollt er dir hinterher. Noch mal F an der Fernbedienung hält ihn an. Steht er zu weit weg, holt ihn der Ring an seinem Stellplatz im Maschinenpark zurück. Kostet nichts.
 - Steine rollen bergab. Wer am Hang arbeitet, sollte nicht drunter stehen.
 
 ## Festgefahren
@@ -511,7 +517,13 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 
 ## Händler
 
-Auf dem Bauhof in den Kreis vor dem Händler oder im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug.
+Auf dem Bauhof in den Kreis vor dem Händler oder im Pausenmenü (Esc oder oben rechts) auf „Händler“. Vorschaubild ziehen dreht das Fahrzeug. Links (am Handy oben) die Abteilungen, daneben die Fahrzeuge, dazu Werte und Preis.
+
+- Es gibt alles, was fährt: die sieben normalen Arten, Schaufelräder, **Abriss** (Brocki, Abroller, Dicke Berta, Langer Lulatsch) und **Helfer** (Brecher, Teermaschine, Mobilkran, Tankwagen).
+- Gekauftes rollt auf den Abholplatz neben dem Laden. Der orange Pfeil zeigt hin, bis du da warst. Ist der Platz voll, wartet es vorm Bauhof.
+- „Hinfahren“ bringt dich mit dem Bauwagen hin, „In die Halle“ räumt die Maschine weg, „Herbringen“ holt sie wieder raus. In der Halle kostet sie nichts und steht keinem im Weg.
+- Abriss und Helfer gehören dir in allen Welten. Wo sie gerade stehen, merkt sich jede Welt selbst.
+- Mobilkran, Teermaschine und Brecher kosten seit der 2.4 Geld. Wer vorher schon gespielt hat, hat sie geschenkt bekommen.
 
 - Für jede der sieben Maschinen gibt es andere Modelle. Es steht immer eins davon auf der Baustelle, der Rest bleibt in deiner Garage.
 - „Hinstellen“ tauscht sofort, genau da, wo die alte Maschine steht.
@@ -535,15 +547,17 @@ Die Riesen sind so dick, dass sie nicht auf den Hof passen. Sie stehen auf der W
 
 Alle Marken sind ausgedacht.
 
-## Fuhrpark
+## Fuhrpark und Bauwagen
+
+Im Pausenmenü unter „Fuhrpark“ stehen alle deine Maschinen mit Bild und Entfernung. Antippen, und der Bauwagen fährt dich daneben, einsteigen musst du selbst. Dasselbe machen die Tasten 1 bis 7: im Mehrspieler sofort, in der Karriere beim zweiten Druck. In der Sandbox springst du direkt rein, in Knallhart wird gelaufen.
 
 Beim Händler stellt „Noch eine“ eine weitere Maschine vor den Bauhof, bis zu zwölf insgesamt. „Eine verkaufen“ bringt den halben Preis. Deine Serienmaschinen behältst du immer.
 
-Aussteigen (F), hinlaufen, wieder F: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler dürfen alle mit den Maschinen vom Gastgeber fahren, kaufen und verkaufen kann nur er.
+Aussteigen (F), hinlaufen, wieder F: Du sitzt in der anderen, die bisherige bleibt stehen. Ladung und Tank behält jede für sich. Abgestellte Kipper kannst du schon mal vollmachen. Im Mehrspieler dürfen alle damit fahren und aus der gemeinsamen Kasse kaufen und verkaufen.
 
 ## Tankwagen
 
-An der Tanke steht hinter der Zapfsäule ein Ring „Tankwagen kaufen“ (F). Hast du ihn, holt derselbe Ring ihn zu dir, oder der Knopf „Tankwagen“ im Aktionsrad. Einsteigen mit F wie bei jeder Sondermaschine.
+Beim Händler unter „Helfer“. Hast du ihn, holt ihn der Ring hinter der Zapfsäule zu dir, oder der Knopf „Tankwagen“ im Aktionsrad. Einsteigen mit F wie bei jeder Sondermaschine.
 
 Fahr ihn an die Zapfsäule und bleib stehen: Er füllt sich (bis 3000 Liter), der Sprit wird dabei bezahlt. Stell ihn dann irgendwo hin, zum Beispiel an eine Baustelle. Fährt eine Maschine hinten an den Tankwagen heran und bleibt stehen, erscheint „Tanken“ (Taste T). Dann tankt sie gratis daraus, bis sie voll oder er leer ist. Der Füllstand bleibt gespeichert. Gibt es nur beim Gastgeber.
 

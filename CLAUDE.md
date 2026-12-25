@@ -81,6 +81,8 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/hof.js` | Bauhof zum Ausbauen (`HOF`, `S.hof`), leere Bauplätze, Baucontainer, Riesenhalle |
 | `js/platz.js` | Der Platz auf dem Bauhof: Bodenfarbe (`hofFarbe`), Pflaster, Denkmal je Welt (`PL_BAU`, elf Einträge), Hofplan (`plOrte()`, `plHin()`) |
 | `js/raub.js` | Bananenüberfall auf die Leute vom Bauhof (`raubTu()`, der Gastgeber zahlt in `raubChef()`), Platzen nach zu viel Currywurst (`platzen()`) |
+| `js/standbild.js` | Standbilder: Maschinen, die eine gute Sekunde stehen, werden zu einem einzigen Modell verschmolzen (`STB`), spart am iPad viele Zeichenaufrufe. `G.stand=0` schaltet es ab |
+| `js/abholung.js` | Sonderfahrzeuge beim Händler (`SPEZ`), kaufen, liefern, Halle (`abhTu()`), Abholplatz (`ABHOL`), Bauwagen (`taxi()`), Fuhrpark im Pausenmenü (`fuhrMalen()`) |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
 | `js/flotte.js` | Gleiche Maschinen mehrfach im Mehrspieler: Nummern (`NET.mid`, `p.mid`), wer wo sitzt (`NET.wer`, `netzSitz()`), Kopien mit Fahrer (`flZeig`, `geistPose`), Leihgeräte |
@@ -103,6 +105,7 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/abmaschinen.js` | Langer Lulatsch, Brocki, Dicke Berta, Abroller mit Containern (`MU`, `W.mul`), gekauft in `S.abm` |
 | `js/recycling.js` | Recyclinghof (`REC_P`), sortiert in `W.rec`, Preise `REC_PREIS` |
 | `js/neubau.js` | Neubauten als Bauprojekte: Messarten `abriss` und `schutt`, sieben Projekte, alte Brücke befahrbar (`abDeck`) |
+| `js/ruinen.js` | Eine Ruine je alter Welt (`ALTBAU` mit `ruine:` Prämie), hinstellen (`rnStell`), Schild, Prämie (`rnTakt`), Stand in `W.ruin` |
 | `js/stadtbild.js` | Häuser drumherum (`SB_HAUS`), Lampen, Ortsschild, wird mit jedem Neubau bunter (`stadtBunt()`, `W.bunt`) |
 | `js/abnetz.js` | Abriss im Mehrspieler: `anSenden()` beim Gastgeber, `anLesen()` beim Gast, Treffer von Gästen `abh` und `abt`, Gäste in Abrissmaschinen `sma`, `smz`, `smh`, `smb` (`anSitze()`, `anGastFahrt()`) |
 | `js/haeuser.js` | Die acht Häuser für die freien Bauplätze (`HAUS_ART`), Farben (`HAUS_WAND`, `HAUS_DACH`), Gärten (`HAUS_GARTEN`). Nur hinten anhängen, `W.haus` speichert Nummern |
@@ -203,6 +206,10 @@ Veröffentlicht. LW Ventures arbeitet an Texturen der Gebäude und an den Bäume
 - Sondermaschinen stehen nicht in `V`, sondern in `SM`. Wer drin sitzt, ist zu Fuß (`fuss.auf`), `smIch` sagt in welcher. Gibt es nur beim Gastgeber, außer den vier Abrissmaschinen (`ANM`): Die fahren auch Gäste. `m.fahrer` ist ein anderer Fahrer, `smMein(m)` sagt, wer rechnet. Eingaben in `takt()` nur über `smEin()`, nie direkt aus `K` oder `ptr`: Beim Gast läuft `takt()` fürs Bild, beim Gastgeber mit denselben Eingaben für alles, was zählt. Schaden vom Werkzeug über `amSchlag()`.
 - In `V` gibt es je Art genau eine Maschine. Weitere sind Kopien in `PARK` (`S.park`, `S.mehr`, `W.pk`), Einsteigen tauscht sie, im Mehrspieler bei jedem für sich. Nie direkt auf `V` anhängen.
 - `id` in `SRM` nie ändern (`S.kauf`, `S.srad`).
+- Jedes Fahrzeug gibt es beim Händler. Sondermaschinen stehen in `SPEZ` (Kürzel nie ändern, nur hinten anhängen, auch in `SP_IDS`), wem sie gehören sagt `S.abm` (Tankwagen `S.tkw`), was in dieser Welt weggeräumt ist `W.hal`. `S.abk` 1 heißt: Stand kennt die Preise seit 2.4. Ob etwas dasteht, sagen `m.da`, `teDa()`, `brDa()` (`W.brPos` darf `null` sein). Kaufen und Räumen immer über `abhKlick()`, dann geht es auch für Gäste.
+- Reinspringen gibt es nur in der Sandbox allein (`direkt()`), sonst `taxi()`: setzt neben die Maschine, nie hinein. Nichts darf den Spieler sonst versetzen.
+- Standbilder: Wer Teile einer Maschine umbaut, kopiert oder umfärbt, ruft vorher `standWeg(root)`. Das Original ist solange über `layers.mask=0` unsichtbar, `visible` bleibt, wie es ist.
+- Ruinen: Orte und Teile nie ändern (wie `ALTBAU`). `W.ruin`: 1 weg und bezahlt, 2 steht, 3 nie hingestellt. Felsen knacken läuft über `felsHau()` (sprengen.js), `amSchlag()` fragt sie zuerst.
 
 ## Farming DLC (Version 1.3, Beta 0.3)
 

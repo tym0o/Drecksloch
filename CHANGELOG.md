@@ -4,11 +4,19 @@
 
 - **Eigene Häuser:** In Grauhausen sind sechs Bauplätze frei. Am Schild suchst du dir aus, was hinkommt: Häuschen, Fachwerkhaus, Giebelreihe, Bäckerei, Villa, Hochhaus, Windmühle oder Burg. Dazu Wandfarbe, Dachfarbe und Garten, alles sofort in 3D zu sehen
 - **Richtig selber bauen:** Fundament ausbaggern, Material mit dem Kipper holen und dann ran. Mit dem Baukran hängst du Wände, Balken und Dachteile an, drehst sie passend zum Umriss und lässt sie ab. Ziegel mauerst du zu Fuß mit der Kelle. Bringt die Hälfte mehr, und wer genau absetzt, bekommt am meisten
+- **Jedes Fahrzeug beim Händler:** Birne, Zange, Kran, Teermaschine, Brecher, Tankwagen: alles steht jetzt im Laden, mit eigener Abteilung für Abriss und Helfer. Gekauftes rollt auf den Abholplatz und wartet da auf dich
+- **Bauwagen statt Beamen:** In Karriere und Mehrspieler fährt er dich neben deine Maschine, einsteigen musst du selbst. In der Sandbox springst du weiter direkt rein
+- **Ruinen in jeder Welt:** Alte Scheune, Moorhütte, Tankstelle, Kiessilo, sogar eine Burg. Wer sie abreißt, kassiert die Prämie vom gelben Schild
+- **Läuft leichter:** Abgestellte Maschinen kosten kaum noch Leistung, das hilft vor allem am iPad
 - **Neuer Look:** Alle Anzeigen, Knöpfe und Fenster sehen jetzt aus wie aus einem Guss, am PC, am Handy, auf dem Hof und im Battle. Dazu eine neue Schrift. Gelb heißt immer gewählt, orange ist immer der wichtigste Knopf
 - **Menü ohne Scrollen:** Startseite, Welten und Landwirtschaft passen immer ganz auf den Bildschirm, auch am kleinen Handy
 - **Alles wieder abreißen:** Dein Haus geht genauso kaputt wie die alten. Danach baust du was Neues hin, reparierst es oder streichst es um. Die Leute, die drin wohnen, finden Abriss nicht so lustig
 - **Abrissmaschinen für alle:** Im Mehrspieler dürfen jetzt auch Gäste in Langer Lulatsch, Brocki, Dicke Berta und Abroller. Hinlaufen, einsteigen, Wand weg. Einer schwingt die Birne, einer beißt oben, einer fährt den Schutt weg
-- **Gemeinsam kaufen:** Fehlt die Maschine noch, können Gäste sie aus der gemeinsamen Kasse kaufen
+- **Gemeinsam kaufen:** Auch Gäste dürfen zum Händler und aus der gemeinsamen Kasse kaufen, liefern lassen und verkaufen
+- Birne, Hammer und Zange knacken jetzt auch Felsen, ganz ohne Dynamit
+- Die Abrissmaschinen gibt es in allen Welten. Schutt nimmt außerhalb von Grauhausen die Abladefläche an
+- Kran, Teermaschine und Brecher kosten in neuen Spielständen Geld. Wer schon gespielt hat, behält sie
+- Pausenmenü: Die Liste zeigt jetzt jede Maschine mit Bild und Entfernung. In der Sandbox ist die Leiste unten klein und klappt auf, wenn du sie brauchst
 - Keine Lust zu bauen? Der Bautrupp macht es auch ohne dich, umschalten geht jederzeit am Schild
 - Das Aktionsrad am PC hat jetzt Bilder. Was du mit F gerade tun kannst, steht gelb unten rechts und lässt sich anklicken
 - Am iPad überdecken sich Karte und Aussteigen nicht mehr

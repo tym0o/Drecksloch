@@ -82,7 +82,7 @@ ALTBAU.push({map:9,id:'ru9',ruine:3500,name:'Burgruine',x:67,z:50,schutt:.16,sta
 /* ---- Hinstellen: Höhe suchen, Boden darunter festmachen, damit keiner die Ruine untergräbt ---- */
 const rnZellen=(d,f)=>{const n=Math.ceil(RN_R/C),m=cell(d.x,d.z);for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++)if((i*i+j*j)*C*C<RN_R*RN_R)f(m+j*N+i)};
 const rnDa=()=>ALTBAU.find(d=>d.ruine&&d.map===map),rnNah=(x,z,r)=>{const d=rnDa();return!!d&&Math.hypot(d.x-x,d.z-z)<r};
-function rnStell(d){if(W.ruin===1||W.ruin===3)return false;let hi=-99,neu=0;rnZellen(d,k=>{hi=Math.max(hi,h0[k]);if(Math.abs(h[k]-h0[k])>.5||road[k])neu++});if(!W.ruin&&neu>12){W.ruin=3;return false}W.ruin=2;d.y=hi+.02;rnZellen(d,k=>{fix[k]=1;wild[k]=0});return true}
+function rnStell(d){if(W.ruin===1||W.ruin===3)return false;let hi=-99,neu=0;rnZellen(d,k=>{hi=Math.max(hi,h0[k]);if(Math.abs(h[k]-h0[k])>.5||road[k])neu++});if(!NET.gast){if(!W.ruin&&neu>12){W.ruin=3;return false}W.ruin=2}d.y=hi+.02;rnZellen(d,k=>{fix[k]=1;wild[k]=0});return true}
 /* Schild vorm Haus */
 const rnG=new THREE.Group();rnG.visible=false;scene.add(rnG);let rnW=null,rnT=0,rnMsg=0;
 function rnSchild(d){for(const o of [...rnG.children]){rnG.remove(o);o.geometry.dispose();if(o.material.map){o.material.map.dispose();o.material.dispose()}}rnG.visible=!!d;if(!d)return;const x=d.x+(d.x>0?-1:1)*4.6,z=d.z-7.4;rnG.position.set(x,rhAt(x,z),z);rnG.rotation.y=Math.PI;
