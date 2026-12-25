@@ -40,3 +40,4 @@ Oder von Hand: im [Wiki](https://github.com/tym0o/Drecksloch/wiki) auf „Edit�
 | `7258599` | Beschädigte Spielstände (`js/basis.js`, `js/spielstand.js`, `farming/stand.js`) | Stand in einem Feld etwas Falsches, startete das Spiel gar nicht mehr. Jetzt wird nur dieses Feld zurückgesetzt, der Rest bleibt |
 | `e9da6bd` | Speicherleck beim Weltenwechsel (`js/baeume.js`, `js/projekt.js`, `js/extras.js`) | Jeder Wechsel ließ rund 85 Modelle auf der Grafikkarte liegen. Nach sechs Runden waren es 1753, jetzt bleiben es rund 800 |
 | `443a9fb` | Kipperfahrer kam nie unters Silo (`js/bauhof.js`, neuer Test `tests/mitarbeiter.cjs`) | Zwei Absperrungen standen mitten in der Einfahrt. Kalle schaffte keine einzige Fuhre, jetzt fünf in sieben Minuten |
+| `d3bb35c` | Unerreichbare Fundstücke (`js/objekte.js`, `js/hud.js`) | In vier Welten lagen acht Fundstücke unter festem Boden oder in Häusern, alle 64 waren dort nicht zu schaffen. Sie liegen jetzt an der nächsten freien Stelle |
