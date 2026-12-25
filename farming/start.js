@@ -53,7 +53,7 @@ addEventListener('pagehide',()=>save());document.addEventListener('visibilitycha
 /* ---- Hauptschleife ---- */
 konListe=()=>[...FL.map(fKasten),...GL.map(gKasten)]; // weiche Schatten unter den Maschinen (js/szene.js)
 R.shadowMap.autoUpdate=false;let last=0,dtS=.016,bilder=0,fpsT=0;
-function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=schattenJetzt();malen3d(cam);bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
+function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);/* Im Menü steht der Hof, hinter dem Landhandel sieht man nur einen schmalen Rand */if(!bildRuht(t,playing&&!NET.an?offen==='menu'?500:offen==='laden'?200:0:0)){R.shadowMap.needsUpdate=schattenJetzt();malen3d(cam)}bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh)}
 shaderVor();requestAnimationFrame(frame);
 /* Einladung im Link (farming.html#CODE) oder Grund, warum das letzte Spiel zu Ende war */

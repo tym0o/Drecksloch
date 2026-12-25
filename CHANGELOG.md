@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.5 Kurze Pause (25.12.2026)
+
+- **Pause spart Akku:** Hinter Menü und Händler wird die Welt nur noch ab und zu neu gezeichnet, sie steht dort ja sowieso
+- **Schneller speichern:** Speichern am Stück dauert nur noch etwa ein Viertel so lang, auch beim Wechsel der Welt
+- Grauhausen lädt rund eine Sekunde schneller, und vier Fundstücke liegen dort nicht mehr unter Wasser
+- Im Landhandel kommen die kleinen Bilder nach und nach, damit sich der Drehteller ruhiger dreht
+
 ## 2.5.4 Leichtes Gepäck (25.12.2026)
 
 - **Weniger Speicher:** Die Baustelle braucht rund 30 MB weniger, der Hof rund 35 MB. Damit laden iPad und Handy die Seite seltener von allein neu

@@ -43,8 +43,9 @@ firmaAn();dress();ctl();
 /* Hauptschleife. Die Zeit pro Bild wird leicht geglaettet, sonst ruckeln Bewegungen bei schwankender Bildrate doppelt */
 R.shadowMap.autoUpdate=false;// einfache Schatten nur jedes zweite Bild neu, das spart rund ein Viertel der Zeichenzeit
 let last=0,letztesBild=0,dtS=.016,bilder=0,fpsT=0;
+const RUHF=['menu','laden','shop','figur','hofplan']; // Fenster, hinter denen die Welt nur ab und zu gezeichnet wird (bildRuht)
 function frame(t){requestAnimationFrame(frame);if(LT.an){last=t;return}const roh0=t-last;if(bildAus(roh0,!playing||paused&&!NET.an))return;last=t;letztesBild=performance.now();
-  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=schattenJetzt();malBild(dtS);
+  const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);if(!bildRuht(t,playing&&paused&&!NET.an&&RUHF.some(p=>!$(p).hidden)?500:0)){R.shadowMap.needsUpdate=schattenJetzt();malBild(dtS)}
   bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh0)}
 shaderVor();requestAnimationFrame(frame);setTimeout(()=>bildchen(true),400);

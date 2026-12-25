@@ -32,6 +32,13 @@ function drosseln(t,roh){const D=DROSS;if(!G.auto||roh>200){D.t=t;D.s=D.n=0;retu
 const schattenJetzt=()=>{const j=Math.max(G.schatten>1?1:2,[1,2,2,3][sparSt]);return(schZahl=(schZahl+1)%6)%j===0};
 /* Soll dieses Bild ausfallen? Im Menü und in der Pause reichen am Handy 30 Bilder, das spart Akku und Wärme */
 const bildAus=(roh,ruhig)=>{const b=isTouch&&ruhig?30:G.bild;return b>0&&roh<1000/b-3};
+/* Hinter einem großen Fenster steht die Welt. Dann wird sie nur alle ms Millisekunden neu gezeichnet (0: immer), nach dem Öffnen, nach jedem Tippen und wenn sich die Größe ändert ein paar Bilder lang sofort. Das letzte Bild bleibt solange stehen */
+const RUH={t:0,n:0,b:0};for(const e of ['pointerup','keyup','input'])addEventListener(e,()=>{RUH.n=Math.min(RUH.n,12)},true);
+function bildRuht(t,ms){const c=R.domElement,b=c.width*8192+c.height;if(!ms||b!==RUH.b){RUH.n=0;RUH.b=b}if(RUH.n<15||t-RUH.t>ms){RUH.n++;RUH.t=t;return false}return true}
+/* Foto für Listen: malt unten links in die Bühne r, ohne ihre Größe zu ändern (das kostet jedes Mal neuen Grafikspeicher), und schneidet es aus. Danach muss die Bühne neu gezeichnet werden. Ist sie zu klein fürs Foto, wächst sie erst, und klein() sagt Bescheid, dass ihre Größe nicht mehr stimmt */
+const ECKE=document.createElement('canvas');
+function eckFoto(r,w,hh,malen,klein){const c=r.domElement;if(c.width<w||c.height<hh){klein();r.setPixelRatio(1);r.setSize(Math.max(w,300),Math.max(hh,180),false)}const p=r.getPixelRatio(),q=r.getSize(new THREE.Vector2()),a=[0,0,(w+.01)/p,(hh+.01)/p];r.setViewport(...a);r.setScissor(...a);r.setScissorTest(true);
+  try{malen();ECKE.width=w;ECKE.height=hh;ECKE.getContext('2d',{willReadFrequently:true}).drawImage(c,0,c.height-hh,w,hh,0,0,w,hh);return ECKE.toDataURL()}finally{r.setScissorTest(false);r.setViewport(0,0,q.x,q.y);r.setScissor(0,0,q.x,q.y)}}
 /* Scheinwerfer an heißt für jedes Material ein neuer Shader. Kommt das mitten im Spiel, steht das Bild sekundenlang. Darum einmal in Ruhe vorher bauen: kurz nach dem Laden (im Menü) und wenn sich die Grafik ändert */
 /* Alle Shader auf einmal in Auftrag geben: Die Grafikkarte übersetzt sie dann nebeneinander. Ohne das wartet das erste Bild auf jeden einzeln */
 const shaderVor=()=>{try{R.compile({traverse:f=>scene.traverseVisible(f),traverseVisible(){}},cam,scene)}catch(e){}}; // nur was man sieht, der Rest kommt bei vorwaermen()
