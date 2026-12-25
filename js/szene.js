@@ -264,18 +264,19 @@ const kl=Float32Array.from({length:NN},(_,k)=>(hash(k%N+3,(k/N|0)+11)-.5)*.8);
 const B8=1/255,[rw,gw,cw,cb,ww,tw,wn]=[0,1,2,3,4,5,6].map(()=>new Uint8ClampedArray(NN)),TEER_DICK=.12,SCHOT_DICK=.04;
 /* Erst waagerecht, dann senkrecht weichzeichnen: dasselbe Ergebnis wie 5 mal 5 auf einmal, nur viel schneller. Felder, die im ganzen Block leer sind, werden uebersprungen */
 const B256=255/256,B4096=255/4096,WZ0=CH+6,wzQ=[0,1,2,3,4].map(()=>new Float32Array(WZ0*WZ0)),wzT=new Float32Array(WZ0*WZ0),wzZiel=[rw,gw,cw,cb,ww];
-function weichChunk(ci,cj){const j0=Math.max(0,cj*CH-1),j1=Math.min(N,cj*CH+CH+1),i0=Math.max(0,ci*CH-1),i1=Math.min(N,ci*CH+CH+1),B=i1-i0+4,D=j1-j0+4,[A,G,K,F,U]=wzQ;let sa0=0,sg=0,sk=0,sf=0,su=0;
+function weichChunk(ci,cj){const j0=Math.max(0,cj*CH-1),j1=Math.min(N,cj*CH+CH+1),i0=Math.max(0,ci*CH-1),i1=Math.min(N,ci*CH+CH+1),B=i1-i0+4,D=j1-j0+4,[A,G,K,F,U]=wzQ;let sa0=0,sg=0,sk=0,sf=0,su=0,eu=0;
   for(let j=0;j<D;j++){const jj=j0-2+j;for(let i=0;i<B;i++){const ii=i0-2+i,o=j*B+i;if(jj<0||ii<0||jj>=N||ii>=N){A[o]=G[o]=K[o]=F[o]=U[o]=0;continue}const q=jj*N+ii,r=road[q],c=comp[q],w=wild[q];
-    sa0+=A[o]=r?1:0;sg+=G[o]=!r&&kies[q]>.12&&loose[q]*(map===4?sa[q]*.5:1)<.03+.22*(map===4)&&kiesHier(q)?Math.min(1,kies[q]*1.15):!r&&gr[q]>.12&&(loose[q]>.004||c>.7)?Math.min(1,gr[q]*1.4)*(c>.7?1:Math.min(1,.3+loose[q]*9)):0;sk+=K[o]=!r&&c>.6&&w<.3?1:0;sf+=F[o]=c;su+=U[o]=w}}
+    sa0+=A[o]=r?1:0;sg+=G[o]=!r&&kies[q]>.12&&loose[q]*(map===4?sa[q]*.5:1)<.03+.22*(map===4)&&kiesHier(q)?Math.min(1,kies[q]*1.15):!r&&gr[q]>.12&&(loose[q]>.004||c>.7)?Math.min(1,gr[q]*1.4)*(c>.7?1:Math.min(1,.3+loose[q]*9)):0;sk+=K[o]=!r&&c>.6&&w<.3?1:0;sf+=F[o]=c;su+=U[o]=w;if(w===1)eu++}}
   const summe=[sa0,sg,sk,sf,su];
-  for(let f=0;f<5;f++){const Q=wzQ[f],Z=wzZiel[f];if(!summe[f]){for(let j=j0;j<j1;j++)Z.fill(0,j*N+i0,j*N+i1);continue}
+  for(let f=0;f<5;f++){const Q=wzQ[f],Z=wzZiel[f];if(!summe[f]||f===4&&eu===B*D){for(let j=j0;j<j1;j++)Z.fill(summe[f]?255:0,j*N+i0,j*N+i1);continue}
     for(let j=0;j<D;j++)for(let i=2;i<B-2;i++){const o=j*B+i;wzT[o]=Q[o-2]+Q[o+2]+4*(Q[o-1]+Q[o+1])+6*Q[o]}
     for(let j=2;j<D-2;j++)for(let i=2;i<B-2;i++){const o=j*B+i;Z[(j0+j-2)*N+i0+i-2]=(wzT[o-2*B]+wzT[o+2*B]+4*(wzT[o-B]+wzT[o+B])+6*wzT[o])*B256}}weich7(ci,cj)}
 /* Gras (ww), Spurdunkel (tw) und Wasser-Nähe (wn) mit 7 Feldern Breite weichzeichnen: Spuren und Ufer wirken so weniger eckig */
 const W7=CH+12,w7Q=[0,1,2].map(()=>new Float32Array(W7*W7)),w7T=new Float32Array(W7*W7),w7Z=[ww,tw,wn];
-function weich7(ci,cj){const j0=Math.max(0,cj*CH-3),j1=Math.min(N,cj*CH+CH+3),i0=Math.max(0,ci*CH-3),i1=Math.min(N,ci*CH+CH+3),B=i1-i0+6,D=j1-j0+6,[P,Tn,Nn]=w7Q;
-  for(let j=0;j<D;j++){const jj=j0-3+j;for(let i=0;i<B;i++){const ii=i0-3+i,o=j*B+i;if(jj<0||ii<0||jj>=N||ii>=N){P[o]=Tn[o]=Nn[o]=0;continue}const q=jj*N+ii;P[o]=wild[q];Tn[o]=tint[q];Nn[o]=wd[q]>.004?1:smooth(wl[q]+.25,wl[q]-.05,h[q])}}
-  for(let f=0;f<3;f++){const Q=w7Q[f],Z=w7Z[f];
+function weich7(ci,cj){const j0=Math.max(0,cj*CH-3),j1=Math.min(N,cj*CH+CH+3),i0=Math.max(0,ci*CH-3),i1=Math.min(N,ci*CH+CH+3),B=i1-i0+6,D=j1-j0+6,[P,Tn,Nn]=w7Q;let e0=0,n0=0,n1=0,n2=0; // wie viele Felder sind genau 1 oder nicht 0? Gleichmäßige Blöcke müssen nicht gerechnet werden
+  for(let j=0;j<D;j++){const jj=j0-3+j;for(let i=0;i<B;i++){const ii=i0-3+i,o=j*B+i;if(jj<0||ii<0||jj>=N||ii>=N){P[o]=Tn[o]=Nn[o]=0;continue}const q=jj*N+ii,p=P[o]=wild[q],t=Tn[o]=tint[q],a=wl[q],w=Nn[o]=wd[q]>.004?1:h[q]>=a+.25?0:smooth(a+.25,a-.05,h[q]);if(p){n0++;if(p===1)e0++}if(t)n1++;if(w)n2++}}
+  const leer7=[n0,n1,n2];
+  for(let f=0;f<3;f++){const Q=w7Q[f],Z=w7Z[f];if(!leer7[f]||!f&&e0===B*D){for(let j=j0;j<j1;j++)Z.fill(leer7[f]?255:0,j*N+i0,j*N+i1);continue}
     for(let j=0;j<D;j++)for(let i=3;i<B-3;i++){const o=j*B+i;w7T[o]=Q[o-3]+Q[o+3]+6*(Q[o-2]+Q[o+2])+15*(Q[o-1]+Q[o+1])+20*Q[o]}
     for(let j=3;j<D-3;j++)for(let i=3;i<B-3;i++){const o=j*B+i;Z[(j0+j-3)*N+i0+i-3]=(w7T[o-3*B]+w7T[o+3*B]+6*(w7T[o-2*B]+w7T[o+2*B])+15*(w7T[o-B]+w7T[o+B])+20*w7T[o])*B4096}}}
 const dicke=k=>Math.max(TEER_DICK*smooth(.4,.62,rw[k]*B8),SCHOT_DICK*smooth(.05,.8,gw[k]*B8));

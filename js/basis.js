@@ -31,7 +31,10 @@ const wrap=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return
 const smooth=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
-const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=smooth(0,1,x-i),v=smooth(0,1,y-j);return lerp(lerp(hash(i,j),hash(i+1,j),u),lerp(hash(i,j+1),hash(i+1,j+1),u),v)};
+/* noise() fragt dieselben Gitterpunkte immer wieder ab. Der Merkzettel spart den Sinus und liefert genau dieselben Zahlen: Daran hängt gespeichertes Gelände */
+const HG_N=16384,hgX=new Int32Array(HG_N).fill(-2147483648),hgY=new Int32Array(HG_N),hgW=new Float64Array(HG_N);
+const hashG=(i,j)=>{const p=(Math.imul(i,73)^Math.imul(j,8971))&HG_N-1;if(hgX[p]===i&&hgY[p]===j)return hgW[p];hgX[p]=i;hgY[p]=j;return hgW[p]=hash(i,j)};
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);const a=hashG(i,j),b=hashG(i,j+1),p=a+(hashG(i+1,j)-a)*u;return p+(b+(hashG(i+1,j+1)-b)*u-p)*v};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const SM=[];let smIch=null; // Sondermaschinen (kran.js, schaufelrad.js) und auf welcher man gerade sitzt
 const PARK=[]; // zusätzliche Maschinen, die gerade abgestellt sind (fuhrpark.js)

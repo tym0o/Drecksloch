@@ -47,7 +47,7 @@ function frame(t){requestAnimationFrame(frame);if(LT.an){last=t;return}const roh
   const dt=clamp(roh0/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=schattenJetzt();malBild(dtS);
   bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh0)}
-requestAnimationFrame(frame);setTimeout(()=>bildchen(true),400);
+shaderVor();requestAnimationFrame(frame);setTimeout(()=>bildchen(true),400);
 $('bStart').disabled=false;hud(true);cheatsMalen();zeigSeite('haupt');
 {let g='';try{g=sessionStorage.getItem('dreckspatz-grund')||'';sessionStorage.removeItem('dreckspatz-grund')}catch(e){}const gc=holSitz('dreckspatz-gast');if(!wechselt)merkSitz('dreckspatz-dreh',null);if(gc){merkSitz('dreckspatz-gast',null);$('nText').value=gc;$('nName').value=holSitz('dreckspatz-gname')||$('nName').value;zeigSeite('netz');setTimeout(()=>netzBeitreten(gc),300)}else if(holSitz('dreckspatz-weiter')&&!wechselt){merkSitz('dreckspatz-weiter',null);begin();toast(WELT[map]);addEventListener('pointerdown',()=>AC&&AC.state==='suspended'&&AC.resume(),{once:true});addEventListener('keydown',()=>AC&&AC.state==='suspended'&&AC.resume(),{once:true})}
  const c=location.hash.slice(1);if(c==='wahl'||c==='sicherung'){/* vom Hof: gleich auf die richtige Seite */zeigSeite(c==='wahl'?'spiel':'konto');try{history.replaceState(null,'',location.pathname)}catch(e){}}

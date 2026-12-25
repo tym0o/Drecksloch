@@ -55,7 +55,7 @@ konListe=()=>[...FL.map(fKasten),...GL.map(gKasten)]; // weiche Schatten unter d
 R.shadowMap.autoUpdate=false;let last=0,dtS=.016,bilder=0,fpsT=0;
 function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);R.shadowMap.needsUpdate=schattenJetzt();malen3d(cam);bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh)}
-requestAnimationFrame(frame);
+shaderVor();requestAnimationFrame(frame);
 /* Einladung im Link (farming.html#CODE) oder Grund, warum das letzte Spiel zu Ende war */
 {let g='';try{g=sessionStorage.getItem('dreckspatz-grund-hof')||'';sessionStorage.removeItem('dreckspatz-grund-hof')}catch(e){}const c=location.hash.slice(1);if(/^[A-Z0-9]{5}$/i.test(c)){$('nText').value=c.toUpperCase();zeigSeite('netz')}else if(g){zeigSeite('netz');netzStatus(g)}else if(c==='auf'){/* aus dem Hauptspiel: Hof gleich aufmachen */zeigSeite('netz');try{history.replaceState(null,'',location.pathname)}catch(e){}setTimeout(netzHosten,300)}else if(c==='wahl'||c==='netz'){zeigSeite(c==='wahl'?'spiel':'netz');try{history.replaceState(null,'',location.pathname)}catch(e){}}netzMalen();
   /* „Weiterspielen“ im Hauptspiel: gleich loslegen. Den Ton gibt der Browser manchmal erst nach dem nächsten Tippen frei */

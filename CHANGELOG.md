@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.5.1 Schneller drin (25.12.2026)
+
+- **Startet schneller:** Baustelle und Hof sind je nach Gerät etwa eine Sekunde früher da
+- **Boden malt sich flotter:** Beim Graben, Schütten und Schieben muss weniger gerechnet werden
+
 ## 2.5 Rotbach lebt (25.12.2026)
 
 - **Volles Rotbachtal:** Dieselbe Karte, aber nichts ist mehr leer. Fachwerk, Dorfplatz, Läden, Hecken, Bushalte, Strommasten, Schrebergärten und Hochsitze, dazu Texturen auf jeder Wand. Autos, Bus und Trecker fahren herum, Leute spazieren, ein Hund wohnt auf dem Hof

@@ -33,6 +33,8 @@ const schattenJetzt=()=>{const j=Math.max(G.schatten>1?1:2,[1,2,2,3][sparSt]);re
 /* Soll dieses Bild ausfallen? Im Menü und in der Pause reichen am Handy 30 Bilder, das spart Akku und Wärme */
 const bildAus=(roh,ruhig)=>{const b=isTouch&&ruhig?30:G.bild;return b>0&&roh<1000/b-3};
 /* Scheinwerfer an heißt für jedes Material ein neuer Shader. Kommt das mitten im Spiel, steht das Bild sekundenlang. Darum einmal in Ruhe vorher bauen: kurz nach dem Laden (im Menü) und wenn sich die Grafik ändert */
+/* Alle Shader auf einmal in Auftrag geben: Die Grafikkarte übersetzt sie dann nebeneinander. Ohne das wartet das erste Bild auf jeden einzeln */
+const shaderVor=()=>{try{R.compile({traverse:f=>scene.traverseVisible(f),traverseVisible(){}},cam,scene)}catch(e){}}; // nur was man sieht, der Rest kommt bei vorwaermen()
 let warmT=0;function vorwaermen(ms=1200){clearTimeout(warmT);warmT=setTimeout(()=>{if(document.readyState==='loading')return vorwaermen(400);const a=lampe.visible,b=sun.castShadow;try{lampe.visible=true;R.compile(scene,cam);if(b&&G.zeit>1){sun.castShadow=false;R.compile(scene,cam)}}catch(e){}lampe.visible=a;sun.castShadow=b},ms)}
 const GRASW=[0,60,105],SICHT=[[60,220],[130,520]];
 function grafikAn(){Object.assign(DROSS,{t:0,s:0,n:0,probe:'',sperre:0,hoch:0,pause:20000});sparSetzen(G.auto?G.spar|0:0);uiFarbe();

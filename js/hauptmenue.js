@@ -32,12 +32,12 @@ for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{for(const 
 for(const r of document.querySelectorAll('[data-blatt=hilfe] .row')){const d=document.createElement('details'),s=document.createElement('summary');s.textContent=r.querySelector('b').textContent;d.append(s,r.querySelector('small'));r.replaceWith(d)}
 $('bLeute').onclick=()=>{panel('menu');document.querySelector('[data-tab=netz]').click()};
 /* ---------- Neuigkeiten: einzige Quelle ist CHANGELOG.md, neueste Version oben ----------
-   Fürs Menü kommen nur die ersten 8 KB (Range), gelesen bis zur zweiten Version, einmal pro Sitzung. Die ganze Liste lädt erst „Alle Änderungen“.
+   Fürs Menü kommen nur die ersten 16 KB (Range), gelesen bis die letzte große Version (2.5, nicht 2.5.1) ganz da ist, einmal pro Sitzung. Die ganze Liste lädt erst „Alle Änderungen“.
    Ohne Netz, über file:// oder bei Unsinn bleibt die Box einfach weg. Gesehene Version steht in dreckspatz-neu */
 const NEU_QUELLE=new URL('../CHANGELOG.md',document.currentScript.src).href;let neuKopfP=null,neuAllesP=null;
 function neuHol(ganz){if(location.protocol==='file:')return Promise.reject(Error('file'));const ab=new AbortController(),t=setTimeout(()=>ab.abort(),6000);
-  return fetch(NEU_QUELLE,{cache:'no-cache',signal:ab.signal,headers:ganz?{}:{Range:'bytes=0-8191'}}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);if(ganz||!r.body)return r.text();
-    const les=r.body.getReader(),dec=new TextDecoder();let s='';for(;;){const {done,value}=await les.read();if(done)break;s+=dec.decode(value,{stream:true});if(/\n## [^]*\n## /.test(s)||s.length>16000){les.cancel().catch(()=>{});break}}return s}).finally(()=>clearTimeout(t))}
+  return fetch(NEU_QUELLE,{cache:'no-cache',signal:ab.signal,headers:ganz?{}:{Range:'bytes=0-16383'}}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);if(ganz||!r.body)return r.text();
+    const les=r.body.getReader(),dec=new TextDecoder();let s='';for(;;){const {done,value}=await les.read();if(done)break;s+=dec.decode(value,{stream:true});if(/\n## \d+\.\d+ [^]*\n## /.test(s)||s.length>16000){les.cancel().catch(()=>{});break}}return s}).finally(()=>clearTimeout(t))}
 /* Abschnitte: „## 1.3.1 Name (Datum)“, darunter Absätze und Listen */
 function neuTeile(s){if(typeof s!=='string')throw Error('Kein Text');s=s.replace(/^\uFEFF/,'');if(!s.startsWith('# '))throw Error('Kein Changelog');return s.replace(/\r/g,'').split(/\n(?=## )/).slice(1).map(b=>{const z=b.split('\n'),k=z[0].slice(3).trim(),m=k.match(/^(\d+(?:\.\d+)+)\s*(.*?)\s*(?:\(([^)]*)\))?$/);return {k,v:m?m[1]:'',name:m?m[2]:k,datum:m&&m[3]||'',z:z.slice(1)}})}
 const neuInline=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`(.+?)`/g,'<code>$1</code>');
@@ -45,7 +45,7 @@ function neuHtml(z){let h='',li=false;for(const r of z){const t=r.trim();if(!t)c
 /* Highlights: die fett geschriebenen Stichworte der neuesten Version, sonst die ersten Punkte gekürzt */
 function neuPunkte(a){const l=a.z.filter(r=>r.startsWith('- ')).map(r=>r.slice(2).trim()),f=l.map(r=>(r.match(/^\*\*(.+?):?\*\*/)||[])[1]).filter(Boolean).map(t=>t.replace(/:$/,''));
   return (f.length>=2?f:l.map(r=>r.replace(/\*\*/g,'').replace(/^(.{70}).+$/,'$1 …'))).slice(0,4)}
-function neuMalen(){if(neuKopfP)return;neuKopfP=neuHol(false).then(s=>{const a=neuTeile(s).find(t=>t.v);if(!a)throw Error('Keine Version');const p=neuPunkte(a);if(!p.length)throw Error('Leer');
+function neuMalen(){if(neuKopfP)return;neuKopfP=neuHol(false).then(s=>{const l=neuTeile(s).filter(t=>t.v),a=l[0];if(!a)throw Error('Keine Version');/* Nach einem kleinen Update bleiben die Highlights der großen Version stehen */const g=l.find(t=>!/\..*\./.test(t.v)),p=g&&g!==a?[...neuPunkte(a).slice(0,1),...neuPunkte(g).slice(0,3)]:neuPunkte(a);if(!p.length)throw Error('Leer');
   const neu=rd('dreckspatz-neu')!==a.v;$('neuKopf').innerHTML=(neu?'<i>Neu</i> ':'')+'<b>'+neuInline(a.v+(a.name?' '+a.name:''))+'</b>'+(a.datum?' <small>'+neuInline(a.datum)+'</small>':'');
   $('neuListe').innerHTML=p.map(t=>'<li>'+neuInline(t)+'</li>').join('');$('neu').hidden=false;$('bMenuMehr').classList.toggle('neu',neu);if(neu)wr('dreckspatz-neu',a.v)}).catch(e=>{if(e.message!=='file')console.info('Neuigkeiten gerade nicht da:',e.message)})}
 function neuAllesMalen(){const d=$('neuAlles');if(neuAllesP)return;d.innerHTML='<p class="klein">Lädt …</p>';
