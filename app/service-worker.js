@@ -1,4 +1,4 @@
-const CACHE='drecksloch-app-v50';
+const CACHE='drecksloch-app-v51';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
   './',

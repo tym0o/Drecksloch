@@ -1,17 +1,12 @@
 # Was noch offen ist
 
-Stand 2.5.8 (25.12.2026). Die Wunschliste vom 22.12.2026 und alles aus den alten Ideen-Blättern ist umgesetzt, was genau, steht in `CHANGELOG.md`.
+Stand 2.5.9 (25.12.2026). Die Wunschliste vom 22.12.2026 und alles aus den alten Ideen-Blättern ist umgesetzt, was genau, steht in `CHANGELOG.md`.
 
 Neue Ideen von Spielern kommen als Issues „Idee: …“ auf GitHub. Gute davon hier unten eintragen, erledigte Punkte wieder rauslöschen.
 
 ## 1. Mit echten Leuten testen
 
 Zehn Spieler, gleiche Fahrzeuge und Bagger-Duell laufen im Test mit zehn Browsern auf einem Rechner. Noch nie getestet: zehn echte Leute über echte Leitungen, vor allem Handys, schwaches WLAN und wie viel Upload der Gastgeber braucht. Danach am Duell Schaden und Leben nachstellen (`DU_LEBEN`, `BT_WAFFE`).
-
-## 2. Reste bei den gleichen Fahrzeugen
-
-- Kopien mit Fahrer haben keinen eigenen Motorton, und die Winde greift nur Maschinen im eigenen Platz.
-- Baumaterial (`W.fuhre`) gehört zum Kipper im Platz. Solange eins geladen ist, lässt sich der Kipper nicht tauschen.
 
 ## So arbeiten
 

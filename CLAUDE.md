@@ -86,7 +86,7 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/abholung.js` | Sonderfahrzeuge beim Händler (`SPEZ`), kaufen, liefern, Halle (`abhTu()`), Abholplatz (`ABHOL`), Bauwagen (`taxi()`), Fuhrpark im Pausenmenü (`fuhrMalen()`) |
 | `js/kabine.js` | Kabinensicht (`C`), ein Cockpit pro Maschine, beruhigte Lage (`ruhigStellen`) |
 | `js/netz.js` | Mehrspieler (`NET`) über PeerJS |
-| `js/flotte.js` | Gleiche Maschinen mehrfach im Mehrspieler: Nummern (`NET.mid`, `p.mid`), wer wo sitzt (`NET.wer`, `netzSitz()`), Kopien mit Fahrer (`flZeig`, `geistPose`), Leihgeräte |
+| `js/flotte.js` | Gleiche Maschinen mehrfach im Mehrspieler: Nummern (`NET.mid`, `p.mid`), wer wo sitzt (`NET.wer`, `netzSitz()`), Kopien mit Fahrer (`flZeig`, `geistPose`), Leihgeräte, Motoren der Mitspieler (`flTon()`) |
 | `js/hofvorschau.js` | Kleiner 3D-Hof hinter der Landwirtschaft-Seite im Hauptmenü (`HV`, `malBild()` statt `R.render`), Überblenden, Bild für den Seitenwechsel |
 | `js/hauptmenue.js` | Hauptmenü, `ladeModus()`, Reiter im Pausenmenü, Neuigkeiten aus `CHANGELOG.md` (`neuMalen()`, `neuAllesMalen()`) |
 | `js/konto.js` | Freiwilliges Konto: Profile, Sicherungsdatei, Umzug per Code, Cloud (`CLOUD`, leer heißt aus, siehe `cloud/`) |
@@ -195,7 +195,7 @@ Regeln dazu:
 
 - Bauprojekte: Kürzel (`id`), Orte und Reihenfolge der Schritte in `PROJ` nie ändern, `W.proj` speichert sie. Teile eines Bauwerks immer über `r.teil()`, feste Wände in `waende`, runde in `runde`.
 - Nach den Schritten kommen die Fuhren: `FUHREN[id]` nennt Material, Name und wie viele `r.teil()` dazugehören. Die Summe muss zur Zahl der Teile in `bau()` passen, Reihenfolge nie ändern (`W.proj[id].l` zählt). Fehlt `l`, ist es eine alte Baustelle und baut allein fertig. `bau()` läuft für das Zerlegen mehrfach, darf also nichts außerhalb von `g` anlegen.
-- `W.fuhre` liegt auf dem Kipper: Solange nimmt er keine Erde, keinen Schotter und kein Holz an.
+- `W.fuhre` liegt auf einem Kipper: Solange nimmt der keine Erde, keinen Schotter und kein Holz an. Welcher es ist, sagen `fuTraeger()` und `fuAuf(o)` (`W.fuhre.p` ist die Nummer der Kopie in `PARK`, fehlt es, ist es der in `V`). Nie nur `W.fuhre` fragen.
 - `S.firma` ist `null` oder `{name, logo, farbe, lack}`. Logos in `FI_LOGO` nur hinten anhängen. `BH.gelb` trägt die Firmenfarbe, was immer gelb bleiben soll, nimmt `M.y`. Nach jeder Änderung `firmaAn()` rufen.
 - Solange `TM.an` gilt, kommen Gas, Lenken, Kippen und Schild aus `TM` statt von Tasten. Neue Eingaben in Kipper, Walze oder Raupe müssen das beachten. Vor dem Silo (x 30, z bis -10) muss frei bleiben.
 - `S.hof` nennt die gebauten Gebäude. Gebaut wird weiter in bauhof.js, `HOFT` sortiert danach der Lage nach in Gruppen. Neues zu einem Gebäude gehört in seinen Kasten oder direkt in `HOFT[id].g`, Wände bekommen `hof:id`. Nach jeder Änderung `hofZeigen()`.
@@ -279,10 +279,13 @@ Vor jedem Hochladen, alle brauchen nur Node und Playwright:
 | `node tests/start.cjs` | Alle Welten und der Hof starten ohne Fehler in der Konsole (einzelne: `node tests/start.cjs 0,9,hof`) |
 | `node tests/spielstand.cjs` | Das Urgelände aller Welten ist unverändert, Stände aus 2.5 laden gleich (`tests/alt.json`, nie an neue Ergebnisse anpassen) |
 | `node tests/mehrspieler.cjs` | Gast kommt rein, beide graben, der Boden ist bei beiden gleich |
+| `node tests/flotte.cjs` | Gleiche Fahrzeuge: Baumaterial beim Tausch, Winde, Motorton der Mitspieler (einzeln: `allein`, `zwei`) |
 | `node tests/offline.cjs` | Die App speichert alles und startet ohne Netz, Baustelle und Hof |
 
 Von Hand: `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
 
 Die installierbare App liegt unter `app/`. Ihre HTML-Gerüste laden `js/`, `css/` und `farming/` gemeinsam mit der Website; Änderungen an diesen Dateien gelten automatisch auch in der App. Änderungen an den HTML-Gerüsten oder neue für den Start nötige Dateien müssen zusätzlich in `app/index.html`, `app/farming.html` und der `CORE`-Liste in `app/service-worker.js` nachgezogen werden. Der Fortschrittsbalken muss bis 100 % laufen, bevor der Offline-Start geprüft wird. Die Seite sucht den Fortschritt im neuesten Speicher `drecksloch-app-v…`, darum reicht es, `CACHE` im Service Worker hochzuzählen.
+
+`KI-ANLEITUNG.md` ist für andere KIs und sagt, welche Datei für welchen Wunsch gebraucht wird, `AGENTS.md` verweist hierher. Kommt eine Datei dazu, dort mit eintragen.
 
 GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Drecksloch/.

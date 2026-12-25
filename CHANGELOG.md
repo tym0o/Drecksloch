@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.9 Gleiche Fahrzeuge (25.12.2026)
+
+- **Motoren der anderen:** Im Mehrspieler hörst du jetzt auch die Maschinen deiner Mitspieler, je näher, desto lauter
+- **Winde für alle:** Die Seilwinde greift auch abgestellte und fremd gefahrene Maschinen, nicht mehr nur eine je Art. Steckst du fest, ziehen die dich auch raus
+- **Kipper frei tauschen:** Mit Baumaterial auf der Mulde kannst du jetzt in einen anderen Kipper umsteigen. Das Material bleibt auf seinem liegen
+- Auch Gäste können Baumaterial mit ihrem eigenen Kipper holen und abliefern
+- Mehrspieler: Alle brauchen diese Version, also einmal neu laden
+
 ## 2.5.8 Aufgeräumt (25.12.2026)
 
 - **Freie Sicht zu Fuß:** Steigst du zwischen zwei Maschinen aus, klemmt die Kamera nicht mehr im Blech. Sie rückt ran oder schaut von oben
