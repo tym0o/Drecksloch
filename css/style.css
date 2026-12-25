@@ -744,3 +744,5 @@ body:not(.touch) #cars button{transition:width .18s,opacity .18s,margin .18s}bod
 #start #btFreunde{margin-left:8px}
 #welten button{overflow-wrap:break-word}@media (max-width:640px){#welten button{padding:0 3px;font-size:12px;letter-spacing:-.02em}}
 .touch #tasten .bogen em{margin-bottom:20px}
+/* Tuning auf kleinen Handys: Name über die Knöpfe, sonst laufen sie über den Rand */
+@media (max-width:700px){#laden#laden .tun .lw{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}#laden .tunw button{width:auto;flex:0 0 auto}}
