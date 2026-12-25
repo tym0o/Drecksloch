@@ -81,7 +81,10 @@ function ankoppeln(v,G,still){G.an=v;if(G.d.an==='kopf'){v.kopf=G}else v.hinten=
 function abkoppeln(v){const G=v.kopf||v.hinten;if(!G)return;if(Math.abs(v.v)>.8)return toast('Erst anhalten');if(v.helfer)return toast('Da sitzt gerade ein Helfer drauf');if(v.kopf)v.kopf=null;else v.hinten=null;G.an=null;G.soll=false;G.tief=G.d.an==='zug'?0:1;G.lauf=false;G.kippt=false;G.fed=false;v.tief=0;if(v.hub)v.hub.rotation.z=.2;if(NET.an){if(NET.gast)netzSag({t:'z',l:[vPack(v)]});netzSag({t:'ab',v:v.nr,g:gPack(G)})}beep([180,120],.05,'square',.1);rausch(700,200,.15,.3)}
 
 /* ---- Zusammenstöße: gedrehte Kästen wie im Hauptspiel (stoss.js) ---- */
-const BAUTEN=[],BAUMST=new Map(); // Bäume nach 8-m-Feldern
+const BAUTEN=[],BAUMST=new Map(),MOBIL=[]; // Bäume nach 8-m-Feldern. MOBIL: fahrende Autos (leben.js), Kästen wie von bauKasten()
+/* Welche festen Wände liegen in der Nähe? BAUTEN ist lang (Zäune, Masten, Möbel), darum ein Raster mit 16 m Kantenlänge. Neue Einträge am Ende von BAUTEN kommen von allein dazu */
+const BRAST=new Map(),BLEER=[];let brN=0;
+function BNAH(x,z){for(;brN<BAUTEN.length;brN++){const o=BAUTEN[brN],k=bauKasten(o),r=Math.abs(k.fx)*k.l+Math.abs(k.fz)*k.b+9,q=Math.abs(k.fz)*k.l+Math.abs(k.fx)*k.b+9;for(let i=Math.floor((k.x-r)/16);i<=Math.floor((k.x+r)/16);i++)for(let j=Math.floor((k.z-q)/16);j<=Math.floor((k.z+q)/16);j++){const e=i*4096+j,l=BRAST.get(e);if(l)l.push(o);else BRAST.set(e,[o])}}return BRAST.get(Math.floor(x/16)*4096+Math.floor(z/16))||BLEER}
 const kasten=(m,h0,v0,b)=>{const [fx,fz]=fwd(m.yaw),c=(v0+h0)/2;return{v:m,x:m.x+fx*c,z:m.z+fz*c,fx,fz,l:(v0-h0)/2,b}};
 const bauKasten=o=>{if(o.k)return o.k;const [fx,fz]=fwd(o.yaw||0);return o.k={x:o.x,z:o.z,fx,fz,l:o.l,b:o.b,h:o.h||9}};
 function kastenStoss(a,b){const dx=a.x-b.x,dz=a.z-b.z;if(dx*dx+dz*dz>(a.l+a.b+b.l+b.b)**2)return null;let best=1e9,nx=0,nz=0;
@@ -91,7 +94,8 @@ const fKasten=v=>kasten(v,v.lang[0],v.lang[1],v.breit),gKasten=G=>{const a=G.d.a
 let stossT=0;
 function stossen(v){if(Math.abs(v.v)<.02&&!v.helfer)return;const l=[fKasten(v)];if(v.hinten&&v.hinten.d.an==='zug')l.push(gKasten(v.hinten));
   const weg=(d,nx,nz,hart)=>{const [fx,fz]=fwd(v.yaw),vn=-(fx*nx+fz*nz)*v.v;v.x+=nx*d;v.z+=nz*d;if(vn>0){if(vn>1.2&&time>stossT){stossT=time+.25;const s=clamp((vn-1)/9,.1,1);rausch(900,140,.28,.5*s,{q:.6});klang(220,70,.32,.4*s,{typ:'square'});if(v===drin)shake=Math.max(shake,s*1.2)}v.v*=1-Math.min(1,Math.abs(fx*nx+fz*nz)*hart)}};
-  l.forEach((a,i)=>{if(!v.helfer)for(const o of BAUTEN){const s=kastenStoss(a,bauKasten(o));if(s)weg(s[0],s[1],s[2],1.1)}
+  l.forEach((a,i)=>{if(!v.helfer)for(const o of BNAH(a.x,a.z)){const s=kastenStoss(a,bauKasten(o));if(s)weg(s[0],s[1],s[2],1.1)}
+    if(!v.helfer)for(const o of MOBIL){const s=kastenStoss(a,o);if(s){weg(s[0],s[1],s[2],1);mobilRums(o)}}
     for(const o of FL){if(o===v)continue;const s=kastenStoss(a,fKasten(o));if(s)weg(s[0],s[1],s[2],1)}for(const G of GL){if(G.d.an!=='zug'||G.an===v||v.helfer&&!G.an)continue;const s=kastenStoss(a,gKasten(G));if(s)weg(s[0],s[1],s[2],1)}
     if(v.helfer)return;const gx=Math.floor(a.x/8),gz=Math.floor(a.z/8);for(let p=-1;p<2;p++)for(let q=-1;q<2;q++)for(const t of BAUMST.get((gx+p)+','+(gz+q))||[]){const s=kastenStoss(a,{x:t.x,z:t.z,fx:1,fz:0,l:t.r,b:t.r});if(s)weg(s[0],s[1],s[2],1)}})}
 
@@ -102,7 +106,7 @@ function gehen(dt){if(!fuss.an)return;const f=fuss,t=(K.KeyW||K.ArrowUp?1:0)-(K.
   const m=Math.min(1,Math.hypot(t,s)),[cx,cz]=fwd(orb.yaw),q=m>.08?m/Math.hypot(t,s):0,wx=(cx*t-cz*s)*q,wz=(cz*t+cx*s)*q,tempo=(K.ShiftLeft||K.ShiftRight||Math.hypot(joy.x,joy.y)>.92?6.4:3.1)*(nass?.45:1);f.vx=damp(f.vx,wx*tempo,f.luft>0?2:9,dt);f.vz=damp(f.vz,wz*tempo,f.luft>0?2:9,dt);f.v=Math.hypot(f.vx,f.vz);if(f.v<.02&&!q)f.v=f.vx=f.vz=0;if(q)f.yaw+=wrap(Math.atan2(-wz,wx)-f.yaw)*(1-Math.exp(-11*dt));
   const frei2=(dx,dz)=>{const l=Math.hypot(dx,dz);if(l<1e-6)return false;const x=f.x+dx,z=f.z+dz;if(!inMap(x,z,-8)||hAt(x+dx/l*.45,z+dz/l*.45)-hAt(f.x,f.z)>=.8+f.luft)return false;f.x=x;f.z=z;return true};if(f.v&&!frei2(f.vx*dt,f.vz*dt)){if(frei2(f.vx*dt,0))f.vz=0;else if(frei2(0,f.vz*dt))f.vx=0;else f.vx=f.vz=0}
   const raus=k=>{if(!drinK(k,f.x,f.z,.35))return;const dx=f.x-k.x,dz=f.z-k.z,a=dx*k.fx+dz*k.fz,b=dz*k.fx-dx*k.fz,ta=k.l+.35-Math.abs(a),tb=k.b+.35-Math.abs(b);if(ta<tb){f.x+=k.fx*ta*Math.sign(a||1);f.z+=k.fz*ta*Math.sign(a||1)}else{f.x-=k.fz*tb*Math.sign(b||1);f.z+=k.fx*tb*Math.sign(b||1)}};
-  for(const o of BAUTEN)raus(bauKasten(o));for(const o of FL)raus(fKasten(o));for(const G of GL)if(G.d.an==='zug')raus(gKasten(G));
+  for(const o of BNAH(f.x,f.z))raus(bauKasten(o));for(const o of MOBIL)raus(o);for(const o of FL)raus(fKasten(o));for(const G of GL)if(G.d.an==='zug')raus(gKasten(G));
   if(K.Space&&f.luft<=0&&!nass){f.vy=4.6;f.luft=.01}if(f.luft>0){f.vy-=13*dt;f.luft+=f.vy*dt;if(f.luft<=0)f.luft=f.vy=0}
   const t0=f.t;f.gy=rhAt(f.x,f.z);if(nass)f.gy=Math.max(f.gy,WASSER-1.15);f.y=damp(f.y,f.gy,14,dt);f.t+=f.v*dt*(f.v>3.9?1.75:2.5);f.wink=Math.max(0,f.wink-dt);if(f.luft<=0&&f.v>.6&&Math.floor(f.t/Math.PI+.5)!==Math.floor(t0/Math.PI+.5))rausch(nass?1400:420,nass?600:180,.08,f.v>3.9?.1:.05);
   ich.position.set(f.x,f.y+f.luft+.02,f.z);ich.rotation.set(0,f.yaw,0);figurLauf(ich,f.v,f.t,f.luft,f.wink,dt)}
@@ -120,13 +124,14 @@ const eing={gas:0,lenk:0,bremse:false};
 function eingaben(dt){const g=clamp((K.KeyW||K.ArrowUp?1:0)-(K.KeyS||K.ArrowDown?1:0)+(Math.abs(joy.y)>.12?joy.y*1.1:0)+(ped.br?-1:ped.gas),-1,1),l=clamp((K.KeyD||K.ArrowRight?1:0)-(K.KeyA||K.ArrowLeft?1:0)+(Math.abs(joy.x)>.1?joy.x:0)+ped.lenk,-1,1);eing.gas=damp(eing.gas,g,g?6:12,dt);if(Math.abs(eing.gas)<.02)eing.gas=0;eing.lenk=l;eing.bremse=!!K.Space;return eing}
 
 /* ---- Kamera: folgt von hinten, dreht in Fahrtrichtung, rückt vor Wände. In der Kabine sitzt sie auf Augenhöhe ---- */
+const camSet=new Set(),camBau=(x,z,d)=>{camSet.clear();for(let i=-d;i<=d+1;i+=14)for(let j=-d;j<=d+1;j+=14)for(const o of BNAH(x+i,z+j))camSet.add(o);return camSet};
 const cabV=new THREE.Vector3(),cabQ=new THREE.Quaternion(),cabQ2=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-Math.PI/2,0)),cabE=new THREE.Euler(0,0,0,'YXZ');let cabY=0,cabP=0,camNah=1;
 function camera(dt){orb.hold-=dt;if(K.PageUp)orb.yaw+=1.8*dt;if(K.PageDown)orb.yaw-=1.8*dt;const v=drin;shake=damp(shake,0,7,dt);
   if(!playing){const w=time*.035;look.set(112,3,70);cam.position.set(112+Math.cos(w)*62,26+Math.sin(time*.1)*3,70+Math.sin(w)*62);cam.position.y=Math.max(cam.position.y,hAt(cam.position.x,cam.position.z)+3);cam.lookAt(look);sonneNach(look);return}
   if(cab&&v){if(orb.hold<0){cabY=damp(cabY,v.v<-.5?Math.PI*.98:0,3,dt);cabP=damp(cabP,0,3,dt)}cabV.set(...v.auge);v.root.updateMatrixWorld();cabV.applyMatrix4(v.root.matrixWorld);cam.position.copy(cabV);cabE.set(cabP-.1,cabY,0);cam.quaternion.copy(v.root.quaternion).multiply(cabQ2).multiply(cabQ.setFromEuler(cabE));look.set(v.x,v.y+1.6,v.z);if(cam.fov!==66){cam.fov=66;cam.updateProjectionMatrix()}sonneNach(look);return}
   if(v&&orb.hold<0&&Math.abs(v.v)>.6&&!orb.drag)orb.yaw+=wrap(v.yaw-orb.yaw)*(1-Math.exp(-(v.v<0?0:1.25)*dt));
   const o=v||fuss,[fx,fz]=fwd(orb.yaw),ah=v?1.6:.6,hh=v?1.9:1.4;look.x=damp(look.x,o.x+fx*ah,v?10:14,dt);look.z=damp(look.z,o.z+fz*ah,v?10:14,dt);look.y=damp(look.y,(v?v.y:fuss.y)+hh,6,dt);
-  const d0=orb.d*(cam.aspect<.8?1.35:1)*(v&&v.hinten&&v.hinten.d.an==='zug'?1.18:1),c=Math.cos(orb.pitch),s=Math.sin(orb.pitch);let w=d0;for(const b of BAUTEN){if((b.h||9)<2.6||Math.hypot(b.x-look.x,b.z-look.z)>d0+b.l+b.b)continue;const k=bauKasten(b);for(let t=2;t<w;t+=.5)if(look.y+s*t<(b.y||0)+k.h+1&&drinK(k,look.x-fx*c*t,look.z-fz*c*t,.5)){w=Math.max(v?6.5:2.5,t-.5);break}}
+  const d0=orb.d*(cam.aspect<.8?1.35:1)*(v&&v.hinten&&v.hinten.d.an==='zug'?1.18:1),c=Math.cos(orb.pitch),s=Math.sin(orb.pitch);let w=d0;for(const b of camBau(look.x,look.z,d0)){if((b.h||9)<2.6||Math.hypot(b.x-look.x,b.z-look.z)>d0+b.l+b.b)continue;const k=bauKasten(b);for(let t=2;t<w;t+=.5)if(look.y+s*t<(b.y||0)+k.h+1&&drinK(k,look.x-fx*c*t,look.z-fz*c*t,.5)){w=Math.max(v?6.5:2.5,t-.5);break}}
   camNah=damp(camNah,w/d0,w/d0<camNah?12:4,dt);const d=d0*camNah,x=look.x-fx*c*d,z=look.z-fz*c*d,q=calm?0:shake*.05*G.wackeln;cam.position.set(x+Math.sin(time*47)*q,Math.max(look.y+s*d+(v?(d0-d)*.4:0),hAt(x,z)+.8,WASSER+.6)+Math.sin(time*59)*q,z);cam.lookAt(look);const fv=48+(v?clamp(Math.abs(v.v)*.45,0,6):0);if(Math.abs(cam.fov-fv)>.05){cam.fov=damp(cam.fov,fv,3,dt);cam.updateProjectionMatrix()}sonneNach(look)}
 
 /* ---- Maus, Finger, Tasten. finger() ist dieselbe Lösung wie im Hauptspiel: Safari verschluckt sonst das Loslassen ---- */

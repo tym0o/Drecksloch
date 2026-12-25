@@ -126,6 +126,7 @@ const CORE=[
   '../farming/orte.js',
   '../farming/dorfbau.js',
   '../farming/landschaft.js',
+  '../farming/leben.js',
   '../farming/feld.js',
   '../farming/geraete.js',
   '../farming/helfer.js',
