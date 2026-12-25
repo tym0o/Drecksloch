@@ -120,7 +120,7 @@ function pjBoden(r,nr){const a=r.d.schritte[nr],q=r.zonen[nr],art=a.art;if(a.sof
   q.k.forEach((k,i)=>{if(fix[k])return;const y=q.soll[i];if(art==='tief'){if(h[k]>y-.1){h[k]=y-.1;loose[k]=0;comp[k]=.6}}else if(art==='hoch'||art==='platt'){wd[k]=0;loose[k]=Math.max(0,loose[k]+y-h[k]);h[k]=y;comp[k]=.6}else if(art==='fest')comp[k]=1;else if(art==='kies'){gr[k]=1;mu[k]=sa[k]=0;loose[k]=Math.max(loose[k],.15);comp[k]=1}else{road[k]=1;comp[k]=1;h[k]=y}wild[k]=mob[k]=0;wake(k)})}
 /* Was jemand anliefert: Klumpen, die in der Lieferfläche landen (aus partikel.js, gleich nach den Aufträgen) */
 let pjPost=0;function projKlumpen(p){for(const r of pjL){const s=pjSt(r);if(!s||s.f)continue;const a=r.d.schritte[s.s];if(!a||!a.ort||(r.zahl&&r.zahl[0]>=r.zahl[1]))continue;const [x,z,q]=a.ort;if(Math.hypot(p.x-x,p.z-z)>q||a.mag&&!a.mag(p))continue;if(NET.gast){pjPost+=p.v;r.post=true}else s.v=(s.v||0)+p.v;return true}return false}
-function projVonGast(m){const r=pjL.find(q=>q.d.id===m.id);if(!r)return;if(m.a==='haus')return bpVonGast(r,m);if(m.a==='los'&&!r.d.frei)pjGehtLos(r);if(m.a==='lade'&&fuWill(r))fuLaden(r);const s=pjSt(r);if(m.a==='v'&&s&&!s.f&&Number.isFinite(m.n))s.v=(s.v||0)+clamp(m.n,0,60)}
+function projVonGast(m,nr){const r=pjL.find(q=>q.d.id===m.id);if(!r)return;if(m.a==='haus')return bpVonGast(r,m);if(m.a==='los'&&!r.d.frei)pjGehtLos(r);if(m.a==='lade'&&fuWill(r)){const t=flVon(nr);if(t&&flArt(t)===3)fuLaden(r,t)}const s=pjSt(r);if(m.a==='v'&&s&&!s.f&&Number.isFinite(m.n))s.v=(s.v||0)+clamp(m.n,0,60)}
 
 /* ---- Kamerafahrt einmal herum ---- */
 const kino={t:0,T:0,a:0,d:null,danach:null};

@@ -73,7 +73,7 @@ const raP=new THREE.Vector3(),raQ=new THREE.Vector3();
 function raZiel(){const r=srb,frei2=(x,z,lo,hi)=>{const d=Math.hypot(x-r.x,z-r.z);return d>lo*r.g&&d<hi*r.g&&Math.abs(wrap(Math.atan2(-(z-r.z),x-r.x)-r.yaw-r.sl))>.75};let best=null,bd=99;for(const t of raKipper())if(t.load<t.cap-.05&&Math.abs(t.v)<.8&&t.tilt<.08){const [fx,fz]=fwd(t.yaw),x=t.x-fx*1.1*t.g,z=t.z-fz*1.1*t.g,d=Math.hypot(x-r.x,z-r.z);if(d<bd&&frei2(x,z,8.5,19)){bd=d;best=[x,z,1,t]}}if(best)return best;
   if(raDa()&&!W.halde){const z=clamp(r.z,RBAND.z0+1,RBAND.z1-1);if(frei2(RBAND.x,z,8.5,19))return[RBAND.x,z,2];for(const q of [8,-8,14,-14]){const z2=clamp(r.z+q,RBAND.z0+1,RBAND.z1-1);if(frei2(RBAND.x,z2,8.5,19))return[RBAND.x,z2,2]}}
   const a=r.yaw+r.sl+Math.PI,[fx,fz]=fwd(a);return[r.x+fx*18*r.g,r.z+fz*18*r.g,0]}
-const raKipper=()=>[...(W.fuhre||kp.holz.length?[]:[kp]),...PARK.filter(p=>p.i===3)];
+const raKipper=()=>[...(kp.holz.length?[]:[kp]),...PARK.filter(p=>p.i===3)].filter(o=>!fuAuf(o));
 /* Schneiden: alle Felder unter der Radscheibe, höchstens RA_MAX m³ in der Sekunde */
 function raSchnitt(dt){const r=srb,[fx,fz]=fwd(r.yaw+r.sl),P=raP,R=RA_R*r.g,B=RA_B*r.g*r.m.b,max=r.m.cap*dt,tief=5*dt*r.g,M2=Math.ceil(R*5.2),n=Math.floor(Math.random()*M2);let got=0,rest=0,c=0,kohle=0;
   for(let i=0;i<M2;i++){const u=-R+((i+n)%M2+.5)*R*2/M2,yb=P.y-Math.sqrt(Math.max(0,R*R-u*u));for(let w=-B;w<=B+.01;w+=.38){const k=cell(P.x+fx*u-fz*w,P.z+fz*u+fx*w);if(k<0||fix[k]||h[k]<=yb)continue;c++;if(got<max){const oz=erzHier(k,h[k]),v=cut(k,yb,tief);if(v>0){got+=v;if(oz)kohle+=v;const a=v/(r.bf+=v);for(let q=0;q<3;q++)r.mx[q]=lerp(r.mx[q],CM[q],a);wild[k]=0;mob[k]=10}}rest+=Math.max(0,h[k]-yb)}}

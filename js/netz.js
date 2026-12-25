@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=22,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=23,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -85,7 +85,7 @@ function netzUeber(i){const v=V[i];if(NET.stand[i].length)netzZeig(i,.016,true);
 
 /* ---------- Geld, Fortschritt, Fundstuecke ---------- */
 const NS=['cash','loads','dug'],NWZ=['sold','rock','zug','holz','faell','oel','grab','feg','ruin'];
-const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf','lack','tun','mehr','srad','tkw','abm'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','pumpen','best','fertig','weg','proj','haus','fuhre'].map(k=>[k,W[k]??0])),c:cheat,f:S.firma,ho:S.hof,lt:leute(),tm:team(),l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
+const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf','lack','tun','mehr','srad','tkw','abm'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','pumpen','best','fertig','weg','proj','haus'].map(k=>[k,W[k]??0]).concat([['fuhre',W.fuhre?{...W.fuhre,m:fuTraeger()?flMid(fuTraeger()):null}:0]])),c:cheat,f:S.firma,ho:S.hof,lt:leute(),tm:team(),l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
 const merkAlt=()=>{NET.alt={s:Object.fromEntries(NS.map(k=>[k,S[k]||0])),w:Object.fromEntries(NWZ.map(k=>[k,W[k]||0])),found:W.found.length,gates:JSON.stringify(W.gates),tr:JSON.stringify(W.trassen),pu:JSON.stringify(W.pumpen),best:W.best,lv:S.lv.join(),kauf:S.kauf.join()}};
 const ganze=l=>Array.isArray(l)?l.filter(Number.isInteger):[],tore=l=>Array.isArray(l)?l.filter(g=>Array.isArray(g)&&g.length===3&&g.every(Number.isFinite)).slice(0,12):[],kuerzel=l=>Array.isArray(l)?l.filter(q=>[...MODELLE,SRM].some(r=>r.some(m=>m.id&&m.id===q))):[];
 function netzInfoLesen(d){const s=d.s||{},w=d.w||{},a=NET.alt,torAlt=JSON.stringify(W.gates),trAlt=JSON.stringify(W.trassen),puNeu=JSON.stringify(W.pumpen)!==a.pu;for(const k of NS){const offen=(S[k]||0)-(a.s[k]||0);S[k]=zahl(s[k])+offen;}for(const k of NWZ){const offen=(W[k]||0)-(a.w[k]||0);W[k]=zahl(w[k])+offen}
@@ -138,7 +138,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
    case'schub':{const o=flObj(m.i);if(o&&!flMein(o))return schick(NET.verb.get(flFahrer(o)),m)}return void netzAlle(m,nr);
    case'fuell':case'teer':return void netzAlle(m,nr);
    case'laden':{const x=abhVonGast({...m,nr});if(x)schick(c,{t:'toast',x});return}
-   case'proj':return projVonGast(m);
+   case'proj':return projVonGast(m,nr);
    case'team':return teamVonGast(m);
    case'tehalt':if(te.wer===nr&&teOk(W.teer)){teWeg();W.teP=[te.x,te.z,te.yaw];changed=true}return;
    case'tief':{const o=flVon(nr);if(o&&flArt(o)===3&&tiefDa(o))tiefTaste(o);return}case'fig':ich.fig=figLies(m.f);return netzSag({t:'leute',l:NET.leute});

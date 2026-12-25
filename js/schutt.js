@@ -61,7 +61,7 @@ function schFahren(dt){const alle=PARK.some(p=>p.beh)?[...SBE,...PARK.filter(p=>
 /* ---- Fliegen, rollen, liegen ---- */
 const schMasch=[];
 function schuttRoll(s,dt){s.alt+=dt;s.b-=(cheat.mond?4:13)*dt;const nass=wlAt(s.x,s.z);if(s.y<nass){const f=Math.exp(-3*dt);s.a*=f;s.b*=f;s.c*=f}s.x+=s.a*dt;s.y+=s.b*dt;s.z+=s.c*dt;if(!inMap(s.x,s.z,-3)){s.x=clamp(s.x,-H+3,H-3);s.z=clamp(s.z,Z0+3,Z1-3);s.a=s.c=0}
-  const e=.45,B=(x,z)=>rhAt(x,z)+schuttHoch(x,z),gy=B(s.x,s.z),u=s.y-s.r*.55-gy;if(s.b<0){const t=bedOf(s.x,s.z);if(t&&t!==truck&&!(t.holz&&t.holz.length)&&(t.park||!W.fuhre)&&s.y>t.y+1.1*t.g&&s.y-s.r<t.y+2.6*t.g&&s.zu<time){const b=t.park?sbKopie(t):SBE[1];if(b&&sbPasst(b,s.v)){schAuf(s,b);if(t===kp)kp.stoss=.3;return}}
+  const e=.45,B=(x,z)=>rhAt(x,z)+schuttHoch(x,z),gy=B(s.x,s.z),u=s.y-s.r*.55-gy;if(s.b<0){const t=bedOf(s.x,s.z);if(t&&t!==truck&&!(t.holz&&t.holz.length)&&!fuAuf(t)&&s.y>t.y+1.1*t.g&&s.y-s.r<t.y+2.6*t.g&&s.zu<time){const b=t.park?sbKopie(t):SBE[1];if(b&&sbPasst(b,s.v)){schAuf(s,b);if(t===kp)kp.stoss=.3;return}}
     for(let i=3;i<SBE.length;i++){const b=SBE[i];if(!b.fang||s.zu>time)continue;const n=b.node();if(!n)continue;schV.set(s.x,s.y,s.z);n.worldToLocal(schV);if(schV.x>b.x[0]-.3&&schV.x<b.x[1]+.3&&Math.abs(schV.z)<b.z+.25&&schV.y>-.1&&schV.y<b.fang&&sbPasst(b,s.v)){schAuf(s,b);return}}}
   if(typeof recNimm==='function'&&recNimm(s))return;
   if(u<0){s.y-=u*Math.min(1,dt*30+.3);const gx=(B(s.x+e,s.z)-B(s.x-e,s.z))/(2*e),gz=(B(s.x,s.z+e)-B(s.x,s.z-e))/(2*e),l=1/Math.sqrt(1+gx*gx+gz*gz),nx=-gx*l,nz=-gz*l,vn=s.a*nx+s.b*l+s.c*nz;

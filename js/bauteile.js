@@ -1,7 +1,7 @@
 /* ---------- Baumaterial: holen, hinfahren, Stück für Stück verbauen ----------
    Nach den Erdarbeiten braucht jedes Bauprojekt Fuhren: am Baustofflager laden, an der Baustelle auskippen, dann setzen Kran und Bauarbeiter daraus das nächste Stück zusammen.
    FUHREN[Projekt] = Liste aus [Material, was daraus wird, wie viele r.teil() aus bau() dazugehören]. Die Summe muss zur Anzahl der Teile passen. Reihenfolge nie ändern, W.proj[id].l zählt die gelieferten.
-   W.fuhre = {id, i, n}: liegt gerade auf dem Kipper (Projekt, Nummer der ersten Fuhre, Anzahl). Der Gastgeber rechnet, Gäste sehen W.fuhre über netzInfo() */
+   W.fuhre = {id, i, n, p}: liegt gerade auf einem Kipper (Projekt, Nummer der ersten Fuhre, Anzahl). p fehlt: auf dem in V, sonst auf der Kopie mit PARK-Nummer n===p. Gäste bekommen stattdessen m, die Maschinennummer. Welcher es ist, sagen fuTraeger() und fuAuf(o). Der Gastgeber rechnet, Gäste sehen W.fuhre über netzInfo() */
 const MAT={beton:'Betonteile',stahl:'Stahlträger',holz:'Holz',rohre:'Rohre',glas:'Glasscheiben',ziegel:'Ziegel',technik:'Technik',gold:'Was Goldenes'};
 const FUHREN={
   damm:[['beton','die Wassertreppe',1],['beton','die Staumauer',1],['stahl','die Krone',1],['beton','die Entnahmetürme',2],['ziegel','das Krafthaus',1],['technik','den Strommast',1],['rohre','den Einlauf',2]],
@@ -17,7 +17,8 @@ const LAGERP=[-73.6,-31.2]; // hier steht der Kipper zum Laden
 const fuZahl=d=>(FUHREN[d.id]||[]).length,fuZeit=d=>fuZahl(d)*(d.id==='zentrale'?17:FU_ZEIT),fuLohn=d=>Math.round(d.lohn*.02/10)*10;
 const fuOrt=d=>FU_ORT[d.id]||d.schritte.filter(a=>a.art==='liefern').pop()?.ort||[...d.schild,4.5];
 const fuWill=r=>{const s=r&&pjSt(r);return!!s&&!s.f&&s.s===r.d.schritte.length&&s.l!==undefined&&s.l<fuZahl(r.d)};
-const fuLies=o=>{const d=o&&typeof o==='object'&&PROJ.find(q=>q.id===o.id&&q.map===map);return d&&Number.isInteger(o.i)&&o.i>=0&&o.i<fuZahl(d)?{id:d.id,i:o.i,n:clamp(o.n|0,1,3)}:null};
+const fuLies=o=>{const d=o&&typeof o==='object'&&PROJ.find(q=>q.id===o.id&&q.map===map);return d&&Number.isInteger(o.i)&&o.i>=0&&o.i<fuZahl(d)?{id:d.id,i:o.i,n:clamp(o.n|0,1,3),...(Number.isInteger(o.p)?{p:o.p}:{}),...(Number.isInteger(o.m)?{m:o.m}:{})}:null};
+const fuTraeger=()=>{const w=W.fuhre;if(!w)return null;if(NET.gast){const o=flObj(w.m);return o&&flArt(o)===3?o:null}return w.p===undefined?kp:PARK.find(p=>p.i===3&&p.n===w.p)||null},fuAuf=o=>!!W.fuhre&&fuTraeger()===o;
 const fuProj=()=>W.fuhre?pjL.find(r=>r.d.id===W.fuhre.id)||null:null;
 
 /* ---- So sieht das Material aus: auf dem Kipper, im Lager und als Stapel auf der Baustelle. 4,4 m lang, 2,2 m breit, steht auf 0 ---- */
@@ -57,21 +58,21 @@ function lagerDetail(g,X,Z){const wb=blechMat(0x7c878c,17),wb2=blechMat(0x5e6a70
   klotz(g,9.4,1.15,.16,M.dk,X,5.1,Z+2.1);schrift(g,'BAUSTOFFE',8.4,.92,X,5.1,Z+2.2,0,'#ffb700');lagerDetail(g,X,Z);kanten(g);shade(g);fest(g);scene.add(g);BAUTEN.push({x:X,z:Z,yaw:0,l:13.1,b:1.9,h:5})}
 
 /* ---- Laden und Abliefern ---- */
-function fuLaden(r){if(!r&&(cur!==3||fuss.an))return toast('Komm mit dem Kipper wieder, der muss das tragen',2.4);
-  if(!r){const a=pjAktiv();r=fuWill(a)?a:pjL.find(fuWill)}if(W.fuhre)return toast('Schon geladen. Ab zur Baustelle!',2);if(!r)return toast('Grad braucht keine Baustelle was');
-  if(kp.holz.length||kp.load>.01)return toast('Erst die Mulde leer machen',2.2);if(NET.gast)return netzSag({t:'proj',id:r.d.id,a:'lade'});
-  const s=pjSt(r),f=FUHREN[r.d.id],n=Math.min(f.length-s.l,kp.cap>=40?3:kp.cap>=20?2:1);W.fuhre={id:r.d.id,i:s.l,n};changed=true;kp.load=0;beep([330,440,554],.07);rausch(500,160,.5,.3*nah(kp.x,kp.z,60));shake=Math.max(shake,.4);for(let i=0;i<6;i++)puff(kp.x+(Math.random()-.5)*4,kp.y+2.6,kp.z+(Math.random()-.5)*3,1.2);
+function fuLaden(r,t=kp){if(!r&&(cur!==3||fuss.an))return toast('Komm mit dem Kipper wieder, der muss das tragen',2.4);
+  if(!r){const a=pjAktiv();r=fuWill(a)?a:pjL.find(fuWill)}if(W.fuhre)return toast(fuAuf(t)?'Schon geladen. Ab zur Baustelle!':'Die letzte Fuhre liegt noch auf einem anderen Kipper',2.4);if(!r)return toast('Grad braucht keine Baustelle was');
+  if(t.holz.length||t.load>.01)return toast('Erst die Mulde leer machen',2.2);if(NET.gast)return netzSag({t:'proj',id:r.d.id,a:'lade'});
+  const s=pjSt(r),f=FUHREN[r.d.id],n=Math.min(f.length-s.l,t.cap>=40?3:t.cap>=20?2:1);W.fuhre={id:r.d.id,i:s.l,n,...(t.park?{p:t.n}:{})};changed=true;t.load=0;beep([330,440,554],.07);rausch(500,160,.5,.3*nah(t.x,t.z,60));if(t===kp)shake=Math.max(shake,.4);for(let i=0;i<6;i++)puff(t.x+(Math.random()-.5)*4,t.y+2.6,t.z+(Math.random()-.5)*3,1.2);
   const x=MAT[f[s.l][0]]+' geladen'+(n>1?', gleich für '+n+' Fuhren':'')+'. Ab zur Baustelle!';if(!TM.an)toast(x,2.8);hud(true)}
 function fuAbliefern(r){const s=pjSt(r),w=W.fuhre,d=r.d,F=FUHREN[d.id];W.fuhre=null;changed=true;if(!s||s.f||s.l===undefined||s.l>=F.length)return;const m=F[s.l],n=Math.min(w.n,F.length-s.l),vor=s.l;s.l+=n;
   const neu=Math.max(0,s.l-(s.bl|0));s.bl=Math.max(s.bl|0,s.l);const t=MAT[m[0]]+' da! Jetzt '+(n>1?'geht es richtig los':'kommt '+m[1].replace(/^den /,'der ').replace('goldenen','goldene'));if(neu)earn(fuLohn(d)*neu,t);else toast(t,2.6);if(NET.an)netzSag({t:'toast',x:t});
   const [x,z]=fuOrt(d);rausch(420,90,.7,.6*nah(x,z,60));klang(170,60,.4,.4*nah(x,z,60),{typ:'triangle'});shake=Math.max(shake,.6*nah(x,z,25));for(let i=0;i<14;i++)puff(x+(Math.random()-.5)*5,hAt(x,z)+.4,z+(Math.random()-.5)*4,2);hud(true);saveBald()}
 
 /* ---- Was man davon sieht: Ladung auf der Pritsche, Stapel auf der Baustelle ---- */
-let fuLast=null,fuK='',fuSagT=0;
-function fuhren(dt){const r=fuProj(),w=W.fuhre;if(w&&!r&&!NET.gast)W.fuhre=null;const m=r?FUHREN[w.id][w.i][0]:'';
-  if(m!==fuK){fuK=m;if(fuLast)bed.remove(fuLast);fuLast=null;if(m){fuLast=fuBau(m);fuLast.userData.einzeln=true;bed.add(fuLast)}}
-  if(fuLast){if(fuLast.parent!==bed)bed.add(fuLast);fuLast.position.set(2.4-Math.max(0,kp.tilt-.3)*2.4,.32+(kp.m.boden||0),0);fuLast.scale.setScalar(.98)}
-  if(r&&kp.tilt>.66&&!NET.gast){const [x,z,q]=fuOrt(r.d),[fx,fz]=fwd(kp.yaw);if(Math.min(Math.hypot(kp.x-x,kp.z-z),Math.hypot(kp.x-fx*5*kp.g-x,kp.z-fz*5*kp.g-z))<q+3*kp.g)fuAbliefern(r);else if((fuSagT-=dt)<0){fuSagT=5;toast('Nicht hier! Die Baustelle ist am grünen Strahl',2.2)}}else fuSagT=Math.max(0,fuSagT-dt);
+let fuLast=null,fuK='',fuSagT=0;const fuLos=()=>{if(fuLast&&fuLast.parent)fuLast.parent.remove(fuLast)}; // abnehmen, bevor ein Kipper kopiert wird. fuhren() hängt es wieder an
+function fuhren(dt){const r=fuProj(),w=W.fuhre;if(w&&!NET.gast){if(!r)W.fuhre=null;else if(pkMap===map&&!fuTraeger()){/* Kipper verkauft oder weggeräumt */W.fuhre=null;changed=true;toast('Das Material liegt wieder im Baustofflager',2.4)}}const T=fuTraeger(),b=T&&(T===kp?bed:T.root.paar.get(bed)),m=r&&b?FUHREN[w.id][w.i][0]:'';
+  if(m!==fuK){fuK=m;fuLos();fuLast=null;if(m){fuLast=fuBau(m);fuLast.userData.einzeln=true}}
+  if(fuLast){if(fuLast.parent!==b)b.add(fuLast);fuLast.position.set(2.4-Math.max(0,T.tilt-.3)*2.4,.32+(T.m.boden||0),0);fuLast.scale.setScalar(.98)}
+  if(r&&b&&T.tilt>.66&&!NET.gast){const [x,z,q]=fuOrt(r.d),[fx,fz]=fwd(T.yaw);if(Math.min(Math.hypot(T.x-x,T.z-z),Math.hypot(T.x-fx*5*T.g-x,T.z-fz*5*T.g-z))<q+3*T.g)fuAbliefern(r);else if((fuSagT-=dt)<0){fuSagT=5;toast('Nicht hier! Die Baustelle ist am grünen Strahl',2.2)}}else fuSagT=Math.max(0,fuSagT-dt);
   let will=false;for(const q of pjL){if(fuWill(q)&&!(W.fuhre&&W.fuhre.id===q.d.id))will=true;fuStapel(q)}lagerHub.an=will&&!W.fuhre;trupp(dt)}
 /* Was geliefert, aber noch nicht verbaut ist, liegt da. Der Stapel schrumpft, während gebaut wird */
 function fuStapel(r){const s=pjSt(r),F=FUHREN[r.d.id],n=F.length,an=s&&!s.f&&s.s===r.d.schritte.length&&s.l!==undefined,q=an?(s.b/fuZeit(r.d))*n:0,i=Math.floor(q+1e-4),da=an&&s.l>i,key=da?i+'/'+s.l:'';
@@ -100,4 +101,4 @@ function trupp(dt){const r=pjL.find(q=>{const s=pjSt(q);return s&&!s.f&&s.s===q.
   /* Schweißfunken am frischen Teil */
   if(an&&r.baut&&r.haken&&Math.random()<dt*9){const w=r.haken;for(let k=0;k<3;k++)puff(w.c.x+(Math.random()-.5)*Math.min(w.b,5),w.u+Math.random()*.6,w.c.z+(Math.random()-.5)*2,.28,Math.random()<.5?0xffe9a0:0xbfe6ff,2.2)}}
 /* Für Kalle: will die Baustelle neben seinem Abladepunkt was haben, holt er das Material */
-const fuTeam=o=>{const w=fuProj();if(w)return w;if(!o.ab)return null;return pjL.find(r=>fuWill(r)&&Math.hypot(o.ab[0]-fuOrt(r.d)[0],o.ab[1]-fuOrt(r.d)[1])<25)||null};
+const fuTeam=o=>{if(fuAuf(kp))return fuProj();if(!o.ab)return null;return pjL.find(r=>fuWill(r)&&Math.hypot(o.ab[0]-fuOrt(r.d)[0],o.ab[1]-fuOrt(r.d)[1])<25)||null};

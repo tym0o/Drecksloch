@@ -13,7 +13,7 @@ const flSag=()=>netzSag({t:'sitze',l:Object.entries(NET.wer).map(([m,n])=>[+m,n]
 /* ---- Stand einer Kopie, gleiches Format wie netzPack() ---- */
 const flPack=p=>{const L=p.stand;if(L&&L.length&&(NET.gast||flFahrer(p)!==null))return L[L.length-1].a;return[p.mid,p.x,p.y,p.z,p.yaw,p.p,p.r,0,0,p.sunk||0,p.soft||0,p.load,...p.mx,0].map(auf3).concat([p.id,p.zus||FL_ZUS[p.i],auf3(p.tank)])};
 const flStaemme=(p,z)=>{const l=p.i===3?nListe(z[1],30):p.i===5?nListe(z[8],3):null;if(!l)return;const st=p.i===3?3:2;for(const j of p.holz||[])if(!l.includes(j)&&LG[j].st===st)LG[j].st=0;for(const j of l)LG[j].st=st;p.holz=l};
-function flSetz(p,a){if(p.id!==a[16]&&MODELLE[p.i].some(m=>m.id===a[16])){p.id=a[16];pkBild(p)}Object.assign(p,{x:clamp(a[1],-H,H),y:a[2],z:clamp(a[3],hinten(a[1]),Z1),yaw:a[4],p:a[5],r:a[6],v:0,w:0,sunk:a[9],soft:a[10],load:a[11],mx:a.slice(12,15),zus:a[17],tank:clamp(zahl(a[18],1),0,1),neu:true});p.tilt=p.i===3?zahl(a[17][0]):0;flStaemme(p,a[17]);geistPose(p,a[17])}
+function flSetz(p,a){if(p.id!==a[16]&&MODELLE[p.i].some(m=>m.id===a[16])){p.id=a[16];pkBild(p)}Object.assign(p,{x:clamp(a[1],-H,H),y:a[2],z:clamp(a[3],hinten(a[1]),Z1),yaw:a[4],p:a[5],r:a[6],v:0,w:0,sunk:a[9],soft:a[10],fest:a[9]>FEST,load:a[11],mx:a.slice(12,15),zus:a[17],tank:clamp(zahl(a[18],1),0,1),neu:true});p.tilt=p.i===3?zahl(a[17][0]):0;flStaemme(p,a[17]);geistPose(p,a[17])}
 /* Für die Leitung: Tausendstel als ganze Zahlen, die packt PeerJS halb so groß wie Kommazahlen */
 const flEin=a=>a.map((q,n)=>n===17?q.map(w=>typeof w==='number'?Math.round(w*1000):w):n&&typeof q==='number'?Math.round(q*1000):q),flAus=a=>Array.isArray(a)&&Array.isArray(a[17])?a.map((q,n)=>n===17?q.map(w=>typeof w==='number'?w/1000:w):n&&typeof q==='number'?q/1000:q):null;
 /* Kopie stellt jemand ab: letzten Stand behalten */
@@ -34,11 +34,13 @@ function geistPose(p,z){const g=p.root,P=g&&g.paar,i=p.i,v=V[i],r=v.root;if(!P||
 /* Kopie mit Fahrer zeigen, wie netzZeig() 130 ms hinterher */
 function flZeig(p,dt){const L=p.stand,jetzt=performance.now()-130;let a=L[0],b=L[L.length-1];for(let q=L.length-1;q>0;q--)if(L[q-1].t<=jetzt){a=L[q-1];b=L[q];break}
   const A=a.a,B=b.a,t=a===b?1:clamp((jetzt-a.t)/Math.max(1,b.t-a.t),0,1.4),m=n=>lerp(A[n],B[n],t),w=n=>A[n]+wrap(B[n]-A[n])*t,x=p.x,z=p.z;if(p.id!==B[16]&&MODELLE[p.i].some(q=>q.id===B[16])){p.id=B[16];pkBild(p)}
-  Object.assign(p,{x:clamp(m(1),-H,H),y:m(2),z:clamp(m(3),hinten(m(1)),Z1),yaw:w(4),p:w(5),r:w(6),v:B[7],w:B[8],sunk:B[9],soft:B[10],load:m(11),hoch:B[15],tank:clamp(zahl(B[18],1),0,1)});p.mx=B.slice(12,15);const e=A[17],f=B[17],zu=f.map((q,n)=>Number.isFinite(q)&&Number.isFinite(e[n])?(n===0&&(p.i===0||p.i===5)?e[n]+wrap(q-e[n])*t:lerp(e[n],q,t)):q);p.zus=f;p.tilt=p.i===3?zahl(f[0]):0;if(p.i===3||p.i===5)flStaemme(p,f);
+  Object.assign(p,{x:clamp(m(1),-H,H),y:m(2),z:clamp(m(3),hinten(m(1)),Z1),yaw:w(4),p:w(5),r:w(6),v:B[7],w:B[8],sunk:B[9],soft:B[10],fest:B[9]>FEST||!!(p.fest&&B[9]>.08),load:m(11),hoch:B[15],tank:clamp(zahl(B[18],1),0,1)});p.mx=B.slice(12,15);const e=A[17],f=B[17],zu=f.map((q,n)=>Number.isFinite(q)&&Number.isFinite(e[n])?(n===0&&(p.i===0||p.i===5)?e[n]+wrap(q-e[n])*t:lerp(e[n],q,t)):q);p.zus=f;p.tilt=p.i===3?zahl(f[0]):0;if(p.i===3||p.i===5)flStaemme(p,f);
   p.root.position.set(p.x,p.y,p.z);p.root.rotation.set(p.r,p.yaw,p.p,'YZX');if(!p.root.visible)return;const [fx,fz]=fwd(p.yaw),s=(p.x-x)*fx+(p.z-z)*fz,[rl2,ra]=FL_RAD[p.i];if(rl2&&Math.abs(s)<3){p.roll=(p.roll||0)-s/ra/(p.i===2?1:p.g);for(const o of p.i===3?kpRad:rl2){const c=p.root.paar.get(o);if(c)c.rotation.z=p.roll}}
   const k=zu.map(q=>Number.isFinite(q)?q.toFixed(2):'').join();if(p.pk!==k){p.pk=k;geistPose(p,zu)}p.root.updateMatrixWorld(true)}
 /* ---- Tauschen: Kopie p kommt bei mir in den Platz V[i], die bisherige wird zur Kopie ---- */
-function flTausch(p){const i=p.i;sbTausch(p);for(const T of tiefLaster())if(T.auf===V[i]||T.auf===p)tiefLos(T);if(i===3&&!NET.gast){const a=kp.auf,b=p.auf;kp.auf=b||null;p.auf=a||null;if(a)a.traeg=p;if(b)b.traeg=kp;[kp.aufT,p.aufT]=[1,1]}const m=NET.mid[i],l=NET.leih[i],st=NET.stand[i],alt=netzPack(i),e=S.park.find(q=>q.n===p.n),neu=flPack(p),da=p.stand;for(const j of p.holz||[])LG[j].st=0;p.holz=[];
+function flTausch(p){const i=p.i;sbTausch(p);if(rope)for(const q of ['a','b'])rope[q]=rope[q]===p?V[i]:rope[q]===V[i]?p:rope[q]; // das Seil bleibt an seiner Maschine
+  if(i===3){fuLos();const w=W.fuhre;if(w&&!NET.gast){if(w.p===undefined)w.p=p.n;else if(w.p===p.n)delete w.p}} // Baumaterial auch
+  for(const T of tiefLaster())if(T.auf===V[i]||T.auf===p)tiefLos(T);if(i===3&&!NET.gast){const a=kp.auf,b=p.auf;kp.auf=b||null;p.auf=a||null;if(a)a.traeg=p;if(b)b.traeg=kp;[kp.aufT,p.aufT]=[1,1]}const m=NET.mid[i],l=NET.leih[i],st=NET.stand[i],alt=netzPack(i),e=S.park.find(q=>q.n===p.n),neu=flPack(p),da=p.stand;for(const j of p.holz||[])LG[j].st=0;p.holz=[];
   NET.mid[i]=p.mid;NET.leih[i]=p.leih?1:0;V[i].v=V[i].w=V[i].kx=V[i].kz=0;V[i].tilt=0;NET.stand[i]=[{t:performance.now(),a:neu}];netzZeig(i,.016,true);Object.assign(V[i],{gy:undefined,aus:false,hand:false,fy:0,fp:0,fr:0,v:0,w:0});NET.stand[i]=NET.wer[p.mid]!=null?da:[];
   p.mid=m;p.leih=l;p.stand=st;p.kx=p.kz=0;p.pk='';flSetz(p,alt);if(e&&!NET.gast)e.id=p.id;flSitze();changed=true}
 /* Leihgerät vor den Bauhof stellen (nur Gastgeber) */
@@ -79,3 +81,14 @@ function flTakt(dt){if(NET.gast||NET.duell||(FL.t+=dt)<.5)return;const zeit=FL.t
 /* Alles auf Anfang. Beim Gastgeber wandern Leihgeräte aus dem Platz zurück und weg */
 function flEnde(){if(!NET.gast){for(let i=0;i<V.length;i++)if(NET.leih[i]){const p=PARK.find(q=>q.i===i&&!q.leih&&q.n<0);if(p)flTausch(p)}for(const p of [...PARK])if(p.leih){flStaemme(p,p.i===3?[0,[]]:[0,0,0,0,0,0,0,0,[]]);flRaus(p)}}flNeu()}
 function flNeu(){NET.mid=V.map((_,i)=>i);NET.leih=V.map(()=>0);NET.wer={};NET.sitzQ={};FL.k='';FL.q=0;for(const p of PARK){p.mid=FL.n++;p.stand=[]}flSitze()}
+/* ---- Motoren der anderen ----
+   Die drei nächsten Maschinen, in denen ein Mitspieler sitzt, brummen mit. Je eine von den Schleifen aus ton.js, leiser und dumpfer als der eigene Motor, nach Tempo verstimmt. FT[Platz]={mid,src,f,g,dr} */
+const FT=[null,null,null];
+function flTonAus(k){const s=FT[k];if(!s)return;FT[k]=null;const t=AC.currentTime;s.g.gain.setTargetAtTime(0,t,.08);s.src.onended=()=>s.g.disconnect();s.src.stop(t+.5)}
+function flTon(){if(!AC||!tn||!tn.q)return;const an=NET.an&&!NET.duell&&!BAT.an&&snd&&playing&&!paused,l=[],ohr=smIch||(fuss.an?fuss:V[cur]);
+  if(an)for(const m in NET.wer){if(NET.wer[m]===NET.nr)continue;const o=flObj(+m);if(!o||o.m.ton>=2)continue;const n=nah(o.x,o.z,55,ohr);if(n>.02)l.push([+m,o,n])}
+  l.sort((a,b)=>b[2]-a[2]);l.length=Math.min(l.length,FT.length);for(let k=0;k<FT.length;k++)if(FT[k]&&!l.some(e=>e[0]===FT[k].mid&&FT[k].o===e[1].m))flTonAus(k);
+  const t=AC.currentTime;for(const [m,o,n] of l){const i=flArt(o),art=i===2?'bike':i===1||i===4?'schwer':'diesel',q=tn.q[art][1],A=TN_ART[art];if(!q)continue;let s=FT.find(f=>f&&f.mid===m);
+    if(!s){const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=q.src.buffer;src.loop=true;f.type='lowpass';g.gain.value=0;src.connect(f);f.connect(g);g.connect(welt);src.start(t,Math.random()*src.buffer.duration);s=FT[FT.indexOf(null)]={mid:m,o:o.m,src,f,g}}
+    const v=Math.abs(o.v||0),r=i===2?clamp(v/19,0,1)*.8+.05:clamp(.16+v/3.6*.5+Math.min(1,Math.abs(o.w||0))*.15,0,1);
+    s.src.playbackRate.setTargetAtTime(clamp((A.lo+(A.hi-A.lo)*r)*o.m.ton*.8/q.F,.35,2.4),t,.18);s.f.frequency.setTargetAtTime((i===2?700:350)+r*900*n+n*500,t,.15);s.g.gain.setTargetAtTime(.3*(.55+.45*r)*o.m.laut*A.laut*n,t,.15)}}
