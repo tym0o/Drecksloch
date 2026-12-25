@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.6 Doppelt gespart (25.12.2026)
+
+- **Leichtere Modelle:** Ecken, die sich mehrere Flächen teilen, liegen jetzt nur noch einmal im Speicher. Das spart auf der Baustelle rund 18 MB und auf dem Hof 6 MB, und die Grafikkarte hat in jedem Bild weniger zu tun. Aussehen tut alles wie vorher
+
 ## 2.5.5 Kurze Pause (25.12.2026)
 
 - **Pause spart Akku:** Hinter Menü und Händler wird die Welt nur noch ab und zu neu gezeichnet, sie steht dort ja sowieso
