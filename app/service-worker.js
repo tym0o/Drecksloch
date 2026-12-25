@@ -1,5 +1,4 @@
-const CACHE='drecksloch-app-v48';
-const THREE_URL='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
+const CACHE='drecksloch-app-v49';
 const PROGRESS_URL=new URL('./offline-progress.json',self.registration.scope).href;
 const CORE=[
   './',
@@ -15,6 +14,7 @@ const CORE=[
   '../css/schrift/titel.woff2',
   '../css/schrift/text.woff2',
   '../farming/farming.css',
+  '../js/three.min.js',
   '../js/aktionsrad.js',
   '../js/auftraege.js',
   '../js/baeume.js',
@@ -154,7 +154,7 @@ const OPTIONAL=[
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
-  const total=CORE.length+1;
+  const total=CORE.length;
   let done=0;
   const report=async(state,error='')=>cache.put(PROGRESS_URL,new Response(JSON.stringify({done,total,state,error}),{headers:{'content-type':'application/json'}}));
   await report('downloading');
@@ -173,15 +173,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
       throw error;
     }
   }
-  try{
-    await cache.add(THREE_URL);
-    done++;
-    await report('ready');
-  }catch(error){
-    await report('failed','three.js konnte nicht gespeichert werden');
-    console.error('three.js konnte nicht für den Offline-Start gespeichert werden:',error);
-    throw error;
-  }
+  await report('ready');
   await Promise.all(OPTIONAL.map(url=>cache.add(url).catch(error=>console.warn('Offline-Datei konnte nicht vorgeladen werden:',url,error))));
   await self.skipWaiting();
 })()));

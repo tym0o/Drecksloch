@@ -162,7 +162,7 @@
   <section data-s="steuer" hidden><button class="zurueck" data-zu="haupt">Zurück</button><h2>Tutorial</h2><div class="karte lernListe"></div><h2>Steuerung</h2><dl id="keys"></dl><h2>Wie geht was?</h2><div class="karte" id="hilfeStart"></div></section>
 </div><p id="wer">dev: <a href="https://github.com/tym0o" target="_blank" rel="noopener">tym0o</a> · art/sfx: <a href="https://github.com/LW-ventures" target="_blank" rel="noopener">LW Ventures</a> · special thanks: Claude · <a href="https://github.com/tym0o/Drecksloch" target="_blank" rel="noopener">GitHub</a></p></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+<script src="../js/three.min.js"></script>
 <script src="../js/basis.js"></script>
 <script src="../js/karte.js"></script>
 <script src="../js/erztal.js"></script>
@@ -269,7 +269,6 @@
 (()=>{
   const status=document.getElementById('appOffline');
   const bar=document.getElementById('appProgress');
-  const threeUrl='https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js';
   const progressUrl=new URL('./offline-progress.json',location.href).href;
   const say=text=>{status.textContent=text};
   window.addEventListener('load',async()=>{

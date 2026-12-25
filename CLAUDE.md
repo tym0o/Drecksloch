@@ -1,6 +1,6 @@
 # Drecksloch
 
-3D-Baggerspiel im Browser. Reines HTML, CSS und JavaScript mit three.js 0.158 vom CDN. Kein Build, keine Pakete.
+3D-Baggerspiel im Browser. Reines HTML, CSS und JavaScript mit three.js 0.158 (`js/three.min.js`, Originaldatei, nicht ändern). Kein Build, keine Pakete.
 
 ## Große Versionen
 
@@ -272,7 +272,16 @@ Eigene Seite `farming.html`, Code in `farming/`, erreichbar über die Kachel „
 
 ## Testen
 
-`node tests/start.cjs` startet alle Welten und den Hof und meldet Fehler in der Konsole (einzelne: `node tests/start.cjs 0,9,hof`). Von Hand: `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
+Vor jedem Hochladen, alle brauchen nur Node und Playwright:
+
+| Befehl | Prüft |
+|---|---|
+| `node tests/start.cjs` | Alle Welten und der Hof starten ohne Fehler in der Konsole (einzelne: `node tests/start.cjs 0,9,hof`) |
+| `node tests/spielstand.cjs` | Das Urgelände aller Welten ist unverändert, Stände aus 2.5 laden gleich (`tests/alt.json`, nie an neue Ergebnisse anpassen) |
+| `node tests/mehrspieler.cjs` | Gast kommt rein, beide graben, der Boden ist bei beiden gleich |
+| `node tests/offline.cjs` | Die App speichert alles und startet ohne Netz, Baustelle und Hof |
+
+Von Hand: `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.
 
 Die installierbare App liegt unter `app/`. Ihre HTML-Gerüste laden `js/`, `css/` und `farming/` gemeinsam mit der Website; Änderungen an diesen Dateien gelten automatisch auch in der App. Änderungen an den HTML-Gerüsten oder neue für den Start nötige Dateien müssen zusätzlich in `app/index.html`, `app/farming.html` und der `CORE`-Liste in `app/service-worker.js` nachgezogen werden. Der Fortschrittsbalken muss bis 100 % laufen, bevor der Offline-Start geprüft wird. Die Seite sucht den Fortschritt im neuesten Speicher `drecksloch-app-v…`, darum reicht es, `CACHE` im Service Worker hochzuzählen.
 

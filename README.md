@@ -28,7 +28,7 @@ Ein 3D-Baggerspiel im Browser: Gelände umgraben, Laster beladen, Straßen durch
 
 Auf **Windows** installierst du die App im Menü von Chrome oder Edge. Auf **iPhone und iPad** öffnest du den Link in Safari, tippst auf „Teilen“ und wählst „Zum Home-Bildschirm“. Beim ersten Online-Aufruf zeigt ein Balken den Download-Fortschritt der Offline-Dateien von 0 bis 100 Prozent. Bei 100 Prozent sind App, Spielcode und 3D-Bibliothek gespeichert. Mehrspieler, Chat, Ideen-Box und Cloud brauchen weiterhin Internet, offline sind sie ausgegraut. Für ein neues App-Symbol entferne das alte Home-Bildschirm-Symbol und füge die App erneut hinzu.
 
-Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Alles andere aus der ZIP muss daneben liegen bleiben. Du brauchst Internet, weil die 3D-Bibliothek (three.js 0.158) und die Schrift online geladen werden. Für den Mehrspieler kommt PeerJS dazu, das die Spieler über einen öffentlichen Server zusammenbringt.
+Oder auf GitHub über „Code“ → „Download ZIP“ alles herunterladen, entpacken und `index.html` doppelklicken. Alles andere aus der ZIP muss daneben liegen bleiben. Internet brauchst du dann nicht mehr, die 3D-Bibliothek (three.js 0.158) und die Schrift sind dabei. Nur für Mehrspieler, Chat und Cloud musst du online sein. Der Mehrspieler nutzt PeerJS, das die Spieler über einen öffentlichen Server zusammenbringt.
 
 Der Spielstand liegt im Browser, getrennt nach Ort: Die Version hier und die auf claude.ai haben jeweils ihren eigenen. Unter „Konto und Sicherung“ nimmst du ihn mit.
 

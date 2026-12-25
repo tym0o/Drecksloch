@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.7 Alles an Bord (25.12.2026)
+
+- **Unabhängiger:** Die 3D-Technik hinter dem Spiel liegt jetzt im Spiel selbst und kommt nicht mehr von einem fremden Server. Fällt der mal aus, startet Drecksloch trotzdem
+
 ## 2.5.6 Doppelt gespart (25.12.2026)
 
 - **Leichtere Modelle:** Ecken, die sich mehrere Flächen teilen, liegen jetzt nur noch einmal im Speicher. Das spart auf der Baustelle rund 18 MB und auf dem Hof 6 MB, und die Grafikkarte hat in jedem Bild weniger zu tun. Aussehen tut alles wie vorher
