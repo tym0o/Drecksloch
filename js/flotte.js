@@ -20,7 +20,7 @@ const flEin=a=>a.map((q,n)=>n===17?q.map(w=>typeof w==='number'?Math.round(w*100
 const flRuhe=p=>{const L=p.stand;if(L.length)flSetz(p,L[L.length-1].a);p.stand=[]};
 /* ---- Arme und Räder einer Kopie ----
    Die Gelenke rechnet das Original in V: kurz in die fremde Haltung stellen, abschauen, zurückstellen. So stimmen auch alle Zylinder */
-const flV=new THREE.Vector3(),flQ=new THREE.Quaternion();
+const flQ=new THREE.Quaternion();
 function geistPose(p,z){const g=p.root,P=g&&g.paar,i=p.i,v=V[i],r=v.root;if(!P||i===4)return;const rad=FL_RAD[i][0]||[],T=[...P.keys()].filter(o=>!rad.includes(o)&&!(i===3&&kp.wh.includes(o))),alt=T.map(o=>[o,o.quaternion.clone()]),R0=[r.position.clone(),r.quaternion.clone(),r.scale.clone()],n=q=>zahl(z[q]);
   r.position.set(0,0,0);r.quaternion.identity();r.scale.setScalar(p.g);
   if(i===0){up.rotation.y=n(0);bm.rotation.z=n(1);stick.rotation.z=n(2);bucket.rotation.z=n(3);const a=[ex.phi,ex.kipp,ex.ldreh];ex.phi=n(1)+n(2)+n(3);ex.kipp=n(5);ex.ldreh=n(6);tiltSetzen();[ex.phi,ex.kipp,ex.ldreh]=a;const t=P.get(bkT),q=P.get(bkP);if(t)t.visible=!z[4];if(q)q.visible=!!z[4]}

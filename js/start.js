@@ -1,8 +1,11 @@
 let shake=0,time=0,saveT=0,zielT=0,camHoch=0,camNah=1;
 let schattenNr=0;R.shadowMap.autoUpdate=false; // Schatten nur in jedem zweiten Bild neu, das spart fast die halbe Schattenarbeit
 /* Steht ein Gebäude zwischen Kamera und Maschine, rückt die Kamera bis vor die Wand und schaut dafür steiler von oben. Liefert Neigung und Abstand */
-function freieSicht(fx,fz,d,pi){const l=BAUTEN.filter(o=>o.h>2.5&&Math.min(o.l,o.b)>.9&&Math.hypot(o.x-look.x,o.z-look.z)<d+o.l+o.b);if(!l.length)return[pi,d];
-  const k=l.map(bauKasten),weit=p=>{const c=Math.cos(p),s=Math.sin(p);for(let t=2;t<d+.5;t+=.5){const x=look.x-fx*c*t,z=look.z-fz*c*t,y=look.y+s*t;for(const o of k)if(y<o.h+6&&drinK(o,x,z,.9))return Math.max(2,t-.5)}return d};
+function freieSicht(fx,fz,d,pi,zuFuss){const da=o=>Math.min(o.l,o.b)>.9&&Math.hypot(o.x-look.x,o.z-look.z)<d+o.l+o.b,k=look.z<-18?BAUTEN.filter(o=>o.h>2.5&&da(o)).map(bauKasten):[];
+  if(zuFuss){const g=ex.g||1,l=ex.r/2+.5,[ax,az]=fwd(ex.yaw+ex.slew),arm={x:ex.x+ax*l,z:ex.z+az*l,fx:ax,fz:az,l,b:.6*g,oben:ex.y+4.5*g};if(Math.hypot(arm.x-look.x,arm.z-look.z)<d+l)k.push(arm);
+    for(const o of stossL)if(da(o))k.push({x:o.x,z:o.z,fx:o.fx,fz:o.fz,l:o.l,b:o.b,oben:o.y+3.6*(o.v.g||1)})} // zu Fuß stören auch Maschinen
+  if(!k.length)return[pi,d];
+  const weit=p=>{const c=Math.cos(p),s=Math.sin(p);for(let t=2;t<d+.5;t+=.5){const x=look.x-fx*c*t,z=look.z-fz*c*t,y=look.y+s*t;for(const o of k)if(o.oben?y<o.oben&&drinK(o,x,z,.45):y<o.h+6&&drinK(o,x,z,.9))return Math.max(2,t-.5)}return d};
   let p=pi,w=weit(p);const soll=Math.min(d,10);while(w<soll&&p<1.15)w=weit(p+=.05);return[p,w]}
 function camera(dt){if(kinoBild(dt)||fotoBild(dt)||bpKamera(dt))return;const v=smIch&&smIch.blick||(fuss.an?fuss:V[cur]);orb.hold-=dt;
   if(K.PageUp)orb.yaw+=1.8*dt;if(K.PageDown)orb.yaw-=1.8*dt;
@@ -11,7 +14,7 @@ function camera(dt){if(kinoBild(dt)||fotoBild(dt)||bpKamera(dt))return;const v=s
   const [fx,fz]=fwd(orb.yaw),zf=playing&&fuss.an&&!fuss.auf,ah=!playing?0:zf?.6:cur===2?1.5:3.2;look.x=damp(look.x,v.x+fx*ah,cur===2?14:7,dt);look.z=damp(look.z,v.z+fz*ah,cur===2?14:7,dt);look.y=damp(look.y,(cur===2?v.y:v.gy??v.y)+(zf?1.35:cur===2?1.2:1.4),cur===2?9:6,dt);
   shake=damp(shake,0,7,dt);
   if(cab&&playing)kabinensicht(dt);
-  else{const asp=cam.aspect<.8?1.35:1,d0=(playing?orb.d:30)*asp,pi0=playing?orb.pitch:.3,fs=playing&&look.z<-18?freieSicht(fx,fz,d0,pi0):[pi0,d0],pi=pi0+(camHoch=damp(camHoch,fs[0]-pi0,5,dt)),d=d0*(camNah=damp(camNah,fs[1]/d0,7,dt)),cp2=Math.cos(pi)*d,x=look.x-fx*cp2,z=look.z-fz*cp2;let y=look.y+Math.sin(pi)*d;y=Math.max(y,(inMap(x,z)?hAt(x,z):0)+.9);
+  else{const asp=cam.aspect<.8?1.35:1,d0=(playing?orb.d:30)*asp,pi0=playing?orb.pitch:.3,fs=playing&&(look.z<-18||zf)?freieSicht(fx,fz,d0,pi0,zf):[pi0,d0],pi=pi0+(camHoch=damp(camHoch,fs[0]-pi0,5,dt)),d=d0*(camNah=damp(camNah,fs[1]/d0,7,dt)),cp2=Math.cos(pi)*d,x=look.x-fx*cp2,z=look.z-fz*cp2;let y=look.y+Math.sin(pi)*d;y=Math.max(y,(inMap(x,z)?hAt(x,z):0)+.9);
     const s=calm?0:shake*.035*G.wackeln;cam.position.set(x+Math.sin(time*47)*s,y+Math.sin(time*59+1)*s,z+Math.cos(time*41)*s);cam.lookAt(look);
     const tf=cur===2&&playing&&!fuss.an?50+clamp(bi.v,0,19)*.9:48;if(Math.abs(cam.fov-tf)>.05){cam.fov=damp(cam.fov,tf,4,dt);cam.updateProjectionMatrix()}}
   if(cab&&playing&&Math.abs(cam.fov-FELDW[cur])>.05){cam.fov=FELDW[cur];cam.updateProjectionMatrix()}

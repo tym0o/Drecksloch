@@ -15,7 +15,6 @@ const ERZ=[null, // Sorte: Name, Farbe, Euro je m³, nötige Kraft vom Bagger, H
   {name:'Bergkristall',farbe:0xb8dcff,preis:2800,kraft:2.2,hart:4},
   {name:'Marmor',farbe:0xf3eee6,preis:420,kraft:1.2,hart:3},
   {name:'Ton',farbe:0xc4562e,preis:60,kraft:0,hart:1.5}];
-const FARBTXT=a=>'#'+ERZ[a].farbe.toString(16).padStart(6,'0');
 /* Was in der aktuellen Welt gilt. weltDaten() füllt es vor genesis() */
 let ADERN=[],SEEN={},LAGER={x:0,z:0,y:0,name:''},GIPFEL=null,GRAB=null,OEL=[],SAEGE=null;
 const ANKAUF={x:62,z:-34};

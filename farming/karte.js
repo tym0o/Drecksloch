@@ -2,7 +2,6 @@
    Das DLC läuft als eigene Seite (farming.html). Diese Datei steht dort an der Stelle von js/karte.js und liefert dieselben Namen
    (N, C, H, h, loose, hAt ...), nur für eine größere Welt: 730 mal 730 m. Alles danach (Boden, Gras, Bäume, Licht) kommt aus dem Hauptspiel.
    Weitere Karten: einfach einen Eintrag in KARTEN anhängen, die id steht im Spielstand und ändert sich nie */
-const farmingEnabled=true;
 const GROSSW=-1,RASTER=1217;
 const N=RASTER,C=.6,H=(N-1)*C/2,HMAX=78,HFEIN=400,CH=16,CN=Math.ceil(N/CH),ROCK=-9,NN=N*N;
 const Z0=-H,Z1=H,YARD=Z0;

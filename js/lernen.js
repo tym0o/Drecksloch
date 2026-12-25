@@ -79,8 +79,8 @@ const lernBau=()=>pjL.find(r=>r.d.frei&&bpLaeuft(r.d.p));
 let lern=null;const lernDurch=()=>{const l=rd('dreckspatz-lern');return Array.isArray(l)?l:[]};
 const lernFoto=()=>({p:V.map(v=>[v.x,v.z]),kp:kp.load,ex:ex.load,pf:pfZahl(),ka:karte.art});
 function lernStart(id='start'){const k=LERN.find(k=>k.id===id);if(!k)return;lernAus();lern={k,i:0,a:lernFoto(),iv:setInterval(lernTick,300)};lernMalen()}
-function lernAus(){if(!lern)return;clearInterval(lern.iv);lern=null;$('lern').hidden=true}
-function lernMalen(){if(!lern)return;const {k,i}=lern,s=k.l[i],n=LERN[LERN.indexOf(k)+1],el=$('lern');el.hidden=false;el.classList.toggle('fertig',!s);$('lernK').textContent=k.name;
+function lernAus(){if(!lern)return;clearInterval(lern.iv);lern=null;$('lern').hidden=true;$('goal').classList.remove('wartet')}
+function lernMalen(){if(!lern)return;const {k,i}=lern,s=k.l[i],n=LERN[LERN.indexOf(k)+1],el=$('lern');el.hidden=false;el.classList.toggle('fertig',!s);$('goal').classList.toggle('wartet',!!s);/* erst lernen, dann das Ziel: nie zwei Aufgaben auf einmal */$('lernK').textContent=k.name;
   $('lernT').innerHTML=s?kappen(!isTouch&&s.d?s.d():s.t()):'Geschafft! Du hast es drauf.';$('lernB').innerHTML=s?`<span>Schritt ${i+1} von ${k.l.length}</span><button data-le="weiter" ${s.ok?'class="leise"':''}>${s.ok?'Überspringen':'Verstanden'}</button>`:`<button data-le="zu">Fertig</button>${n&&(!n.geht||n.geht())?`<button data-le="${n.id}">Weiter: ${n.name}</button>`:''}`}
 function lernWeiter(){lern.i++;lern.a=lernFoto();if(!lern.k.l[lern.i]){clearInterval(lern.iv);const l=lernDurch();if(!l.includes(lern.k.id))wr('dreckspatz-lern',[...l,lern.k.id]);beep([523,659,784],.08);lernListe()}lernMalen()}
 function lernTick(){if(!lern)return;if(!playing)return lernAus();const s=lern.k.l[lern.i];if(s&&s.ok&&s.ok(lern.a)){beep([660,880],.04);lernWeiter()}}

@@ -2,7 +2,7 @@
 /* Menge ungleich auf n Klumpen verteilen: ein paar dicke Brocken, dazwischen Krümel */
 const teilen=n=>{const l=Array.from({length:n},()=>.12+Math.random()**3);let s=0;for(const q of l)s+=q;return l.map(q=>q/s)};
 /* Belag unter der Maschine: 0 Acker, 1 Feldweg, 2 Schotterpiste, 3 Teer. BPLUS ist das Tempo-Plus (ersetzt den alten Teer-Bonus) */
-const BNAME=["Acker","Feldweg","Schotterpiste","Teer"],BPLUS=[0,.1,.25,.5];
+const BPLUS=[0,.1,.25,.5];
 const belag=k=>k<0?0:road[k]||dkN&&dk[k]>-50?3:comp[k]>.7?(gr[k]>.4?2:1):0;
 const BT=b=>{const i=Math.min(2,b|0);return 1+BPLUS[i]+(BPLUS[i+1]-BPLUS[i])*(b-i)};
 /* Kurz anzeigen, wenn der Belag unter der eigenen Maschine wechselt. Schotter knirscht, Teer summt leise (ueber crunch) */

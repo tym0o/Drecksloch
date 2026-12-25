@@ -3,7 +3,6 @@
    Eine Maschine ist {root, d (Daten aus FAHRZEUGE), wh (Räder), lenk (Lenkgruppen), ...}. Die id steht im Spielstand und ändert sich nie.
    ps Leistung, t Gewicht in Tonnen, vmax km/h, L Radstand, sp halbe Spurweite, hh/hv Anhängepunkt hinten und vorn, tank in Litern */
 const LK={};const lackFarbe=c=>LK[c]||(LK[c]=mat(c,{roughness:.38,lack:true}));
-const FGR={fahrer:null};
 const FAHRZEUGE=[
  {id:'mv75',kat:'traktor',marke:'Massig Vergaser',name:'Kurt 75',ps:75,t:3.4,vmax:34,tank:90,preis:21000,ton:1.15,laut:.95,text:'Rot, klein, unkaputtbar. Opa schwört drauf, und Opa hat meistens recht.',farbe:0xc8281c,felge:0xd9d5c9,L:2.15,rr:.74,rb:.42,fr:.5,fb:.28,sp:.82,stil:'rund',hl:1.75,hb:.72,kab:[1.35,1.45,1.3]},
  {id:'du130',kat:'traktor',marke:'Deutz-Unfair',name:'Agro-Tonne 130',ps:130,t:5.6,vmax:42,tank:180,preis:52000,ton:1,laut:1,text:'Giftgrün und giftig am Berg. Zieht den Nachbarn ab, bevor der den Schlüssel findet.',farbe:0x6db52c,felge:0xe8e6dc,L:2.5,rr:.9,rb:.54,fr:.64,fb:.42,sp:.93,stil:'kantig',hl:2.1,hb:.84,kab:[1.55,1.6,1.5]},

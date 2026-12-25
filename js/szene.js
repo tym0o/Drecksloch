@@ -96,7 +96,7 @@ const grobAus=(r,s,c,geo)=>{geo.drawRange.count=Infinity};
 /* Dreiecke als Liste von Eckpunkten: Ecken, die sich Dreiecke teilen, liegen nur einmal im Speicher und werden nur einmal gerechnet. Darum nie toNonIndexed() ohne Not.
    Bei grob zählt n in dieser Liste, v zählt die Eckpunkte. teile (Farben) zählt immer Eckpunkte */
 const dreiListe=(n,m)=>m<65536?new Uint16Array(n):new Uint32Array(n);
-const buM=new THREE.Matrix4(),buN=new THREE.Matrix3(),buV=new THREE.Vector3();
+const buN=new THREE.Matrix3(),buV=new THREE.Vector3();
 function buendeln(w){w.updateMatrixWorld(true);const weg=[],neu=[];
   const gruppe=g=>{const T=new Map(),inv=new THREE.Matrix4().copy(g.matrixWorld).invert();
     const rein=o=>{for(const c of [...o.children]){if(!c.visible||c.userData.einzeln||c.isInstancedMesh||c.isSprite)continue;if(BEWEGT.has(c)){gruppe(c);continue}
@@ -309,7 +309,7 @@ const tanne=schnee=>{const p=[],c=[],f=new THREE.Color(),teil=(g,fn)=>{g=g.toNon
   teil(new THREE.CylinderGeometry(.1,.27,6,6,1,true),(x,y,z)=>{f.setHex(y>0?0x3a2418:0x6a3f28);return[x,y+3,z]});
   for(let i=0;i<6;i++){const r=2-i*.29,hh=2.3-i*.14;teil(new THREE.ConeGeometry(r,hh,10,1,true),(x,y,z)=>{const u=y<0,a=(Math.round(Math.atan2(z,x)/.6283)+10)%10,q=u?.62+.6*hash(a,i+3):1;f.setHex(schnee?(u?0xe6eef6:0x587064):u?0x2b6631:0x0f3019);return[x*q,y+2.6+i*1.3-(u?hash(a,i+9)*.55:0),z*q]})}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g};
-const tanneGeo=tanne(false),tanneGeoS=tanne(true);
+const tanneGeoS=tanne(true);
 const tanneMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});
 /* Baeume zwischen Kamera und Maschine werden gepunktet durchsichtig. Wert: wie weit weg die Maschine ist, 0 = aus */
 const LUECKE={value:0};

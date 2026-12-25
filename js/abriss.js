@@ -137,7 +137,7 @@ function wolken(dt){let n=0;for(let i=wolkL.length-1;i>=0;i--){const w=wolkL[i];
 
 /* ---------- Laufzeit ---------- */
 const abL=[],abK=[],ABK_MAX=isTouch?26:64,AB_G=10.5,AB_BRUCH=3.2;let abW=null,abTonT=0,abZeitN=0,abLaut=0;
-const abId=new THREE.Quaternion(),abV1=new THREE.Vector3(),abV2=new THREE.Vector3(),abV3=new THREE.Vector3(),abV4=new THREE.Vector3(),abQ1=new THREE.Quaternion();
+const abV1=new THREE.Vector3(),abV2=new THREE.Vector3(),abV3=new THREE.Vector3(),abV4=new THREE.Vector3(),abQ1=new THREE.Quaternion();
 const ABZ=2.6,abKey=(x,y,z)=>(Math.floor(x/ABZ)+64)*65536+(Math.floor(y/ABZ)+64)*256+Math.floor(z/ABZ)+64;
 /* d: {id, x, z, y, bau(b), schutt: Faktor fürs Volumen, schnitte:[Höhen], reserve, knick} */
 function abNeu(d){const t0=performance.now(),b=abBau();d.bau(b);const {G,L,T}=b.fertig(),n=T.length,hT=Math.ceil(n/32),D=new Float32Array(64*hT*4),tex=new THREE.DataTexture(D,64,hT,THREE.RGBAFormat,THREE.FloatType),M=abMaterial(tex);

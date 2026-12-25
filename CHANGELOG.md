@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.5.8 Aufgeräumt (25.12.2026)
+
+- **Freie Sicht zu Fuß:** Steigst du zwischen zwei Maschinen aus, klemmt die Kamera nicht mehr im Blech. Sie rückt ran oder schaut von oben
+- **Eins nach dem anderen:** Solange die Ersten Schritte laufen, wartet das nächste Ziel
+- Hofplan, Foto und Bagger-Battle stehen im Pausenmenü jetzt unter „Spiel“ statt beim Ton
+- Das Hauptmenü vom Hof hat dieselben Kacheln wie das von der Baustelle
+- Riesenland in der Weltauswahl und „Aussteigen“ am iPad und Handy sind besser zu lesen
+
 ## 2.5.7 Alles an Bord (25.12.2026)
 
 - **Unabhängiger:** Die 3D-Technik hinter dem Spiel liegt jetzt im Spiel selbst und kommt nicht mehr von einem fremden Server. Fällt der mal aus, startet Drecksloch trotzdem
