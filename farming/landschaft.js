@@ -2,7 +2,7 @@
    Alles hier ist nur Deko und wird aus den Kartendaten berechnet (KARTE in karte.js), nichts davon wird gespeichert */
 const STRL=linien(KARTE.strassen); // [halbe Breite, x0, z0, x1, z1]
 /* Wo darf etwas stehen? r Abstand zu Wegen, feld Abstand zu Feldern */
-function freiOrt(x,z,r=1,feld=2,hang=2.2){const k=cell(x,z);if(k<0||road[k]||fix[k]||pfad[k]||bio[k]||h[k]<WASSER+1.3||Math.abs(z-KARTE.bahn)<5+r)return false;for(const f of FELDER)if(rechteck(x,z,[f.x0,f.z0,f.x1,f.z1])<feld)return false;for(const s of LINA)if(strecke(x,z,s[1],s[2],s[3],s[4])<s[0]+r)return false;for(const s of KARTE.platz)if(rechteck(x,z,s)<r)return false;return Math.abs(hAt(x+1.5,z)-hAt(x-1.5,z))+Math.abs(hAt(x,z+1.5)-hAt(x,z-1.5))<hang}
+function freiOrt(x,z,r=1,feld=2,hang=2.2){const k=cell(x,z);if(k<0||road[k]||fix[k]||pfad[k]||bio[k]||h[k]<WASSER+1.3||Math.abs(z-KARTE.bahn)<5+r)return false;for(const f of FELDER)if(rechteck(x,z,[f.x0,f.z0,f.x1,f.z1])<feld)return false;for(const s of LINA)if(strecke(x,z,s[1],s[2],s[3],s[4])<s[0]+r)return false;for(const s of [...KARTE.platz,KARTE.saege,KARTE.koppel])if(rechteck(x,z,s)<r)return false;return Math.abs(hAt(x+1.5,z)-hAt(x-1.5,z))+Math.abs(hAt(x,z+1.5)-hAt(x,z-1.5))<hang}
 const LINA=[...STRL,...linien(KARTE.wege)];
 const aufStrasse=(x,z,ohne,rand=.3)=>STRL.some(s=>!ohne.includes(s)&&strecke(x,z,s[1],s[2],s[3],s[4])<s[0]+rand);
 /* Ein Bauer je Kachel von 90 m, damit nur Nahes gezeichnet wird */

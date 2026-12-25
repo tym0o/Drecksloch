@@ -142,7 +142,9 @@ const CORE=[
   '../farming/neue2.js',
   '../farming/stand.js',
   '../farming/start.js',
-  '../farming/tiere.js'
+  '../farming/tiere.js',
+  '../farming/tiermodelle.js',
+  '../farming/reiten.js'
 ];
 const OPTIONAL=[
   'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
