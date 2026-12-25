@@ -17,7 +17,7 @@ function padLesen(dt){const p=padAchsen();pad.sl=pad.st=pad.au=pad.lo=pad.kipp=0
   if(!pad.an&&playing&&(gedrueckt||Math.max(Math.abs(p.lx),Math.abs(p.ly),Math.abs(p.rx),Math.abs(p.ry))>.35)){pad.an=true;toast(p.roh?'Joystick erkannt':'Controller erkannt')}
   if(pad.an&&playing){ruetteln(dt);
     if(neu(9))panel($('menu').hidden?'menu':null);
-    if(!paused&&imBattle()){padJoy=true;btPad(p,neu)}else if(!paused){if(neu(8)&&!flott())umsteigen();else if(neu(8)){const n=V.length;for(let i=1;i<n;i++){const z=(cur+i)%n;if(!NET.an||NET.sitze[z]==null){go(z);break}}}
+    if(!paused&&imBattle()){padJoy=true;btPad(p,neu)}else if(!paused){if(neu(8)&&!flott())umsteigen();else if(neu(8)){const n=V.length;for(let i=1;i<n;i++){const z=(cur+i)%n;if(!NET.an||NET.sitze[z]==null){wechsel(z);break}}}
       if(neu(3))kabineUm();if(neu(12))licht();if(neu(13))winde();const bg=cur===0&&!fuss.an,gas=(p.b[7]||0)-(p.b[6]||0);padJoy=true;
       if(bg){pad.sl=-p.lx;pad.st=-p.ly;pad.au=p.ry;pad.lo=p.rx;pad.kipp=(p.b[4]||0)-(p.b[5]||0);joy.y=clamp(gas,-1,1);joy.x=(p.b[15]||0)-(p.b[14]||0);if(neu(2))loeffelTaste();if(neu(0))sollTaste();
         if(!cab&&!orb.drag&&orb.hold<0)orb.yaw+=wrap(ex.yaw+ex.slew-orb.yaw)*(1-Math.exp(-1.6*dt))}

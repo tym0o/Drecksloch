@@ -3,21 +3,21 @@
    Steht eine Maschine woanders, holt der Ring an ihrem Stellplatz sie hierher zurück. Der Brecher läuft an der Fernbedienung mit */
 const DP_Z=-38.6,DPARK=[{id:'teer',n:'Teermaschine',x:-93,b:2.9},{id:'tkw',n:'Tankwagen',x:-99.6,b:2.7},{id:'kran',n:'Mobilkran',x:-106,b:2.7},{id:'br',n:'Brecher',x:-113.4,b:3.7},{id:'rad',n:'Schaufelrad',x:-124,b:5.9}];
 const dpSm={tkw,kran,rad:srb},dpHeim=p=>[p.x,p.id==='br'?DP_Z+2.4:DP_Z,-1.5708];
-kran.heim=dpHeim(DPARK[2]);tkw.heim=dpHeim(DPARK[1]);tkw.darf=()=>!!S.tkw||frei();
+kran.heim=dpHeim(DPARK[2]);tkw.heim=dpHeim(DPARK[1]);for(const m of [kran,tkw])m.darf=()=>spHat(m.id);
 {const alt=Object.getOwnPropertyDescriptor(srb,'heim').get;Object.defineProperty(srb,'heim',{configurable:true,get(){if(map===8)return alt.call(srb);const m=srHab();if(!m)return null;srAn(m);return dpHeim(DPARK[4])}});srb.nur=undefined}
 TE_HEIM.splice(0,3,...dpHeim(DPARK[0]));
-const dpSteht=p=>{const o=p.id==='br'?{x:(W.brPos||BR_HEIM)[0],z:(W.brPos||BR_HEIM)[1]}:p.id==='teer'?te:dpSm[p.id];return Math.hypot(o.x-p.x,o.z-DP_Z)<7&&(p.id==='br'||p.id==='teer'||o.da)};
-const dpDa=p=>p.id==='br'||p.id==='teer'||p.id==='kran'||p.id==='tkw'&&(S.tkw||frei())||p.id==='rad'&&!!srHab();
+const dpSteht=p=>{if(p.id==='br'&&!brDa()||p.id==='teer'&&!teDa())return false;const o=p.id==='br'?{x:W.brPos[0],z:W.brPos[1]}:p.id==='teer'?te:dpSm[p.id];return Math.hypot(o.x-p.x,o.z-DP_Z)<7&&(p.id==='br'||p.id==='teer'||o.da)};
+const dpDa=p=>p.id==='rad'?!!srHab():spHat(p.id);
 const dpStaub=p=>{for(let i=0;i<8;i++)puff(p.x+(Math.random()-.5)*5,.5,DP_Z+(Math.random()-.5)*8,2);beep([330,440,554],.07);changed=true};
 /* Zurück auf den Stellplatz. Klappt nur, wenn keiner drauf sitzt und nichts dranhängt */
-function dpHolen(id){const p=DPARK.find(q=>q.id===id);if(NET.gast)return toast('Das macht der Gastgeber');
+function dpHolen(id){const p=DPARK.find(q=>q.id===id);if(NET.gast)return toast('Das macht der Gastgeber');if(spHalle(id))W.hal=W.hal.filter(q=>q!==id);
   if(id==='br'){if(steine.some(s=>s.st===DRIN))return toast('Erst fertig mahlen lassen');brFolgt=false;W.brPos=dpHeim(p);brHoehe()}
   else if(id==='teer'){if(te.ich||te.wer!==null)return toast('Da sitzt schon jemand drauf');if(teOk(W.teer))teWeg();W.teP=null}
   else{const m=dpSm[id];if(smIch===m)return;if(m.last)return toast('Da hängt noch was am Haken');const h=dpHeim(p);Object.assign(m,{x:h[0],z:h[1],yaw:h[2],v:0,neu:true,da:true});if(m.stand)m.stand();smMerk(m)}
   dpStaub(p);toast(p.n+' steht im Maschinenpark',2.4)}
-const dpTu=p=>{if(!dpDa(p))return toast(p.id==='tkw'?'Den Tankwagen gibt es an der Tanke ('+eur(preis(TKW_PREIS))+')':'Das Schaufelrad gibt es beim Händler',3);if(!dpSteht(p))return dpHolen(p.id);if(p.id==='br')return brRuf();if(!fuss.an)return toast('Steig erst aus, dann kannst du einsteigen');
+const dpTu=p=>{if(!dpDa(p)){lad.vor=p.id==='rad'?[7,SRM[0]]:null;return p.id==='rad'?panel('laden'):ladenBei(p.id)}if(!dpSteht(p))return dpHolen(p.id);if(p.id==='br')return brRuf();if(!fuss.an)return toast('Steig erst aus, dann kannst du einsteigen');
   if(p.id==='teer')return teAuf();const m=dpSm[p.id];if(NET.gast)return toast('Das fährt der Gastgeber');smAuf(m)};
-for(const p of DPARK)hubNeu({n:p.n,x:p.x,z:-30.2,r:1.7,klein:1,dp:p,tu:()=>dpTu(p),get k(){return !dpDa(p)?p.n+' kaufen':!dpSteht(p)?p.n+' zurückholen':p.id==='br'?brFolgt?'Brecher anhalten':'Brecher mitnehmen':p.n+' fahren'}});
+for(const p of DPARK)hubNeu({n:p.n,x:p.x,z:-30.2,r:1.7,klein:1,dp:p,tu:()=>dpTu(p),get k(){return !dpDa(p)?p.n+' ansehen':!dpSteht(p)?p.n+' zurückholen':p.id==='br'?brFolgt?'Brecher anhalten':'Brecher mitnehmen':p.n+' fahren'}});
 /* ---- Brecher an der Fernbedienung: er rollt auf Ketten hinter einem her ---- */
 let brFolgt=false,brStau=0;const BR_KASTEN=[4.2,6.8,1.7];
 const brGeht=(x,z,a)=>{const [fx,fz]=fwd(a);let lo=1e9,hi=-1e9;for(const u of [-3,0,3,6])for(const w of [-1.5,1.5]){const px=x+fx*u-fz*w,pz=z+fz*u+fx*w,k=cell(px,pz);if(k<0||!inMap(px,pz,-3)||wd[k]>.25)return false;const y=hAt(px,pz);lo=Math.min(lo,y);hi=Math.max(hi,y)}if(hi-lo>2.6)return false;

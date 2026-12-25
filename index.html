@@ -42,17 +42,20 @@
 
 <div class="panel" id="shop" hidden><div class="kopf"><h2>Werkstatt</h2><button id="shopX">Zurück</button></div><div id="shopList"></div></div>
 <div class="panel" id="laden" hidden>
-  <div id="lKopf"><h2>Händler</h2><b id="lCash" class="num"></b><button id="ladenX">Zurück</button></div>
-  <div id="lArt" role="group" aria-label="Fahrzeugart"></div>
-  <div id="lBuehne"><canvas id="lBild" aria-label="Fahrzeug in 3D, ziehen zum Drehen"></canvas><div id="lInfo"></div></div>
-  <div id="lListe"></div>
+  <div class="kopf" id="lKopf"><h2>Händler</h2><b id="lCash" class="num"></b><button id="ladenX">Zurück</button></div>
+  <div id="lRaum">
+    <div id="lArt" role="group" aria-label="Fahrzeugart"></div>
+    <div id="lBuehne"><canvas id="lBild" aria-label="Fahrzeug in 3D, ziehen zum Drehen"></canvas><div id="lTitel"></div></div>
+    <div id="lListe"></div>
+    <div id="lInfo"></div>
+  </div>
 </div>
 
 <div class="panel" id="menu" hidden>
   <div class="kopf"><h2>Pause</h2><span id="modusName"></span><button id="menuX" class="go">Weiterbaggern</button></div>
   <div class="tabs"><button data-tab="spiel" aria-pressed="true">Spiel</button><button data-tab="auf" aria-pressed="false">Aufträge</button><button data-tab="pass" aria-pressed="false">Baggerpass <i class="pz" data-pz></i></button><button data-tab="firma" aria-pressed="false">Firma</button><button data-tab="erz" aria-pressed="false">Erz</button><button data-tab="netz" aria-pressed="false">Mehrspieler</button><button data-tab="cheats" id="tabCheats" aria-pressed="false" hidden>Cheats</button><button data-tab="einst" aria-pressed="false">Einstellungen</button><button data-tab="hilfe" aria-pressed="false">Hilfe</button></div>
   <div data-blatt="spiel"><div id="schnell"><button id="bLaden">Händler</button><button id="bShop">Werkstatt</button><button id="bFigur">Figur</button><button id="bLeute" hidden></button></div>
-    <h3>Maschine</h3><div id="mListe"></div>
+    <h3>Fuhrpark</h3><div id="mListe"></div>
     <h3>Welt</h3><div id="welten"></div>
     <button id="bHaupt">Zum Hauptmenü</button></div>
   <div data-blatt="cheats" hidden><div id="cheats"></div></div>
@@ -226,6 +229,7 @@
 <script src="js/abnetz.js"></script>
 <script src="js/bauplatz.js"></script>
 <script src="js/selberbau.js"></script>
+<script src="js/abholung.js"></script>
 <script src="js/kabine.js"></script>
 <script src="js/netz.js"></script>
 <script src="js/flotte.js"></script>

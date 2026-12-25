@@ -21,9 +21,9 @@ const teTrasse=()=>teOk(W.teer)&&Array.isArray(W.trassen)?W.trassen.find(t=>t.id
 function tePunkt(t,s,r){const k=trKurve(t),L=(k.length-1)*TR_DS,u=clamp((r>0?s:L-s)/TR_DS,0,k.length-1),i=Math.min(k.length-2,Math.floor(u)),f=u-i,a=k[i],b=k[i+1];const tx=lerp(a.tx,b.tx,f)*r,tz=lerp(a.tz,b.tz,f)*r;return{x:lerp(a.x,b.x,f),z:lerp(a.z,b.z,f),y:lerp(a.y,b.y,f),tx,tz,L}}
 /* Wo sie steht: te.x, te.z, te.yaw. Wer fährt: te.ich (ich), te.wer (Nummer vom Mitspieler oder null). Abgestellt merkt sie sich W.teP=[x,z,Richtung], null heißt Bauhof */
 const tePOk=p=>Array.isArray(p)&&p.length===3&&p.every(Number.isFinite)&&inMap(p[0],p[1],-2);
-const teMein=()=>te.ich||!NET.gast&&te.wer===null,teOrt=()=>te,teFern=o=>Math.hypot(o.x-te.x,o.z-te.z);
+const teMein=()=>te.ich||!NET.gast&&te.wer===null,teOrt=()=>te,teFern=o=>teDa()?Math.hypot(o.x-te.x,o.z-te.z):1e9;
 /* Knopf: draufsitzen schaltet die Automatik um, sonst kommt sie her oder fährt heim */
-function teermaschine(){if(!playing||paused)return;if(te.ich&&teOk(W.teer))return teHand();
+function teermaschine(){if(!playing||paused)return;if(!teDa()&&!NET.gast){if(spHat('teer'))W.hal=W.hal.filter(q=>q!=='teer');else return toast('Die Teermaschine gibt es beim Händler, unter „Helfer“',3)}else if(!teDa())return toast('Die Teermaschine gibt es beim Händler, unter „Helfer“',3);if(te.ich&&teOk(W.teer))return teHand();
   const o=te.ich?{x:te.x,z:te.z,yaw:te.yaw,rad:-3.4,nah:1}:trOrt();if(te.wer!==null)return toast('Da sitzt schon jemand drauf');te.an=false;if(NET.gast){netzSag({t:'teer',o:[auf3(o.x),auf3(o.z),auf3(o.yaw)],nah:o.nah?1:0});return toast('Teermaschine: Bescheid gesagt')}teerRuf(o)}
 const teWeg=()=>{W.teer=null;if(Array.isArray(W.trassen)&&W.trassen.some(t=>t.auto)){W.trassen=W.trassen.filter(t=>!t.auto);trSync()}}; // die eigene Bahn verschwindet wieder
 /* Automatik aus, ich fahre selbst weiter */
@@ -40,7 +40,7 @@ function teBahn(o){const [fx,fz]=fwd(o.yaw),s=(o.rad||1)+3.5,ys=[];for(let l=0;l
   const t={id:W.trassen.reduce((m,t)=>Math.max(m,t.id+1),0),b:TR_B,p,bez:0,bz:'',auto:1};W.trassen.push(t);trSync();return t}
 function teWarn(s){te.v=0;if(te.warn!==s){te.warn=s;toast(s,3);beep([300,240],.1)}}
 const teGeld=m=>{if(frei())return;te.w+=m;if(te.w>=1){const g=Math.floor(te.w);te.w-=g;S.cash=Math.max(0,S.cash-g)}};
-function teerer(dt){teG.visible=true;te.t+=dt;
+function teerer(dt){const da2=teDa();teG.visible=da2;if(!da2){if(te.ich)teAb(true);$('bTeer').hidden=true;return}te.t+=dt;
   if(te.map!==map){te.map=map;if(te.ich)teAb(true);te.wer=null;te.v=te.kx=te.kz=0;te.warn='';te.neu=true}
   if(te.wer!==null&&!(NET.leute.some(l=>l.nr===te.wer)&&performance.now()-te.hoer<4000)){te.wer=null;if(!teOk(W.teer))W.teP=[te.x,te.z,te.yaw]}
   const da=teOk(W.teer);te.faehrt=te.ich&&!da;$('bTeer').textContent=te.ich?da?'Automatik aus':'Automatik an':'Teermaschine heimschicken';$('bTeer').hidden=!te.ich&&!da;

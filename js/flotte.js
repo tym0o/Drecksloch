@@ -57,7 +57,7 @@ function flFrei(nr,l){const m=flSitz(nr);if(m===null)return;const o=flObj(m);if(
 /* Gast: in die Maschine mit dieser Nummer, die einem der Gastgeber gegeben hat */
 function flHin(mid){const o=flObj(mid);if(!o)return;const i=flArt(o);if(o.park)flTausch(o);netzUeber(i);flSitze();go(i)}
 /* Zu Fuß, ohne Maschine: neben v oder vorm Bauhof */
-function flZuFuss(v){if(cab)kabineUm();einsteigen();const o=v?{x:v.x+(v.rad||3)+1,z:v.z}:{x:2+NET.nr*1.6,z:-22};Object.assign(fuss,{an:true,x:clamp(o.x,-H+2,H-2),z:clamp(o.z,Z0+2,Z1-2),yaw:1.57,v:0,luft:0,vy:0,wink:0,auf:false});fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);ich.visible=true;ptr.down=false;orb.d=7;orb.pitch=.32;orb.yaw=1.57;look.set(fuss.x,fuss.y+1.4,fuss.z);schalter();hud(true)}
+function flZuFuss(v){if(cab)kabineUm();einsteigen();const o=v?{x:v.x+(v.rad||3)+1,z:v.z}:{x:2+NET.nr*1.6,z:-22};Object.assign(fuss,{an:true,x:clamp(o.x,-H+2,H-2),z:clamp(o.z,hinten(o.x)+1,Z1-2),yaw:1.57,v:0,luft:0,vy:0,wink:0,auf:false});fuss.y=fuss.gy=rhAt(fuss.x,fuss.z);ich.visible=true;ptr.down=false;orb.d=7;orb.pitch=.32;orb.yaw=1.57;look.set(fuss.x,fuss.y+1.4,fuss.z);schalter();hud(true)}
 /* Ohne eigene Maschine bleiben Winde, Abschlepper und Co. zu, sonst träfe es die eines anderen */
 const flDarf=()=>!NET.an||NET.sitze[cur]===NET.nr||(toast('Steig erst in eine Maschine'),false);
 /* ---- Liste vom Gastgeber ---- */
@@ -67,7 +67,7 @@ function flLesen(l){if(!Array.isArray(l))return;l=l.filter(flOk).slice(0,60);con
   for(let i=0;i<V.length;i++){if(da.has(NET.mid[i]))continue;const e=l.find(q=>q[0]===i);if(!e)return;const p=PARK.find(q=>q.mid===e[1][0]);NET.mid[i]=e[1][0];NET.stand[i]=p&&p.stand.length?p.stand:[{t:jetzt,a:e[1]}];if(p)flRaus(p);netzZeig(i,.016,true)}
   for(const p of [...PARK])if(!da.has(p.mid)||NET.mid.includes(p.mid))flRaus(p);
   for(const [m,[i,a]] of da){if(NET.mid.includes(m))continue;let p=PARK.find(q=>q.mid===m);if(!p){p=pkStell({i,id:MODELLE[i].some(q=>q.id===a[16])?a[16]:'',n:0},[a[1],a[3],a[4]]);p.mid=m;flSetz(p,a)}else if(NET.wer[m]==null){p.stand=[];flSetz(p,a)}}flSitze()}
-const flRaus=p=>{scene.remove(p.root);const n=PARK.indexOf(p);if(n>=0)PARK.splice(n,1)};
+const flRaus=p=>{scene.remove(p.root);kopieWeg(p.root);const n=PARK.indexOf(p);if(n>=0)PARK.splice(n,1)};
 /* Gast: neue Sitzliste. Was der Gastgeber noch nicht verarbeitet hat, bleibt bei der eigenen Wahl */
 function flSitzeLesen(m){if(!Array.isArray(m.l))return;const eigen=flSitz(NET.nr),w={};for(const q of m.l)if(Array.isArray(q)&&Number.isInteger(q[0])&&Number.isInteger(q[1]))w[q[0]]=q[1];const offen=((m.q||{})[NET.nr]|0)<FL.q;
   if(offen){for(const k in w)if(w[k]===NET.nr)delete w[k];if(eigen!==null)w[eigen]=NET.nr}

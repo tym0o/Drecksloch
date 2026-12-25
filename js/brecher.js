@@ -16,14 +16,14 @@ const steineListe=()=>stW===W?steine.filter(s=>s.st===FREI||s.st===DRAUF).map(s=
 /* Der Platz ist auf jeder Karte flach: links neben dem Bauhof */
 const BR={vol:0,mx:[1,0,0],aus:0,lauf:0,y:0},BR_OBEN=3.5,BR_HEIM=[-36,-20,0];
 const brOk=p=>Array.isArray(p)&&p.length>2&&p.slice(0,3).every(Number.isFinite)&&inMap(p[0],p[1],-6);
-const brLokal=(x,z)=>{const p=W.brPos,[fx,fz]=fwd(p[2]),dx=x-p[0],dz=z-p[1];return[dx*fx+dz*fz,dz*fx-dx*fz]};
+const brLokal=(x,z)=>{const p=W.brPos;if(!p)return[999,999];const [fx,fz]=fwd(p[2]),dx=x-p[0],dz=z-p[1];return[dx*fx+dz*fz,dz*fx-dx*fz]};
 const brWelt=(a,b)=>{const p=W.brPos,[fx,fz]=fwd(p[2]);return[p[0]+fx*a-fz*b,p[1]+fz*a+fx*b]};
 const brTrichter=(a,b)=>a>-3.1&&a<-.3&&Math.abs(b)<1.6;
 /* Oberkante, damit der Arm drüber bleibt. null, wenn dort kein Brecher steht */
 function brSurf(x,z){if(!W.brPos)return null;const [a,b]=brLokal(x,z);return a>-3.4&&a<7.4&&Math.abs(b)<1.9?BR.y+(a<.2||a>2.4?BR_OBEN:3.2):null}
-function brHoehe(){let y=0;for(const [a,b] of [[-3,-1.2],[-3,1.2],[5,-1.2],[5,1.2]]){const [x,z]=brWelt(a,b);y+=hAt(x,z)/4}BR.y=y}
+function brHoehe(){if(!W.brPos)return;let y=0;for(const [a,b] of [[-3,-1.2],[-3,1.2],[5,-1.2],[5,1.2]]){const [x,z]=brWelt(a,b);y+=hAt(x,z)/4}BR.y=y}
 
-function steineNeu(){for(const s of steine)s.st=0;stW=W;felsN=0;BR.vol=BR.aus=BR.lauf=0;if(!brOk(W.brPos))W.brPos=dpHeim(DPARK[3]);brHoehe();if(NET.gast)return;
+function steineNeu(){for(const s of steine)s.st=0;stW=W;felsN=0;BR.vol=BR.aus=BR.lauf=0;if(!NET.gast&&(!spHat('br')||spHalle('br')))W.brPos=null;else if(!brOk(W.brPos))W.brPos=NET.gast?null:dpHeim(DPARK[3]);brHoehe();if(NET.gast)return;
   if(Array.isArray(W.steine)){for(const q of W.steine)if(Array.isArray(q)&&q.length>2&&q.every(Number.isFinite)&&inMap(q[0],q[1],-2)){const v=clamp(q[2],.08,2),s=stein(q[0],rhAt(q[0],q[1])+radVon(v)*.8,q[1],v);if(s&&ERZ[q[3]])s.art=q[3]}return}
   const mal=(x,z,v)=>{const k=cell(x,z);if(map===10&&z>-10&&inStadt(x,z)||k<0||fix[k]||bio[k]===1||bio[k]===5||bio[k]===7||bio[k]===8||hAt(x,z)<wlAt(x,z)+.3||Math.hypot(hAt(x+1,z)-hAt(x-1,z),hAt(x,z+1)-hAt(x,z-1))>1.1)return false;return !!stein(x,rhAt(x,z)+radVon(v)*.8,z,v)}; // verstreuen mit hash(), damit rnd() gleich bleibt
   for(const [x,z,v] of [[-27,-15.5,.7],[-24.5,-17,.35],[-25,-13.5,1],[-29.5,-13.5,.5],[-21,-14.5,.25]])mal(x,z,v);
@@ -111,7 +111,7 @@ function bewegen(dt){for(const s of steine){if(s.st===DRAUF){tragen(s,dt);contin
 const BR_TEMPO=.22; // m³ Stein pro Sekunde
 /* Erde und Kies im Trichter laufen einfach durch (aus partikel.js) */
 function brKlumpen(p){if(NET.gast||!W.brPos||p.y>BR.y+BR_OBEN)return false;const [a,b]=brLokal(p.x,p.z);if(!brTrichter(a,b))return false;const q=Math.min(1,p.v/(BR.vol+p.v));BR.mx=BR.mx.map((m,i)=>lerp(m,[p.g,p.m,p.q][i],q));BR.vol+=p.v;return true}
-function mahlen(dt){const p=W.brPos;brG.visible=playing;if(!p)return;brHoehe();let unten=null;
+function mahlen(dt){const p=W.brPos;brG.visible=playing&&!!p;if(!p)return;brHoehe();let unten=null;
   for(const s of steine)if(s.st===DRIN&&(!unten||s.l.y<unten.l.y))unten=s;
   if(!NET.gast){for(const s of steine)if(s.st===DRIN){const ich=s===unten;s.l.x=damp(s.l.x,clamp(s.l.x,-2.5,-.9),5,dt);s.l.z=damp(s.l.z,ich?0:clamp(s.l.z,-.8,.8),4,dt);let ziel=ich?2.62+s.r*.35:3.1+s.r*.5;for(const q of steine)if(q!==s&&q.st===DRIN&&q.l.y<s.l.y&&Math.hypot(q.l.x-s.l.x,q.l.z-s.l.z)<(q.r+s.r)*.7)ziel=Math.max(ziel,q.l.y+(q.r+s.r)*.75);
       s.l.y=Math.max(ziel,s.l.y-dt*(s.l.y>ziel+.3?5:1.2));if(s.l.y<ziel+.01)s.l.y=damp(s.l.y,ziel,8,dt);
@@ -140,8 +140,8 @@ function steinGriff(dt,sp,l,ra,e){const s=ex.stein,g=ex.g;ex.sT+=dt;if(!s||s.st!
   if(ex.ss>=2.15){ex.ss=0;ex.sT+=2}return[r,y,phi]}
 
 /* ---- Takt und Netz ---- */
-function steineNetz(dt){stNetz+=dt;if(stNetz<.15)return;stNetz=0;const voll=(stVoll=(stVoll+1)%12)===0,l=[];for(const s of steine){const da=s.st===FREI&&s.gA<-90||s.st===DRIN||s.st!==s.sA;if(!da&&!voll)continue;s.sA=s.st;l.push([s.i,s.st,s.von,auf3(s.x),auf3(s.y),auf3(s.z),auf3(s.v),...s.q.toArray().map(auf3),s.art||0])}if(l.length||voll||teOk(W.teer)&&te.v>.1)netzSag({t:'steine',l,p:W.brPos,n:BR.lauf>0?1:0,f:feWeg(),te:teOk(W.teer)?[...W.teer.map(auf3),te.v>.2?1:0]:0,tp:tePOk(W.teP)?W.teP.map(auf3):0})}
-function steineLesen(m){if(Array.isArray(m.f))W.felsweg=m.f.filter(Number.isInteger).slice(0,FE_MAX);if(teOk(m.te)){W.teer=m.te.slice(0,6);W.teer.lauf=m.te[6]}else W.teer=null;if(!te.ich&&te.wer===null)W.teP=tePOk(m.tp)?m.tp:null;if(brOk(m.p))W.brPos=m.p.slice(0,3);BR.lauf=m.n?1:0;if(Array.isArray(m.l))for(const a of m.l){const s=Array.isArray(a)&&a.length===12&&a.every(Number.isFinite)&&steine[a[0]];if(!s)continue;const neu=s.st!==a[1];s.art=ERZ[a[11]]?a[11]:0;
+function steineNetz(dt){stNetz+=dt;if(stNetz<.15)return;stNetz=0;const voll=(stVoll=(stVoll+1)%12)===0,l=[];for(const s of steine){const da=s.st===FREI&&s.gA<-90||s.st===DRIN||s.st!==s.sA;if(!da&&!voll)continue;s.sA=s.st;l.push([s.i,s.st,s.von,auf3(s.x),auf3(s.y),auf3(s.z),auf3(s.v),...s.q.toArray().map(auf3),s.art||0])}if(l.length||voll||teOk(W.teer)&&te.v>.1)netzSag({t:'steine',l,p:W.brPos,tw:teDa()?0:1,n:BR.lauf>0?1:0,f:feWeg(),te:teOk(W.teer)?[...W.teer.map(auf3),te.v>.2?1:0]:0,tp:tePOk(W.teP)?W.teP.map(auf3):0})}
+function steineLesen(m){if(Array.isArray(m.f))W.felsweg=m.f.filter(Number.isInteger).slice(0,FE_MAX);if(teOk(m.te)){W.teer=m.te.slice(0,6);W.teer.lauf=m.te[6]}else W.teer=null;if(!te.ich&&te.wer===null)W.teP=tePOk(m.tp)?m.tp:null;W.brPos=brOk(m.p)?m.p.slice(0,3):null;te.weg=m.tw?1:0;BR.lauf=m.n?1:0;if(Array.isArray(m.l))for(const a of m.l){const s=Array.isArray(a)&&a.length===12&&a.every(Number.isFinite)&&steine[a[0]];if(!s)continue;const neu=s.st!==a[1];s.art=ERZ[a[11]]?a[11]:0;
     s.v=clamp(a[6],.01,2);s.r=radVon(s.v);if(a[1]===DRAUF&&[0,3,6].includes(a[2])){if(neu||s.von!==a[2]){if(!s.st){s.x=a[3];s.y=a[4];s.z=a[5]}s.q.fromArray(a,7);auf(s,a[2])}continue}
     s.st=a[1]===FREI||a[1]===DRIN?a[1]:0;s.nx=a[3];s.ny=a[4];s.nz=a[5];(s.nq=s.nq||new THREE.Quaternion()).fromArray(a,7);if(neu&&Math.hypot(s.x-s.nx,s.z-s.nz)>4){s.x=s.nx;s.y=s.ny;s.z=s.nz;s.q.copy(s.nq)}}}
 let brTipp=false;

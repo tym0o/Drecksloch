@@ -21,7 +21,7 @@ function schubs(k,nx,nz,d,teil,ort,vn){const v=k.v,q=d*teil;v.x+=nx*q;v.z+=nz*q;
   const [fx,fz]=fwd(v.yaw),a=v.v*(fx*nx+fz*nz);if(a<0)v.v*=1-Math.min(1,Math.abs(fx*nx+fz*nz)*teil*(k.m>1e8?1:1.15));
   if(vn>.4&&teil>.02&&!v.fest){const w=Math.min(9,vn*teil*(v===bi?.9:.55));v.kx=(v.kx||0)+nx*w;v.kz=(v.kz||0)+nz*w}
   if(v===bi&&vn>8&&!bi.air&&!(bi.dead>0)&&netzMein(bi)){bi.dead=1.1;bi.v*=.2;if(V[cur]===bi&&playing&&!fuss.an)toast('Autsch! Gegen die Wand')}}
-const stossAlle=()=>{const l=V.map((v,i)=>kasten(v,STOSS[i]));if(kp.load)l[3].m+=kp.load*1.6;if(Math.abs(truck.x)<H+5)l.push(kasten(truck,SLASTER));l.push(kasten(teOrt(),STEER,1));for(const m of SM)if(m.da)l.push(kasten(m,m.stoss));for(const p of PARK)l.push(kasten(p,STOSS[p.i]));return l};
+const stossAlle=()=>{const l=V.map((v,i)=>kasten(v,STOSS[i]));if(kp.load)l[3].m+=kp.load*1.6;if(Math.abs(truck.x)<H+5)l.push(kasten(truck,SLASTER));if(teDa())l.push(kasten(teOrt(),STEER,1));for(const m of SM)if(m.da)l.push(kasten(m,m.stoss));for(const p of PARK)l.push(kasten(p,STOSS[p.i]));return l};
 let stossL=[];
 function stossen(){const l=stossL=stossAlle(),flach=k=>!(k.v.air&&k.v.y>rhAt(k.v.x,k.v.z)+1.6)&&!(k.v.hoch>2.6),mein=k=>k.v===te?teMein():k.v.sm?smMein(k.v):flMein(k.v),tempo=k=>{const v=k.v,t=v.v||0;return[k.fx*t+(v.kx||0),k.fz*t+(v.kz||0)]};
   for(let i=0;i<l.length;i++){const a=l[i];if(!flach(a))continue;

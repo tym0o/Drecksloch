@@ -40,6 +40,5 @@ function tkwNah(v){const k=tkw;if(!k.da||!(S.tkwL>.5)||smIch===k&&false)return n
 let tkwZapf=false,tkwHinweis=false;
 function tkwTaste(){if(!playing||paused||fuss.an)return false;const v=V[cur];if(!tkwNah(v)||Math.abs(v.v)>=.4||spritEgal())return false;if(S.tank[cur]>=.99){toast('Der Tank ist schon voll');return true}tkwZapf=!tkwZapf;toast(tkwZapf?'Tankt aus dem Tankwagen …':'Tanken gestoppt',1.6);return true}
 $('bTZ').onclick=e=>{tkwTaste();e.target.blur()};
-/* Kaufen an der Tanke, danach herholen */
-const tkwKauf=()=>{if(NET.gast)return toast('Das macht der Gastgeber');if(!S.tkw&&!frei()){const c=preis(TKW_PREIS);if(S.cash<c)return toast('Dir fehlen '+eur(Math.ceil(c-S.cash)),2.4);S.cash-=c}if(!S.tkw){S.tkw=1;changed=true;beep([440,550,660,880]);toast('Gekauft!',1.5);hud(true);return dpHolen('tkw')}toast('Dein Tankwagen steht im Maschinenpark, links hinter den Containern',3.4)};
-hubNeu({n:'Tankwagen',get k(){return S.tkw?'Wo ist mein Tankwagen?':'Tankwagen kaufen, '+(frei()?'gratis':eur(preis(TKW_PREIS)))},x:SAEULE.x,z:SAEULE.z-8.2,r:2.2,klein:1,tu:tkwKauf});
+/* Gekauft wird beim Händler, das Schild an der Tanke führt hin */
+hubNeu({n:'Tankwagen',k:'Tankwagen ansehen',x:SAEULE.x,z:SAEULE.z-8.2,r:2.2,klein:1,tu:()=>ladenBei('tkw')});
