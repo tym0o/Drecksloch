@@ -71,6 +71,8 @@ function blechMat(farbe,rep,art='v',rost=1){const k=farbe+'_'+rep+art+rost;if(BL
   return BLECH[k]=mat(farbe,{map:t,roughness:.5,metalness:.55})}
 function ext(pts,d,m,p,x=0,y=0,z=0,bev=.04){const s=new THREE.Shape(pts.map(a=>new THREE.Vector2(a[0],a[1])));const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bev,bevelEnabled:bev>0,bevelSize:bev,bevelThickness:bev,bevelSegments:2,curveSegments:8});g.translate(0,0,-d/2+bev);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
 const box=(w,hh,d,m,p,x,y,z)=>ext([[-w/2,-hh/2],[w/2,-hh/2],[w/2,hh/2],[-w/2,hh/2]],d,m,p,x,y,z,Math.min(.05,w/5,hh/5,d/5));
+/* Je dünner, desto gröber: Ein Zinken von 6 mm braucht drei Seiten, kein rundes Ende. Ein Schneidwerk hat Hunderte davon. Für stab() in modelle.js und farming/bau.js */
+const stabForm=(r,l)=>r<.013?new THREE.CylinderGeometry(r*1.1,r*1.1,l,3,1,true):r<.026?new THREE.CapsuleGeometry(r,l,1,5):r<.05?new THREE.CapsuleGeometry(r,l,1,7):new THREE.CapsuleGeometry(r,l,3,r<.09?8:10);
 const cyl=(r,l,m,p,x,y,z,ax='z',n=18)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,n),m);if(ax==='z')o.rotation.x=Math.PI/2;if(ax==='x')o.rotation.z=Math.PI/2;o.position.set(x,y,z);p.add(o);return o};
 
 /* ---------- Bündeln: viele Einzelteile werden wenige Meshes, denn jedes Mesh ist ein eigener Auftrag an die Grafikkarte ----------

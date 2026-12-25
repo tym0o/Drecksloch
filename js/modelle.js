@@ -84,7 +84,7 @@ beschriften();
 
 /* Bausteine */
 const AN={rot:mat(0xd8291b),gruen:mat(0x35e07a,{emissive:0x1fae50,emissiveIntensity:.8}),licht:mat(0xfff6d8,{emissive:0xffe9a8,emissiveIntensity:.5}),grau:mat(0x565b60,{roughness:.55}),schwarz:mat(0x1b1a19,{roughness:.6}),horn:mat(0xb48a58)};
-const stab=(p,a,b,r,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),o=new THREE.Mesh(new THREE.CapsuleGeometry(r,A.distanceTo(B),4,8),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,B.sub(A).normalize());p.add(o)};
+const stab=(p,a,b,r,m)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),o=new THREE.Mesh(stabForm(r,A.distanceTo(B)),m);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(UP,B.sub(A).normalize());p.add(o)};
 function kabine(p,c,x,y,z,l,hh,w,o={}){const s=o.schraeg||0,u=hh*(o.sockel??.36),d=hh-u;
   box(l,u,w,c,p,x,y+u/2,z);if(!o.offen)ext([[-l/2+.04,0],[l/2-.04,0],[l/2-s-.04,d],[-l/2+.04,d]],w-.08,M.gl,p,x,y+u,z,.01);
   for(const q of [-1,1]){const zz=z+q*(w/2-.05);ext([[-l/2,0],[-l/2+.11,0],[-l/2+.11,d],[-l/2,d]],.1,o.holm||c,p,x,y+u,zz,.01);ext([[l/2-.11,0],[l/2,0],[l/2-s,d],[l/2-s-.11,d]],.1,o.holm||c,p,x,y+u,zz,.01);if(l>1.5&&!o.offen)box(.07,d,.06,o.holm||c,p,x-l*.08,y+u+d/2,z+q*(w/2-.02))}

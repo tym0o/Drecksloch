@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.2 Dünne Zinken (25.12.2026)
+
+- **Leichtere Geräte:** Zinken, Streben und dünne Stangen sind viel einfacher gebaut. Das große Schneidwerk braucht nur noch ein Siebtel der Rechenarbeit, Schwader, Wender und Drillmaschine ein Viertel. Man sieht keinen Unterschied, aber am iPad läuft der Hof beim Dreschen und Schwadern runder.
+
 ## 2.5.1 Schneller drin (25.12.2026)
 
 - **Startet schneller:** Baustelle und Hof sind je nach Gerät etwa eine Sekunde früher da
