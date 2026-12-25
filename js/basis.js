@@ -47,3 +47,5 @@ const offlineMalen=()=>document.documentElement.classList.toggle('offline',!navi
 addEventListener('online',offlineMalen);addEventListener('offline',offlineMalen);offlineMalen();
 document.addEventListener('click',e=>{if(navigator.onLine||!e.target.closest||!e.target.closest(OFFLINE_ZU))return;e.preventDefault();e.stopImmediatePropagation();
   const t='Du bist offline. Mehrspieler, Chat und Cloud gehen nur mit Internet, alles andere läuft weiter';if(typeof toast==='function')toast(t,3);else alert(t)},true);
+/* Kaputte Stände: Hat ein Feld in o eine andere Art als im Standard d (Liste, Objekt, Zahl), kommt der Standard hin. Was dort null ist, bleibt, wie es ist */
+function typHeil(o,d){for(const f in d){if(!(f in o)||d[f]===null)continue;const v=o[f],w=d[f];if(Array.isArray(w)?!Array.isArray(v):typeof w==='object'?!v||typeof v!=='object'||Array.isArray(v):typeof w==='number'&&(typeof v==='object'||!Number.isFinite(+v)))o[f]=w}return o}
