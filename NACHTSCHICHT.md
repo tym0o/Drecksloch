@@ -34,3 +34,4 @@ Oder von Hand: im [Wiki](https://github.com/tym0o/Drecksloch/wiki) auf „Edit�
 | `0ee54c4` | Walze repariert (`js/simulation.js`) | Sobald sie neben normalem Boden fuhr, ist das Spiel in jedem Bild abgestürzt und das Bild stand. Der Fehler ist auch in der Version, die gerade online ist |
 | `5736450` | README neu, neue Bilder, Guide berichtigt | Das README war voll mit alten Versionen, die Bilder zeigten das alte Menü. Im Guide standen noch Lava, alte Zahlen (36 statt 64 Fundstücke) und Randlinien, die es nicht mehr gibt |
 | `7a8ea2c` | Wiki-Seiten im Ordner `wiki/`, siehe oben | Veraltet, zwei Themen fehlten ganz (Abriss und Hausbau, Bagger-Battle) |
+| `bbbe1d6` | „Deine Figur“ auf dem Hof repariert (`js/figur.js`, `farming/menue.js`) | Die Seite blieb leer, weil ein Name nur im Baggerspiel existiert. Der Starttest fährt jetzt jede Maschine auch auf normalem Boden und öffnet alle Hofmenüs, damit so was auffällt |
