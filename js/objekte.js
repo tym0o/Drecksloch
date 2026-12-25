@@ -7,6 +7,9 @@ const KIND=[['Dino-Knochen',250,g=>{cyl(.1,1.1,M.bone,g,0,0,0,'x');for(const x o
 const finds=[];
 for(let i=0;i<64;i++){const k=KIND[i%5],g=new THREE.Group();k[2](g);shade(g);scene.add(g);finds.push({i,g,k,got:false,t:0})}
 function dressFinds(){seed=[4242,977,3131,8087,5519,6257,2718,7411,6841,9203,4711][map];for(const f of finds){let x=(rnd()*2-1)*38,z=YARD+6+rnd()*60;if(f.i===0){x=8;z=-12}if(f.i>23)z=44+rnd()*30;if(f.i>31){x=(rnd()*2-1)*(H-12);z=YV+8+rnd()*(Z1-YV-24)}/* In Grauhausen nie unter Straßen, Bauplätzen und Wasser */if(map===10)for(let n=1;n<30&&(fix[cell(x,z)]||wl[cell(x,z)]>-50&&h0[cell(x,z)]<wl[cell(x,z)]+.3||Object.values(PLAETZE).some(p=>Math.abs(x-p[0])<p[2]+1&&Math.abs(z-p[1])<p[3]+1)||bpAuf0(x,z,1));n++){x=(hash(f.i,n)*2-1)*(f.i>31?H-14:70);z=6+hash(n,f.i+9)*(f.i>31?Z1-24:110)}const y=h0[cell(x,z)]-1-rnd()*2.6;f.g.rotation.set(rnd()-.5,rnd()*6,rnd()-.5);f.g.position.set(x,y,z);f.g.scale.setScalar(1);const got=W.found.includes(f.i);Object.assign(f,{x,y,z,got,t:0});f.g.visible=!got}}
+/* Läuft am Ende von dress(), wenn alles steht: Was unter festem Boden, in einem Haus oder tief im Wasser liegt, bekäme nie jemand raus. Es rückt an die nächste freie Stelle, immer an dieselbe */
+const fundZu=(x,z)=>{const k=cell(x,z);return k<0||fix[k]||wl[k]-h0[k]>2.5||BAUTEN.some(b=>{const q=bauKasten(b),a=x-q.x,c=z-q.z;return Math.abs(a*q.fx+c*q.fz)<q.l+1&&Math.abs(c*q.fx-a*q.fz)<q.b+1})||map===10&&(Object.values(PLAETZE).some(p=>Math.abs(x-p[0])<p[2]+1&&Math.abs(z-p[1])<p[3]+1)||bpAuf0(x,z,1))};
+function fundeFrei(){for(const f of finds){if(f.got||!fundZu(f.x,f.z))continue;const t=h0[cell(f.x,f.z)]-f.y;for(let n=1;n<160;n++){const r=3+n*.7,a=hash(f.i,n)*6.283,x=clamp(f.x+Math.cos(a)*r,-H+8,H-8),z=clamp(f.z+Math.sin(a)*r,YV+6,Z1-8);if(fundZu(x,z)||[[2,0],[-2,0],[0,2],[0,-2]].some(q=>fundZu(x+q[0],z+q[1])))continue;f.x=x;f.z=z;f.y=h0[cell(x,z)]-t;f.g.position.set(x,f.y,z);break}}}
 
 /* Tore */
 let gates=[],gi=0,lapT=-1;
