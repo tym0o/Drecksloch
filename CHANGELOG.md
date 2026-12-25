@@ -6,6 +6,7 @@
 - **Winde für alle:** Die Seilwinde greift auch abgestellte und fremd gefahrene Maschinen, nicht mehr nur eine je Art. Steckst du fest, ziehen die dich auch raus
 - **Kipper frei tauschen:** Mit Baumaterial auf der Mulde kannst du jetzt in einen anderen Kipper umsteigen. Das Material bleibt auf seinem liegen
 - Auch Gäste können Baumaterial mit ihrem eigenen Kipper holen und abliefern
+- **Kalle fährt wieder:** Zwei Absperrungen standen genau vor dem Schottersilo, dein Kipperfahrer kam nie darunter. Jetzt ist die Einfahrt frei
 - Die Walze blieb auf Naturboden einfach stehen, jetzt fährt sie wieder überall
 - „Deine Figur“ lässt sich auch auf dem Hof wieder öffnen
 - Lange Namen bei Händler, Landhandel, Tuning und Weltauswahl sind am Handy ganz zu lesen
