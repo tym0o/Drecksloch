@@ -7,6 +7,8 @@
 - **Kipper frei tauschen:** Mit Baumaterial auf der Mulde kannst du jetzt in einen anderen Kipper umsteigen. Das Material bleibt auf seinem liegen
 - Auch Gäste können Baumaterial mit ihrem eigenen Kipper holen und abliefern
 - **Kalle fährt wieder:** Zwei Absperrungen standen genau vor dem Schottersilo, dein Kipperfahrer kam nie darunter. Jetzt ist die Einfahrt frei
+- **Aufträge am richtigen Ort:** In Grauhausen lag mancher zufällige Auftrag mitten auf der Straße, im Erztal halb im Wasser. Jetzt ist der Platz immer trocken und zum Graben
+- Am Schneepass gilt der Schnee nicht mehr als fertiger Wall
 - **Platz fürs Schaufelrad:** Die drei großen klemmten im Maschinenpark zwischen Zaun und Tor. Der Park ist jetzt breiter, und sie fahren einfach raus
 - Auch Walze und Tankwagen kommen geradeaus von ihrem Platz, ohne an einem Mast hängen zu bleiben
 - **Alle Fundstücke zu finden:** Auf der Wiese, im Steinbruch, im Riesenland und in Grauhausen lagen ein paar unter Beton oder in Häusern. Die liegen jetzt daneben in der Erde
