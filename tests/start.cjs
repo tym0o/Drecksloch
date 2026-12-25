@@ -11,6 +11,6 @@ const {start}=require('./hilfe.cjs');
     await p.waitForFunction('window.game&&!document.getElementById("bStart").disabled',null,{timeout:120000});
     await p.evaluate(w=>{begin();if(w!==map)loadMap(w)},w);await p.waitForTimeout(1500);
     await p.waitForFunction(w=>{try{return map===w&&playing&&!$('bStart').disabled}catch(e){return false}},w,{timeout:120000}); // ins Riesenland lädt die Seite neu
-    const m=await p.evaluate(()=>{for(let i=0;i<7;i++){go(i);K.KeyW=true;for(let n=0;n<30;n++)step(.016);K.KeyW=false}return map});if(m!==w)throw Error('Welt '+m+' statt '+w)});
-  if(!nur||nur.includes('hof'))await lauf('Hof','/farming.html','',async p=>{await p.waitForFunction('window.hof',null,{timeout:120000});await p.mouse.click(320,180);await p.waitForTimeout(4000)});
+    const m=await p.evaluate(()=>{for(let i=0;i<7;i++){go(i);K.KeyW=true;for(let n=0;n<30;n++)step(.016);/* und einmal draußen auf normalem Boden: */const v=V[i];Object.assign(v,{x:i*9-27,z:12,v:0});for(let n=0;n<40;n++)step(.03);K.KeyW=false}return map});if(m!==w)throw Error('Welt '+m+' statt '+w)});
+  if(!nur||nur.includes('hof'))await lauf('Hof','/farming.html','',async p=>{await p.waitForFunction('window.hof',null,{timeout:120000});const alle=await p.evaluate(()=>[...document.querySelectorAll('#start section[data-s]')].map(e=>e.dataset.s));for(const s of alle)await p.evaluate(s=>zeigSeite(s),s);await p.evaluate(()=>zeigSeite('haupt'));/* jede Menüseite einmal öffnen */await p.evaluate(()=>losAckern());await p.waitForTimeout(4000)});
   await b.close();server.close();process.exit(kaputt?1:0)})();
