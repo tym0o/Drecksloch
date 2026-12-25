@@ -105,6 +105,9 @@ Die 2.0 hat `tym0o` am 22.12.2026 freigegeben, sie ist draußen. Für die nächs
 | `js/neubau.js` | Neubauten als Bauprojekte: Messarten `abriss` und `schutt`, sieben Projekte, alte Brücke befahrbar (`abDeck`) |
 | `js/stadtbild.js` | Häuser drumherum (`SB_HAUS`), Lampen, Ortsschild, wird mit jedem Neubau bunter (`stadtBunt()`, `W.bunt`) |
 | `js/abnetz.js` | Abriss im Mehrspieler: `anSenden()` beim Gastgeber, `anLesen()` beim Gast, Treffer von Gästen `abh` und `abt`, Gäste in Abrissmaschinen `sma`, `smz`, `smh`, `smb` (`anSitze()`, `anGastFahrt()`) |
+| `js/haeuser.js` | Die acht Häuser für die freien Bauplätze (`HAUS_ART`), Farben (`HAUS_WAND`, `HAUS_DACH`), Gärten (`HAUS_GARTEN`). Nur hinten anhängen, `W.haus` speichert Nummern |
+| `js/bauplatz.js` | Freie Bauplätze: Projekte mit `frei:1`, Haus hinstellen (`bpStell()`), bauen, umgestalten, Bewohner, Auswahl mit Vorschau (`BPS`, `#bauplatz`), Stand in `W.haus` |
+| `js/selberbau.js` | Selber bauen: Baukran (`bauKr`, Sondermaschine mit `fest:1`), Kelle (`sbKelle()`, `sbMauern()`), was gerade dran ist (`sbPhase()`), Nachrichten `bkr` und `bks` |
 | `js/leistung.js` | Leistungstest in den Grafikeinstellungen (`leistungTest()`), solange `LT.an` gilt, steht die Hauptschleife |
 | `js/start.js` | Kamera, `step()`, Hauptschleife, `window.game` zum Testen |
 
@@ -185,6 +188,7 @@ Regeln dazu:
 - Solange `TM.an` gilt, kommen Gas, Lenken, Kippen und Schild aus `TM` statt von Tasten. Neue Eingaben in Kipper, Walze oder Raupe müssen das beachten. Vor dem Silo (x 30, z bis -10) muss frei bleiben.
 - `S.hof` nennt die gebauten Gebäude. Gebaut wird weiter in bauhof.js, `HOFT` sortiert danach der Lage nach in Gruppen. Neues zu einem Gebäude gehört in seinen Kasten oder direkt in `HOFT[id].g`, Wände bekommen `hof:id`. Nach jeder Änderung `hofZeigen()`.
 - Abriss: Alte Häuser sind keine `BAUTEN`, gegen sie stößt `abWaende()`. Im Mehrspieler rechnet nur der Gastgeber, bei Gästen darf nichts `abBrich()` oder `schNeu()` rufen. `SCHN` ist bei allen gleich, gespart wird über `SCHGR`. Neue Behälter für Schutt in `SBE` eintragen, die `id` steht im Spielstand.
+- Freie Bauplätze: `BPL` steht in stadt.js, `id` und Lage nie ändern. `W.haus[Platz]` ist `{h:[Haus,Wand,Dach,Garten], n:[…] solange gebaut wird, s:1 selber gebaut}`. Die Häuser liegen mit in `abL`, ihre Nummer ist `o.nr` (ab 100), nie der Platz in `abL`. Solange `o.bau` gilt, geht nichts kaputt. Material `ziegel` und die letzte Fuhre baut man mit der Kelle, alles andere mit dem Baukran. `fuhren` je Haus und `ph` der Teile müssen zusammenpassen.
 - Fahrbahnen in der Luft: `deck` im Projekt füllt `dk[k]`. `hAt()` und `rhAt()` liefern dort die Brücke, `h[k]` den Boden darunter. Mit Wänden (`waende`) absperren, sonst springt von unten jemand hoch.
 - `grT[k]` ist der Boden, unter den keiner gräbt. Beton aus Projekten setzt `fix` und `grT` nach jedem Laden neu (`pjFest`).
 - Stationen im Gelände legt `hubNeu({..., frei:1, an:true})` an.

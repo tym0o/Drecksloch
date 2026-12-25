@@ -1,11 +1,18 @@
 # Changelog
 
-## 2.4 Zusammen abreißen (24.12.2026)
+## 2.4 Stein auf Stein (25.12.2026)
 
+- **Eigene Häuser:** In Grauhausen sind sechs Bauplätze frei. Am Schild suchst du dir aus, was hinkommt: Häuschen, Fachwerkhaus, Giebelreihe, Bäckerei, Villa, Hochhaus, Windmühle oder Burg. Dazu Wandfarbe, Dachfarbe und Garten, alles sofort in 3D zu sehen
+- **Richtig selber bauen:** Fundament ausbaggern, Material mit dem Kipper holen und dann ran. Mit dem Baukran hängst du Wände, Balken und Dachteile an, drehst sie passend zum Umriss und lässt sie ab. Ziegel mauerst du zu Fuß mit der Kelle. Bringt die Hälfte mehr, und wer genau absetzt, bekommt am meisten
+- **Oder bauen lassen:** Der Bautrupp macht es auch ohne dich, umschalten geht jederzeit am Schild
+- **Alles wieder abreißen:** Dein Haus geht genauso kaputt wie die alten. Danach baust du was Neues hin, reparierst es oder streichst es um. Die Leute, die drin wohnen, finden Abriss nicht so lustig
 - **Abrissmaschinen für alle:** Im Mehrspieler dürfen jetzt auch Gäste in Langer Lulatsch, Brocki, Dicke Berta und Abroller. Hinlaufen, einsteigen, Wand weg. Einer schwingt die Birne, einer beißt oben, einer fährt den Schutt weg
 - **Gemeinsam kaufen:** Fehlt die Maschine noch, können Gäste sie aus der gemeinsamen Kasse kaufen
 - Abgestellte Container stehen im Mehrspieler jetzt auch Gästen im Weg, und Maschinen vom Gastgeber ebenso
 - Sitzt du in einer Sondermaschine, hörst du die Geräusche von dort und nicht mehr von deinem geparkten Bagger
+- Im Mehrspieler baut ihr zusammen: Einer holt Ziegel, einer mauert, einer sitzt im Kran
+- Neues Kapitel in der Fahrschule: „Eigenes Haus bauen“. Dazu zwei Ziele und ein Straßenfest, wenn alle sechs Plätze voll sind
+- „Platt machen“ stellt in Grauhausen jetzt auch die alten Häuser wieder hin
 - Alle in der Runde brauchen die neue Version
 
 ## 2.3 Abriss! (24.12.2026)

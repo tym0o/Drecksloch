@@ -62,7 +62,17 @@ const LERN=[
   {t:()=>'Rechts vom Tor stehen die Spezialisten: Langer Lulatsch, Dicke Berta, Brocki und der Abroller. Hingehen, einsteigen, in der Karriere erst kaufen',ok:()=>!!smIch&&!!smIch.kauf},
   {t:()=>'Lulatsch, Brocki: Maus aufs Haus halten, E wechselt das Werkzeug. Berta: E, dann halten und loslassen. Abroller: E stellt den Container ab',d:()=>'Lulatsch, Brocki: Maus aufs Haus halten, E wechselt das Werkzeug. Berta: E, dann Maus halten und loslassen. Abroller: E stellt den Container ab'},
   {t:()=>'Hohe Häuser sprengst du: Dynamit (Aktionsrad oder Taste 9) unten auf einer Seite an die Wand, dann zünden. Das Haus kippt dahin, wo das Loch ist'},
-  {t:()=>'Ist der Platz leer, geht es weiter wie bei jedem Bauprojekt: Boden machen, Material holen, neu bauen. Sieben Neubauten, und die Stadt wird bunt'}]}];
+  {t:()=>'Ist der Platz leer, geht es weiter wie bei jedem Bauprojekt: Boden machen, Material holen, neu bauen. Sieben Neubauten, und die Stadt wird bunt'}]},
+ {id:'hausbau',name:'Eigenes Haus bauen',text:'Bauplatz, Baukran, Kelle',geht:()=>map===10&&!NET.gast,nein:'Erst im Menü unter „Welt“ nach Grauhausen fahren',l:[
+  {t:()=>'Gleich hinter dem Tor sind sechs Plätze mit Flatterband abgesteckt. Stell dich ans blaue Schild und schau dir einen an'+(isTouch?'':': F'),ok:()=>!$('bauplatz').hidden||!!lernBau()},
+  {t:()=>'Such dir ein Haus aus, dazu Farbe, Dach und Garten. Dann „Bauen“',ok:()=>!!lernBau()},
+  {t:()=>'Erst das Fundament: Was rot leuchtet, muss mit dem Bagger raus',ok:()=>lernBau()&&pjSt(lernBau()).s>=BP_N},
+  {t:()=>'Mit dem Kipper Beton vom Baustofflager holen und auf dem Platz abkippen',ok:()=>lernBau()&&pjSt(lernBau()).l>0},
+  {t:()=>'Lauf zum gelben Baukran neben dem Platz und steig ein',ok:()=>smIch===bauKr},
+  {t:()=>'Fahr den Haken über das Material, dann '+(isTouch?'„Ablassen“':'Leertaste')+' halten',ok:()=>!!bauKr.last},
+  {t:()=>(isTouch?'„Drehen“':'E')+' dreht die Last, bis sie zum Umriss passt. Drüber fahren und ablassen. Je genauer, desto mehr Geld',ok:()=>lernBau()&&pjSt(lernBau()).b>.1},
+  {t:()=>'So geht es weiter: Fuhre holen, aufbauen. Ziegel mauerst du zu Fuß: ans Haus stellen, '+(isTouch?'„Mauern“':'E')+', und immer dahin laufen, wo es leuchtet. Keine Lust? Am Schild übernimmt der Bautrupp'}]}];
+const lernBau=()=>pjL.find(r=>r.d.frei&&bpLaeuft(r.d.p));
 let lern=null;const lernDurch=()=>{const l=rd('dreckspatz-lern');return Array.isArray(l)?l:[]};
 const lernFoto=()=>({p:V.map(v=>[v.x,v.z]),kp:kp.load,ex:ex.load,pf:pfZahl(),ka:karte.art});
 function lernStart(id='start'){const k=LERN.find(k=>k.id===id);if(!k)return;lernAus();lern={k,i:0,a:lernFoto(),iv:setInterval(lernTick,300)};lernMalen()}

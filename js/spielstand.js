@@ -13,7 +13,7 @@ const wr=(k,v)=>{const s=JSON.stringify(v),q=pKey(k);return setz(q,s)||aufraeume
 /* Erst wenn der Speicher voll ist: Gelände löschen, das seit den großen Welten keiner mehr laden kann (Format v:3 außer Erztal, dazu der alte Vulkan) */
 function aufraeumen(){let n=0;try{for(const k of Object.keys(localStorage))if(/^dreckspatz(@[a-z0-9]+)?-/.test(k)&&!/erztal$|-7$/.test(k)&&/"v":3,/.test(localStorage.getItem(k).slice(0,40))){localStorage.removeItem(k);n++}}catch(e){}return n>0}
 const HOFALT=['werk','buero','haendler','umkleide','bude','wasch'],HOFIDS=[...HOFALT,'riesen']; // Gebäude auf dem Bauhof, siehe hof.js
-const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,abr:null,tr:null,trL:null,mul:null,rec:null}); // steine null: werden neu verstreut
+const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,abr:null,tr:null,trL:null,mul:null,rec:null,haus:null}); // steine null: werden neu verstreut
 /* Cheats wirken nur in der Sandbox, sonst gelten immer diese Werte */
 const OHNE={fest:false,sprit:false,tempo:1,loeffel:1,arm:1,mond:false,flug:false};
 let cheat={...OHNE},modus='karriere',known=false,S,W,map=0;

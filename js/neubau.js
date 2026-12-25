@@ -1,13 +1,15 @@
 /* ---------- Neubauten in Grauhausen ----------
    Sieben Bauprojekte (Aufbau wie projekte2.js): erst weg mit dem Altbau (abriss), dann der Schutt (schutt), dann Boden, Fuhren, Neubau. alt nennt die Häuser aus ALTBAU.
    Sobald einer den Altbau anknabbert, geht das Projekt von allein los. Kürzel, Schritte und Fuhren nie umsortieren, W.proj speichert Nummern */
-const nbAlt=d=>(d.alt||[]).map(abVon).filter(Boolean),nbRest=d=>{let m=0;for(const id of d.alt){const o=abVon(id),p=PLAETZE[id]||(o&&[o.x,o.z,9,22]);if(p)m+=schMenge(p[0],p[1],p[2]+9,p[3]+9)}return m};
+const nbAlt=d=>d.frei?d.p.o?[d.p.o]:[]:(d.alt||[]).map(abVon).filter(Boolean);
+/* Wo der Schutt zählt: [x, z, halbe Breite, halbe Tiefe]. Freie Bauplätze (bauplatz.js) liegen eng, da nur knapp drumherum */
+const nbOrte=d=>d.frei?[[d.p.x,d.p.z,BP_R+1.6,BP_R+1.6]]:d.alt.map(id=>{const o=abVon(id),p=PLAETZE[id]||(o&&[o.x,o.z,9,22]);return p&&[p[0],p[1],p[2]+9,p[3]+9]}).filter(Boolean),nbRest=d=>nbOrte(d).reduce((m,p)=>m+schMenge(...p),0);
 PJ_ZAHL.abriss=(r,a,s)=>{const l=nbAlt(r.d);let w=0,n=0;for(const o of l){w+=abAnteil(o);n+=o.T.reduce((q,t)=>q+(t.leicht?0:1),0)}return[n?Math.min(abK.length?99:100,Math.round(w/n/.9*100)):100,100]};
 PJ_ZAHL.schutt=(r,a,s)=>{if(abK.length)return[0,Math.max(1,Math.round(s.v||1))];const m=nbRest(r.d);if(!NET.gast&&m>(s.v||0))s.v=m;const z=(s.v||0)*.9;return z<.5?[1,1]:[Math.min(z,(s.v-m)),z]};
 /* Der Rest vom Altbau fällt, die letzten Krümel kommen weg */
 const nbUm=(r,still)=>{if(NET.gast)return;for(const o of nbAlt(r.d))for(const t of o.T){if(t.st)continue;if(still){t.st=2;t.k=null;abSetz(o,t.i)}else abBrich(o,t.i,0,.4,0,true)}for(const o of nbAlt(r.d)){o.weg=o.T.reduce((a,t)=>a+(t.st?1:0),0);o.neu=true;abDeck(o)}changed=true};
-const nbFegen=r=>{if(NET.gast)return;for(const id of r.d.alt){const o=abVon(id),p=PLAETZE[id]||[o.x,o.z,9,22];for(const s of sch)if(s.st===LIEGEN&&Math.abs(s.x-p[0])<p[2]+9&&Math.abs(s.z-p[1])<p[3]+9)schWeg(s)}};
-const nbWegK=r=>{for(const k of abK.slice())if(r.d.alt.includes(k.o.d.id)){for(const t of k.t){t.st=2;t.k=null;abSetz(k.o,t.i)}k.t.length=0;abKWeg(k)}};
+const nbFegen=r=>{if(NET.gast)return;for(const p of nbOrte(r.d))for(const s of sch)if(s.st===LIEGEN&&Math.abs(s.x-p[0])<p[2]&&Math.abs(s.z-p[1])<p[3])schWeg(s)};
+const nbWegK=r=>{for(const k of abK.slice())if(nbAlt(r.d).includes(k.o)){for(const t of k.t){t.st=2;t.k=null;abSetz(k.o,t.i)}k.t.length=0;abKWeg(k)}};
 const nbAb=(t,tipp,ort)=>({art:'abriss',t,kurz:'egal womit',tipp,ort:[...ort,1],mag:()=>false,einheit:' %',sofort:r=>{nbWegK(r);nbUm(r,true)}}),nbSchutt=()=>({art:'schutt',t:'Schutt wegfahren',kurz:'zum Recyclinghof',tipp:'Aufladen mit Bagger, Radlader oder Greifer und auf die Betonfläche am Recyclinghof kippen. Dort gibt es Kohle für jeden Brocken',ort:[-57,34,1],mag:()=>false,einheit:' m³',an:r=>nbUm(r),sofort:nbFegen});
 const nbNeu=o=>{o.schritte.forEach((a,i)=>{if(i===2){const f=a.an;a.an=(r,s)=>{nbFegen(r);if(f)f(r,s)}}});PROJ.push({map:10,weit:480,ruf:6,...o})};
 /* Fahrbahn der alten Brücke: je Platte ein Stück in der Luft */

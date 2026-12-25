@@ -65,7 +65,7 @@ const hat=m=>m.pass?passHat(m.pass):!m.id||frei()||S.kauf.includes(m.id),preis=c
 /* Schriftzuege. Werden neu gemalt, sobald die Schrift geladen ist */
 const schilder=[];
 function schrift(p,t,w,hh,x,y,z,ry=0,fg='#1f1a15',bg='',rz=0){const c=document.createElement('canvas');c.height=96;c.width=Math.round(96*w/hh);const g=c.getContext('2d'),tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=4;
-  let rand=0;const malen=n=>{if(n!==undefined)rand=n;g.clearRect(0,0,c.width,96);if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,96)}g.fillStyle=fg;g.font='900 88px "Saira Extra Condensed",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';if(rand&&!bg){g.lineWidth=13;g.lineJoin='round';g.strokeStyle=tmp.set(fg).getHSL({}).l>.4?'#1b1a19':'#f4f0e6';g.strokeText(t,c.width/2,52,c.width-22)}g.fillText(t,c.width/2,52,c.width-14);tx.needsUpdate=true};malen();schilder.push(malen);
+  let rand=0;const malen=n=>{if(n!==undefined)rand=n;g.clearRect(0,0,c.width,96);if(bg){g.fillStyle=bg;g.fillRect(0,0,c.width,96)}g.fillStyle=fg;g.font='900 88px '+TITEL;g.textAlign='center';g.textBaseline='middle';if(rand&&!bg){g.lineWidth=13;g.lineJoin='round';g.strokeStyle=tmp.set(fg).getHSL({}).l>.4?'#1b1a19':'#f4f0e6';g.strokeText(t,c.width/2,52,c.width-22)}g.fillText(t,c.width/2,52,c.width-14);tx.needsUpdate=true};malen();schilder.push(malen);
   const o=new THREE.Mesh(new THREE.PlaneGeometry(w,hh,12,1),new THREE.MeshStandardMaterial({map:tx,transparent:!bg,roughness:.6,polygonOffset:true,polygonOffsetFactor:-2}));o.schild=[w,hh];o.malen=malen;o.neu=(x,f)=>{t=x;fg=f||fg;malen()};o.position.set(x,y,z);o.rotation.set(0,ry,rz);p.add(o);return o}
 const beide=(p,t,w,hh,x,y,z,fg,bg,rz=0)=>{schrift(p,t,w,hh,x,y,z,0,fg,bg,rz);schrift(p,t,w,hh,x,y,-z,Math.PI,fg,bg,-rz)};
 /* Schilder auf ihre Fläche setzen: Strahlen von vorn messen, wie weit das Blech rausschaut, dann knapp davor. Auf runden Hecks biegt sich das Schild mit */
@@ -78,7 +78,7 @@ function schilderRaus(w){w.updateMatrixWorld(true);const alle=[];w.traverseVisib
     const da=h.filter(q=>q>-1);o.treffer=da.length;if(!da.length)continue;const rand=Math.max(h[0],h[12],-.45),bauch=Math.max(0,h[6]-rand),k=bauch>.03&&h[3]<h[6]&&h[9]<h[6]?bauch/(b*b*.22):0;
     let a=-1;h.forEach((q,i)=>{if(q>-1)a=Math.max(a,q+k*((i/12-.5)*b*.94)**2)});if(k){const p=o.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,-k*p.getX(i)**2);o.geometry.computeVertexNormals()}
     o.translateZ(a+.012);o.raus=a;o.updateMatrixWorld(true)}}
-if(document.fonts)document.fonts.load('900 88px "Saira Extra Condensed"').then(()=>{for(const m of schilder)m()}).catch(()=>{});
+schriftNach(()=>{for(const m of schilder)m()});
 
 beschriften();
 

@@ -422,6 +422,22 @@ Der normale Bagger kann auch einreißen: Löffel gegen die Wand schwingen oder d
 
 Bei Schutt-Aufträgen vom Schwarzen Brett zeigt der Strahl erst auf den Haufen, mit Ladung dann auf den Recyclinghof. Liegt in der Stadt nichts mehr rum, wird extra etwas abgekippt.
 
+## Eigenes Haus bauen
+
+Hinter dem Tor von Grauhausen sind sechs Plätze mit Flatterband abgesteckt. Stell dich in den Ring am blauen Schild und drück F.
+
+1. **Aussuchen:** Acht Häuser, elf Wandfarben, neun Dachfarben, sechs Gärten. Ziehen dreht die Ansicht, Mausrad oder zwei Finger zoomen. Darunter steht, wer baut: du selber (die Hälfte mehr Geld) oder der Bautrupp.
+2. **Fundament:** Acht mal sieben Meter, einen halben Meter tief. Rot muss raus. Den Dreck darfst du daneben kippen.
+3. **Material:** Mit dem Kipper am Baustofflager laden, auf dem Platz abkippen. Größere Kipper nehmen mehrere Fuhren auf einmal.
+4. **Baukran:** Zum gelben Kran laufen, F. W A S D bewegt den Haken in Blickrichtung, die Maus dreht die Sicht. Haken über das Material, Leertaste halten: Es hängt. E dreht die Last, bis der Umriss hell wird, dann drüberfahren und Leertaste halten. Je genauer du triffst, desto mehr gibt es, drei Mal perfekt hintereinander wird gezählt.
+5. **Mauern:** Ziegel und den Garten machst du zu Fuß. Geh ans Haus und drück E, dann läufst du am Bau entlang immer dahin, wo es leuchtet. Die Steine fliegen von allein an ihren Platz.
+
+Am Schild (oder im Menü unter „Firma“) kannst du mitten im Bau zwischen dir und dem Bautrupp umschalten. Steht das Haus, zieht jemand ein.
+
+**Umbauen:** Am Schild änderst du Farbe, Dach und Garten für kleines Geld, Schäden werden dabei repariert. Für ein anderes Haus muss das alte weg: abreißen, Schutt wegfahren, neu bauen.
+
+**Mehrspieler:** Alle dürfen aussuchen, baggern, liefern, mauern und in den Baukran. In den Kran passt einer.
+
 ## Steine und Brecher
 
 1. Mit dem Bagger auf einen Stein zielen und drücken. Der Löffel nimmt nur den Stein, keine Erde. Das geht nur, wenn im Löffel noch nicht viel Erde ist.

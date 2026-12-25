@@ -75,7 +75,7 @@ function fuhren(dt){const r=fuProj(),w=W.fuhre;if(w&&!r&&!NET.gast)W.fuhre=null;
   let will=false;for(const q of pjL){if(fuWill(q)&&!(W.fuhre&&W.fuhre.id===q.d.id))will=true;fuStapel(q)}lagerHub.an=will&&!W.fuhre;trupp(dt)}
 /* Was geliefert, aber noch nicht verbaut ist, liegt da. Der Stapel schrumpft, während gebaut wird */
 function fuStapel(r){const s=pjSt(r),F=FUHREN[r.d.id],n=F.length,an=s&&!s.f&&s.s===r.d.schritte.length&&s.l!==undefined,q=an?(s.b/fuZeit(r.d))*n:0,i=Math.floor(q+1e-4),da=an&&s.l>i,key=da?i+'/'+s.l:'';
-  if(key!==(r.stK||'')){r.stK=key;if(r.stG)pjG.remove(r.stG);r.stG=null;if(da){const g=r.stG=new THREE.Group(),[x,z]=fuOrt(r.d);for(let k=i;k<s.l;k++){const o=fuBau(F[k][0]);o.position.set(0,0,(k-i)*2.8);g.add(o)}g.position.set(x,hAt(x,z)+.04,z);pjG.add(g)}}
+  if(key!==(r.stK||'')){r.stK=key;if(r.stG)pjG.remove(r.stG);r.stG=null;if(da){const g=r.stG=new THREE.Group(),[x,z]=fuOrt(r.d);for(let k=i;k<s.l;k++){const o=fuBau(F[k][0]);o.position.set(0,0,(k-i)*2.8);g.add(o)}g.position.set(x,hAt(x,z)+.04,z);if(r.d.frei)g.rotation.y=r.d.dreh;pjG.add(g)}}
   if(r.stG){r.stG.children[0].visible=!(kran.last&&kran.last.r===r);const l=r.stG.children[0].children,k=Math.ceil(l.length*(1-clamp((q-i)*1.15,0,1)));for(let a=0;a<l.length;a++)l[a].visible=a<k}}
 
 /* ---- Aus vielen kleinen Stücken zusammensetzen: Das Teil wird zerlegt, von unten nach oben sortiert, und der Kran lässt Stück für Stück runter ---- */
@@ -94,7 +94,7 @@ const TRUPP=[[2,3,1,2,0,1,1,6,3,5,1],[2,1,4,0,0,2,1,0,5,5,1],[2,5,2,4,1,0,1,3,2,
 function trupp(dt){const r=pjL.find(q=>{const s=pjSt(q);return s&&!s.f&&s.s===q.d.schritte.length}),c=cam.position,an=r&&playing&&Math.hypot(c.x-r.d.mitte[0],c.z-r.d.mitte[2])<110;
   for(const [i,p] of TRUPP.entries()){if(!an){if(p.g)p.g.visible=false;p.r=null;continue}if(!p.g){p.g=figurBauen(p.aus);scene.add(p.g)}p.g.visible=true;const [ox,oz]=fuOrt(r.d),baut=r.haken;
     if(p.r!==r){p.r=r;p.x=p.tx=ox+i*1.6-4;p.z=p.tz=oz+3.4;p.arbeit=0}
-    const dx=p.tx-p.x,dz=p.tz-p.z,d=Math.hypot(dx,dz);let v=0;if(d>.25&&!p.arbeit){v=Math.min(2.1,d*3);const nx=p.x+dx/d*v*dt,nz=p.z+dz/d*v*dt;if(Math.abs(hAt(nx,nz)-hAt(p.x,p.z))>.4||wlAt(nx,nz)>hAt(nx,nz)+.2||BAUTEN.some(b=>Math.abs(b.x-nx)<b.l+.2&&Math.abs(b.z-nz)<b.b+.2&&!b.yaw)){p.tx=p.x;p.tz=p.z}else{p.x=nx;p.z=nz}p.yaw+=wrap(Math.atan2(-dz,dx)-p.yaw)*(1-Math.exp(-8*dt))}
+    const dx=p.tx-p.x,dz=p.tz-p.z,d=Math.hypot(dx,dz);let v=0;if(d>.25&&!p.arbeit){v=Math.min(2.1,d*3);const nx=p.x+dx/d*v*dt,nz=p.z+dz/d*v*dt;if(Math.abs(hAt(nx,nz)-hAt(p.x,p.z))>.4||wlAt(nx,nz)>hAt(nx,nz)+.2||r.d.frei&&bpHier(r.d.p,nx,nz)||BAUTEN.some(b=>Math.abs(b.x-nx)<b.l+.2&&Math.abs(b.z-nz)<b.b+.2&&!b.yaw)){p.tx=p.x;p.tz=p.z}else{p.x=nx;p.z=nz}p.yaw+=wrap(Math.atan2(-dz,dx)-p.yaw)*(1-Math.exp(-8*dt))}
     else{if(!p.arbeit)p.arbeit=2+Math.random()*3;p.yaw+=wrap(Math.atan2(-(r.d.mitte[2]-p.z),r.d.mitte[0]-p.x)-p.yaw)*(1-Math.exp(-5*dt));if((p.arbeit-=dt)<=0){p.arbeit=0;const w=baut&&Math.random()<.6?[baut.c.x,baut.c.z]:[ox,oz],a=Math.random()*6.283,q=2+Math.random()*5;p.tx=w[0]+Math.cos(a)*q;p.tz=w[1]+Math.sin(a)*q}}
     p.lauf+=v*dt*3.2;p.g.position.set(p.x,hAt(p.x,p.z),p.z);p.g.rotation.y=p.yaw;figurLauf(p.g,v,p.lauf,0,p.arbeit&&baut?1:0,dt)}
   /* Schweißfunken am frischen Teil */

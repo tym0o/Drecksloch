@@ -12,6 +12,8 @@ const CORE=[
   '../farming/hof.jpg',
   '../CHANGELOG.md',
   '../css/style.css',
+  '../css/schrift/titel.woff2',
+  '../css/schrift/text.woff2',
   '../farming/farming.css',
   '../js/aktionsrad.js',
   '../js/auftraege.js',
@@ -80,11 +82,14 @@ const CORE=[
   '../js/altbau.js',
   '../js/schutt.js',
   '../js/stadt.js',
+  '../js/haeuser.js',
   '../js/abmaschinen.js',
   '../js/recycling.js',
   '../js/neubau.js',
   '../js/stadtbild.js',
   '../js/abnetz.js',
+  '../js/bauplatz.js',
+  '../js/selberbau.js',
   '../js/leistung.js',
   '../js/duell.js',
   '../js/pass.js',
@@ -129,8 +134,7 @@ const CORE=[
   '../farming/tiere.js'
 ];
 const OPTIONAL=[
-  'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js',
-  'https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;900&family=Saira:wght@500;700&display=swap'
+  'https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js'
 ];
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -181,7 +185,7 @@ self.addEventListener('fetch',event=>{
   const inApp=url.origin===self.location.origin&&url.pathname.startsWith(appPath);
   const root=new URL('../',self.registration.scope).pathname;
   const sharedAsset=url.origin===self.location.origin&&(['js/','css/','farming/'].some(d=>url.pathname.startsWith(root+d))||url.pathname===root+'CHANGELOG.md');
-  const externalAsset=url.hostname==='cdn.jsdelivr.net'||url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com';
+  const externalAsset=url.hostname==='cdn.jsdelivr.net';
   if(!inApp&&!sharedAsset&&!externalAsset)return;
 
   event.respondWith((async()=>{

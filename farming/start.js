@@ -39,7 +39,7 @@ tierStart();ichNeu();Object.assign(fuss,{x:93,z:88,yaw:-.5});fuss.y=rhAt(fuss.x,
 $('keys').innerHTML=TASTEN.map(([k,t])=>`<dt>${k}</dt><dd>${t}</dd>`).join('');$('standText').textContent=HOFMODI[modus].name+', '+KARTE.name+(neuerHof?modus==='karriere'?': Deine Kohle vom Bau ist schon da, dazu gibt es '+eur(STARTGELD)+' Startgeld':', neuer Hof':`, Tag ${FS.tag}${frei()?'':', '+eur(FS.geld)}, ${FS.land.length} ${FS.land.length===1?'Feld':'Felder'}`);
 $('bStart').textContent=neuerHof?'Hof übernehmen':'Weiterspielen';$('bStart').disabled=false;
 /* ---- Hauptmenü: aufgebaut wie im Hauptspiel (js/hauptmenue.js). Anderer Modus heißt anderer Spielstand, darum lädt die Seite dafür neu ---- */
-const zeigSeite=s=>{for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='netz')netzMalen();umkAuf(s==='figur');$('start').scrollTop=0};
+const zeigSeite=s=>{$('start').dataset.seite=s;for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='netz')netzMalen();umkAuf(s==='figur');$('start').scrollTop=0};
 $('start').addEventListener('click',e=>{const b=e.target.closest('[data-zu]');if(b)zeigSeite(b.dataset.zu)});
 let wahlH=modus;$('modi').innerHTML=Object.keys(HOFMODI).map(m=>`<button data-m="${m}" aria-pressed="${m===modus}"><b>${HOFMODI[m].name}</b><small>${HOFMODI[m].text}</small></button>`).join('');
 $('modi').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;wahlH=b.dataset.m;for(const q of $('modi').children)q.setAttribute('aria-pressed',q===b)};

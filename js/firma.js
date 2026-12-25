@@ -16,7 +16,7 @@ const fiLogo=(g,f,x,y,s,c)=>{const o=document.createElement('canvas');o.width=o.
 const fiBild={};for(const [n,w,hh] of [['logo',256,256],['schild',768,256],['fahne',384,240]]){const c=document.createElement('canvas');c.width=w;c.height=hh;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;fiBild[n]={c,g:c.getContext('2d'),t,m:new THREE.MeshStandardMaterial({map:t,transparent:n!=='fahne',roughness:.6,side:n==='fahne'?THREE.DoubleSide:THREE.FrontSide,polygonOffset:true,polygonOffsetFactor:-2,visible:false})}}
 function fiMalen(f){const a=fiHex(f),k=fiInk(f);
   {const {g,t}=fiBild.logo;g.clearRect(0,0,256,256);g.fillStyle=k;g.beginPath();g.arc(128,128,126,0,7);g.fill();g.fillStyle=a;g.beginPath();g.arc(128,128,112,0,7);g.fill();fiLogo(g,f,56,56,144,k);t.needsUpdate=true}
-  {const {g,t}=fiBild.schild;g.clearRect(0,0,768,256);g.fillStyle=k;g.beginPath();g.roundRect(2,2,764,252,44);g.fill();g.fillStyle=a;g.beginPath();g.roundRect(14,14,740,228,34);g.fill();fiLogo(g,f,34,40,176,k);g.fillStyle=k;g.textBaseline='middle';g.textAlign='center';let s=170;const w=()=>{g.font=`900 ${s}px "Saira Extra Condensed",Impact,sans-serif`;return g.measureText(f.name.toUpperCase()).width};while(s>70&&w()>500)s-=6;w();g.fillText(f.name.toUpperCase(),480,138,510);t.needsUpdate=true}
+  {const {g,t}=fiBild.schild;g.clearRect(0,0,768,256);g.fillStyle=k;g.beginPath();g.roundRect(2,2,764,252,44);g.fill();g.fillStyle=a;g.beginPath();g.roundRect(14,14,740,228,34);g.fill();fiLogo(g,f,34,40,176,k);g.fillStyle=k;g.textBaseline='middle';g.textAlign='center';let s=170;const w=()=>{g.font=`900 ${s}px ${TITEL}`;return g.measureText(f.name.toUpperCase()).width};while(s>70&&w()>500)s-=6;w();g.fillText(f.name.toUpperCase(),480,138,510);t.needsUpdate=true}
   {const {g,t}=fiBild.fahne;g.fillStyle=a;g.fillRect(0,0,384,240);fiLogo(g,f,102,30,180,k);t.needsUpdate=true}}
 
 /* ---- Aufkleber auf den Maschinen: sucht auf beiden Seiten die größte glatte Blechfläche ---- */
@@ -38,7 +38,7 @@ let fiAlt='';
 function firmaAn(){const f=S.firma=fiLies(S.firma),k=JSON.stringify(f);if(k===fiAlt)return;const war=fiAlt?JSON.parse(fiAlt):null;fiAlt=k;for(const n in fiBild)fiBild[n].m.visible=!!f;
   if(f)fiMalen(f);BHSCHILD.tor.neu(f?f.name.toUpperCase():'DRECKSLOCH BAU',f?(f.farbe===12?'#f1eee6':fiHex(f)):'#ffb700');BH.gelb.color.setHex(f?LACKE[f.farbe]:0xffb700);BHSCHILD.werk.neu('WERKSTATT',f?fiInk(f):'#1f1a15');bhFahnen.forEach((t,i)=>t.material=f&&i<2?fiBild.fahne.m:fiFahne[i]);
   if(!f!==!war||(f&&f.lack?f.farbe:0)!==(war&&war.lack?war.farbe:0)){for(let i=0;i<V.length;i++){roh(i);zeig(i,V[i].m);bak(i)}if(playing)bildchen()}}
-if(document.fonts)document.fonts.load('900 88px "Saira Extra Condensed"').then(()=>{if(S.firma)fiMalen(S.firma)}).catch(()=>{});
+schriftNach(()=>{if(S.firma)fiMalen(S.firma)});
 
 /* ---- Seite „Firma“ im Pausenmenü: oben die Firma, darunter die Bauprojekte aller Welten ---- */
 let fiEnt=null;

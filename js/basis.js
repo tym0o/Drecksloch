@@ -1,4 +1,8 @@
 const $ = id => document.getElementById(id);
+/* Schriften aus css/schrift für alles, was auf Leinwände gemalt wird. Schilder entstehen oft, bevor die Schrift da ist: schriftNach(f) malt sie dann noch einmal */
+const TITEL='"Drecksloch Titel",Impact,sans-serif',SCHRIFT='"Drecksloch Text","Segoe UI",sans-serif';let schriftListe=[];
+const schriftNach=f=>{if(schriftListe)schriftListe.push(f)},schriftDa=()=>{const l=schriftListe||[];schriftListe=null;for(const f of l)try{f()}catch(e){console.warn('Schrift',e)}};
+if(document.fonts)Promise.all([document.fonts.load('900 88px '+TITEL),document.fonts.load('700 30px '+SCHRIFT)]).then(schriftDa,schriftDa);else schriftListe=null;
 const KEYN = [['F','Ein- und aussteigen, Gebäude öffnen, Tankwagen rufen, mit der Winde rausziehen'],['E','Das Besondere der Maschine: Löffel wechseln, Stützen, Schaufelrad an, Tor setzen, Seilwinde'],['Q halten','Aktionsrad mit allem anderen'],['C','Kabinensicht'],['M','Karte klein, groß, aus'],['R','Maschine befreien']];
 const KEYS = [['Maus','Arm zielen'],['Linke Taste halten','Graben. Löffel voll? Nochmal drücken: auskippen'],['Leertaste','Jederzeit auskippen'],['W A S D','Fahren'],['Rechte Taste ziehen','Kamera drehen, Mausrad zoomt'],...KEYN];
 const KEYSP = [['Shift + W A S D','Ketten fahren und lenken'],['A / D','Oberwagen schwenken'],['W / S','Stiel raus, Stiel ran'],['Pfeil hoch / runter','Ausleger runter, hoch (wie am Hebel: drücken senkt, ziehen hebt)'],['Pfeil links / rechts','Löffel eindrehen, auskippen (auch linke und rechte Maustaste)'],['Shift + Pfeile','Planierlöffel neigen und drehen'],['Bild auf / ab','Kamera drehen'],...KEYN];

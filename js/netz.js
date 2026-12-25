@@ -69,7 +69,7 @@ const fussLeute=()=>NET.an?[...NET.zuf.values()].filter(z=>!z.auf&&z.l.length):[
 function netzGeh(nr,m){if(nr===NET.nr||!Number.isInteger(nr))return;const tl=m.te;
   if(Array.isArray(tl)&&tl.length>4&&tl.every(Number.isFinite)&&inMap(tl[0],tl[1],-2)&&!te.ich&&(te.wer===null||te.wer===nr)){if(tl[5]){te.wer=null;if(!teOk(W.teer)){W.teP=tl.slice(0,3);changed=true}}else{te.wer=nr;te.f=tl;te.hoer=performance.now()}}
   if(!Array.isArray(m.p)||m.p.length!==9||!m.p.every(Number.isFinite))return zufRaus(nr);
-  let z=NET.zuf.get(nr);if(!z){z={nr,l:[],g:null,k:'',x:m.p[0],y:m.p[1],z:m.p[2],auf:false};NET.zuf.set(nr,z)}z.wz=Array.isArray(m.wz)&&[1,2,3,4].includes(m.wz[0])?m.wz:null;z.l.push({t:performance.now(),p:m.p});if(z.l.length>8)z.l.shift()}
+  let z=NET.zuf.get(nr);if(!z){z={nr,l:[],g:null,k:'',x:m.p[0],y:m.p[1],z:m.p[2],auf:false};NET.zuf.set(nr,z)}z.wz=Array.isArray(m.wz)&&[1,2,3,4,5].includes(m.wz[0])?m.wz:null;z.l.push({t:performance.now(),p:m.p});if(z.l.length>8)z.l.shift()}
 function netzGehPost(ab){const f=fuss,t=ab?1:0;netzSag({t:'geh',nr:NET.nr,p:[f.x,f.y,f.z,f.yaw,f.v,f.t,f.luft,f.wink,f.auf?1:0].map(auf3),...(raubHand>0?{wz:[4,1]}:WKZ.nr?{wz:[WKZ.nr,WKZ.an?1:0]}:{}),...(te.ich||ab?{te:[te.x,te.z,te.yaw,te.v,te.an&&!te.warn?1:0,...(t?[1]:[])].map(auf3)}:{})})}
 function zufuss(dt){const a=fuss.an&&NET.nr>=0;NET.gT+=dt;if(a){const ruhig=!te.ich&&Math.abs(fuss.v)<.05&&fuss.luft<=0&&fuss.wink<=0&&Math.abs(wrap(fuss.yaw-(NET.gY||0)))<.01;if(NET.gT>(ruhig?.5:.066)){NET.gT=0;NET.gY=fuss.yaw;netzGehPost()}}else if(NET.gAn)netzSag({t:'geh',nr:NET.nr,p:null});NET.gAn=a;
   const jetzt=performance.now();for(const [nr,z] of NET.zuf){const l=NET.leute.find(q=>q.nr===nr),L=z.l;if(!l||jetzt-L[L.length-1].t>6000){zufRaus(nr);continue}const k=String(l.fig);if(z.k!==k){if(z.g)figurWeg(z.g);z.k=k;z.g=figurBauen(l.fig);scene.add(z.g)}
@@ -84,12 +84,12 @@ function netzUeber(i){const v=V[i];if(NET.stand[i].length)netzZeig(i,.016,true);
 
 /* ---------- Geld, Fortschritt, Fundstuecke ---------- */
 const NS=['cash','loads','dug'],NWZ=['sold','rock','zug','holz','faell','oel','grab','feg'];
-const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf','lack','tun'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','pumpen','best','fertig','weg','proj','fuhre'].map(k=>[k,W[k]??0])),c:cheat,f:S.firma,ho:S.hof,lt:leute(),tm:team(),l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
+const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf','lack','tun'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','pumpen','best','fertig','weg','proj','haus','fuhre'].map(k=>[k,W[k]??0])),c:cheat,f:S.firma,ho:S.hof,lt:leute(),tm:team(),l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
 const merkAlt=()=>{NET.alt={s:Object.fromEntries(NS.map(k=>[k,S[k]||0])),w:Object.fromEntries(NWZ.map(k=>[k,W[k]||0])),found:W.found.length,gates:JSON.stringify(W.gates),tr:JSON.stringify(W.trassen),pu:JSON.stringify(W.pumpen),best:W.best,lv:S.lv.join(),kauf:S.kauf.join()}};
 const ganze=l=>Array.isArray(l)?l.filter(Number.isInteger):[],tore=l=>Array.isArray(l)?l.filter(g=>Array.isArray(g)&&g.length===3&&g.every(Number.isFinite)).slice(0,12):[],kuerzel=l=>Array.isArray(l)?l.filter(q=>MODELLE.some(r=>r.some(m=>m.id&&m.id===q))):[];
 function netzInfoLesen(d){const s=d.s||{},w=d.w||{},a=NET.alt,torAlt=JSON.stringify(W.gates),trAlt=JSON.stringify(W.trassen),puNeu=JSON.stringify(W.pumpen)!==a.pu;for(const k of NS){const offen=(S[k]||0)-(a.s[k]||0);S[k]=zahl(s[k])+offen;}for(const k of NWZ){const offen=(W[k]||0)-(a.w[k]||0);W[k]=zahl(w[k])+offen}
   const os=NS.map(k=>S[k]-zahl(s[k])),ow=NWZ.map(k=>W[k]-zahl(w[k])),eigen=W.found.slice(a.found),torNeu=torAlt!==a.gates,trNeu=trAlt!==a.tr;S.lv=[0,1,2].map(i=>clamp(Math.max(zahl(s.lv?.[i]),S.lv[i]),0,3));if(S.kauf.join()===a.kauf)S.kauf=kuerzel(s.kauf);const la=lackLies(s.lack);if(JSON.stringify(la)!==JSON.stringify(lackLies(S.lack))){S.lack=la;V.forEach((v,i)=>nimm(i,v.m.id,true));bildchen()}tunNetz(s.tun);
-  W.goals=zahl(w.goals)|0;W.found=ganze(w.found);W.fertig=!!w.fertig;W.proj=pjLies(w.proj);W.fuhre=fuLies(w.fuhre);for(const f of finds)if(W.found.includes(f.i)&&!f.got){f.got=true;f.t=0}
+  W.goals=zahl(w.goals)|0;W.found=ganze(w.found);W.fertig=!!w.fertig;W.haus=bpLies(w.haus);W.proj=pjLies(w.proj);W.fuhre=fuLies(w.fuhre);for(const f of finds)if(W.found.includes(f.i)&&!f.got){f.got=true;f.t=0}
   if(!torNeu){W.gates=tore(w.gates);W.best=zahl(w.best);if(JSON.stringify(W.gates)!==torAlt)drawGates()}
   if(!trNeu)W.trassen=trLies(w.trassen);if(!puNeu){W.pumpen=puLies(w.pumpen);pumpenNeu()}
   if(map===5)for(const i of ganze(w.weg))if(wald[i]&&!wald[i].st&&!wald[i].stumpf)baumWeg(i,true);
@@ -118,7 +118,7 @@ function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
    case'fuell':if(Array.isArray(m.l))for(const f of m.l){if(!Array.isArray(f)||!f.every(Number.isFinite))continue;const o=f[0]===9?truck:flObj(f[0]===8?f[2]:f[0]);if(!o||!flMein(o)){if(!NET.gast&&o)schick(NET.verb.get(flFahrer(o)),{t:'fuell',l:[f]});continue}
      if(f[0]===8){if(o.park){if(LG[f[1]]&&o.i===3)flStaemme(o,o.zus=[0,[...(o.holz||[]),f[1]].slice(0,30)])}else if(LG[f[1]]&&!kp.holz.includes(f[1])&&kp.holz.length<holzMax()){LG[f[1]].st=3;kp.holz.push(f[1])}}else if(o.mx&&f[1]>0)fillUp(o,Math.min(f[1],10),clamp(f[2],0,1),clamp(f[3],0,1),clamp(f[4],0,1))}break;
    case'teer':if(!NET.gast&&Array.isArray(m.o)&&m.o.length===3&&m.o.every(Number.isFinite))teerRuf({x:m.o[0],z:m.o[1],yaw:m.o[2],rad:m.nah?-3.4:2,nah:m.nah?1:0});break;
-   case'geh':netzGeh(von??m.nr,m);break;
+   case'geh':netzGeh(von??m.nr,m);break;case'bkr':sbPost(m);break;
    case'text':netzChat(von??m.nr,m.x);break;case'emo':netzEmo(m.nr,m.e);break;case'raub':raubLos(m);break;
    case'toast':toast(String(m.x).slice(0,60),2.4);break}
   return true}
@@ -141,6 +141,8 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leu
    case'tehalt':if(te.wer===nr&&teOk(W.teer)){teWeg();W.teP=[te.x,te.z,te.yaw];changed=true}return;
    case'tief':{const o=flVon(nr);if(o&&flArt(o)===3&&tiefDa(o))tiefTaste(o);return}case'fig':ich.fig=figLies(m.f);return netzSag({t:'leute',l:NET.leute});
    case'wz':return wkPost(m,nr);
+   case'bkr':sbPost(m,nr);m.nr=nr;return netzSag(m,nr);
+   case'bks':return sbPostSetz(m);
    case'geh':m={t:'geh',nr,p:m.p,te:m.te,wz:m.wz};netzAlle(m,nr);return netzSag(m,nr);
    case'abh':case'abt':return anVonGast(m);
    case'sma':case'smb':case'smz':case'smh':return anGastFahrt(nr,m,c);
@@ -170,7 +172,7 @@ function netzWelt(){for(const nr of NET.verb.keys())if(PARK.includes(flVon(nr)))
 function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;if((i===9)!==RIESE){/* andere Kartengröße: einmal neu laden und gleich wieder beitreten */merkSitz('dreckspatz-gast',NET.code);merkSitz('dreckspatz-gname',nName());NET.an=false;NET.peer?.destroy();try{localStorage.setItem('dreckspatz-riese',i===9?'1':'')}catch(e){}wechselt=true;location.hash='';location.reload();return}
   NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);modus=m.modus;const s=m.S||{};
   S.cash=zahl(s.cash);S.loads=zahl(s.loads);S.dug=zahl(s.dug);S.lv=[0,1,2].map(q=>clamp(zahl(s.lv?.[q])|0,0,3));S.kauf=kuerzel(s.kauf);S.lack={};S.tun={};S.frei=6;S.abm=[];map=i;W=i?(S[WKEY[i]]=leer()):Object.assign(S,leer());const w=m.W||{};
-  Object.assign(W,{goals:zahl(w.goals)|0,found:ganze(w.found),gates:tore(w.gates),trassen:trLies(w.trassen),pumpen:puLies(w.pumpen),best:zahl(w.best),fertig:!!w.fertig,proj:pjLies(w.proj),weg:ganze(w.weg),teP:tePOk(w.teP)?w.teP:null,staemme:Array.isArray(w.staemme)?w.staemme.filter(Array.isArray):[],pos:Array.isArray(w.pos)?w.pos:null});for(const k of NWZ)W[k]=zahl(w[k]);
+  W.haus=bpLies(w.haus);Object.assign(W,{goals:zahl(w.goals)|0,found:ganze(w.found),gates:tore(w.gates),trassen:trLies(w.trassen),pumpen:puLies(w.pumpen),best:zahl(w.best),fertig:!!w.fertig,proj:pjLies(w.proj),weg:ganze(w.weg),teP:tePOk(w.teP)?w.teP:null,staemme:Array.isArray(w.staemme)?w.staemme.filter(Array.isArray):[],pos:Array.isArray(w.pos)?w.pos:null});for(const k of NWZ)W[k]=zahl(w[k]);
   cheat={...OHNE};genesis();restore(m.o);for(const p of [...PARK])flRaus(p);flNeu();if(Array.isArray(m.mid)&&m.mid.length===V.length&&m.mid.every(Number.isInteger))NET.mid=m.mid.slice();for(const k in m.wer||{})if(Number.isInteger(m.wer[k]))NET.wer[k]=m.wer[k];flSitze();NET.seq=0;NET.seil=null;dress();netzRef();NET.stand=V.map(()=>[]);{const l=Array.isArray(m.fl)?m.fl.filter(flOk):[];for(const e of l)if(NET.mid.includes(e[1][0]))netzStand(e[1]);for(let q=0;q<V.length;q++)if(NET.stand[q].length)netzZeig(q,.016,true);pkMap=map;flLesen(l)}
   merkAlt();NET.bereit=true;netzStatus('');netzInfoLesen(m.info||{});if(!playing)begin();const meiner=flSitz(NET.nr);if(meiner!==null)flHin(meiner);else flZuFuss();panel(null);toast(WELT[map]+(meiner===null?isTouch?'. Such dir eine Maschine aus: hinlaufen und einsteigen, oder über das Menü':'. Such dir eine Maschine aus: hinlaufen und F, oder 1 bis 7':''),4);netzMalen();cheatsMalen()}
 
@@ -210,7 +212,7 @@ let takt=null;function taktAn(){if(takt)return;try{takt=new Worker(URL.createObj
 
 /* ---------- Namen, Liste, Chat ---------- */
 const nSchild=Array.from({length:NPLATZ},()=>{const c=document.createElement('canvas');c.width=256;c.height=56;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,fog:false,toneMapped:false}));s.visible=false;s.renderOrder=8;scene.add(s);return{c,t,s,x:''}});
-function schildchen(){nSchild.forEach((q,nr)=>{const l=nr!==NET.nr&&NET.leute.find(a=>a.nr===nr),f=l&&NET.zuf.get(nr),o=l&&!f?flVon(nr):null,i=o?flArt(o):-1,v=f||o;q.s.visible=!!(l&&v);if(!l||!v)return;const em=emoJetzt.get(nr),et=em&&em.bis>performance.now()?EMO[em.e]:l.name,x=et+l.nr;if(q.x!==x){q.x=x;const g=q.c.getContext('2d');g.clearRect(0,0,256,56);g.font='700 30px Saira,sans-serif';const w=Math.min(250,g.measureText(et).width+34);g.fillStyle=NFARBE[l.nr]||'#fff';g.beginPath();g.roundRect(128-w/2,4,w,46,10);g.fill();g.fillStyle='#1f1a15';g.textAlign='center';g.textBaseline='middle';g.fillText(et,128,28,230);q.t.needsUpdate=true}
+function schildchen(){nSchild.forEach((q,nr)=>{const l=nr!==NET.nr&&NET.leute.find(a=>a.nr===nr),f=l&&NET.zuf.get(nr),o=l&&!f?flVon(nr):null,i=o?flArt(o):-1,v=f||o;q.s.visible=!!(l&&v);if(!l||!v)return;const em=emoJetzt.get(nr),et=em&&em.bis>performance.now()?EMO[em.e]:l.name,x=et+l.nr;if(q.x!==x){q.x=x;const g=q.c.getContext('2d');g.clearRect(0,0,256,56);g.font='700 30px '+SCHRIFT;const w=Math.min(250,g.measureText(et).width+34);g.fillStyle=NFARBE[l.nr]||'#fff';g.beginPath();g.roundRect(128-w/2,4,w,46,10);g.fill();g.fillStyle='#1f1a15';g.textAlign='center';g.textBaseline='middle';g.fillText(et,128,28,230);q.t.needsUpdate=true}
     const d=Math.hypot(cam.position.x-v.x,cam.position.y-v.y,cam.position.z-v.z),k=clamp(d*.11,f?.45:1,9);q.s.scale.set(k*2.3,k*.5,1);q.s.position.set(v.x,v.y+(f?(f.auf?4.2:2.15)+k*.25:i===2?3:5),v.z)})}
 const netzStatus=t=>{$('nStatus').textContent=t};
 function netzMalen(){const an=NET.an;eskMalen();if(typeof duMalen==='function')duMalen();$('nAus').hidden=an;$('nAn').hidden=!an;$('nCode').textContent=NET.code;$('nCodeBox').hidden=!an;

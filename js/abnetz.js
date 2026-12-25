@@ -1,12 +1,14 @@
 /* ---------- Abriss im Mehrspieler ----------
    Der Gastgeber rechnet alles: Häuser, fallende Stücke, Schutt und die vier Abrissmaschinen. Gäste zeigen es nur und melden Treffer.
-   {t:'abr'} alle Zehntel: n neue Stücke [nr, Haus, Mitte, Teile], k wo sie gerade fliegen (Float32, 11 je Stück), g was weg ist [Haus, Teile], b ganzer Stand eines Hauses, s Brocken (Float32, 8 je Brocken), m Maschinen und Container, w Zahlen
+   {t:'abr'} alle Zehntel: n neue Stücke [nr, Haus, Mitte, Teile], k wo sie gerade fliegen (Float32, 11 je Stück), g was weg ist [Haus, Teile], b ganzer Stand eines Hauses [Haus, Bits, bei freien Bauplätzen noch was da steht], s Brocken (Float32, 8 je Brocken), m Maschinen und Container, w Zahlen
    {t:'abh'} Schlag und {t:'abt'} Rammen kommen von Gästen.
    Gast in einer Abrissmaschine: {t:'sma'} will rein (kauf: aus der gemeinsamen Kasse), wer drinsitzt steht in f [Nummer, laufende Nummer], {t:'smz'} meldet Stelle und Eingaben, {t:'smh'} Container, {t:'smb'} steigt aus.
    Der Gast rechnet Fahrt und Arm für sein Bild, der Gastgeber zieht seine Maschine hinterher und macht mit denselben Eingaben alles, was zählt */
 const ANM=[lul,bro,ber,aro],ANQ=new THREE.Quaternion(),anS=new Float32Array(sch.length*3),anSt=new Uint8Array(sch.length);let anFK='',anQ=0,anFT=0,anZT=0,anT=0,anW=0,anNr=0,anK='',anZiel=null,anOrt=[];
 /* Neuer Gast oder neue Welt: alles noch mal schicken */
 function anVoll(){anNr=0;anK='';anFK='';anSt.fill(255);anS.fill(1e9);for(const o of abL)o.gs=null}
+/* Häuser haben feste Nummern: Altbauten nach ALTBAU, freie Bauplätze ab 100 */
+const anVonNr=n=>abL.find(o=>o.nr===n);
 const anBits=o=>{let s='';for(let i=0;i<o.n;i+=4){let v=0;for(let k=0;k<4;k++)if(o.T[i+k]&&o.T[i+k].st===2)v|=1<<k;s+=v.toString(16)}return s};
 const anBe=b=>!b?-1:b.id>9&&b.id<100?b.id:b.o&&(b.o.park||V.includes(b.o))?1000+flMid(b.o):-1;
 const anBehaelter=n=>{if(n<1000)return sbVon(n);const o=flObj(n-1000);if(!o)return null;if(o.park)return sbKopie(o);return SBE.find(b=>b.o===o)||null};
@@ -14,9 +16,9 @@ const anPose=m=>{const q=ANQ.setFromEuler(m.root.rotation),p=[m.x,m.y,m.z,q.x,q.
 const anMulde=m=>{const q=m.g.quaternion;return[m.x,m.y,m.z,q.x,q.y,q.z,q.w,m.kl.rotation.z].map(auf3)};
 /* Gastgeber */
 function anSenden(){const m={t:'abr'};let da=false;
-  const n=[];for(const k of abK)if(k.nr>anNr){const t=k.t[0],o=k.o;n.push([k.nr,abL.indexOf(o),auf3(o.x+t.c[0]-t.off.x),auf3(o.y+t.c[1]-t.off.y),auf3(o.z+t.c[2]-t.off.z),k.t.map(q=>q.i)])}anNr=abZeitN;if(n.length){m.n=n;da=true}
+  const n=[];for(const k of abK)if(k.nr>anNr){const t=k.t[0],o=k.o;n.push([k.nr,o.nr,auf3(o.x+t.c[0]-t.off.x),auf3(o.y+t.c[1]-t.off.y),auf3(o.z+t.c[2]-t.off.z),k.t.map(q=>q.i)])}anNr=abZeitN;if(n.length){m.n=n;da=true}
   if(abK.length){const f=new Float32Array(abK.length*11);abK.forEach((k,i)=>f.set([k.nr,k.p.x,k.p.y,k.p.z,k.q.x,k.q.y,k.q.z,k.q.w,k.hg?0:k.v.x,k.hg?0:k.v.y,k.hg?0:k.v.z],i*11));m.k=f;da=true;m.a=1;anSenden.war=true}else if(anSenden.war){anSenden.war=false;m.k=new Float32Array(0);da=true}
-  const g=[],b=[];abL.forEach((o,j)=>{if(!o.gs){o.gs=new Uint8Array(o.n);for(const t of o.T)if(t.st===2)o.gs[t.i]=1;b.push([j,anBits(o)]);return}const l=[];let heil=false;for(const t of o.T){const w=t.st===2?1:0;if(w===o.gs[t.i])continue;o.gs[t.i]=w;if(w)l.push(t.i);else heil=true}if(heil)b.push([j,anBits(o)]);else if(l.length)g.push([j,l])});if(g.length){m.g=g;da=true}if(b.length){m.b=b;da=true}
+  const g=[],b=[];abL.forEach(o=>{if(o.bau)return;const j=o.nr,B=()=>b.push(o.platz?[j,anBits(o),o.platz.key]:[j,anBits(o)]);if(!o.gs){o.gs=new Uint8Array(o.n);for(const t of o.T)if(t.st===2)o.gs[t.i]=1;B();return}const l=[];let heil=false;for(const t of o.T){const w=t.st===2?1:0;if(w===o.gs[t.i])continue;o.gs[t.i]=w;if(w)l.push(t.i);else heil=true}if(heil)B();else if(l.length)g.push([j,l])});if(g.length){m.g=g;da=true}if(b.length){m.b=b;da=true}
   const s=[];for(const q of sch){const i=q.i,neu=anSt[i]!==q.st;if(q.st===0){if(neu){anSt[i]=0;s.push(i,0,0,0,0,0,0,0)}continue}const be=q.st===FAEHRT?anBe(q.be):q.st===LIEGEN&&q.schlaf?1:0,x=q.st===FAEHRT?be:q.x;if(!neu&&(q.st===ANLAGE||anS[i*3]===Math.fround(x)&&anS[i*3+1]===Math.fround(q.st===FAEHRT?0:q.z)&&anS[i*3+2]===Math.fround(q.v+be)))continue;anSt[i]=q.st;anS[i*3]=x;anS[i*3+1]=q.st===FAEHRT?0:q.z;anS[i*3+2]=q.v+be;s.push(i,q.st,q.t,q.v,q.x,q.y,q.z,be)}if(s.length){m.s=new Float32Array(s);da=true}
   const ma=[ANM.map(anPose),MU.map(anMulde)],mk=JSON.stringify(ma);if(mk!==anK){anK=mk;m.m=ma;da=true}
   const fz=[ANM.map(q=>q===smIch?[0,0]:q.fahrer!=null?[q.fahrer,q.fq]:[-1,0]),S.abm||[]],fk=JSON.stringify(fz);if(fk!==anFK){anFK=fk;m.f=fz;da=true}
@@ -24,11 +26,11 @@ function anSenden(){const m={t:'abr'};let da=false;
 /* Gast */
 const anListe=(l,n)=>Array.isArray(l)?l.slice(0,n):[],anFloat=d=>{if(!d)return null;const f=d instanceof ArrayBuffer?new Float32Array(d):d instanceof Float32Array?d:d.buffer?new Float32Array(d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength)):null;return f&&f.every(Number.isFinite)?f:null};
 function anLesen(m){if(map!==10||abW!==W)return;
-  for(const e of anListe(m.b,20)){const o=Array.isArray(e)&&abL[e[0]];if(o&&typeof e[1]==='string')abLesen(o,e[1])}
-  for(const e of anListe(m.n,200)){const o=Array.isArray(e)&&abL[e[1]];if(!o||!Array.isArray(e[5])||!e.slice(2,5).every(Number.isFinite)||abK.some(k=>k.nr===e[0]))continue;const t=e[5].map(i=>o.T[i]).filter(q=>q&&q.st!==2);if(!t.length)continue;let gr=0;for(const q of t){if(q.st===0)o.weg++;q.st=1;q.off=new THREE.Vector3(o.x+q.c[0]-e[2],o.y+q.c[1]-e[3],o.z+q.c[2]-e[4]);gr=Math.max(gr,q.off.length()+Math.max(...q.h))}
+  for(const e of anListe(m.b,40)){if(!Array.isArray(e)||typeof e[1]!=='string')continue;const o=anVonNr(e[0]);if(e[0]>99){if(typeof e[2]!=='string')continue;bpPost[e[0]]=[e[2],e[1]];if(!o||o.bau||o.platz.key!==e[2])continue}if(o)abLesen(o,e[1])}
+  for(const e of anListe(m.n,200)){const o=Array.isArray(e)&&anVonNr(e[1]);if(!o||o.bau||!Array.isArray(e[5])||!e.slice(2,5).every(Number.isFinite)||abK.some(k=>k.nr===e[0]))continue;const t=e[5].map(i=>o.T[i]).filter(q=>q&&q.st!==2);if(!t.length)continue;let gr=0;for(const q of t){if(q.st===0)o.weg++;q.st=1;q.off=new THREE.Vector3(o.x+q.c[0]-e[2],o.y+q.c[1]-e[3],o.z+q.c[2]-e[4]);gr=Math.max(gr,q.off.length()+Math.max(...q.h))}
     const k={o,t,m:1,nr:e[0],gast:1,p:new THREE.Vector3(e[2],e[3],e[4]),q:new THREE.Quaternion(),v:new THREE.Vector3(),w:new THREE.Vector3(),zp:new THREE.Vector3(e[2],e[3],e[4]),zq:new THREE.Quaternion(),gr:gr*1.6,alt:0,hg:null,s:[]};for(const q of t){if(q.k)q.k.t=q.k.t.filter(w=>w!==q);q.k=k}abK.push(k);abGeraeusch(k.p.x,k.p.z,Math.min(9,t.length*.4))}
   const f=anFloat(m.k);if(f){const da=new Set();for(let i=0;i+10<f.length;i+=11){const k=abK.find(q=>q.nr===f[i]);if(!k)continue;da.add(k);k.zp.set(f[i+1],f[i+2],f[i+3]);k.zq.set(f[i+4],f[i+5],f[i+6],f[i+7]).normalize();k.v.set(f[i+8],f[i+9],f[i+10]);if(!k.da){k.da=1;k.p.copy(k.zp);k.q.copy(k.zq)}}for(const k of abK)if(!da.has(k))k.vorbei=1}
-  let laut=0,lx=0,lz=0;for(const e of anListe(m.g,20)){const o=Array.isArray(e)&&abL[e[0]];if(!o)continue;for(const i of anListe(e[1],o.n)){const t=o.T[i];if(!t||t.st===2)continue;if(t.st===0)o.weg++;const p=abOrt(o,t,abV4),k=t.k;if(k)k.t=k.t.filter(q=>q!==t);laut+=t.v||0;lx=p.x;lz=p.z;abBroesel(o,t,p.x,p.y,p.z,k?k.v:null)}o.wach=2}if(laut>.2)abGeraeusch(lx,lz,Math.min(12,laut*2));
+  let laut=0,lx=0,lz=0;for(const e of anListe(m.g,20)){const o=Array.isArray(e)&&anVonNr(e[0]);if(!o||o.bau)continue;for(const i of anListe(e[1],o.n)){const t=o.T[i];if(!t||t.st===2)continue;if(t.st===0)o.weg++;const p=abOrt(o,t,abV4),k=t.k;if(k)k.t=k.t.filter(q=>q!==t);laut+=t.v||0;lx=p.x;lz=p.z;abBroesel(o,t,p.x,p.y,p.z,k?k.v:null)}o.wach=2}if(laut>.2)abGeraeusch(lx,lz,Math.min(12,laut*2));
   for(let i=abK.length-1;i>=0;i--)if(abK[i].vorbei||!abK[i].t.length){const k=abK.splice(i,1)[0];for(const t of k.t)if(t.k===k&&t.st===1){t.st=2;t.k=null;abSetz(k.o,t.i)}}
   const s=anFloat(m.s);if(s)for(let i=0;i+7<s.length;i+=8)anBrocken(s[i],s[i+1],s[i+2],s[i+3],s[i+4],s[i+5],s[i+6],s[i+7]);
   if(Array.isArray(m.m)&&m.m.every(l=>Array.isArray(l)&&l.every(p=>Array.isArray(p)&&p.every(Number.isFinite)))&&m.m[0].length===4&&m.m[0].every(p=>p.length===18)&&m.m[1].length===MU.length&&m.m[1].every(p=>p.length===8)){anZiel=m.m;anZT=time}
@@ -52,9 +54,9 @@ function anMaschinen(dt){const da=map===10&&!!anZiel;ANM.forEach((m,i)=>{const p
 function abNetz(dt){if(!NET.an||NET.duell)return;if(NET.gast){if(NET.bereit){anMaschinen(dt);anFahrt(dt)}return}if(map!==10||NET.leute.length<2||(anT-=dt)>0)return;anT=.1;anSenden()}
 /* Gastgeber: Treffer und Rempler von Gästen, in vernünftigen Grenzen */
 function anVonGast(m){if(map!==10)return;if(m.t==='abh'){const d=m.d;if(Array.isArray(d)&&d.length===8&&d.every(Number.isFinite))abSchlag(d[0],d[1],d[2],clamp(d[3],.1,2.5),clamp(d[4],0,400),clamp(d[5],-9,9),clamp(d[6],-9,9),clamp(d[7],-9,9));return}
-  const d=m.d,o=Array.isArray(d)&&d.length===5&&d.every(Number.isFinite)&&abL[d[0]],t=o&&o.T[d[1]];if(!t||t.st)return;t.hp-=clamp(d[2],0,900);o.wach=3;if(t.hp<=0)abBrich(o,t.i,clamp(d[3],-9,9),.8,clamp(d[4],-9,9))}
+  const d=m.d,o=Array.isArray(d)&&d.length===5&&d.every(Number.isFinite)&&anVonNr(d[0]),t=o&&o.T[d[1]];if(!t||t.st||o.bau)return;t.hp-=clamp(d[2],0,900);o.wach=3;if(t.hp<=0)abBrich(o,t.i,clamp(d[3],-9,9),.8,clamp(d[4],-9,9))}
 /* Gast rammt: Schaden sammeln und zehnmal die Sekunde melden */
-function anRamme(o,t,q,vx,vz){t.nq=(t.nq||0)+q;if((t.nt||0)>time)return;t.nt=time+.1;netzSag({t:'abt',d:[abL.indexOf(o),t.i,t.nq,vx,vz].map(auf3)});t.nq=0}
+function anRamme(o,t,q,vx,vz){t.nq=(t.nq||0)+q;if((t.nt||0)>time)return;t.nt=time+.1;netzSag({t:'abt',d:[o.nr,t.i,t.nq,vx,vz].map(auf3)});t.nq=0}
 
 /* ---- Gast fährt eine Abrissmaschine ---- */
 const anDa=m=>map===10&&!!anZiel&&ANM.includes(m),anVec=new THREE.Vector3(),anYaw=q=>{anVec.set(1,0,0).applyQuaternion(q);return Math.atan2(-anVec.z,anVec.x)};

@@ -35,7 +35,7 @@ const sollM=new THREE.Group();sollM.visible=false;scene.add(sollM);
 
 /* ---------- Tiefenanzeige: Arm und Boden von der Seite, wie auf dem Bildschirm im echten Bagger ---------- */
 const tiefeC=$('tiefe');let tiefeT=0;
-function profil(c){const g=c.getContext('2d'),s=c.width/320,ge=ex.g,q=17/ge,X=r=>62+r*q,Y=y=>118-(y-ex.gy)*q,[cx,cz]=fwd(ex.yaw+ex.slew),f='"Saira Extra Condensed",Impact,sans-serif';
+function profil(c){const g=c.getContext('2d'),s=c.width/320,ge=ex.g,q=17/ge,X=r=>62+r*q,Y=y=>118-(y-ex.gy)*q,[cx,cz]=fwd(ex.yaw+ex.slew),f=TITEL;
   g.setTransform(s,0,0,s,0,0);g.fillStyle='#10171b';g.fillRect(0,0,320,200);
   lv.set(LB,0,0).applyMatrix4(bk.matrixWorld);const ey=lv.y,er=Math.hypot(lv.x-ex.x,lv.z-ex.z),so=sollHier(lv.x,lv.z);
   g.save();g.beginPath();g.rect(0,34,320,124);g.clip();

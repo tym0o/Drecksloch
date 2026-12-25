@@ -18,7 +18,7 @@ Copyright (c) 2026 tym0o. Alle Rechte vorbehalten.
 
 Das Spiel kommt ohne Garantie. Für Schäden wird nicht gehaftet, soweit das Gesetz das zulässt.
 
-Nicht Teil dieser Lizenz: three.js (MIT-Lizenz) und die Schrift Saira (SIL Open Font License). Beide werden beim Spielen online geladen und gehören ihren jeweiligen Urhebern.
+Nicht Teil dieser Lizenz: three.js (MIT-Lizenz, wird beim Spielen online geladen) und die Schriften Bricolage Grotesque und Onest (SIL Open Font License, liegen in `css/schrift/` samt Lizenztext). Sie gehören ihren jeweiligen Urhebern.
 
 ## English summary
 

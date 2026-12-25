@@ -1,9 +1,9 @@
 /* Drecksloch-Farming: nur was der Hof zusätzlich braucht. Alles andere kommt aus css/style.css */
-#dlcZeile{display:flex;align-items:center;gap:12px;margin:-8px 0 16px}#dlcZeile b{font:900 clamp(34px,5vw,56px)/1 "Saira Extra Condensed",Impact,sans-serif;color:#fff}#dlcZeile i{background:#7cc96b;color:var(--tinte);border-radius:6px;padding:6px 10px;font:700 15px/1 Saira,sans-serif}
+#dlcZeile{display:flex;align-items:center;gap:12px;margin:-8px 0 16px}#dlcZeile b{font:900 clamp(34px,5vw,56px)/1 var(--titel);color:#fff}#dlcZeile i{background:#7cc96b;color:var(--tinte);border-radius:6px;padding:6px 10px;font:700 15px/1 var(--text)}
 .hofseite #keys:not([hidden]){margin-top:16px}
 body.hofseite:not(.touch) #hint{bottom:150px}
 #uhr{font-weight:700;font-size:15px;margin-top:7px}.hofseite #goal{max-width:36ch}
-#feldinfo{right:max(14px,var(--sar));top:calc(max(14px,var(--sat)) + 220px);min-width:150px;max-width:230px;background:var(--glas);color:#fff;border-radius:8px;padding:9px 12px;line-height:1.35}#feldinfo b{display:block;font:900 22px/1 "Saira Extra Condensed",Impact,sans-serif;margin-bottom:4px}#feldinfo small{font-size:14px}
+#feldinfo{right:max(14px,var(--sar));top:calc(max(14px,var(--sat)) + 220px);min-width:150px;max-width:230px;background:var(--glas);color:#fff;border-radius:8px;padding:9px 12px;line-height:1.35}#feldinfo b{display:block;font:900 22px/1 var(--titel);margin-bottom:4px}#feldinfo small{font-size:14px}
 #tacho{grid-column:2;color:#fff;text-align:center;text-shadow:0 2px 0 rgba(40,20,5,.65),0 0 14px rgba(20,10,0,.6);font-weight:700}#tacho[hidden]{display:none}#kmh{font-size:64px}#kmh::after{content:' km/h';font-size:20px}#gang{font-size:14px}
 .hofseite.play #karte{pointer-events:auto;cursor:pointer}
 .buch{display:flex;justify-content:space-between;padding:5px 2px;border-top:1px solid var(--knopf)}.buch .minus{color:var(--warn)}.dein{padding:0 10px}.klein.oben{margin:0 0 10px!important}
