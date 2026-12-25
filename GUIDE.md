@@ -644,7 +644,7 @@ Am Handy und iPad: links die Lenkung (in der Mitte geht es genau geradeaus), rec
 
 **Hof ausbauen:** Im Pausenmenü unter „Land“ gibt es sieben Bauten. Hofladen, Gewächshaus, Bienen, Sonnendach und Windrad bringen jeden Tag Geld, abgerechnet wird viermal am Tag. Das große Silo fasst mehr Korn, der Pool ist einfach nur schön.
 
-**Bank und Mieten:** Die Bank leiht bis zu 150.000 € für 2 % Zinsen am Tag. Beim Landhandel lässt sich jede Maschine mieten, das kostet jeden Tag ein Zwanzigstel vom Preis.
+**Bank und Mieten:** Die Bank leiht bis zu 150.000 € für 2 % Zinsen am Tag (Knallhart: 60.000 € für 3 %). Beim Landhandel lässt sich jede Maschine mieten, das kostet jeden Tag ein Zwanzigstel vom Preis.
 
 **Aufträge vom Dorf:** Biogasanlage, Mühle, Bahnhof, Hafen, Sägewerk und Markt bestellen Ware mit einer Frist von 24 bis 40 Minuten. Annehmen im Pausenmenü unter „Aufträge“, bis zu drei auf einmal. Beim Abladen gibt es den normalen Preis, und wenn alles rechtzeitig da ist, kommt eine Prämie dazu. Jeder geschaffte Auftrag macht die nächsten Prämien etwas höher. In Knallhart kostet Zuspätkommen Strafe.
 
