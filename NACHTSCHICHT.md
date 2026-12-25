@@ -13,10 +13,23 @@ Alles liegt auf dem Branch `claude/inspiring-hopper-2jjdil`, noch **nicht** auf 
 
 Jede Änderung ist ein eigener Commit. Sag Claude: „Mach den Commit `abc1234` rückgängig“, mit der Nummer aus der Tabelle. Oder selbst: `git revert abc1234`. Nach dem Zusammenführen hat der Pull Request auf GitHub auch einen Knopf „Revert“, der nimmt alles auf einmal zurück.
 
+## Wiki: ein Schritt für dich
+
+Ins Wiki darf Claude von hier aus nicht schreiben. Die fertigen Seiten liegen im Ordner `wiki/`, das alte Wiki kannte nur acht Welten und noch den Vulkan. **Erst den Branch auf `main` bringen** (sonst fehlen drei Bilder), dann am PC:
+
+```
+git clone https://github.com/tym0o/Drecksloch.git
+git clone https://github.com/tym0o/Drecksloch.wiki.git
+cp Drecksloch/wiki/*.md Drecksloch.wiki/
+cd Drecksloch.wiki
+git add -A && git commit -m "Wiki aktualisiert" && git push
+```
+
+Oder von Hand: im [Wiki](https://github.com/tym0o/Drecksloch/wiki) auf „Edit“ und den Text reinkopieren. Danach kann der Ordner `wiki/` weg.
+
 ## Was sich geändert hat
 
 | Commit | Was | Warum |
 |---|---|---|
 | `0ee54c4` | Walze repariert (`js/simulation.js`) | Sobald sie neben normalem Boden fuhr, ist das Spiel in jedem Bild abgestürzt und das Bild stand. Der Fehler ist auch in der Version, die gerade online ist |
 | `5736450` | README neu, neue Bilder, Guide berichtigt | Das README war voll mit alten Versionen, die Bilder zeigten das alte Menü. Im Guide standen noch Lava, alte Zahlen (36 statt 64 Fundstücke) und Randlinien, die es nicht mehr gibt |
-| Wiki `e209147` | [Wiki](https://github.com/tym0o/Drecksloch/wiki) neu aus dem Guide gebaut, zwei neue Seiten (Abriss und Hausbau, Bagger-Battle) | Es kannte nur acht Welten und noch den Vulkan. **Das Wiki ist sofort online.** Zurück: im Wiki auf einer Seite oben auf „revisions“, oder Claude sagen: „Setz das Wiki auf `b945c63` zurück“ |
