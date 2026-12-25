@@ -2,20 +2,21 @@
    Drei Ställe: Kühe geben Milch und Gülle, Schafe Wolle, Schweine werden von allein mehr. Futter kommt vom Feld, Stroh hält den Stall sauber.
    Ohne Futter gibt es nur ein Viertel, sterben tut hier keiner. Stand in FS.tiere[art] = {n, futter, stroh, mist, ware, wachs} */
 const TIERE={
- kuh:{name:'Kühe',einz:'Kuh',preis:1400,max:30,frisst:['gras','heu','haecksel'],hunger:.42,futterMax:24000,strohMax:12000,ware:'Milch',je:.16,wert:.92,guelle:.5,ort:[78,168,99,182],s:1},
+ kuh:{name:'Kühe',einz:'Kuh',preis:1400,max:30,frisst:['gras','heu','haecksel','silage','misch'],hunger:.42,futterMax:24000,strohMax:12000,ware:'Milch',je:.16,wert:.92,guelle:.5,ort:[78,168,99,182],s:1},
  schaf:{name:'Schafe',einz:'Schaf',preis:420,max:40,frisst:['gras','heu'],hunger:.16,futterMax:14000,strohMax:6000,ware:'Wolle',je:.02,wert:3.1,guelle:0,ort:[160,-61,176,-24],s:.72},
- sau:{name:'Schweine',einz:'Schwein',preis:300,max:60,frisst:['mais','raps','weizen'],hunger:.2,futterMax:14000,strohMax:8000,ware:'',je:0,wert:0,guelle:.22,wachs:150,ort:[208,-298,237,-279],s:.66}};
+ sau:{name:'Schweine',einz:'Schwein',preis:300,max:60,frisst:['mais','raps','weizen','gerste','soja','kartoffel','ruebe'],hunger:.2,futterMax:14000,strohMax:8000,ware:'',je:0,wert:0,guelle:.22,wachs:150,ort:[208,-298,237,-279],s:.66}};
 const TS=a=>FS.tiere[a];
-function tierStart(){for(const a in TIERE)FS.tiere[a]=Object.assign({n:a==='kuh'?3:0,futter:a==='kuh'?3000:0,stroh:a==='kuh'?1500:0,mist:.15,ware:0,wachs:0},FS.tiere[a]||{});for(const a in TIERE)herde(a)}
-function tierFutter(a,w,m){const t=TS(a),T=TIERE[a];if(w==='stroh'){const q=Math.min(m,T.strohMax-t.stroh);if(q<=.5&&m>.5)return 0;t.stroh+=q;return m>=4000?m:q}if(!T.frisst.includes(w))return 0;const f=w==='heu'?1.25:1,q=Math.min(m,(T.futterMax-t.futter)/f);if(q<=.5&&m>.5)return 0;t.futter+=q*f;FS.stat.gefuettert=1;return m>=4000?m:q}
+function tierStart(){for(const a in TIERE)FS.tiere[a]=Object.assign({n:a==='kuh'?3:0,futter:a==='kuh'?3000:0,stroh:a==='kuh'?1500:0,mist:.15,ware:0,wachs:0,gut:0},FS.tiere[a]||{});for(const a in TIERE)herde(a)}
+function tierFutter(a,w,m){const t=TS(a),T=TIERE[a];if(w==='stroh'){const q=Math.min(m,T.strohMax-t.stroh);if(q<=.5&&m>.5)return 0;t.stroh+=q;return m>=4000?m:q}if(!T.frisst.includes(w))return 0;const f=w==='heu'?1.25:1,q=Math.min(m,(T.futterMax-t.futter)/f);if(q<=.5&&m>.5)return 0;if(w!=='misch')t.gut=(t.gut*t.futter+(FUTGUT[w]||.2)*q*f)/(t.futter+q*f||1);t.futter+=q*f;FS.stat.gefuettert=1;return m>=4000?m:q}
 /* Laune 0 bis 1: Futter, Stroh, sauberer Stall */
 const laune=a=>{const t=TS(a);return clamp((t.futter>0?.55:.1)+(t.stroh>0?.22:0)+.23*(1-t.mist),0,1)};
-function tiereTakt(s){for(const a in TIERE){const t=TS(a),T=TIERE[a];if(!t.n)continue;const satt2=t.futter>0,l=laune(a);t.futter=Math.max(0,t.futter-t.n*T.hunger*s);t.stroh=Math.max(0,t.stroh-t.n*.06*s);t.mist=clamp(t.mist+(t.stroh>0?.00035:.0012)*s*(.4+t.n/T.max),0,1);t.ware+=t.n*T.je*l*(satt2?1:.25)*s;if(T.guelle)lagerRein('guelle',t.n*T.guelle*s*(satt2?1:.3));if(T.wachs&&satt2&&t.n>1&&t.n<T.max){t.wachs+=s*l*t.n/2/T.wachs;if(t.wachs>=1){t.wachs=0;t.n++;herde(a);if(playing)toast('Ein Ferkel mehr!')}}}}
+function tiereTakt(s){for(const a in TIERE){const t=TS(a),T=TIERE[a];if(!t.n)continue;const satt2=t.futter>0,l=laune(a);t.futter=Math.max(0,t.futter-t.n*T.hunger*s);t.stroh=Math.max(0,t.stroh-t.n*.06*s);t.mist=clamp(t.mist+(t.stroh>0?.00035:.0012)*s*(.4+t.n/T.max),0,1);t.ware+=t.n*T.je*l*(satt2?1+.6*(a==='kuh'?t.gut:0):.25)*s;if(T.guelle)lagerRein('guelle',t.n*T.guelle*s*(satt2?1:.3));if(T.wachs&&satt2&&t.n>1&&t.n<T.max){t.wachs+=s*l*t.n/2/T.wachs;if(t.wachs>=1){t.wachs=0;t.n++;herde(a);if(playing)toast('Ein Ferkel mehr!')}}}}
 /* Milch und Wolle holt die Molkerei regelmäßig ab */
 function tierGeld(){let e=0;for(const a in TIERE){const t=TS(a),T=TIERE[a];if(T.wert&&t.ware>1){e+=t.ware*T.wert*PREISF*.6;if(a==='kuh')FS.stat.milch+=t.ware;t.ware=0}}if(e>1){geld(e,'Milch und Wolle');if(playing)toast('Die Molkerei war da: +'+eur(e),2.5)}}
 function tierKauf(a,n){const t=TS(a),T=TIERE[a];if(n>0){n=Math.min(n,T.max-t.n,Math.floor(FS.geld/T.preis));if(n<=0)return toast(t.n>=T.max?'Der Stall ist voll':'Zu wenig Kohle');geld(-n*T.preis,'Tiere');t.n+=n;FS.stat.tiere=1}else{n=Math.min(-n,t.n);if(!n)return;geld(n*tierWert(a),'Tiere verkauft');t.n-=n}herde(a);tierLaut(a);stallMalen()}
 const tierWert=a=>Math.round(TIERE[a].preis*(.45+.45*laune(a)));
-function ausmisten(a){const t=TS(a);if(t.mist<.05)return toast('Blitzblank hier');const m=t.mist;t.mist=0;lagerRein('guelle',m*2500);FS.stat.gemistet=1;rausch(700,300,.4,.3);toast('Sauber! '+Math.round(m*2500)+' l für die Güllegrube');stallMalen()}
+const T0=a=>TIERE[a].max*.6;
+function ausmisten(a){const t=TS(a);if(t.mist<.05)return toast('Blitzblank hier');const m=t.mist;t.mist=0;const q=Math.round(m*(a==='schaf'?2500:5000)*(.4+.6*Math.min(1,t.n/T0(a))));lagerRein('mist',q);FS.stat.gemistet=1;rausch(700,300,.4,.3);toast('Sauber! '+zahl(q)+' l Mist auf den Haufen');stallMalen()}
 function tierLaut(a,v=1){const r=.9+Math.random()*.2;if(a==='kuh'){klang(150*r,118*r,1.1,.22*v,{typ:'sawtooth',an:.12,echo:true});klang(300*r,236*r,1.1,.07*v,{typ:'sawtooth',an:.15})}else if(a==='schaf'){for(let i=0;i<6;i++)klang(430*r+i%2*38,405*r,.09,.1*v,{typ:'sawtooth',verz:i*.075})}else for(let i=0;i<3;i++)rausch(420*r,240,.11,.22*v,{q:3,verz:i*.15})}
 
 /* ---- Modelle: Kuh gefleckt, Schaf wollig, Schwein rund ---- */

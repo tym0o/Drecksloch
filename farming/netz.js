@@ -3,7 +3,7 @@
    Der Gastgeber hat recht. Ihm gehören Wachstum, Tiere, Uhr, Ziele, Helfer und alles, worin keiner sitzt. Wer in einer Maschine sitzt, rechnet sie samt Gerät (meins(v)).
    Felder: merk(k) sammelt geänderte Zellen, sie gehen mit ihrem echten Wert raus. Geld, Lager, Tiere: Gäste schicken nur Unterschiede, der Gastgeber schickt den Stand zurück.
    Kaufen, Verkaufen, Abholen und Helfer macht immer der Gastgeber (netzTu). Gäste speichern nie. Ändert sich eine Nachricht, HV hochzählen */
-const HV=4,HPRE='dreckspatz-hof'+HV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const HV=5,HPRE='dreckspatz-hof'+HV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 Object.assign(NET,{nr:0,code:'',peer:null,bereit:false,leute:[],verb:new Map(),ack:{},seq:0,offen:[],alt:{},zellen:new Set(),still:false,fuell:[],zuf:new Map(),t:0,tz:0,ti:0,gT:0,gAn:false});
 const vonNr=(l,nr)=>l.find(m=>m.nr===nr),r3=v=>Math.round((Number.isFinite(v)?v:0)*1000)/1000,gut=(l,a,b)=>{for(let i=a;i<=b;i++)if(!Number.isFinite(l[i]))return false;return true};
 const meins=v=>!NET.an||(v.helfer||v.wer==null?!NET.gast:v.wer===NET.nr),meinsG=G=>G.an?meins(G.an):!NET.gast;
@@ -14,11 +14,11 @@ const netzText=e=>({'peer-unavailable':'Mit dem Code läuft gerade kein Hof','un
 const netzLaden=()=>new Promise((ja,nein)=>{if(window.Peer)return ja();const s=document.createElement('script');s.src=PEERJS;s.onload=ja;s.onerror=()=>nein(new Error('laden'));document.head.appendChild(s)});
 
 /* ---------- Maschinen verpacken ---------- */
-const gPack=G=>[G.nr,r3(G.x),r3(G.z),r3(G.yaw),r3(G.load),G.ware||'',G.frucht,r3(G.dreck),(G.soll?1:0)|(G.lauf?2:0)|(G.kippt?4:0),r3(G.kipp),r3(G.auf),r3(G.tief),G.ballenA.slice(),G.d.id];
+const gPack=G=>[G.nr,r3(G.x),r3(G.z),r3(G.yaw),r3(G.load),G.ware||'',G.frucht,r3(G.dreck),(G.soll?1:0)|(G.lauf?2:0)|(G.kippt?4:0)|(G.rohrAn?8:0),r3(G.kipp),r3(G.auf),r3(G.tief),G.ballenA.slice(),G.d.id,G.mix||0];
 const vPack=v=>[v.nr,r3(v.x),r3(v.z),r3(v.yaw),r3(v.v),r3(v.steer),Math.round(v.rpm*20)/20,r3(v.tank),r3(v.load),v.ware||'',r3(v.dreck),(v.aus?1:0)|(v.licht?2:0)|(v.rohrAn?4:0)|(v.schl>.35?8:0),v.helfer?v.helfer.n:-1,v.hinten?gPack(v.hinten):0,v.kopf?gPack(v.kopf):0,v.d.id,r3(v.rohrAus)];
 const gOk=a=>Array.isArray(a)&&a.length>13&&gut(a,0,4)&&gut(a,6,11)&&Array.isArray(a[12]),vOk=a=>Array.isArray(a)&&a.length>16&&gut(a,0,8)&&gut(a,10,12)&&Number.isFinite(a[16])&&(!a[13]||gOk(a[13]))&&(!a[14]||gOk(a[14]));
 const wareOk=w=>WARE[w]?w:'';
-function gSetzen(G,a,ort2){G.load=clamp(a[4],0,G.d.cap||0);G.ware=wareOk(a[5]);G.frucht=clamp(a[6]|0,1,4);G.dreck=clamp(a[7],0,1);G.soll=!!(a[8]&1);G.lauf=!!(a[8]&2);G.kippt=!!(a[8]&4);G.kipp=clamp(a[9],0,1);G.auf=clamp(a[10],0,1);G.ballenA=a[12].filter(b=>BALMAT[b]).slice(0,10);G.ruht=false;G.rt=0;if(ort2){G.x=clamp(a[1],-H,H);G.z=clamp(a[2],-H,H);G.yaw=a[3];G.tief=clamp(a[11],0,1);G.fed=false}}
+function gSetzen(G,a,ort2){G.load=clamp(a[4],0,G.d.cap||0);G.ware=wareOk(a[5]);G.frucht=clamp(a[6]|0,1,FRUCHT.length-1);G.dreck=clamp(a[7],0,1);G.soll=!!(a[8]&1);G.lauf=!!(a[8]&2);G.kippt=!!(a[8]&4);G.rohrAn=!!(a[8]&8);if(G.d.art==='misch'&&a[14]&&typeof a[14]==='object'){G.mix={};for(const w of G.d.was)if(a[14][w]>0)G.mix[w]=Math.min(G.d.cap,+a[14][w])}G.kipp=clamp(a[9],0,1);G.auf=clamp(a[10],0,1);G.ballenA=a[12].filter(b=>BALMAT[b]).slice(0,10);G.ruht=false;G.rt=0;if(ort2){G.x=clamp(a[1],-H,H);G.z=clamp(a[2],-H,H);G.yaw=a[3];G.tief=clamp(a[11],0,1);G.fed=false}}
 const loesen=(v,G)=>{if(v.kopf===G)v.kopf=null;if(v.hinten===G)v.hinten=null;Object.assign(G,{an:null,soll:false,lauf:false,kippt:false,fed:false,ruht:false,rt:0});v.tief=0;if(v.hub)v.hub.rotation.z=.2};
 function koppelGleich(v,fach,a,von){const alt=v[fach],nr=a?a[0]:0;if((alt?alt.nr:0)!==nr){if(alt)loesen(v,alt);const G=nr&&vonNr(GL,nr);if(!G)return;
     if(G.an&&G.an!==v){if(!NET.gast){schick(NET.verb.get(von),{t:'lose',v:v.nr,g:nr});return}loesen(G.an,G)}if((G.d.an==='kopf')!==(fach==='kopf'))return;G.x=a[1];G.z=a[2];G.yaw=a[3];ankoppeln(v,G,true)}if(v[fach])gSetzen(v[fach],a)}
@@ -31,7 +31,7 @@ function netzFolgt(v,dt){const l=v.nl;if(v.helfer)helferFig(v);if(!l||!l.length)
   const a=A.a,b=B.a,t=A===B?1:clamp((j-A.t)/Math.max(1,B.t-A.t),0,1.3),m=i=>lerp(a[i],b[i],t);if(Math.hypot(b[1]-v.x,b[2]-v.z)>14){l.length=0;l.push(B);return vStellen(v,b)}
   const x0=v.x,z0=v.z,y0=v.yaw;v.x=m(1);v.z=m(2);v.yaw=a[3]+wrap(b[3]-a[3])*t;const [fx,fz]=fwd(v.yaw),s=((v.x-x0)*fx+(v.z-z0)*fz)/dt;v.be=0;v.v=Math.abs(s)<30?damp(v.v,Math.abs(b[4])<.02&&Math.abs(s)<.05?0:s,14,dt):b[4];v.w=wrap(v.yaw-y0)/dt;v.steer=m(5);v.rpm=m(6);v.gas=v.v?.4:0;v.ruht=false;
   const G=v.hinten,p=a[13],q=b[13];if(G&&G.d.an==='zug'&&q&&q[0]===G.nr){const k=p&&p[0]===G.nr?t:1,P=k===1?q:p;G.x=lerp(P[1],q[1],k);G.z=lerp(P[2],q[2],k)}
-  federn(v,dt);spuren(v,dt);const W=v.kopf||v.hinten;if(W&&W.lauf&&Math.abs(v.v)>.4&&Math.random()<dt*14&&feldBei(W.x,W.z)){const [X,Z]=ort(W,W.d.xa||0,(Math.random()-.5)*(W.d.b||2));puff(X,rhAt(X,Z)+.3,Z,1.6,W.d.art==='kopf'?0xd9c49a:0xa87a52,.7,.25,1.2)}
+  federn(v,dt);spuren(v,dt);const W=werkG(v);if(W&&W.lauf&&Math.abs(v.v)>.4&&Math.random()<dt*14&&feldBei(W.x,W.z)){const [X,Z]=ort(W,W.d.xa||0,(Math.random()-.5)*(W.d.b||2));puff(X,rhAt(X,Z)+.3,Z,1.6,W.d.art==='kopf'?0xd9c49a:0xa87a52,.7,.25,1.2)}
   if(v.rohr&&v.rohrAn&&v.rohrAus>.95&&v.load>1){const [X,Z]=ort(v,v.rohrX,v.rohrZ-v.rohrL);krume(X,v.y+v.rohrY,Z,0,-1,0,WFARBE[v.ware]||0xd9a73a,.05)}}
 
 /* ---------- Sitze ---------- */
@@ -42,24 +42,24 @@ function netzRaus(v){if(!NET.an||v.wer!==NET.nr)return;if(NET.gast){if(!v.helfer
 function gastSitz(nr,ziel){for(const v of FL)if(v.wer===nr){v.wer=null;if(!v.helfer){ueber(v);v.aus=true}}const v=ziel&&vonNr(FL,ziel);if(v){if(v.wer==null&&v!==drin){v.wer=nr;v.nl=null}else schick(NET.verb.get(nr),{t:'raus',nr:ziel})}netzSitze()}
 
 /* ---------- Geld, Lager, Tiere, Zähler als flache Liste ---------- */
-const NTIER=['n','futter','stroh','mist','ware','wachs'];
-function flach(){const o={geld:FS.geld,bio:FS.bio};for(const w in FS.lager)o['lager/'+w]=FS.lager[w];for(const w in FS.stat)o['stat/'+w]=+FS.stat[w]||0;for(const w in FS.buch)o['buch/'+w]=FS.buch[w];for(const w in FS.lief)o['lief/'+w]=FS.lief[w];for(const a in TIERE)for(const k of NTIER)o['tiere/'+a+'.'+k]=FS.tiere[a][k];return o}
-const pfadOk=p=>p==='geld'||p==='bio'||/^lief\/\d{1,7}$/.test(p)||/^lager\//.test(p)&&!!WARE[p.slice(6)]||/^stat\/[a-z]{2,14}$/.test(p)||/^buch\/[\wäöüÄÖÜß ,.-]{2,40}$/.test(p)&&!/__|constructor|prototype/.test(p)||/^tiere\/(kuh|schaf|sau)\.(n|futter|stroh|mist|ware|wachs)$/.test(p);
-const flLies=p=>{const i=p.indexOf('/');if(i<0)return+FS[p]||0;const g=p.slice(0,i),k=p.slice(i+1);if(g==='tiere'){const [a,f]=k.split('.');return FS.tiere[a][f]}return+FS[g][k]||0};
-function flSetz(p,v){const i=p.indexOf('/');if(i<0){FS[p]=v;return}const g=p.slice(0,i),k=p.slice(i+1);if(g==='tiere'){const [a,f]=k.split('.'),T=TIERE[a],t=FS.tiere[a];v=Math.max(0,v);if(f==='mist')v=Math.min(1,v);if(f==='n'){v=Math.min(T.max,Math.round(v));if(t.n!==v){t.n=v;herde(a)}return}t[f]=v}else FS[g][k]=g==='lager'?Math.max(0,v):v}
+const NTIER=['n','futter','stroh','mist','ware','wachs','gut'],NSILO=['l','m','v','a','t'];
+function flach(){const o={geld:FS.geld,bio:FS.bio};for(const w in FS.lager)o['lager/'+w]=FS.lager[w];for(const w in FS.stat)o['stat/'+w]=+FS.stat[w]||0;for(const w in FS.buch)o['buch/'+w]=FS.buch[w];for(const w in FS.lief)o['lief/'+w]=FS.lief[w];for(const a in TIERE)for(const k of NTIER)o['tiere/'+a+'.'+k]=FS.tiere[a][k];FS.silo.forEach((s,i)=>{for(const k of NSILO)o['silo/'+i+'.'+k]=s[k]});return o}
+const pfadOk=p=>p==='geld'||p==='bio'||/^lief\/\d{1,7}$/.test(p)||/^lager\//.test(p)&&!!WARE[p.slice(6)]||/^stat\/[a-z]{2,14}$/.test(p)||/^buch\/[\wäöüÄÖÜß ,.-]{2,40}$/.test(p)&&!/__|constructor|prototype/.test(p)||/^tiere\/(kuh|schaf|sau)\.(n|futter|stroh|mist|ware|wachs|gut)$/.test(p)||/^silo\/[01]\.[lmvat]$/.test(p);
+const flLies=p=>{const i=p.indexOf('/');if(i<0)return+FS[p]||0;const g=p.slice(0,i),k=p.slice(i+1);if(g==='tiere'){const [a,f]=k.split('.');return FS.tiere[a][f]}if(g==='silo')return FS.silo[+k[0]][k[2]];return+FS[g][k]||0};
+function flSetz(p,v){const i=p.indexOf('/');if(i<0){FS[p]=v;return}const g=p.slice(0,i),k=p.slice(i+1);if(g==='tiere'){const [a,f]=k.split('.'),T=TIERE[a],t=FS.tiere[a];v=Math.max(0,v);if(f==='mist')v=Math.min(1,v);if(f==='n'){v=Math.min(T.max,Math.round(v));if(t.n!==v){t.n=v;herde(a)}return}t[f]=v}else if(g==='silo')FS.silo[+k[0]][k[2]]=k[2]==='v'?clamp(v,0,1):k[2]==='a'?clamp(Math.round(v),0,2):Math.max(0,v);else FS[g][k]=g==='lager'?Math.max(0,v):v}
 function netzBeitrag(){const n=flach(),d={};let da=false;for(const p in n){const q=n[p]-(NET.alt[p]||0);if(Math.abs(q)>1e-6&&pfadOk(p)){d[p]=q;da=true}}if(!da)return;NET.offen.push({nr:++NET.seq,d});NET.alt=n;netzSag({t:'plus',nr:NET.seq,d})}
 /* Stand vom Gastgeber plus das, was er von mir noch nicht verrechnet hat */
 function netzStand(f,ack){NET.offen=NET.offen.filter(o=>o.nr>ack);const jetzt=flach(),alt=NET.alt;NET.alt={};for(const p of new Set([...Object.keys(f),...Object.keys(jetzt)])){if(!pfadOk(p))continue;let v=Number.isFinite(f[p])?f[p]:0;for(const o of NET.offen)v+=o.d[p]||0;const neu=(jetzt[p]||0)-(alt[p]||0);NET.alt[p]=v;flSetz(p,v+neu)}for(const p in NET.alt)if(/^tiere/.test(p)||/^lager/.test(p))NET.alt[p]=Math.max(0,NET.alt[p])}
 
 /* ---------- Feldzellen: 6 Byte je Zelle (Nummer 3, Zustand 2, Menge 1) ---------- */
-function zellenPack(max=5000){const l=[];for(const k of NET.zellen){l.push(k);if(l.length>=max)break}const u=new Uint8Array(l.length*6);l.forEach((k,i)=>{NET.zellen.delete(k);const v=fz[k]|ff[k]<<3|fw[k]<<6|fd[k]<<9|lt[k]<<11,o=i*6;u[o]=k>>16;u[o+1]=k>>8;u[o+2]=k;u[o+3]=v>>8;u[o+4]=v;u[o+5]=lm[k]});return u}
-function zellenLies(d){const u=d instanceof ArrayBuffer?new Uint8Array(d):new Uint8Array(d.buffer,d.byteOffset,d.byteLength);NET.still=true;for(let o=0;o+5<u.length;o+=6){const k=u[o]<<16|u[o+1]<<8|u[o+2],v=u[o+3]<<8|u[o+4];if(k>=NN||!fnr[k])continue;fz[k]=clamp(v&7,1,5);ff[k]=Math.min(5,v>>3&7);fw[k]=Math.min(5,v>>6&7);fd[k]=Math.min(2,v>>9&3);lt[k]=v>>11&3;lm[k]=u[o+5];merk(k)}NET.still=false}
+function zellenPack(max=5000){const l=[];for(const k of NET.zellen){l.push(k);if(l.length>=max)break}const u=new Uint8Array(l.length*6);l.forEach((k,i)=>{NET.zellen.delete(k);const v=fz[k]|(ff[k]&7)<<3|fw[k]<<6|fd[k]<<9|lt[k]<<11|ff[k]>>3<<13|(fu[k]&3)<<14,o=i*6;u[o]=k>>16;u[o+1]=k>>8;u[o+2]=k;u[o+3]=v>>8;u[o+4]=v;u[o+5]=lm[k]});return u}
+function zellenLies(d){const u=d instanceof ArrayBuffer?new Uint8Array(d):new Uint8Array(d.buffer,d.byteOffset,d.byteLength);NET.still=true;for(let o=0;o+5<u.length;o+=6){const k=u[o]<<16|u[o+1]<<8|u[o+2],v=u[o+3]<<8|u[o+4];if(k>=NN||!fnr[k])continue;fz[k]=clamp(v&7,1,5);ff[k]=Math.min(FRUCHT.length-1,v>>3&7|(v>>13&1)<<3);fu[k]=v>>14&3;fw[k]=Math.min(5,v>>6&7);fd[k]=Math.min(2,v>>9&3);lt[k]=v>>11&3;lm[k]=u[o+5];merk(k)}NET.still=false}
 const netzWuchs=f=>{if(NET.an&&!NET.gast)netzSag({t:'wuchs',f:f.nr,m:f.mein?REIF:4})};
 
 /* ---------- Ballen ---------- */
-const balOk=b=>Array.isArray(b)&&b.length===4&&gut(b,0,2)&&!!BALMAT[b[3]]&&inMap(b[0],b[1],-2);
+const balOk=b=>Array.isArray(b)&&(b.length===4||b.length===5&&b[4]>0&&b[4]<6)&&gut(b,0,2)&&!!BALMAT[b[3]]&&inMap(b[0],b[1],-2);
 function balDazu(b,fern){if(FS.ballen.length>=BMAX)FS.ballen.shift();FS.ballen.push(b);balNeu=true;if(!fern)netzSag({t:'bal',b})}
-function balWeg(i,fern){const [b]=FS.ballen.splice(i,1);balNeu=true;if(b&&!fern)netzSag({t:'balw',x:b[0],z:b[1]});return b}
+function balWeg(i,fern){const [b]=FS.ballen.splice(i,1);balNeu=true;if(b){if(!fern)netzSag({t:'balw',x:b[0],z:b[1],y:b[4]||0});balFall(b[0],b[1],b[4]||0)}return b}
 
 /* ---------- Flotte: wer neu ist, wer weg ist ---------- */
 const netzFlotte=()=>{if(NET.an&&!NET.gast)netzSag({t:'flotte',...flotte()})},flotte=()=>({f:FL.map(vPack),g:GL.map(gPack)});
@@ -78,6 +78,7 @@ const NTU={
  tank(){MTU.tankwagen()},
  helf(nr,q){const v=vonNr(FL,q);if(v&&v.wer===nr&&!v.helfer){ueber(v);helferStart(v);if(!v.helfer)v.nach=2}},
  helfweg(nr,q){const v=vonNr(FL,q);if(v&&v.helfer)helferWeg(v,'Danke, reicht')},
+ silo(nr,q){if(FS.silo[+q])siloZu(+q)},
  tankA(nr,q,m){const T=vonNr(GL,q);if(T&&T.d.art==='tank')T.load=Math.max(0,T.load-Math.min(Math.max(0,Number(m)||0),500))}};
 
 /* ---------- Nachrichten ---------- */
@@ -87,8 +88,9 @@ function netzAlle(m,von){switch(m.t){
   case'ab':{const v=vonNr(FL,m.v),G=gOk(m.g)&&vonNr(GL,m.g[0]);if(!v||!G||!NET.gast&&v.wer!==von)break;if(G.an===v)loesen(v,G);if(!G.an)gSetzen(G,m.g,true);break}
   case'zellen':if(m.d)zellenLies(m.d);break;
   case'bal':if(balOk(m.b))balDazu(m.b,true);break;
-  case'balw':{const i=FS.ballen.findIndex(b=>Math.abs(b[0]-m.x)<.02&&Math.abs(b[1]-m.z)<.02);if(i>=0)balWeg(i,true);break}
-  case'fuell':if(Array.isArray(m.l))for(const [nr,n,w] of m.l.slice(0,40)){const G=vonNr(GL,nr);if(!G||!Number.isFinite(n)||n<=0||!WARE[w]||!G.d.cap)continue;if(!meinsG(G)){if(!NET.gast)schick(NET.verb.get(G.an.wer),{t:'fuell',l:[[nr,n,w]]});continue}if(G.load<1||G.ware===w){G.ware=w;G.load=Math.min(G.d.cap,G.load+Math.min(n,2000))}}break;
+  case'balw':{const i=FS.ballen.findIndex(b=>Math.abs(b[0]-m.x)<.02&&Math.abs(b[1]-m.z)<.02&&Math.abs((b[4]||0)-(+m.y||0))<.3);if(i>=0)balWeg(i,true);break}
+  case'balr':{const G=vonNr(GL,m.nr);if(!G||G.d.art!=='ballenwagen'||!BALMAT[m.w])break;if(!meinsG(G)){if(!NET.gast)schick(NET.verb.get(G.an.wer),m)}else if(G.ballenA.length<G.d.cap)G.ballenA.push(m.w);break}
+  case'fuell':if(Array.isArray(m.l))for(const [nr,n,w] of m.l.slice(0,40)){const G=vonNr(GL,nr);if(!G||!Number.isFinite(n)||n<=0||!WARE[w]||!G.d.cap)continue;if(!meinsG(G)){if(!NET.gast)schick(NET.verb.get(G.an.wer),{t:'fuell',l:[[nr,n,w]]});continue}if(nimmtAn(G,w))gutRein(G,w,Math.min(n,2500))}break;
   case'geh':netzGeh(von??m.nr,m);break;
   case'text':netzChat(von??m.nr,m.x);break;
   case'toast':toast(String(m.x).slice(0,90),2.6);break}}
@@ -101,7 +103,7 @@ function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich2=NET.le
    case'fig':ich2.fig=figLies(m.f);return netzSag({t:'leute',l:NET.leute});
    case'text':m={t:'text',nr,x:String(m.x).slice(0,120)};netzSag(m,nr);return netzChat(nr,m.x);
    case'geh':m={t:'geh',nr,p:m.p};netzAlle(m,nr);return netzSag(m,nr);
-   case'fuell':return netzAlle(m,nr);
+   case'fuell':case'balr':return netzAlle(m,nr);
    case'z':netzAlle(m,nr);m.l=Array.isArray(m.l)?m.l.filter(a=>{const v=Array.isArray(a)&&vonNr(FL,a[0]);return v&&v.wer===nr&&!v.helfer}):[];return netzSag(m,nr);
    case'ab':case'zellen':case'bal':case'balw':netzAlle(m,nr);return netzSag(m,nr)}}
 function netzVonChef(m){if(!m||typeof m!=='object')return;switch(m.t){
@@ -126,7 +128,7 @@ function infoLesen(m){if(m.f&&typeof m.f==='object')netzStand(m.f,+(m.a||{})[NET
 
 /* ---------- Ganzer Hof für Neue ---------- */
 const weltPost=nr=>({t:'welt',nr,modus,karte:KARTE.id,leute:NET.leute,felder:FELDER.map(feldPack),ballen:FS.ballen,flotte:flotte(),sitze:sitzListe(),info:infoPost()});
-function weltLesen(m){if(m.karte!==KARTE.id||!Array.isArray(m.felder))return netzEnde('Andere Karte, ladet beide neu');if(drin)aussteigen(true);modus=Object.hasOwn(HOFMODI,m.modus)?m.modus:'karriere';preiseSetzen();NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);NET.seq=0;NET.offen=[];NET.alt={};NET.zellen.clear();FS.geld=FS.bio=0;FS.lager={};FS.lief={};FS.dorf={n:0,l:[]};FS.buch={};FS.stat={};FS.land=[];for(const a in TIERE)Object.assign(FS.tiere[a],{n:0,futter:0,stroh:0,mist:0,ware:0,wachs:0});
+function weltLesen(m){if(m.karte!==KARTE.id||!Array.isArray(m.felder))return netzEnde('Andere Karte, ladet beide neu');if(drin)aussteigen(true);modus=Object.hasOwn(HOFMODI,m.modus)?m.modus:'karriere';preiseSetzen();NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);NET.seq=0;NET.offen=[];NET.alt={};NET.zellen.clear();FS.geld=FS.bio=0;FS.lager={};FS.lief={};FS.dorf={n:0,l:[]};for(const s of FS.silo)Object.assign(s,{l:0,m:0,v:0,a:0,t:0});FS.buch={};FS.stat={};FS.land=[];for(const a in TIERE)Object.assign(FS.tiere[a],{n:0,futter:0,stroh:0,mist:0,ware:0,wachs:0,gut:0});
   FELDER.forEach((f,i)=>{f.mein=false;f.st=null;if(typeof m.felder[i]==='string')feldLies(f,m.felder[i])});KACHEL.forEach((_,n)=>kNeu.add(n));FS.ballen=Array.isArray(m.ballen)?m.ballen.filter(balOk).slice(0,BMAX):[];balNeu=true;
   for(const v of [...FL]){helferFigWeg(v);v.hinten=v.kopf=null;maschineWeg(v)}for(const G of [...GL]){G.an=null;maschineWeg(G)}NET.alt=flach();infoLesen(m.info||{});NET.alt=flach();flotteLesen(m.flotte||{});const M=new Map(Array.isArray(m.sitze)?m.sitze:[]);for(const v of FL)v.wer=Number.isInteger(M.get(v.nr))?M.get(v.nr):null;
   NET.bereit=true;netzStatus('');if(!playing)losAckern();fuss.x=93+NET.nr*1.4;fuss.z=90;fuss.y=rhAt(fuss.x,fuss.z);look.set(fuss.x,fuss.y+1.5,fuss.z);panel(null);kartF=null;netzMalen();hudNeu();toast('Willkommen auf dem Hof von '+(NET.leute[0]||{}).name,3)}

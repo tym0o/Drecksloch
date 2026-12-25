@@ -10,14 +10,18 @@ const ort=(v,a,b)=>{const [fx,fz]=fwd(v.yaw);return[v.x+fx*a-fz*b,v.z+fz*a+fx*b]
 /* ---- Boden: Haftung und Rollwiderstand ---- */
 const BOD={teer:[.95,.013],beton:[.9,.014],wiese:[.7,.035],weg:[.66,.04],matsch:[.46,.085],acker:[.62,.075],gepfluegt:[.54,.105],wasser:[.4,.2]};
 function bodenArt(x,z){if(deckY(x,z)>-50)return BOD.beton;const k=cell(x,z);if(k<0)return BOD.wiese;if(h[k]<WASSER)return BOD.wasser;if(road[k])return BOD.teer;if(fnr[k])return fz[k]===Z_PFLUG?BOD.gepfluegt:fz[k]===Z_WIESE?BOD.wiese:BOD.acker;if(bio[k]===4)return BOD.beton;return pfad[k]===2?BOD.matsch:pfad[k]?BOD.weg:BOD.wiese}
-const ladT=m=>(m.load||0)*(m.d.art==='ballenwagen'?250:m.ware==='gras'||m.ware==='heu'||m.ware==='stroh'?.16:m.ware==='haecksel'?.32:m.ware==='guelle'?1:.75)/1000;
+const ladT=m=>(m.load||0)*(m.d.art==='ballenwagen'?250:m.ware==='gras'||m.ware==='heu'||m.ware==='stroh'?.16:m.ware==='haecksel'||m.ware==='misch'?.32:m.ware==='silage'||m.ware==='mist'?.6:m.ware==='guelle'?1:.75)/1000;
 const ladTb=m=>m.d.art==='ballenwagen'?m.ballenA.length*.28:ladT(m);
 
+/* Welches Gerät arbeitet? Beim Lader ist vorn nur Werkzeug dran, da zählt, was hinten hängt */
+const werkG=v=>v.lader?v.hinten:v.kopf||v.hinten;
+/* Welches Werkzeug passt vorn? */
+const kopfArt=d=>d.lader?'lader':d.werk==='hack'||d.werk==='ruebe'?d.werk:'korn',kopfVon=v=>v.lader?'lader':v.d.haeck?'hack':v.d.roder?'ruebe':v.d.kat==='drescher'?'korn':'';
 /* ---- Ein Schritt Fahren. e={gas -1..1, lenk -1..1 (1 rechts), bremse} ---- */
 function fahrStep(v,e,dt){const d=v.d,G=v.hinten,kopf=v.kopf,bd=bodenArt(v.x,v.z),mu=d.raupe?Math.max(.74,bd[0]):bd[0],rollw=d.raupe?.035+bd[1]*.3:bd[1],zugG=G&&G.d.an==='zug',last=d.t+ladT(v)+(kopf?kopf.d.t:0)+(G?G.d.t+ladTb(G):0),trieb=d.t*.92+ladT(v)*.8+(kopf?kopf.d.t:0)+(G&&!zugG?G.d.t+ladTb(G):G?ladTb(G)*.12:0);
   const acker=!!feldBei(v.x,v.z);let gas=v.tank>0&&!v.aus?e.gas:0,vmax=d.vmax/3.6;const A=arbeitet(v);if(A)vmax=Math.min(vmax,A/3.6);
   if(v.temp&&e.bremse)v.temp=0;if(v.temp){if(e.gas<-.2)v.temp=0;else if(gas<.1){const soll=Math.min(v.temp/3.6,vmax);gas=clamp((soll-v.v)*1.6+.12,0,1)}}
-  const sp=Math.abs(v.v),fw=v.v>.15||v.v>-.15&&gas>=0,gegen=gas*v.v<0&&sp>.35;let P=d.ps*.735*.88*(d.kat==='drescher'&&v.kopf&&v.kopf.lauf?.8:1);
+  const sp=Math.abs(v.v),fw=v.v>.15||v.v>-.15&&gas>=0,gegen=gas*v.v<0&&sp>.35;let P=d.ps*.735*.88*(d.kat==='drescher'&&v.kopf&&v.kopf.lauf?.8:1)*(1-.35*Math.max(0,(v.schaden||0)-.35));
   let F=0;if(gas&&!gegen){const ziel=(gas>0?vmax:Math.max(2.6,vmax*.42))*Math.min(1,Math.abs(gas)*1.02),voll=Math.min(P/Math.max(sp,.9),d.t*9.2);F=voll*clamp((ziel-sp)*1.4,0,1)*Math.sign(gas)}
   const haft=mu*trieb*9.81;v.schl=damp(v.schl,clamp((Math.abs(F)-haft*.82)/(haft*.35),0,1),8,dt);F=clamp(F,-haft,haft);
   /* Widerstand: Rollen, Luft, Gerät im Boden, Hang */
@@ -28,7 +32,7 @@ function fahrStep(v,e,dt){const d=v.d,G=v.hinten,kopf=v.kopf,bd=bodenArt(v.x,v.z
   /* Wasser: erst bremst es, dann geht der Motor aus */
   const tiefe=deckY(v.x,v.z)>-50?0:WASSER-hAt(v.x,v.z);v.nass=tiefe>0?tiefe:0;if(tiefe>.4)v.v*=1-Math.min(.95,(tiefe-.2)*2.2*dt);if(tiefe>1.3&&!v.aus){v.aus=true;if(v===drin)toast('Motor abgesoffen! Mit R rausziehen lassen',3)}
   /* Lenken: bei Tempo weniger Einschlag, nie mehr als die Haftung hergibt */
-  const LL=Math.abs(d.L),mx=Math.min(d.kat==='drescher'?.82:.74,Math.atan(LL*mu*5.2/Math.max(1,sp*sp))),z=-e.lenk*mx;v.steer+=clamp(z-v.steer,-1,1)*(1-Math.exp(-(sp<3?5.5:4)*dt))*(Math.abs(e.lenk)>.02?1:1.5);v.steer=clamp(v.steer,-mx,mx);
+  const LL=Math.abs(d.L)*(d.ll||1),mx=Math.min(d.kat==='drescher'?.82:.74,Math.atan(LL*mu*5.2/Math.max(1,sp*sp))),z=-e.lenk*mx;v.steer+=clamp(z-v.steer,-1,1)*(1-Math.exp(-(sp<3?5.5:4)*dt))*(Math.abs(e.lenk)>.02?1:1.5);v.steer=clamp(v.steer,-mx,mx);
   v.w=v.v*Math.tan(v.steer)/LL;v.yaw=wrap(v.yaw+v.w*dt);const [fx,fz]=fwd(v.yaw);
   v.quer=damp(v.quer,v.w*Math.abs(v.v)*(1-mu)*.22-Math.sin(v.roll)*(Math.abs(v.roll)>.3?5:.25),5,dt); // rutscht leicht nach außen und am Hang nach unten
   const nx=v.x+(fx*v.v+fz*v.quer)*dt,nz=v.z+(fz*v.v-fx*v.quer)*dt,vor=v.v>=0?v.lang[1]*.9:v.lang[0]*.9,hv=hAt(nx+fx*vor,nz+fz*vor)-hAt(v.x,v.z);
@@ -36,7 +40,7 @@ function fahrStep(v,e,dt){const d=v.d,G=v.hinten,kopf=v.kopf,bd=bodenArt(v.x,v.z
   /* Motor: Drehzahl und Gänge für Ton, Verbrauch und Anzeige */
   const g=d.stufenlos?[.5,1]:[.1,.17,.27,.42,.64,1],q=clamp(sp/(d.vmax/3.6),0,1);if(q>g[v.gang-1]*.97&&v.gang<g.length)v.gang++;else if(v.gang>1&&q<g[v.gang-2]*.72)v.gang--;const lo=v.gang>1?g[v.gang-2]*.55:0,soll=v.aus?0:.18+.72*clamp((q-lo)/(g[v.gang-1]-lo),0,1)*(d.stufenlos?.7:1)+.16*Math.abs(gas)+v.schl*.25+(G&&G.lauf||kopf&&kopf.lauf?.22:0);v.rpm=damp(v.rpm,clamp(soll,0,1.1),v.aus?2:5,dt);v.gas=gas;
   if(!v.aus&&!frei())v.tank=Math.max(0,v.tank-(.05+.95*Math.abs(F)*sp/Math.max(1,P)+(A?.35:0))*d.ps*dt/(d.tank*4200));if(v.tank<=0&&!v.aus){v.aus=true;if(v===drin)toast('Tank leer! Ruf den Tankwagen im Menü',3)}
-  v.weg=(v.weg||0)+sp*dt;v.dreck=clamp(v.dreck+(mu<.7?sp*dt*.0012:0)-(v.nass>.3?dt*.2:0),0,.9)}
+  v.weg=(v.weg||0)+sp*dt;if(!frei())v.schaden=Math.min(1,(v.schaden||0)+sp*dt*1.1e-5+(A?dt*7e-5:0));v.dreck=clamp(v.dreck+(mu<.7?sp*dt*.0012:0)-(v.nass>.3?dt*.2:0),0,.9)}
 
 /* ---- Federung: vier Räder tasten den Boden ab, der Aufbau schwingt nach ---- */
 function federn(v,dt){const d=v.d,sp=d.sp,L=d.L,g=(a,b)=>{const [x,z]=ort(v,a,b);return rhAt(x,z)},hl=g(0,-sp),hr=g(0,sp),vl=g(L,-sp*.92),vr=g(L,sp*.92),ya=(hl+hr)/2,yv=(vl+vr)/2,ny=ya,np=Math.atan2((yv-ya)*Math.sign(L),Math.abs(L)),nr=Math.atan2(hr-hl,2*sp); // roll > 0: rechts höher
@@ -47,17 +51,17 @@ function federn(v,dt){const d=v.d,sp=d.sp,L=d.L,g=(a,b)=>{const [x,z]=ort(v,a,b)
   /* Räder stehen auf dem Boden, egal was der Aufbau macht */
   const eb=(a,b)=>v.y+Math.sin(v.pitch)*a+Math.sin(v.roll)*b;let i=0;const dreh=(v.v+v.schl*Math.sign(v.gas)*3.2)*dt;v.vachse.position.y=d.fr+clamp((vl+vr)/2-eb(L,0),-.22,.22);v.vachse.rotation.x=-clamp(Math.atan2(vr-vl,2*sp)-v.roll,-.2,.2);
   for(const w of v.wh){w.rotation.z-=(w.parent===v.root||w.parent.parent!==v.vachse?dreh:v.v*dt)/w.r;if(w.parent===v.root){const z=w.position.z;w.position.y=w.r+clamp((z<0?hl:hr)-eb(0,z),-.1,.1)}}
-  if(v.band)v.band.offset.x-=dreh/.28;for(const l of v.lenk)l.rotation.y=L>0?v.steer:-v.steer;v.lr.rotation.x=v.steer*4;
-  if(v.kanal){v.kanal.rotation.z=lerp(.04,-Math.asin(clamp((v.ky-.5)/v.kl,0,.9)),v.tief)}
+  if(v.band)v.band.offset.x-=dreh/.28;for(const l of v.lenk)l.rotation.y=(L>0?v.steer:-v.steer)*(l.f||1);v.lr.rotation.x=v.steer*4;
+  if(v.lader)laderZeig(v,dt);else if(v.kanal){v.kanal.rotation.z=lerp(.04,-Math.asin(clamp((v.ky-.5)/v.kl,0,.9)),v.tief)}
   if(v.rohr){v.rohrAus=clamp(v.rohrAus+(v.rohrAn?1:-1)*dt*.45,0,1);v.rohr.rotation.y=-Math.PI/2*smooth(0,1,v.rohrAus)}
-  if(v.heap)heapZeig(v.heap,v.load/v.d.cap,v.ware)}
+  if(v.heap&&!v.lader)heapZeig(v.heap,v.load/v.d.cap,v.ware)}
 function heapZeig(q,f,ware){const o=q.o;o.visible=f>.004;if(!o.visible)return;o.position.y=q.y+q.hub*clamp(f,0,1);o.scale.y=.4+f*.7;o.material.color.setHex(WFARBE[ware]||0xd9a73a)}
 
 /* ---- Spuren: auf Wegen und im Matsch drücken Reifen den Boden ein, gedeckelt auf 24 cm. Felder und Höfe bleiben fest ---- */
 const hUr=new Float32Array(NN);const wegStart=()=>hUr.set(h);
 function spuren(v,dt){if(Math.abs(v.v)<.4)return;v.spT=(v.spT||0)+Math.abs(v.v)*dt;if(v.spT<.28)return;v.spT=0;const schwer=clamp((v.d.t+ladT(v))/9,.4,1.8);
-  for(const a of [0,v.d.L])for(const s of [-1,1]){const [x,z]=ort(v,a,s*v.d.sp),k=cell(x,z);if(k<0||road[k]||fix[k]||dk[k]>-50)continue;const p=pfad[k];if(p){const tief=(p===2?.26:.2)*schwer,d=(p===2?.012:.005)*schwer*(1+v.schl*3);if(h[k]>hUr[k]-tief){h[k]-=d;for(const q of [k-1,k+1,k-N,k+N])if(!road[q]&&!fix[q]&&h[q]<hUr[q]+.06)h[q]+=d*.14;tint[k]=Math.min(1,tint[k]+.05);wake(k)}}else if(wild[k]>.12&&bio[k]===0){wild[k]=Math.max(.1,wild[k]-.09*schwer*(1+v.schl*4));tint[k]=Math.min(.5,tint[k]+.03);dirty[((k/N|0)/CH|0)*CN+((k%N)/CH|0)]=1}}
-  if(v.schl>.35){const [x,z]=ort(v,-.6,(Math.random()<.5?-1:1)*v.d.sp);if(!road[cell(x,z)])for(let i=0;i<3;i++){const [fx,fz]=fwd(v.yaw);krume(x,v.y+.3,z,-fx*(2+Math.random()*3)+(Math.random()-.5),2+Math.random()*2,-fz*(2+Math.random()*3)+(Math.random()-.5),0x6b3520,.05+Math.random()*.06)}}}
+  for(const a of [0,v.d.L])for(const s of [-1,1]){const [x,z]=ort(v,a,s*v.d.sp),k=cell(x,z);if(k>=0&&fnr[k])feldSpurZelle(x,z);if(k<0||road[k]||fix[k]||dk[k]>-50)continue;const p=pfad[k];if(p){const tief=(p===2?.26:.2)*schwer,d=(p===2?.012:.005)*schwer*(1+v.schl*3);if(h[k]>hUr[k]-tief){h[k]-=d;for(const q of [k-1,k+1,k-N,k+N])if(!road[q]&&!fix[q]&&h[q]<hUr[q]+.06)h[q]+=d*.14;tint[k]=Math.min(1,tint[k]+.05);wake(k)}}else if(wild[k]>.12&&bio[k]===0){wild[k]=Math.max(.1,wild[k]-.09*schwer*(1+v.schl*4));tint[k]=Math.min(.5,tint[k]+.03);dirty[((k/N|0)/CH|0)*CN+((k%N)/CH|0)]=1}}
+  if(v.schl>.35){const [x,z]=ort(v,-.6,(Math.random()<.5?-1:1)*v.d.sp);if(!road[cell(x,z)])for(let i=0;i<3;i++){const [fx,fz]=fwd(v.yaw);krume(x,v.y+.3,z,-fx*(2+Math.random()*3)+(Math.random()-.5),2+Math.random()*2,-fz*(2+Math.random()*3)+(Math.random()-.5),0x4f3a24,.05+Math.random()*.06)}}}
 /* Gras auf Wiesen und Wegrändern richtet sich langsam wieder auf */
 let nwB=0,nwT=0;function nachwachsen(dt){if((nwT+=dt)<.05)return;nwT=0;const c=nwB=(nwB+1)%(CN*CN),ci=c%CN*CH,cj=(c/CN|0)*CH;let neu=false;for(let j=cj;j<Math.min(N,cj+CH);j++)for(let i=ci;i<Math.min(N,ci+CH);i++){const k=j*N+i;if(pfad[k]||road[k]||fix[k]||bio[k]||wd[k]||wild[k]>=1||wild[k]<=0)continue;wild[k]=Math.min(1,wild[k]+.12);tint[k]*=.9;neu=true}if(neu)dirty[c]=1}
 
@@ -65,20 +69,22 @@ let nwB=0,nwT=0;function nachwachsen(dt){if((nwT+=dt)<.05)return;nwT=0;const c=n
 const gMit=new THREE.Vector3();
 function geraetOrt(G,dt){const v=G.an,d=G.d,r=G.root;G.tief=clamp(G.tief+(G.soll?1:-1)*dt*1.3,0,1);let weg=0;
   if(v&&d.an!=='zug'){const kopf=d.an==='kopf',x0=G.x,z0=G.z;let a,hub;
+    if(v.lader&&kopf){const [q,y]=laderStand(v),n=laderNeig(v);G.tief=v.rohrAus<.1?1:0;gMit.set(q,y,0);v.root.updateMatrix();gMit.applyMatrix4(v.root.matrix);r.rotation.copy(v.root.rotation);r.rotation.z+=n;const [fx,fz]=fwd(v.yaw),e=r.rotation.z;r.position.set(gMit.x+fx*Math.sin(e)*.45,gMit.y-Math.cos(e)*.45,gMit.z+fz*Math.sin(e)*.45);const [wx,wz]=ort(v,q+d.xa,0),u=rhAt(wx,wz)+.02-(r.position.y+Math.sin(e)*d.xa);if(u>0&&u<.6)r.position.y+=u;G.x=gMit.x;G.z=gMit.z;G.y=r.position.y;G.yaw=v.yaw;if(G.heap)heapZeig(G.heap,G.load/d.cap,G.ware);ballenZeig(G);return}
     if(kopf){const w=v.kanal.rotation.z;a=v.kx+Math.cos(w)*v.kl;hub=v.ky+Math.sin(w)*v.kl-.46;v.tief=G.tief}else{a=v.hh;hub=.58*(1-smooth(0,1,G.tief));v.hub.rotation.z=Math.asin(clamp((v.d.rr*.66-(.46+hub))/.74,-.85,.85))}
     gMit.set(a,hub,0);v.root.updateMatrix();gMit.applyMatrix4(v.root.matrix);const [wx,wz]=ort({x:gMit.x,z:gMit.z,yaw:v.yaw},d.xa,d.seite||0),eb=gMit.y-hub+Math.sin(v.pitch)*d.xa;G.x=gMit.x;G.z=gMit.z;G.yaw=v.yaw;r.position.set(gMit.x,gMit.y+(rhAt(wx,wz)-eb)*G.tief*.8,gMit.z);r.rotation.copy(v.root.rotation);weg=v.v*dt;G.y=r.position.y}
   else{if(v){const x0=G.x,z0=G.z;gMit.set(v.kugel,v.hhy||v.d.rr*.62,0);v.root.updateMatrix();gMit.applyMatrix4(v.root.matrix);const dx=gMit.x-G.x,dz=gMit.z-G.z;G.yaw=Math.atan2(-dz,dx);const [fx,fz]=fwd(G.yaw);G.x=gMit.x-fx*d.L;G.z=gMit.z-fz*d.L;weg=(G.x-x0)*fx+(G.z-z0)*fz;
       const kn=wrap(v.yaw-G.yaw);if(Math.abs(kn)>1.25&&v.v*Math.cos(kn)<0&&v.v<0){v.v=Math.max(v.v,-.0);if(!G.quer&&v===drin)toast('Anhänger steht quer, fahr ein Stück vor');G.quer=true}else if(Math.abs(kn)<1)G.quer=false}
-    const sp=d.an==='zug'?1.02:.6,g=(a,b)=>{const [x,z]=ort(G,a,b);return rhAt(x,z)},hl=g(0,-sp),hr=g(0,sp),ny=(hl+hr)/2,nr=Math.atan2(hr-hl,2*sp),np=d.an==='zug'?(v?Math.atan2(gMit.y-.58-ny,d.L):Math.atan2(g(d.L-.7,0)-ny,d.L-.7)):Math.atan2(g(.3,0)-g(-1.4,0),1.7);
+    const sp=d.an==='zug'?1.02:.6,g=(a,b)=>{const [x,z]=ort(G,a,b);return rhAt(x,z)},hl=g(0,-sp),hr=g(0,sp),ny=(hl+hr)/2,nr=Math.atan2(hr-hl,2*sp),np=d.an==='zug'?(v?Math.atan2(gMit.y-(d.sattel?1.12:.58)-ny,d.L):Math.atan2(g(d.L-.7,0)-ny,d.L-.7)):Math.atan2(g(.3,0)-g(-1.4,0),1.7);
     if(!G.fed){G.y=ny;G.pitch=np;G.roll3=nr;G.fed=true}G.y=damp(G.y,ny,18,dt);G.pitch=damp(G.pitch,np,14,dt);G.roll3=damp(G.roll3,nr,11,dt);r.position.set(G.x,G.y,G.z);r.rotation.set(-G.roll3,G.yaw,G.pitch)}
-  G.vw=weg/Math.max(dt,.001);for(const w of G.wh)w.rotation.z-=weg/w.r;if(G.tief>.6||!v)for(const [o,q] of G.roll)o.rotation.z-=weg/q;
+  G.vw=weg/Math.max(dt,.001);if(v&&d.an==='zug'&&(G.spT=(G.spT||0)+Math.abs(weg))>.3){G.spT=0;for(const s of [-1.02,1.02])feldSpurZelle(...ort(G,0,s))}for(const w of G.wh)w.rotation.z-=weg/w.r;if(G.tief>.6||!v)for(const [o,q] of G.roll)o.rotation.z-=weg/q;
   const an=G.lauf&&v&&!v.aus;G.dz=damp(G.dz||0,an?1:0,2.5,dt);if(G.dz>.02)for(const [o,ax,s] of G.dreh)o.rotation[ax]+=s*G.dz*dt;if(G.pick)G.pick.position.y=lerp(.55,.3,G.tief);if(G.arme)armZeig(G);
   if(G.mulde)G.mulde.rotation.z=.82*smooth(0,1,G.kipp);if(G.klappe)G.klappe.rotation.z=d.art==='presse'?1.15*smooth(0,1,G.auf):-.95*smooth(0,.35,G.kipp);
-  if(G.heap)heapZeig(G.heap,G.load/d.cap,G.ware);if(G.ballen)G.ballen.forEach((b,i)=>{const a=G.ballenA[i];b.visible=!!a;if(a&&b.material!==BALMAT[a])b.material=BALMAT[a]})}
+  if(G.rohr){G.rohrAus=clamp(G.rohrAus+(G.rohrAn?1:-1)*dt*.45,0,1);G.rohr.rotation.y=-Math.PI/2*smooth(0,1,G.rohrAus)}if(G.rutsche)G.rutsche.rotation.x=lerp(-1.35,-.28,G.kipp||0);if(G.wBal){G.wBal.visible=G.lauf&&G.load>d.cap*.12;G.wBal.rotation.y+=dt*(an?2.2:0)}if(G.heap)heapZeig(G.heap,G.load/d.cap,G.ware);ballenZeig(G)}
+function ballenZeig(G){if(G.ballen)G.ballen.forEach((b,i)=>{const a=G.ballenA[i];b.visible=!!a;if(a&&b.material!==BALMAT[a]){b.material=BALMAT[a];b.geometry=balGeo(a);b.rotation.y=a[0]==='q'?Math.PI/2:0}})}
 function koppelPunkt(G){return G.d.an==='zug'?ort(G,G.d.L,0):[G.x,G.z]}
-function koppelZiel(v){let b=null,bd=2.1;if(v.hinten&&v.d.kat!=='drescher')return null;for(const G of GL){if(G.an)continue;const kopf=G.d.an==='kopf';if(kopf!==(v.d.kat==='drescher'))continue;if(kopf&&(v.kopf||(G.d.werk==='hack')!==!!v.d.haeck)||v.d.nurZug&&G.d.an!=='zug')continue;const [x,z]=koppelPunkt(G),[a,c]=ort(v,kopf?v.kx+v.kl:G.d.an==='zug'?v.kugel:v.hh,0),d=Math.hypot(x-a,z-c),w=Math.abs(wrap(G.yaw-v.yaw));if(d<bd&&w<(G.d.an==='zug'?1.3:.75)){bd=d;b=G}}return b}
+function koppelZiel(v){let b=null,bd=2.1;for(const G of GL){if(G.an)continue;const kopf=G.d.an==='kopf';if(kopf?v.kopf||kopfArt(G.d)!==kopfVon(v):v.hinten||v.d.kat==='drescher'||!!G.d.sattel!==!!v.d.sattel||(v.d.nurZug||v.d.kat==='lader')&&G.d.an!=='zug')continue;const [x,z]=koppelPunkt(G),[a,c]=ort(v,kopf?v.lader?laderStand(v)[0]:v.kx+v.kl:G.d.an==='zug'?v.kugel:v.hh,0),d=Math.hypot(x-a,z-c),w=Math.abs(wrap(G.yaw-v.yaw));if(d<bd&&w<(G.d.an==='zug'?1.3:.75)){bd=d;b=G}}return b}
 function ankoppeln(v,G,still){G.an=v;if(G.d.an==='kopf'){v.kopf=G}else v.hinten=G;G.soll=false;G.lauf=false;G.kippt=false;if(!still){beep([240,180],.05,'square',.1);rausch(900,300,.12,.3);shake=.25;toast(G.d.marke+' '+G.d.name+' dran');if(G.d.ps&&G.d.ps>v.d.ps)hinweis(`${G.d.name} will ${G.d.ps} PS, dein Traktor hat ${v.d.ps}. Das wird zäh`,5)}}
-function abkoppeln(v){const G=v.kopf||v.hinten;if(!G)return;if(Math.abs(v.v)>.8)return toast('Erst anhalten');if(v.helfer)return toast('Da sitzt gerade ein Helfer drauf');if(v.kopf)v.kopf=null;else v.hinten=null;G.an=null;G.soll=false;G.tief=G.d.an==='zug'?0:1;G.lauf=false;G.kippt=false;G.fed=false;v.tief=0;if(v.hub)v.hub.rotation.z=.2;if(NET.an){if(NET.gast)netzSag({t:'z',l:[vPack(v)]});netzSag({t:'ab',v:v.nr,g:gPack(G)})}beep([180,120],.05,'square',.1);rausch(700,200,.15,.3)}
+function abkoppeln(v){const G=v.kopf||v.hinten;if(!G)return;if(Math.abs(v.v)>.8)return toast('Erst anhalten');if(v.lader&&v.kopf&&v.rohrAus>.25)return toast('Erst absenken, sonst fällt das runter');if(v.helfer)return toast('Da sitzt gerade ein Helfer drauf');if(v.kopf)v.kopf=null;else v.hinten=null;G.an=null;G.soll=false;G.tief=G.d.an==='zug'?0:1;G.lauf=false;G.kippt=false;G.fed=false;v.tief=0;if(v.hub)v.hub.rotation.z=.2;if(NET.an){if(NET.gast)netzSag({t:'z',l:[vPack(v)]});netzSag({t:'ab',v:v.nr,g:gPack(G)})}beep([180,120],.05,'square',.1);rausch(700,200,.15,.3)}
 
 /* ---- Zusammenstöße: gedrehte Kästen wie im Hauptspiel (stoss.js) ---- */
 const BAUTEN=[],BAUMST=new Map(),MOBIL=[]; // Bäume nach 8-m-Feldern. MOBIL: fahrende Autos (leben.js), Kästen wie von bauKasten()
@@ -95,6 +101,7 @@ let stossT=0;
 function stossen(v){if(Math.abs(v.v)<.02&&!v.helfer)return;const l=[fKasten(v)];if(v.hinten&&v.hinten.d.an==='zug')l.push(gKasten(v.hinten));
   const weg=(d,nx,nz,hart)=>{const [fx,fz]=fwd(v.yaw),vn=-(fx*nx+fz*nz)*v.v;v.x+=nx*d;v.z+=nz*d;if(vn>0){if(vn>1.2&&time>stossT){stossT=time+.25;const s=clamp((vn-1)/9,.1,1);rausch(900,140,.28,.5*s,{q:.6});klang(220,70,.32,.4*s,{typ:'square'});if(v===drin)shake=Math.max(shake,s*1.2)}v.v*=1-Math.min(1,Math.abs(fx*nx+fz*nz)*hart)}};
   l.forEach((a,i)=>{if(!v.helfer)for(const o of BNAH(a.x,a.z)){const s=kastenStoss(a,bauKasten(o));if(s)weg(s[0],s[1],s[2],1.1)}
+    if(!v.helfer)for(const o of SPERRE){const s=kastenStoss(a,o);if(s)weg(s[0],s[1],s[2],1)}
     if(!v.helfer)for(const o of MOBIL){const s=kastenStoss(a,o);if(s){weg(s[0],s[1],s[2],1);mobilRums(o)}}
     for(const o of FL){if(o===v)continue;const s=kastenStoss(a,fKasten(o));if(s)weg(s[0],s[1],s[2],1)}for(const G of GL){if(G.d.an!=='zug'||G.an===v||v.helfer&&!G.an)continue;const s=kastenStoss(a,gKasten(G));if(s)weg(s[0],s[1],s[2],1)}
     if(v.helfer)return;const gx=Math.floor(a.x/8),gz=Math.floor(a.z/8);for(let p=-1;p<2;p++)for(let q=-1;q<2;q++)for(const t of BAUMST.get((gx+p)+','+(gz+q))||[]){const s=kastenStoss(a,{x:t.x,z:t.z,fx:1,fz:0,l:t.r,b:t.r});if(s)weg(s[0],s[1],s[2],1)}})}
@@ -106,14 +113,14 @@ function gehen(dt){if(!fuss.an)return;const f=fuss,t=(K.KeyW||K.ArrowUp?1:0)-(K.
   const m=Math.min(1,Math.hypot(t,s)),[cx,cz]=fwd(orb.yaw),q=m>.08?m/Math.hypot(t,s):0,wx=(cx*t-cz*s)*q,wz=(cz*t+cx*s)*q,tempo=(K.ShiftLeft||K.ShiftRight||Math.hypot(joy.x,joy.y)>.92?6.4:3.1)*(nass?.45:1);f.vx=damp(f.vx,wx*tempo,f.luft>0?2:9,dt);f.vz=damp(f.vz,wz*tempo,f.luft>0?2:9,dt);f.v=Math.hypot(f.vx,f.vz);if(f.v<.02&&!q)f.v=f.vx=f.vz=0;if(q)f.yaw+=wrap(Math.atan2(-wz,wx)-f.yaw)*(1-Math.exp(-11*dt));
   const frei2=(dx,dz)=>{const l=Math.hypot(dx,dz);if(l<1e-6)return false;const x=f.x+dx,z=f.z+dz;if(!inMap(x,z,-8)||hAt(x+dx/l*.45,z+dz/l*.45)-hAt(f.x,f.z)>=.8+f.luft)return false;f.x=x;f.z=z;return true};if(f.v&&!frei2(f.vx*dt,f.vz*dt)){if(frei2(f.vx*dt,0))f.vz=0;else if(frei2(0,f.vz*dt))f.vx=0;else f.vx=f.vz=0}
   const raus=k=>{if(!drinK(k,f.x,f.z,.35))return;const dx=f.x-k.x,dz=f.z-k.z,a=dx*k.fx+dz*k.fz,b=dz*k.fx-dx*k.fz,ta=k.l+.35-Math.abs(a),tb=k.b+.35-Math.abs(b);if(ta<tb){f.x+=k.fx*ta*Math.sign(a||1);f.z+=k.fz*ta*Math.sign(a||1)}else{f.x-=k.fz*tb*Math.sign(b||1);f.z+=k.fx*tb*Math.sign(b||1)}};
-  for(const o of BNAH(f.x,f.z))raus(bauKasten(o));for(const o of MOBIL)raus(o);for(const o of FL)raus(fKasten(o));for(const G of GL)if(G.d.an==='zug')raus(gKasten(G));
+  for(const o of BNAH(f.x,f.z))raus(bauKasten(o));for(const o of MOBIL)raus(o);for(const o of SPERRE)raus(o);for(const o of FL)raus(fKasten(o));for(const G of GL)if(G.d.an==='zug')raus(gKasten(G));
   if(K.Space&&f.luft<=0&&!nass){f.vy=4.6;f.luft=.01}if(f.luft>0){f.vy-=13*dt;f.luft+=f.vy*dt;if(f.luft<=0)f.luft=f.vy=0}
   const t0=f.t;f.gy=rhAt(f.x,f.z);if(nass)f.gy=Math.max(f.gy,WASSER-1.15);f.y=damp(f.y,f.gy,14,dt);f.t+=f.v*dt*(f.v>3.9?1.75:2.5);f.wink=Math.max(0,f.wink-dt);if(f.luft<=0&&f.v>.6&&Math.floor(f.t/Math.PI+.5)!==Math.floor(t0/Math.PI+.5))rausch(nass?1400:420,nass?600:180,.08,f.v>3.9?.1:.05);
   ich.position.set(f.x,f.y+f.luft+.02,f.z);ich.rotation.set(0,f.yaw,0);figurLauf(ich,f.v,f.t,f.luft,f.wink,dt)}
 /* Figur auf den Sitz: Beine nach vorn, Hände ans Lenkrad */
 function setzen(g,v){const [x,y,z]=v.sitz;v.root.add(g);g.position.set(x,y-.82,z);g.rotation.set(0,0,0);const T=g.teile;T.koerper.position.y=0;T.koerper.rotation.x=0;T.rumpf.rotation.set(0,0,-.04);for(const i of [0,1]){T.beine[i].rotation.set(0,0,1.45);T.knie[i].rotation.z=-1.35;T.arme[i].rotation.set(0,0,.95);T.ellen[i].rotation.set(0,0,.55)}}
 const naechstes=()=>{let b=null,bd=3.6;for(const v of FL){const k=fKasten(v),dx=fuss.x-k.x,dz=fuss.z-k.z,d=Math.hypot(Math.max(0,Math.abs(dx*k.fx+dz*k.fz)-k.l),Math.max(0,Math.abs(dz*k.fx-dx*k.fz)-k.b));if(d<bd){bd=d;b=v}}return b};
-function einsteigen(v){const wer=besetzt(v);if(wer){if(!drin)fuss.an=true;return toast('Da sitzt schon '+wer)}if(drin&&drin!==v)sitzRaus();drin=v;fuss.an=false;v.aus=v.tank<=0;setzen(ich,v);ich.visible=!cab;cur=v.d.kat==='drescher'?1:0;ohr.m=v.m;orb.d=v.d.kat==='drescher'?15:v.d.kat==='auto'?9.5:11.5+v.d.ps*.005;orb.pitch=.34;orb.hold=0;netzSitz(v);hudNeu()}
+function einsteigen(v){const wer=besetzt(v);if(wer){if(!drin)fuss.an=true;return toast('Da sitzt schon '+wer)}if(drin&&drin!==v)sitzRaus();drin=v;fuss.an=false;v.aus=v.tank<=0;setzen(ich,v);ich.visible=!cab;cur=v.d.kat==='drescher'||v.d.kat==='lader'?1:0;ohr.m=v.m;orb.d=v.d.kat==='drescher'?15:v.d.kat==='auto'?9.5:11.5+v.d.ps*.005;orb.pitch=.34;orb.hold=0;netzSitz(v);hudNeu()}
 function sitzRaus(){if(!drin)return;const v=drin;scene.add(ich);drin=null;if(!v.helfer){v.aus=true;v.temp=0}netzRaus(v)}
 function aussteigen(egal){const v=drin;if(!v)return;if(egal!==true&&Math.abs(v.v)>1.5&&!v.helfer)return toast('Erst anhalten');sitzRaus();if(cab)kabineUm();const [x,z]=ort(v,.6,-(v.breit+.9));Object.assign(fuss,{an:true,x,z,yaw:v.yaw,v:0,vx:0,vz:0,luft:0,vy:0});fuss.y=fuss.gy=rhAt(x,z);ich.visible=true;orb.d=6;orb.pitch=.28;hudNeu()}
 function kabineUm(){if(!drin&&!cab)return;cab=!cab;ich.visible=!cab||!drin;hudNeu()}

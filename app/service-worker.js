@@ -118,6 +118,7 @@ const CORE=[
   '../farming/dorf.js',
   '../farming/anzeige.js',
   '../farming/arbeit.js',
+  '../farming/technik.js',
   '../farming/bau.js',
   '../farming/fahren.js',
   '../farming/bauten.js',
@@ -137,6 +138,7 @@ const CORE=[
   '../farming/menue.js',
   '../farming/netz.js',
   '../farming/neue.js',
+  '../farming/neue2.js',
   '../farming/stand.js',
   '../farming/start.js',
   '../farming/tiere.js'

@@ -2,28 +2,32 @@
    Stationen (STAT) sind Flächen am Boden: x, z, l und b (halbe Maße). was nennt, was man dort abladen kann, gibt was man dort bekommt, tu was F oder R dort macht.
    Feste Wände stehen in BAUTEN (fahren.js). Die Gebäude dazu stehen in orte.js und dorfbau.js, Straßen und Landschaft in landschaft.js */
 /* ---- Stationen ---- */
-const KORNW=['weizen','raps','mais','sonne'];
+const KORNW=['weizen','raps','mais','sonne','gerste','hafer','soja'];
 const STAT=[
  {id:'silo',name:'Hofsilo',x:128,z:41,l:7,b:3.6,was:KORNW,lager:true,gibt:KORNW,tank2:true},
- {id:'heu',name:'Heulager',x:132,z:104,l:7,b:4,was:['gras','heu','stroh','haecksel','ballen'],lager:true,gibt:['heu','stroh','gras','haecksel']},
+ {id:'heu',name:'Heulager',x:132,z:104,l:7,b:4,was:['gras','heu','stroh','haecksel','silage','ballen'],lager:true,gibt:['heu','stroh','gras','haecksel','silage']},
  {id:'hoftank',name:'Hoftankstelle',x:107,z:33,l:4.5,b:3.5,sprit:1.25},
- {id:'saat',name:'Saatgut und Dünger',x:110,z:54,l:5,b:3.8,gibt:['saat','duenger']},
+ {id:'saat',name:'Saatgut und Dünger',x:110,z:54,l:5,b:3.8,gibt:['saat','duenger','mittel','knolle']},
  {id:'guelleK',name:'Güllegrube Kuhstall',x:70,z:203,l:4,b:5,gibt:['guelle']},
- {id:'fKuh',name:'Futtertisch Kühe',x:70,z:177,l:4.5,b:7,tier:'kuh',was:['haecksel','gras','heu','stroh','ballen']},
+ {id:'fKuh',name:'Futtertisch Kühe',x:70,z:177,l:4.5,b:7,tier:'kuh',was:['haecksel','gras','heu','silage','misch','stroh','ballen']},
  {id:'fSchaf',name:'Futterplatz Schafe',x:151,z:-40,l:4.5,b:6,tier:'schaf',was:['gras','heu','stroh','ballen']},
- {id:'fSau',name:'Futterplatz Schweine',x:222,z:-269,l:7,b:4,tier:'sau',was:['mais','raps','weizen','stroh','ballen']},
- {id:'bio',name:'Biogasanlage',x:-128,z:-271,l:8,b:4.5,was:['gras','stroh','heu','mais','haecksel','ballen'],kauf:{haecksel:1,gras:.95,heu:.5,stroh:.9,mais:.82}},
+ {id:'fSau',name:'Futterplatz Schweine',x:222,z:-269,l:7,b:4,tier:'sau',was:['mais','raps','weizen','gerste','soja','kartoffel','ruebe','stroh','ballen']},
+ {id:'bio',name:'Biogasanlage',x:-128,z:-271,l:8,b:4.5,was:['gras','stroh','heu','mais','haecksel','silage','ruebe','ballen'],kauf:{haecksel:1,gras:.95,heu:.5,stroh:.9,mais:.82,silage:1.3,ruebe:.9}},
  {id:'guelleB',name:'Gärrest, Biogas',x:-106,z:-271,l:5,b:4.5,gibt:['guelle']},
- {id:'muehle',name:'Mühle Mahlzeit',x:-262,z:296,l:8,b:5,was:['weizen','sonne'],kauf:{weizen:1.14,sonne:.95}},
- {id:'bahn',name:'Güterbahnhof',x:333,z:-23,l:8,b:5,was:KORNW,kauf:{weizen:.95,raps:1.02,mais:1.1,sonne:.98}},
- {id:'hafen',name:'Hafen Rotbach',x:333,z:198,l:8,b:6,was:[...KORNW,'heu','stroh','ballen'],kauf:{weizen:1,raps:1.13,mais:.97,sonne:1.06,heu:1,stroh:1}},
- {id:'markt',name:'Hofmarkt Edelkarl',x:-185,z:226,l:7,b:5,was:['sonne','mais','heu','stroh','ballen'],kauf:{sonne:1.16,mais:1.03,heu:1.15,stroh:1.12}},
+ {id:'muehle',name:'Mühle Mahlzeit',x:-262,z:296,l:8,b:5,was:['weizen','sonne','hafer','gerste'],kauf:{weizen:1.14,sonne:.95,hafer:1.12,gerste:1.02}},
+ {id:'bahn',name:'Güterbahnhof',x:333,z:-23,l:8,b:5,was:[...KORNW,'ruebe'],kauf:{weizen:.95,raps:1.02,mais:1.1,sonne:.98,gerste:1.08,soja:.98,ruebe:1.08}},
+ {id:'hafen',name:'Hafen Rotbach',x:333,z:198,l:8,b:6,was:[...KORNW,'kartoffel','ruebe','heu','stroh','ballen'],kauf:{weizen:1,raps:1.13,mais:.97,sonne:1.06,heu:1,stroh:1,gerste:.96,hafer:.94,soja:1.12,kartoffel:.95,ruebe:1}},
+ {id:'markt',name:'Hofmarkt Edelkarl',x:-185,z:226,l:7,b:5,was:['sonne','mais','heu','stroh','kartoffel','hafer','ballen'],kauf:{sonne:1.16,mais:1.03,heu:1.15,stroh:1.12,kartoffel:1.2,hafer:1}},
  {id:'laden',name:'Landhandel',x:-102,z:184,l:5,b:5,laden:true},
  {id:'zapf1',name:'Tankstelle Sprit-Schorsch',x:-95,z:-41,l:5,b:4,sprit:1.45},
  {id:'zapf2',name:'Tankstelle Diesel-Dörte',x:79,z:-187,l:5,b:4,sprit:1.4},
  {id:'werk',name:'Hofwerkstatt',x:113,z:82,l:4.5,b:3.2},
  {id:'wasch',name:'Waschplatz',x:95,z:83,l:5,b:3.6},
- {id:'kurt',name:'Schrauben-Kurt',x:-301,z:204,l:7,b:4.5}];
+ {id:'kurt',name:'Schrauben-Kurt',x:-301,z:204,l:7,b:4.5},
+ {id:'miete',name:'Kartoffeln und Rüben',x:119.5,z:33.6,l:6.5,b:2.3,was:['kartoffel','ruebe'],lager:true,gibt:['kartoffel','ruebe']},
+ {id:'mistK',name:'Misthaufen',x:73.6,z:191.5,l:2.8,b:4.2,was:['mist'],lager:true,gibt:['mist']},
+ {id:'fahr1',name:'Fahrsilo 1',x:-166,z:-277,l:20,b:3.6,silo:0,was:['haecksel','gras']},
+ {id:'fahr2',name:'Fahrsilo 2',x:-166,z:-267,l:20,b:3.6,silo:1,was:['haecksel','gras']}];
 const ST=id=>STAT.find(s=>s.id===id),LIEFER=[[-93.4,170],[-86.4,170],[-93.4,177],[-86.4,177],[-93.4,192],[-86.4,192]];
 
 /* ---- Wasser: eine Fläche für Fluss und Seen, mit laufenden Wellen im Shader ---- */
