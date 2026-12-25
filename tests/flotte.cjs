@@ -21,7 +21,7 @@ test(async({url,b,pruef})=>{const c=await b.newContext({viewport:{width:640,heig
     pruef('Winde zieht abgestellte Maschine frei',w.an&&w.frei&&w.nah<11.9,JSON.stringify(w));pruef('Seil bleibt beim Tausch dran',w.seil,JSON.stringify(w));pruef('Abgestellte zieht einen selbst raus',w.hilf,JSON.stringify(w))}
   if(nur!=='allein'){
     if(nur!=='zwei')await h.evaluate(()=>{window.damm=pjL.find(r=>r.d.id==='damm');Object.assign(pjSt(damm),{s:damm.d.schritte.length,f:0,b:0,l:0});W.fuhre=null;rope=null;V.forEach((v,i)=>{[v.x,v.z]=HOME()[i];v.sunk=0;v.fest=false})});
-    await h.evaluate(()=>{mk();go(3);kp.load=0;audio();snd=true;netzHosten()});
+    await h.evaluate(()=>{window.mk=()=>{const e={i:3,id:kp.m.id,n:S.park.reduce((a,q)=>Math.max(a,q.n+1),1)};S.park.push(e);return pkStell(e,[kp.x+14,kp.z+16,0])};mk();go(3);kp.load=0;audio();snd=true;netzHosten()}); // mk noch einmal, beim Neuladen oben geht es verloren
     const g=await auf('Gast');await g.evaluate(c=>{netzBeitreten(c)},await h.evaluate(()=>NET.code));
     const lauf=async n=>{for(let i=0;i<n;i++){for(const p of [h,g])await p.evaluate(()=>{for(let j=0;j<4;j++)step(.025)});await h.waitForTimeout(45)}};
     for(let i=0;i<300&&!await g.evaluate('NET.bereit');i++)await lauf(1);
