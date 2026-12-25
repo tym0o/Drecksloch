@@ -281,6 +281,7 @@ Vor jedem Hochladen, alle brauchen nur Node und Playwright:
 | `node tests/mehrspieler.cjs` | Gast kommt rein, beide graben, der Boden ist bei beiden gleich |
 | `node tests/flotte.cjs` | Gleiche Fahrzeuge: Baumaterial beim Tausch, Winde, Motorton der Mitspieler (einzeln: `allein`, `zwei`) |
 | `node tests/mitarbeiter.cjs` | Kipper-, Walzen- und Raupenfahrer schaffen ihre Arbeit (die Einfahrt vom Silo ist frei) |
+| `node tests/wege.cjs` | Nichts steht im Weg: Stellplätze, Schaufelräder im Maschinenpark, Fundstücke (Welten wählbar: `0,6,10`) |
 | `node tests/offline.cjs` | Die App speichert alles und startet ohne Netz, Baustelle und Hof |
 
 Von Hand: `index.html` doppelklicken, alle Welten starten (in der Sandbox sind sie offen), jede Maschine kurz fahren, neu laden und prüfen, ob der Spielstand noch da ist. Die Konsole muss ohne Fehler bleiben.

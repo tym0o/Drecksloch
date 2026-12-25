@@ -7,6 +7,7 @@
 - **Kipper frei tauschen:** Mit Baumaterial auf der Mulde kannst du jetzt in einen anderen Kipper umsteigen. Das Material bleibt auf seinem liegen
 - Auch Gäste können Baumaterial mit ihrem eigenen Kipper holen und abliefern
 - **Kalle fährt wieder:** Zwei Absperrungen standen genau vor dem Schottersilo, dein Kipperfahrer kam nie darunter. Jetzt ist die Einfahrt frei
+- **Platz fürs Schaufelrad:** Die drei großen klemmten im Maschinenpark zwischen Zaun und Tor. Der Park ist jetzt breiter, und sie fahren einfach raus
 - **Alle Fundstücke zu finden:** Auf der Wiese, im Steinbruch, im Riesenland und in Grauhausen lagen ein paar unter Beton oder in Häusern. Die liegen jetzt daneben in der Erde
 - Die Walze blieb auf Naturboden einfach stehen, jetzt fährt sie wieder überall
 - „Deine Figur“ lässt sich auch auf dem Hof wieder öffnen
