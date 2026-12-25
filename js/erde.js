@@ -19,7 +19,7 @@ function put(k,d,g,m,s){ // legt Material obendrauf, oberste 25 cm bestimmen die
 const KER=[[0,0,4],[1,0,2],[-1,0,2],[0,1,2],[0,-1,2],[1,1,1],[1,-1,1],[-1,1,1],[-1,-1,1]];
 function pour(x,z,vol,g=0,m=0,s=0){const k=cell(x,z);if(k<0)return;for(const [a,b,w] of KER){const q=k+a+b*N;put(q,vol*w/16/(C*C),g,m,s);mob[q]=10}}
 // 0 = traegt, 1 = bodenloser Sumpf. Schotter hilft schnell, Erde braucht viel mehr Hoehe
-const softK=k=>{if(k<0||road[k]||dkN&&dk[k]>-50)return 0;if(map===4)return smooth(.45,1.15,loose[k]*sa[k])*(1-smooth(.35,.75,comp[k]))*.95;let s=bio[k]===1||bio[k]===5?smooth(.1,.6,h[k]-loose[k]-mb[k])*(1-.9*trock[k]):0;
+const softK=k=>{if(k<0||road[k]||dkN&&dk[k]>-50)return 0;if(map===4)return smooth(.45,1.15,loose[k]*sa[k])*(1-smooth(.35,.75,comp[k]))*.95;let s=bio[k]===1||bio[k]===5?smooth(.1,.6,h[k]-loose[k]-mb[k])*(1-.9*B8*trock[k]):0;
   s*=1-clamp(loose[k]*(1-mu[k])*(gr[k]>.45?2.7:.9)*(1+.4*comp[k]),0,1);return Math.max(s,mu[k]*clamp(loose[k]*2,0,.9))};
 const NBA=[1,0,1,-1],NBB=[0,1,1,1],NBQ=[1,N,N+1,N-1],NBL=[C,C,C*1.414,C*1.414],NBG=NBL.map(l=>.26*l); // rechts, unten, schraeg: Richtung, Schritt im Feld, Abstand, ab hier lohnt das Hinsehen
 let crumbs=0,rumble=0;

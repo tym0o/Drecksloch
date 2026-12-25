@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.5.4 Leichtes Gepäck (25.12.2026)
+
+- **Weniger Speicher:** Die Baustelle braucht rund 30 MB weniger, der Hof rund 35 MB. Damit laden iPad und Handy die Seite seltener von allein neu
+
 ## 2.5.3 Ohne Ruckler (25.12.2026)
 
 - **Weniger Ruckler:** Speichern und das Zusammenfassen parkender Maschinen laufen jetzt in kleinen Häppchen nebenbei, statt das Spiel kurz anzuhalten

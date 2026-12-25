@@ -75,7 +75,7 @@ function genesisRiese(){const w=WD[9];
     if(hd<0){fix[k]=1;h0[k]=0;g=0}else if(fix[k]||bio[k]===4)g=0;else if(bio[k]===1){g=0;if(st>.8)bio[k]=3}else if(bio[k])g=0;else if(wl[k]>-50&&y<wl[k]-.3&&st<.7){bio[k]=1;g=0}else if(st>.62+.2*n||y>30+9*n){bio[k]=3;g=0}
     if(pfad[k]&&!fix[k]&&(pfad[k]===2||pdW[k]<3.6)){g=0;comp[k]=pfad[k]===2?.6:.85;if(bio[k]===1)bio[k]=0}
     if(hd>=0&&Math.abs(z+28)<4){road[k]=1;comp[k]=1;g=0} // Bundesstraße
-    g*=1-smooth(23,29,y);mb[k]=bio[k]===1?h0[k]-1.1:999;wild[k]=g;grain[k]=nz(x*.9,z*.9)*.6+hash(i,j)*.4;
+    g*=1-smooth(23,29,y);mb[k]=bio[k]===1?h0[k]-1.1:999;wild[k]=g;grain[k]=255*(nz(x*.9,z*.9)*.6+hash(i,j)*.4);
     uneb[k]=fix[k]||road[k]?0:1.7*((nz(x*.3+5,z*.3)-.5)*.6+(nz(x*.85,z*.85+9)-.5)*.34)*smooth(0,6,Math.min(x+H,H-x,z-Z0,Z1-z))*smooth(0,5,hd)*(pfad[k]?.5:1);h[k]=h0[k]}}
   adernLegen();{let v=0;feld(GRAB.x,GRAB.z,GRAB.l+12,k=>{if(grT[k]>-50)v+=(h[k]-grT[k])*C*C});GRAB.v0=v}
   dkN=1;for(const r of [...RL_BRUECKEN,RL_STEG])feld(r.x,r.z,r.l+2,(k,x,z)=>{const u=r.quer?x-r.x:z-r.z,v=r.quer?z-r.z:x-r.x;if(Math.abs(u)<=r.l&&Math.abs(v)<=r.b+.8)wild[k]=0;if(Math.abs(u)<=r.l&&Math.abs(v)<=r.b)dk[k]=r.y+(r===RL_STEG?0:.55*(1-(u/r.l)**2))});

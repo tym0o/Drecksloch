@@ -11,8 +11,8 @@ const Z0=RIESE?-336:-48,Z1=Z0+2*H;       // x geht von -H bis H, z von Z0 (hinte
 const PLATZ_X=46,PLATZ_Z=-88,aufPlatz=(x,z,m=0)=>!RIESE&&Math.abs(x)<PLATZ_X+m&&z>PLATZ_Z-m&&z<Z0+8,hinten=x=>!RIESE&&Math.abs(x)<PLATZ_X?PLATZ_Z+1:Z0-10;
 const hofD=RIESE?(x,z)=>Math.min(Math.max(z-YARD,-66-z,x-118,-140-x),Math.max(z-YARD,PLATZ_Z-z,Math.abs(x)-PLATZ_X)):(x,z)=>z-YARD,YV=RIESE?Z0+4:YARD; // YV: ab hier wird Zeug verstreut
 const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&z>Z0-m&&z<Z1+m||aufPlatz(x,z,m);
-const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN);
-const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
+const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN),U8K=()=>new Uint8ClampedArray(NN); // U8K rundet und bleibt bei 0 bis 255. grain und trock liegen so, beim Lesen mal B8
+const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=U8K(),
   gr=F32(),mu=F32(),sa=F32(), // Anteil Schotter, Matsch, Sand in der lockeren Schicht (Rest ist Erde). Auf dem Schneepass ist Sand Schnee
   comp=F32(),                 // wie fest gewalzt
   mb=F32(),wl=F32(),          // Unterkante Sumpfschlamm, Wasserstand beim Start (-99: trocken)
@@ -22,7 +22,7 @@ const h=F32(),h0=F32(),loose=F32(),wild=F32(),tint=F32(),grain=F32(),
   kies=F32(),                 // Kiesvorkommen im Boden, 0 bis 1. Entsteht nach genesis(), wird nicht gespeichert (kiesLegen in erde.js)
   grT=F32(),                  // tiefer als hier gräbt niemand: Unterkante der Ausgrabung, sonst -99
   road=U8(),fix=U8(),mob=U8();
-const wd=F32(),trock=F32(); // Wassertiefe und wie trocken ein Bachbett ist, beides aus wasser.js
+const wd=F32(),trock=U8K(); // Wassertiefe und wie trocken ein Bachbett ist, beides aus wasser.js
 const live=new Uint8Array(CN*CN),dirty=new Uint8Array(CN*CN),netD=new Uint8Array(CN*CN); // Bloecke, die rutschen, neu gemalt oder uebers Netz geschickt werden muessen
 const ZONE={x:-1,z:35},PORTAL={x:0,z:-900,y:1}; // Zieltor, steht in jeder Welt woanders (weltDaten). Im Erztal gibt es keins
 /* Welt 3 war der Vulkan. Die Nummer bleibt leer, weil Spielstände nur Nummern speichern. REIHE ist die Reihenfolge zum Freischalten */

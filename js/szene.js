@@ -192,16 +192,16 @@ const mixCol=(o,g,m,s)=>o.copy(LO).lerp(GRAV,g).lerp(MUD,m).lerp(SAND,s);
 const SCHNEEH=RIESE?26:33; // ab hier liegt oben auf den Bergen Schnee
 const tmp2=new THREE.Color(),FIRN=col(0xeef3f8);
 let hofFarbe=()=>YD; // Farbe vom Hofboden, platz.js malt Straße und Platz hinein
-function paint(k){const g=grain[k],z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.5,b=bio[k],L=loose[k];
+function paint(k){const g=grain[k]*B8,z=Z0+(k/N|0)*C,d=h0[k]-h[k]+loose[k]+(g-.5)*.5,b=bio[k],L=loose[k];
   if(b===4)tmp.copy(CONC);else if(b===2){tmp.copy(SAND);if(pfad[k]&&h[k]>h0[k]-.3)tmp.lerp(LO,.3+.3*g)}else if(b===5)tmp.copy(SAND).multiplyScalar(.62+.1*Math.sin(h0[k]*60+g*4));else if(b===8)tmp.copy(ICE).lerp(ICE2,smooth(.45,.7,g));else if(b===3)tmp.copy(STONE).lerp(STON2,.5+.5*Math.sin(h[k]*5+g*2.5));
   else{let a=LAY[0],q=LAY[1];for(let i=1;i<LAY.length-1&&d>LAY[i][0];i++){a=LAY[i];q=LAY[i+1]}
-    tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85-.5*trock[k])}
+    tmp.copy(a[1]).lerp(q[1],clamp((d-a[0])/(q[0]-a[0]),0,1));if(b===1&&h[k]-L>mb[k])tmp.lerp(MUD,.85-.5*B8*trock[k])}
   if(map===10&&pfad[k]===2&&(d<.8||fix[k]&&h[k]>=1))tmp.lerp(tmp2.setHex(0xa39884).multiplyScalar(.82+.3*Math.sin(g*9)*.5),.86*(fix[k]&&h[k]>=1?1:smooth(.8,.3,d))); // Bauplätze in der Stadt: grauer, festgefahrener Schotterboden
   if(L>.02)tmp.lerp(mixCol(tmp2,gr[k]*.2,mu[k],sa[k]),clamp(L*(gr[k]>.4?9:5),0,gr[k]+mu[k]+sa[k]>.3?.96:.65));
   const hd=hofD(-H+k%N*C,z);if(hd<1)tmp.lerp(hofFarbe(-H+k%N*C,z),smooth(1,-.5,hd+g)*clamp(1-L*5,0,1));
   const wv=(ww[k]*.7*B8+wild[k]*.3)*(b===1?1:1-wn[k]*B8*.97); // unter Wasser kein Gras, sondern Erde oder Sand
   if(wv>.05&&b!==2&&b!==4){if(b===1)tmp2.copy(SW2).lerp(SW1,g);else tmp2.copy(G1).lerp(G2,g);tmp.lerp(tmp2,clamp(wv*1.2,0,1)*(b===3?smooth(.5,.62,g)*.8:1))}
-  const wet=Math.max(smooth(0,.12,wd[k]),smooth(wl[k]+.55,wl[k]+.05,h[k])*(1-trock[k]));tmp.multiplyScalar((.8+g*.38)*(1-.35*B8*tw[k]*(1-gr[k]*.7))*(1-.5*wet)*(1-.1*comp[k]));
+  const wet=Math.max(smooth(0,.12,wd[k]),smooth(wl[k]+.55,wl[k]+.05,h[k])*(1-trock[k]*B8));tmp.multiplyScalar((.8+g*.38)*(1-.35*B8*tw[k]*(1-gr[k]*.7))*(1-.5*wet)*(1-.1*comp[k]));
   {const e=erzHier(k,h[k]);if(e&&L<.05)tmp.lerp(tmp2.setHex(ERZ[e].farbe),smooth(.3,.6,g)*.85+.1);else if(h[k]>SCHNEEH&&L<.3&&b!==1)tmp.lerp(FIRN,smooth(SCHNEEH,SCHNEEH+8,h[k]+g*7)*(h[k]>h0[k]-.15?.92:0))} // Erz schimmert durch, oben liegt Schnee
   wgT[0]=rw[k]*B8;wgT[1]=gw[k]*B8;wgT[2]=cb[k]*B8;wgT[3]=road[k]===2||rw[k]>51&&(road[k-1]===2||road[k+1]===2||road[k-N]===2||road[k+N]===2)?2:b===4?0:clamp(L*6,0,1)*(1-.75*sa[k])*(1-.5*mu[k])}
 
@@ -258,7 +258,7 @@ function dressTufts(){tuft.zeig(map!==2&&map!==4);blume.zeig(map!==2&&map!==4);i
     const fl=noise(t.x*.09+3,t.z*.09-5),fl2=noise(t.x*.31-9,t.z*.31+2);if(b!==1&&map!==2&&map!==4){if(fl>.62)tmp.lerp(tmp2.setHex(0xc2b255),smooth(.62,.8,fl)*.55);else if(fl<.3)tmp.multiplyScalar(.78+.22*smooth(.1,.3,fl));if(fl2>.7)tmp.lerp(tmp2.setHex(0x9bd44a),.35)}
     tuft.farbe(t.t,tmp);t.fb=b===0&&(map===0||map===5||map===1)?1:0;if(t.bl>=0){const c=BLUMEN[Math.floor(hash(t.bl,2.9)*BLUMEN.length)];blume.farbe(t.bl,c)}}}
 /* Lockere Erde ist im Bild huckelig, gewalzte glatt */
-const kl=Float32Array.from({length:NN},(_,k)=>(hash(k%N+3,(k/N|0)+11)-.5)*.8);
+const KL8=.8/254,kl=new Int8Array(NN);for(let k=0;k<NN;k++)kl[k]=Math.round((hash(k%N+3,(k/N|0)+11)-.5)*254); // plus minus 40 cm, beim Lesen mal KL8
 /* rh ist die sichtbare Oberflaeche: Hoehenfeld plus Buckel plus Huckel. Walzen und Planieren (comp) machen sie glatt */
 /* Teer und Schotter liegen als eigene Schicht auf dem Boden. rw/gw sind die weichgezeichneten Felder (0 bis 1, 5x5), sie entstehen in weichChunk beim Neumalen eines Blocks.
    Farbe und Höhe lesen dasselbe Feld, deshalb sind die Kanten rund statt Treppen. Teer: TEER_DICK hoch mit deutlicher Kante. Schotter: flache Rampe */
@@ -283,7 +283,7 @@ function weich7(ci,cj){const j0=Math.max(0,cj*CH-3),j1=Math.min(N,cj*CH+CH+3),i0
     for(let j=3;j<D-3;j++)for(let i=3;i<B-3;i++){const o=j*B+i;Z[(j0+j-3)*N+i0+i-3]=(w7T[o-3*B]+w7T[o+3*B]+6*(w7T[o-2*B]+w7T[o+2*B])+15*(w7T[o-B]+w7T[o+B])+20*w7T[o])*B4096}}}
 const dicke=k=>Math.max(TEER_DICK*smooth(.4,.62,rw[k]*B8),SCHOT_DICK*smooth(.05,.8,gw[k]*B8));
 const rh=k=>{const e=rw[k]>5||gw[k]>5?dicke(k):0;if(road[k]||fix[k]&&loose[k]<.01)return h[k]+e;return e+rh0(k)};
-const rh0=k=>{const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])*(1-.6*gr[k])};
+const rh0=k=>{const y=h[k]+uneb[k]*(1-Math.min(1,comp[k]*2.2))*(wd[k]?1-.85*Math.min(1,wd[k]*5):1);return loose[k]<.01?y:y+kl[k]*KL8*Math.min(loose[k],.26)*(1-comp[k])*(1-.6*mu[k])*(1-.7*sa[k])*(1-.6*gr[k])};
 const rhAt=(x,z)=>{const u=clamp((x+H)/C,0,N-1.001),v=clamp((z-Z0)/C,0,N-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*N+i,y=lerp(lerp(rh(k),rh(k+1),a),lerp(rh(k+N),rh(k+N+1),a),b);return dkN?Math.max(y,deckY(x,z)):y};
 const nahStr=k=>road[k]||road[k-1]||road[k+1]||road[k-N]||road[k+N]; // Teer oder 40 cm daneben: nichts waechst, nichts liegt
 const RHB=CH+2,rhB=new Float32Array(RHB*RHB); // Hoehen des Blocks samt Rand, damit rh() je Feld nur einmal laeuft

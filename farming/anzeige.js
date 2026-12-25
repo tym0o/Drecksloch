@@ -60,7 +60,7 @@ const KBS=isTouch?2:1,KBN=Math.ceil(N/KBS),kb=document.createElement('canvas');k
 function karteGrund(){const g=kb.getContext('2d'),d=g.createImageData(KBN,KBN),a=d.data,m=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t,p[2]+(q[2]-p[2])*t];
   for(let y=0;y<KBN;y++)for(let x=0;x<KBN;x++){const i=clamp(x*KBS,2,N-3),j=clamp(y*KBS,2,N-3),k=j*N+i,o=(y*KBN+x)*4,sx=h[k+2]-h[k-2],sz=h[k+2*N]-h[k-2*N],l=clamp(1+(sx+sz)*.09,.66,1.26),steil=Math.hypot(sx,sz)/(4*C);let c;
     if(dk[k]>-50)c=[172,167,156];else if(h[k]<WASSER)c=m([74,172,176],[30,108,130],clamp((WASSER-h[k])/2.2,0,1));else if(road[k])c=[84,84,88];else if(bio[k]===4)c=[190,185,174];
-    else{c=pfad[k]?[158,120,80]:m([118,166,74],[146,176,86],clamp(h[k]/14,0,1)+.25*(grain[k]-.5));if(!fix[k])c=m(c,[140,128,106],clamp((steil-.55)*1.5,0,.9));if(h[k]<WASSER+.7&&!pfad[k])c=m(c,[206,190,142],.55);c=[c[0]*l,c[1]*l,c[2]*l]}
+    else{c=pfad[k]?[158,120,80]:m([118,166,74],[146,176,86],clamp(h[k]/14,0,1)+.25*(grain[k]*B8-.5));if(!fix[k])c=m(c,[140,128,106],clamp((steil-.55)*1.5,0,.9));if(h[k]<WASSER+.7&&!pfad[k])c=m(c,[206,190,142],.55);c=[c[0]*l,c[1]*l,c[2]*l]}
     a[o]=c[0];a[o+1]=c[1];a[o+2]=c[2];a[o+3]=255}
   g.putImageData(d,0,0);g.save();g.scale(1/C/KBS,1/C/KBS);g.translate(H,H);
   g.strokeStyle='#5b5048';g.lineWidth=2.6;g.beginPath();g.moveTo(-H,KARTE.bahn);g.lineTo(H,KARTE.bahn);g.stroke();g.strokeStyle='#e8e0d2';g.lineWidth=1.3;g.setLineDash([4,4]);g.stroke();g.setLineDash([]);

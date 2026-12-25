@@ -119,7 +119,7 @@ function genesisWelt(w){const sand=!!w.sand;
     let g=map===4?0:1;if(fix[k])g=0;else if(bio[k]===1){g=map===1?1:0;if(st>.8){bio[k]=3;g=0}}else if(bio[k])g=0;else if(wl[k]>-50&&y<wl[k]-.3&&st<.7){bio[k]=1;g=0}else if(st>.62+.2*n&&!(w.erde&&w.erde(x,z))){bio[k]=3;g=0}
     if(pfad[k]&&!fix[k]&&(pfad[k]===2||pdW[k]<3.6)){g=0;comp[k]=pfad[k]===2?.5:.85;if(bio[k]===1)bio[k]=0}
     if(d4<15&&!bio[k]){g*=smooth(0,4,d4+n*3-2);comp[k]=Math.max(comp[k],.8*(1-smooth(0,3,d4)))}
-    mb[k]=bio[k]===1?h0[k]-(map===1?1.5:1.1):bio[k]===5?h0[k]-1.6:999;wild[k]=g;grain[k]=nz(x*.9,z*.9)*.6+hash(i,j)*.4;
+    mb[k]=bio[k]===1?h0[k]-(map===1?1.5:1.1):bio[k]===5?h0[k]-1.6:999;wild[k]=g;grain[k]=255*(nz(x*.9,z*.9)*.6+hash(i,j)*.4);
     uneb[k]=fix[k]?0:(bio[k]===8?.12:1.3)*((nz(x*.3+5,z*.3)-.5)*.6+(nz(x*.85,z*.85+9)-.5)*.34)*smooth(0,6,rand)*smooth(YARD,YARD+5,z)*(pfad[k]?.6:1);h[k]=h0[k];
     if(w.schnee&&!fix[k]&&z>YARD+2&&rand>1.5){const e=w.schnee(k,x,z,st,n)*smooth(1.5,5,rand)*smooth(YARD+2,YARD+8,z)*smooth(4,6.5,Math.max(Math.abs(x-ZONE.x),Math.abs(z-ZONE.z)))*smooth(8.8,12,Math.max(Math.abs(x-PORTAL.x),Math.abs(z-PORTAL.z)))*(bio[k]===8?.3+1.2*smooth(.5,.75,nz(x*.16+3,z*.16)):1)*smooth(0,3,Math.max(Math.abs(x+34.5)-7,Math.abs(z+20)-4));if(e>.02){loose[k]=e;sa[k]=1;h[k]+=e}}}
   adernLegen();for(let k=0;k<NN;k++)if(ea[k]&&loose[k]>.3){h[k]-=loose[k]-.2;loose[k]=.2}

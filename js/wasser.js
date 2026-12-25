@@ -44,7 +44,7 @@ function wasserSchritt(){wListe.length=0;const sparsam=!NET.an&&playing,vx=(look
 /* ---------- Trockenes Bachbett wird fest: ein Block nach dem anderen ---------- */
 let trBlock=0;const trListe=[],hatBett=c=>{const i0=c%CN*CH,j0=(c/CN|0)*CH;for(let j=j0;j<Math.min(N,j0+CH);j++)for(let i=i0;i<Math.min(N,i0+CH);i++)if(bio[j*N+i]===1)return true;return false}; // nur Blöcke mit Bachbett
 function trocknen(c,voll){const i0=c%CN*CH,j0=(c/CN|0)*CH;let neu=false;for(let j=Math.max(8,j0);j<Math.min(N-8,j0+CH);j++)for(let i=Math.max(8,i0);i<Math.min(N-8,i0+CH);i++){const k=j*N+i;if(bio[k]!==1)continue;
-    const t=trock[k],n=Math.max(wd[k],wd[k-6],wd[k+6],wd[k-6*N],wd[k+6*N])>.12;trock[k]=voll?n?0:1:clamp(t+(n?-.25:.12),0,1);if(trock[k]>.5&&wd[k]>0&&wd[k]<.12){wd[k]=Math.max(0,wd[k]*.85-.002);wWach(k)}if(t!==trock[k])neu=true}
+    const t=trock[k],n=Math.max(wd[k],wd[k-6],wd[k+6],wd[k-6*N],wd[k+6*N])>.12;trock[k]=voll?n?0:255:t+(n?-64:31);if(trock[k]>127&&wd[k]>0&&wd[k]<.12){wd[k]=Math.max(0,wd[k]*.85-.002);wWach(k)}if(t!==trock[k])neu=true}
   if(neu)dirty[c]=1}
 function dressWasser(){if(!wdDa){for(let i=0;i<30&&live.some(x=>x);i++)settle();wasserStart()} // erst rutscht der Boden, dann kommt das Wasser
   wu.fill(0);wv.fill(0);trock.fill(0);wAn.fill(1);wNeu.fill(1);trListe.length=0;if(bachWelt())for(let c=0;c<CN*CN;c++){if(!hatBett(c))continue;trListe.push(c);trocknen(c,true)}if(!Array.isArray(W.pumpen))W.pumpen=[];pumpenNeu();wasserBild(1e9)} // gleich alle Kacheln, sonst steht kurz das Wasser der alten Welt da

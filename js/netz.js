@@ -15,9 +15,10 @@ const netzText=e=>({'peer-unavailable':'Mit dem Code läuft gerade kein Spiel','
 const nName=()=>(($('nName').value||'').trim()||'Baggerfahrer').slice(0,16);
 
 /* ---------- Bodenblock: je Feld 11 Byte. abs: echte Werte, sonst Unterschied zu dem, was schon verschickt ist ---------- */
-const NH=new Int16Array(NN),NL=new Int16Array(NN),NM=new Uint32Array(NN),NW=new Uint16Array(NN),muss=new Uint8Array(NN),nPuf=new DataView(new ArrayBuffer(400000));
+/* Erst da, wenn wirklich zusammen gespielt wird (netzRef), das sind 11 MB */
+let NH=null,NL=null,NM=null,NW=null,muss=null,nPuf=null;
 const q16=v=>Math.round(clamp(v*HFEIN,-32767,32767)),misch=k=>(clamp(gr[k]*255+.5,0,255)|clamp(mu[k]*255+.5,0,255)<<8|clamp(sa[k]*255+.5,0,255)<<16|clamp(comp[k]*255+.5,0,255)<<24)>>>0,deck=k=>clamp(wild[k]*255,0,255)&248|road[k]&3;
-function netzRef(){for(let k=0;k<NN;k++){NH[k]=q16(h[k]);NL[k]=q16(loose[k]);NM[k]=misch(k);NW[k]=deck(k)}netD.fill(0);muss.fill(0);NET.offen=[]}
+function netzRef(){if(!NH){NH=new Int16Array(NN);NL=new Int16Array(NN);NM=new Uint32Array(NN);NW=new Uint16Array(NN);muss=new Uint8Array(NN);nPuf=new DataView(new ArrayBuffer(400000))}for(let k=0;k<NN;k++){NH[k]=q16(h[k]);NL[k]=q16(loose[k]);NM[k]=misch(k);NW[k]=deck(k)}netD.fill(0);muss.fill(0);NET.offen=[]}
 let nBlock=0;
 function bodenPacken(abs,max){let p=0,n=0;const weg=abs?null:new Map();
   for(let z=0;z<CN*CN&&n<max;z++){const c=nBlock;nBlock=(nBlock+1)%(CN*CN);if(!netD[c])continue;netD[c]=0;const kopf=p;p+=4;let m=0;const ci=c%CN,cj=c/CN|0;

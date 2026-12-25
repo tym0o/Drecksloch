@@ -51,7 +51,7 @@ const berg=(b,x,z,s)=>{const dx=x-b.x,dz=z-b.z;if(dx>b.r+9||dx<-b.r-9||dz>b.r+9|
     const y=b.h*Math.pow(Math.min(1,u),b.p),w=(nz(x*.03+s,z*.03+40)-.5)*1.5*smooth(5,14,y),t=y/6.5+w,f=Math.floor(t);return lerp(y,6.5*(f-w+smooth(.3,.95,t-f)),.3+.5*nz(x*.04+s+9,z*.04)>.55?.75*smooth(4,11,y)*(1-smooth(b.h-9,b.h-3,y)):.45*smooth(4,11,y)*(1-smooth(b.h-9,b.h-3,y)))};
 /* Alle Felder um einen Punkt */
 const feld=(x0,z0,r,f)=>{const a=Math.max(0,Math.ceil((x0-r+H)/C)),b=Math.min(N-1,Math.floor((x0+r+H)/C)),c=Math.max(0,Math.ceil((z0-r-Z0)/C)),d=Math.min(N-1,Math.floor((z0+r-Z0)/C));for(let j=c;j<=d;j++)for(let i=a;i<=b;i++)f(j*N+i,-H+i*C,Z0+j*C)};
-const pdW=F32(),pyW=F32(); // Abstand zum nächsten Weg und dessen Höhe
+const pdW=F32(); // Abstand zum nächsten Weg
 /* Wege: über alle Teilstücke laufen und nur die Felder daneben anfassen */
 /* Wege schlängeln sich: jedes Stück wird alle ~5 m neu gesetzt und seitlich verschoben. Anfang und Ende bleiben fest, damit Kreuzungen und das Tor stimmen. */
 let WEGW=[];
@@ -60,7 +60,7 @@ function wegWackeln(l){const out=[];l.forEach((w,wi)=>{const P=[w[0]];let s0=0;c
     for(let j=1;j<=n;j++){const t=j/n,s=s0+L*t,last=i===w.length-1&&j===n;let o=0;if(!last&&j<=n){const f=Math.min(smooth(0,14,s),smooth(0,14,tot-s))*(az+(bz-az)*t<-10?0:1);o=((nz(s*.035+wi*7.1,wi*3.3+1)-.5)*2.3+(nz(s*.11+wi*2.7,5.5)-.5)*.7)*f*5}
       P.push([ax+(bx-ax)*t+nx*o,az+(bz-az)*t+nz2*o,ay+(by-ay)*t])}s0+=L}
   out.push(P)});return out}
-function wegeBauen(l,b=3.4,r=8.5){l=WEGW=wegWackeln(l);pdW.fill(99);for(const w of l)for(let i=0;i<w.length-1;i++){const [ax,az,ay]=w[i],[bx,bz,by]=w[i+1],dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz||1;feld((ax+bx)/2,(az+bz)/2,Math.sqrt(l)/2+r+.5,(k,x,z)=>{const t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1),d=Math.hypot(x-ax-dx*t,z-az-dz*t);if(d<pdW[k]){pdW[k]=d;pyW[k]=ay+(by-ay)*t}})}
+function wegeBauen(l,b=3.4,r=8.5){const pyW=F32();l=WEGW=wegWackeln(l);pdW.fill(99);for(const w of l)for(let i=0;i<w.length-1;i++){const [ax,az,ay]=w[i],[bx,bz,by]=w[i+1],dx=bx-ax,dz=bz-az,l=dx*dx+dz*dz||1;feld((ax+bx)/2,(az+bz)/2,Math.sqrt(l)/2+r+.5,(k,x,z)=>{const t=clamp(((x-ax)*dx+(z-az)*dz)/l,0,1),d=Math.hypot(x-ax-dx*t,z-az-dz*t);if(d<pdW[k]){pdW[k]=d;pyW[k]=ay+(by-ay)*t}})}
   for(let k=0;k<NN;k++)if(pdW[k]<r){h0[k]=lerp(pyW[k],h0[k],smooth(b,r,pdW[k]));if(pdW[k]<4.6)pfad[k]=1}}
 /* Seen und Becken. trocken: ohne Wasser, rund: Ufer ringsum hochziehen */
 function seenBauen(){for(const n in SEEN){const s=SEEN[n],trocken=n==='becken',ufer=s.lv+(n==='berg'?1.1:trocken?.9:.7);feld(s.x,s.z,s.rx*2,(k,x,z)=>{const d=Math.hypot((x-s.x)/s.rx,(z-s.z)/s.rz);if(d>1.8)return;
@@ -105,7 +105,7 @@ function genesisGross(){
     let g=1;if(z<YARD){fix[k]=1;g=0;h0[k]=0}
     else if(bio[k]===1&&st>.7){bio[k]=3;g=0}else if(!bio[k]){if(wl[k]>-50&&y<wl[k]-.35&&st<.7){bio[k]=1;g=0}else if(st>.62+.2*n||y>27+9*n||x>104&&z>20&&z<128&&st>.35){bio[k]=3;g=0}}else g=0;
     if(pdW[k]<3.6&&!fix[k]){g=0;comp[k]=.85;if(bio[k]===1)bio[k]=0}
-    mb[k]=bio[k]===1?h0[k]-1.1:999;wild[k]=g;grain[k]=nz(x*.9,z*.9)*.6+hash(i,j)*.4;
+    mb[k]=bio[k]===1?h0[k]-1.1:999;wild[k]=g;grain[k]=255*(nz(x*.9,z*.9)*.6+hash(i,j)*.4);
     uneb[k]=fix[k]?0:1.3*((nz(x*.3+5,z*.3)-.5)*.6+(nz(x*.85,z*.85+9)-.5)*.34)*smooth(0,6,rand)*smooth(YARD,YARD+5,z)*(pdW[k]<3.6?.6:1);h[k]=h0[k]}
   adernLegen();seenMessen();genesisEnde()}
 /* Wasser in einem See oder Becken, Kubikmeter. Mit voll: Anteil der Felder, die über dem alten Wasserstand liegen */

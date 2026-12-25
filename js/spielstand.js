@@ -52,9 +52,9 @@ const unb=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;
 /* Format 4: nur der Unterschied zum frisch erzeugten Gelaende, Nullen zusammengefasst. Sonst platzt der Browserspeicher */
 const FELD=[['h',h,HFEIN],['l',loose,HFEIN],['w',wild,255],['g',gr,255],['m',mu,255],['q',sa,255],['c',comp,255],['r',road,1],['a',wd,HFEIN]];
 const snap={};
-const ganz=(a,f)=>{const o=new Int16Array(NN);for(let k=0;k<NN;k++)o[k]=Math.round(f===255?clamp(a[k],0,1)*f:clamp(a[k]*f,-32767,32767));return o};
-const LEER=new Int16Array(NN); // Felder, in denen überall 0 steht (Schotter, Teer am Anfang), teilen sich dieses eine. Nie beschreiben
-function snapshot(){for(const [n,a,f] of FELD){snap[n]=null;snap[n]=a.some(x=>x)?ganz(a,f):LEER}}
+const ganz=(a,f,o=new Int16Array(NN))=>{for(let k=0;k<NN;k++)o[k]=Math.round(f===255?clamp(a[k],0,1)*f:clamp(a[k]*f,-32767,32767));return o};
+const LEER=new Uint8Array(NN); // Felder, in denen überall 0 steht (Schotter, Teer am Anfang), teilen sich dieses eine. Nie beschreiben
+function snapshot(){for(const [n,a,f] of FELD){snap[n]=null;snap[n]=a.some(x=>x)?ganz(a,f,f===HFEIN?undefined:new Uint8Array(NN)):LEER}}
 function pack(d){const o=[];let k=0; // [Nullen, Werte, Werte...] als 16-Bit-Zahlen
   while(k<NN){let z=0;while(k<NN&&!d[k]&&z<65535){z++;k++}const s=k;let e=k;while(k<NN&&k-s<65535&&k-e<3){if(d[k])e=k+1;k++}k=e;o.push(z,e-s);for(let q=s;q<e;q++)o.push(d[q]&65535)}
   return dicht(o)}

@@ -9,7 +9,8 @@ const Z0=-H,Z1=H,YARD=Z0;
 const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&Math.abs(z)<H+m;
 const RIESE=false,hofD=(x,z)=>z-YARD,YV=YARD; // gehört zum Riesenland im Hauptspiel, js/szene.js fragt danach
 const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN);
-const h=F32(),h0=h,loose=F32(),wild=F32(),tint=F32(),grain=F32(),gr=F32(),mu=F32(),sa=F32(),comp=F32(),mb=F32().fill(999),wl=F32(),bio=U8(),uneb=F32(),pfad=U8(),kies=loose,grT=F32().fill(-99),road=U8(),fix=U8(),mob=U8();
+/* Matsch (mu), Sand (sa), Sumpf (mb) und Grabgrenze (grT) gibt es auf dem Hof nicht. Die Dateien aus js/ lesen sie trotzdem, darum zeigen sie alle auf loose, das hier immer 0 bleibt. Spart 22 MB */
+const h=F32(),h0=h,loose=F32(),wild=F32(),tint=F32(),grain=new Uint8ClampedArray(NN),gr=F32(),mu=loose,sa=loose,comp=F32(),mb=loose,wl=F32(),bio=U8(),uneb=F32(),pfad=U8(),kies=loose,grT=loose,road=U8(),fix=U8(),mob=U8();
 const wd=F32(),trock=loose; // trock und kies braucht hier keiner, loose bleibt auf dem Hof immer 0 (siehe erdeFest in feld.js)
 const live=new Uint8Array(CN*CN),dirty=new Uint8Array(CN*CN),netD=new Uint8Array(CN*CN),wAn=new Uint8Array(CN*CN),ea=U8();
 const ZONE={x:9e5,z:9e5},PORTAL={x:0,z:-900,y:1},WELT=['Rotbachtal'],map=0;
@@ -50,7 +51,7 @@ function genesis(){const K=KARTE,st=linien(K.strassen),we=linien(K.wege),fl=lini
     DF[b*M2+a]=f+(noise(x*.06+5,z*.06)-.5)*5;DI[b*M2+a]=i}
   const mittel=(A,i,j)=>{const u=i/g,v=j/g,a=u|0,b=v|0,p=u-a,q=v-b,k=b*M2+a;return lerp(lerp(A[k],A[k+1],p),lerp(A[k+M2],A[k+M2+1],p),q)};
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const k=j*N+i,x=-H+i*C,z=Z0+j*C,f=mittel(DF,i,j),d=mittel(DI,i,j),rand=Math.min(H-Math.abs(x),H-Math.abs(z)),n1=noise(x*.09+7,z*.09),b=grund(x,z);let y=b;
-    grain[k]=noise(x*.9,z*.9)*.6+hash(i,j)*.4;wild[k]=1;uneb[k]=(noise(x*.5,z*.5)-.5)*.16+(noise(x*1.4+9,z*1.4)-.5)*.07;
+    grain[k]=255*(noise(x*.9,z*.9)*.6+hash(i,j)*.4);wild[k]=1;uneb[k]=(noise(x*.5,z*.5)-.5)*.16+(noise(x*1.4+9,z*1.4)-.5)*.07;
     /* Rote Tafelberge in Stufen: nur weit weg von allem, was man befahren soll. Am Kartenrand geschlossen */
     const platzda=smooth(7,24,d+(n1-.5)*6)*smooth(3,14,f),m=Math.max(smooth(.5,.6,noise(x*.016+31,z*.016+8)),smooth(44,20,rand))*platzda;
     if(m>0){const hoch=m*(7+9*noise(x*.03+2,z*.03)+smooth(44,10,rand)*7),stufe=3.4,t=hoch/stufe,u=Math.floor(t);y+=(u+smooth(.35,.75,t-u))*stufe;if(t-u>.3&&t-u<.82&&hoch>1.2){bio[k]=3;wild[k]=n1>.62?.4:0}else if(hoch>5)wild[k]=n1>.45?1:.1}
