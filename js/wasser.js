@@ -11,26 +11,35 @@ const wZeigen=c=>{const i=c%CN*CH,j=(c/CN|0)*CH,a=Math.min(WBN-1,i/WB|0),b=Math.
   for(let dj=U?-1:0;dj<=(D?1:0);dj++)for(let di=L?-1:0;di<=(R?1:0);di++){const aa=a+di,bb=b+dj;if(aa>=0&&bb>=0&&aa<WBN&&bb<WBN)wNeu[bb*WBN+aa]=1}};
 
 const wListe=[];let wZeit=0,wTakt=0;
-function wasserSchritt(){const G=4,dt=WDT,vmax=1.9;wListe.length=0;const sparsam=isTouch&&!NET.an&&playing,vx=(look.x+H)/C/CH,vz=(look.z-Z0)/C/CH;
-  /* Am Handy rechnet Wasser ab 90 m Abstand nur jedes dritte Mal. Verloren geht nichts, es fließt dort nur langsamer */
-  for(let c=0;c<CN*CN;c++)if(wAn[c]&&!(sparsam&&(wTakt+c)%3&&Math.hypot(c%CN-vx,(c/CN|0)-vz)>14)){wAn[c]=0;wListe.push(c)}
-  const bach=bachWelt(),gwRate=(map===1?.002:.12)*dt;wTakt++;
-  // 1. Tempo aus dem Gefaelle
-  for(const c of wListe){const i0=c%CN*CH,j0=(c/CN|0)*CH,i1=Math.min(N-3,i0+CH),j1=Math.min(N-3,j0+CH);
-    for(let j=Math.max(2,j0);j<j1;j++)for(let i=Math.max(2,i0);i<i1;i++){const k=j*N+i,d=wd[k],s=h[k]+d;
-      let q=k+1;if(d>0||wd[q]>0){const t=h[q]+wd[q],f=Math.max(s,t)-Math.max(h[k],h[q]);wu[k]=f<.004?0:clamp((wu[k]+G*dt*(s-t)/C)*(1-.6*dt)/(1+.001/(f*f)),-vmax,vmax)}else wu[k]=0;
-      q=k+N;if(d>0||wd[q]>0){const t=h[q]+wd[q],f=Math.max(s,t)-Math.max(h[k],h[q]);wv[k]=f<.004?0:clamp((wv[k]+G*dt*(s-t)/C)*(1-.6*dt)/(1+.001/(f*f)),-vmax,vmax)}else wv[k]=0}}
-  // 2. Wasser verschieben, hoechstens ein Viertel je Seite, dann wird nie etwas negativ
-  for(const c of wListe){const i0=c%CN*CH,j0=(c/CN|0)*CH,i1=Math.min(N-3,i0+CH),j1=Math.min(N-3,j0+CH);let act=false,nass=false;
-    for(let j=Math.max(2,j0);j<j1;j++)for(let i=Math.max(2,i0);i<i1;i++){const k=j*N+i;
-      for(let r=0;r<2;r++){const v=r?wv[k]:wu[k];if(!v)continue;const q=r?k+N:k+1,o=v>0?k:q,z=v>0?q:k,f=Math.min(3,h[o]+wd[o]-Math.max(h[o],h[z]));if(f<=0)continue;
-        const m=Math.min(Math.abs(v)*f*dt/C,wd[o]*.24);wd[o]-=m;wd[z]+=m;if(m>.0004){act=true;if(i===i0||j===j0||i===i1-1||j===j1-1)wWach(k)}}
-      let d=wd[k];const g=gwAt(k)-h[k];
+/* Die zwei Schleifen laufen über bis zu 100 000 Zellen je Schritt, darum so ausgeschrieben: jeder Wert wird nur einmal gelesen, der rechte Nachbar ist gleich die nächste Zelle.
+   Reihenfolge und Klammern nicht umstellen, sonst kommen im Mehrspieler und nach dem Laden andere Zahlen heraus */
+const wGD=4*WDT,wRB=1-.6*WDT,wVM=1.9; // Schwerkraft mal Zeit, Reibung, höchstes Tempo
+function wTempo(c){const i0=Math.max(2,c%CN*CH),j0=Math.max(2,(c/CN|0)*CH),i1=Math.min(N-3,c%CN*CH+CH),j1=Math.min(N-3,(c/CN|0)*CH+CH);
+  for(let j=j0;j<j1;j++){let k=j*N+i0,d=wd[k],hk=h[k],s=hk+d;const e=j*N+i1;
+    for(;k<e;k++){const d1=wd[k+1],h1=h[k+1],t1=h1+d1,d2=wd[k+N];let v=0,w=0;
+      if(d>0||d1>0){const f=(s>t1?s:t1)-(hk>h1?hk:h1);if(f>=.004){v=(wu[k]+wGD*(s-t1)/C)*wRB/(1+.001/(f*f));v=v<-wVM?-wVM:v>wVM?wVM:v}}
+      if(d>0||d2>0){const h2=h[k+N],t2=h2+d2,f=(s>t2?s:t2)-(hk>h2?hk:h2);if(f>=.004){w=(wv[k]+wGD*(s-t2)/C)*wRB/(1+.001/(f*f));w=w<-wVM?-wVM:w>wVM?wVM:w}}
+      wu[k]=v;wv[k]=w;d=d1;hk=h1;s=t1}}}
+/* v Tempo über die Kante, k und q die Zellen links und rechts (oder oben und unten) davon. Sagt, wie viel geflossen ist */
+function wFluss(v,k,q){const o=v>0?k:q,z=v>0?q:k,ho=h[o],hz=h[z],do_=wd[o];let f=ho+do_-(ho>hz?ho:hz);if(f<=0)return 0;if(f>3)f=3;let m=(v<0?-v:v)*f*WDT/C;const x=do_*.24;if(x<m)m=x;wd[o]=do_-m;wd[z]+=m;return m}
+function wBewegen(c,gw,gwRate,pegel){const ia=c%CN*CH,ja=(c/CN|0)*CH,i0=Math.max(2,ia),j0=Math.max(2,ja),i1=Math.min(N-3,ia+CH),j1=Math.min(N-3,ja+CH),rand=pegel>-99&&(ia<6||i1>N-7);let act=false,nass=false;
+  for(let j=j0;j<j1;j++){const zr=j===ja||j===j1-1;let k=j*N+i0;
+    for(let i=i0;i<i1;i++,k++){const v=wu[k],w=wv[k];
+      if(v&&wFluss(v,k,k+1)>.0004){act=true;if(zr||i===ia||i===i1-1)wWach(k)}
+      if(w&&wFluss(w,k,k+N)>.0004){act=true;if(zr||i===ia||i===i1-1)wWach(k)}
+      let d=wd[k];const g=gw===1?gwAt(k)-h[k]:gw-h[k];
       if(g>0&&d<g-.005){d=Math.min(g,d+gwRate);act=true}
-      if(bach&&(i<6||i>N-7)&&bio[k]===1&&PEGEL[map]>h[k]){const e=PEGEL[map]-h[k]-d;if(Math.abs(e)>.004){d+=e*.15;act=true}}
-      if(d>0&&d<.015&&g<=0&&Math.max(wd[k-1],wd[k+1],wd[k-N],wd[k+N])<.03){d-=.01*dt;act=true} // duenner Film versickert
-      if(d<.0005)d=0;wd[k]=d;if(d>0)nass=true}
-    if(act)wAn[c]=1;if(nass||act){wZeigen(c);if(act&&(wTakt+c)%12===0)dirty[c]=1}}}
+      if(rand&&(i<6||i>N-7)&&bio[k]===1&&pegel>h[k]){const e=pegel-h[k]-d;if(Math.abs(e)>.004){d+=e*.15;act=true}}
+      if(d>0){if(d<.015&&g<=0&&Math.max(wd[k-1],wd[k+1],wd[k-N],wd[k+N])<.03){d-=.01*WDT;act=true} // dünner Film versickert
+        if(d<.0005)d=0;else nass=true}
+      wd[k]=d}}
+  if(act)wAn[c]=1;if(nass||act){wZeigen(c);if(act&&(wTakt+c)%12===0)dirty[c]=1}}
+function wasserSchritt(){wListe.length=0;const sparsam=!NET.an&&playing,vx=(look.x+H)/C/CH,vz=(look.z-Z0)/C/CH,nah=isTouch?14:28;
+  /* Weit weg rechnet Wasser seltener: am Handy ab 90 m jedes dritte Mal, ab 180 m jedes sechste (am Rechner erst ab 180 und 360 m). Verloren geht nichts, es fließt dort nur langsamer */
+  for(let c=0;c<CN*CN;c++)if(wAn[c]){if(sparsam&&(wTakt+c)%6){const x=c%CN-vx,z=(c/CN|0)-vz,d=x*x+z*z;if(d>nah*nah*4||d>nah*nah&&(wTakt+c)%3)continue}wAn[c]=0;wListe.push(c)}
+  wTakt++;const gw=map===1?1:map===0||map===5?-4:-99,gwRate=(map===1?.002:.12)*WDT,pegel=bachWelt()?PEGEL[map]:-99;
+  for(const c of wListe)wTempo(c); // 1. Tempo aus dem Gefälle
+  for(const c of wListe)wBewegen(c,gw,gwRate,pegel)} // 2. Wasser verschieben, höchstens ein Viertel je Seite, dann wird nie etwas negativ
 
 /* ---------- Trockenes Bachbett wird fest: ein Block nach dem anderen ---------- */
 let trBlock=0;const trListe=[],hatBett=c=>{const i0=c%CN*CH,j0=(c/CN|0)*CH;for(let j=j0;j<Math.min(N,j0+CH);j++)for(let i=i0;i<Math.min(N,i0+CH);i++)if(bio[j*N+i]===1)return true;return false}; // nur Blöcke mit Bachbett

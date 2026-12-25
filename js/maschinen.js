@@ -1,6 +1,6 @@
 /* ---------- Maschinen ---------- */
 function makeTracks(L,r,w,gap,parent){ // Laufwerk mit echten Kettengliedern
-  const per=2*L+2*Math.PI*r,n=Math.round(per/.3),im=new THREE.InstancedMesh(new THREE.BoxGeometry(.25,.09,w),M.dk,n*2);im.castShadow=im.receiveShadow=true;parent.add(im);im.frustumCulled=false;
+  const per=2*L+2*Math.PI*r,n=Math.round(per/.3),im=new THREE.InstancedMesh(new THREE.BoxGeometry(.25,.09,w),M.dkI,n*2);im.castShadow=im.receiveShadow=true;parent.add(im);im.frustumCulled=false;
   for(const s of [-1,1]){const pts=[];for(let i=0;i<=8;i++){const a=-Math.PI/2+i/8*Math.PI;pts.push([L/2+Math.cos(a)*(r-.1),r+Math.sin(a)*(r-.1)])}for(let i=0;i<=8;i++){const a=Math.PI/2+i/8*Math.PI;pts.push([-L/2+Math.cos(a)*(r-.1),r+Math.sin(a)*(r-.1)])}
     ext(pts,w*.6,M.st,parent,0,0,s*gap/2,.02);for(const x of [-L/2,-L/4,0,L/4,L/2]){const R2=Math.abs(x)===L/2?r*.62:r*.42;cyl(R2,w*.78,M.dk,parent,x,Math.abs(x)===L/2?r:r*.6,s*gap/2);cyl(R2*.5,w*.86,M.y,parent,x,Math.abs(x)===L/2?r:r*.6,s*gap/2)}}
   return (a,b)=>{let q=0;for(const [s,o] of [[-1,a],[1,b]])for(let i=0;i<n;i++){let d=((i*per/n-o)%per+per)%per,x,y,t;
@@ -13,7 +13,7 @@ function piston(a,pa,b,pb,r=.1){const o=new THREE.Mesh(new THREE.CylinderGeometr
 const spiegel=(p,x,y,z)=>{cyl(.02,.45,M.dk,p,x,y-.15,z,'y',6);box(.06,.36,.22,M.dk,p,x,y+.16,z)};
 const griff=(p,x0,x1,y,z)=>{for(const x of [x0,x1])cyl(.025,.5,M.dk,p,x,y-.25,z,'y',6);cyl(.025,Math.abs(x1-x0),M.dk,p,(x0+x1)/2,y,z,'x',6)};
 const schlauch=(p,l,r=.035)=>p.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l.map(a=>new THREE.Vector3(...a))),18,r,6),M.dk));
-function stollen(g,r,b){const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.17,.1,b),M.dk,18);for(let i=0;i<18;i++){const a=i/18*6.283;O.position.set(Math.cos(a)*r*.98,Math.sin(a)*r*.98,0);O.rotation.set(0,0,a+1.57);O.scale.setScalar(1);O.updateMatrix();im.setMatrixAt(i,O.matrix)}O.rotation.set(0,0,0);g.add(im);for(let i=0;i<6;i++){const a=i*1.047;cyl(.035,b+.1,M.st,g,Math.cos(a)*r*.34,Math.sin(a)*r*.34,0,'z',6)}}
+function stollen(g,r,b){const im=new THREE.InstancedMesh(new THREE.BoxGeometry(.17,.1,b),M.dkI,18);for(let i=0;i<18;i++){const a=i/18*6.283;O.position.set(Math.cos(a)*r*.98,Math.sin(a)*r*.98,0);O.rotation.set(0,0,a+1.57);O.scale.setScalar(1);O.updateMatrix();im.setMatrixAt(i,O.matrix)}O.rotation.set(0,0,0);g.add(im);for(let i=0;i<6;i++){const a=i*1.047;cyl(.035,b+.1,M.st,g,Math.cos(a)*r*.34,Math.sin(a)*r*.34,0,'z',6)}}
 
 /* Bagger */
 const L1=4.7,L2=3.2,LB=1.45;

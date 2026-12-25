@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.3 Ohne Ruckler (25.12.2026)
+
+- **Weniger Ruckler:** Speichern und das Zusammenfassen parkender Maschinen laufen jetzt in kleinen Häppchen nebenbei, statt das Spiel kurz anzuhalten
+- **Riesenland flotter:** Der große Fluss braucht nur noch etwa halb so viel Rechenzeit
+- Reifen, Ketten, Hühner und Vögel zeichnen sich etwas schneller
+
 ## 2.5.2 Dünne Zinken (25.12.2026)
 
 - **Leichtere Geräte:** Zinken, Streben und dünne Stangen sind viel einfacher gebaut. Das große Schneidwerk braucht nur noch ein Siebtel der Rechenarbeit, Schwader, Wender und Drillmaschine ein Viertel. Man sieht keinen Unterschied, aber am iPad läuft der Hof beim Dreschen und Schwadern runder.
