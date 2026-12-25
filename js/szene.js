@@ -84,7 +84,7 @@ function fusMat(m){const k=fusKey(m);if(!k)return null;let f=FUS.get(k);if(!f){c
   f.customProgramCacheKey=()=>'fus'+(d?1:0);FUS.set(k,f)}return f}
 const fusStand=m=>m.color.getHex()+m.roughness*1e8+m.metalness*1e11;
 function fusFarbe(g,m,a,n){const c=g.attributes.color,r=g.attributes.rm,q=v=>Math.round(clamp(v,0,1)*65535),x=q(m.color.r),y=q(m.color.g),z=q(m.color.b),u=Math.round(m.roughness*255),w=Math.round(m.metalness*255);for(let i=a;i<a+n;i++){c.array[i*4]=x;c.array[i*4+1]=y;c.array[i*4+2]=z;r.array[i*4]=u;r.array[i*4+1]=w}c.needsUpdate=r.needsUpdate=true}
-function fusTakt(){for(const [m,e] of FUSW){const s=fusStand(m);if(s===e.s)continue;e.s=s;e.g=e.g.filter(([r,a,n])=>{const g=r.deref();if(g)fusFarbe(g,m,a,n);return!!g});if(!e.g.length)FUSW.delete(m)}}
+function fusTakt(){for(const [m,e] of FUSW){const s=fusStand(m);if(s===e.s)continue;e.s=s;e.g=e.g.filter(([r,a,n])=>{const g=r.deref();if(g)fusFarbe(g,m,a,n);return!!g});if(!e.g.length)FUSW.delete(m);fusTakt.neu=1}}
 /* Verschmolzene Stücke haben ihre großen Teile vorn (grob: Halbmesser und Ende je Teil). Aus der Ferne wird nur der vordere Teil gezeichnet, Griffe und Schrauben sind dort kleiner als ein paar Pixel.
    onAfterRender macht es wieder ganz, denn Kopien teilen sich die Geometrie */
 const grobV=new THREE.Vector3();

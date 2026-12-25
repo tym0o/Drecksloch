@@ -218,6 +218,6 @@ function zeig(i,m){ // nur das Aussehen
   if(i===3){const q=m.id==='elch'?1.09:1;for(const w of kpRad){w.scale.set(q,q,q>1?1.25:1);w.position.y=.7*q}for(const w of kpRad)w.visible=!m.boden;kp.wh=m.boden?m.achse:m.achse?kpRad.concat(m.achse):kpRad}
   if(i===4)drums[1].visible=m.id!=='bommel'}
 /* Ein Fahrzeug liegt gebuendelt in der Szene. Zum Umbauen kommt es kurz in Einzelteile */
-const BUND=[],roh=i=>{if(BUND[i])entbuendeln(BUND[i]);BUND[i]=null},bak=i=>{roh(i);BUND[i]=buendeln(V[i].root);if(cab&&i===cur)innenZeigen(true)};
+const BUND=[],roh=i=>{if(typeof standWeg==='function')standWeg(V[i].root);if(BUND[i])entbuendeln(BUND[i]);BUND[i]=null},bak=i=>{roh(i);BUND[i]=buendeln(V[i].root);if(cab&&i===cur)innenZeigen(true)};
 function nimm(i,id,netz){const m=MODELLE[i].find(q=>q.id===id&&(netz||hat(q)))||MODELLE[i][0],v=V[i],b=BASIS[i];S.wahl[i]=m.id;v.m=m;v.g=m.g;v.rad=b.rad*m.g;v.bog=b.bog*m.bog;v.wuehl=b.wuehl*m.bog;v.steig=b.steig+m.steig;
   if(i===3){v.cap=m.cap;v.load=Math.min(v.load,v.cap)}roh(i);zeig(i,m);bak(i);return m}

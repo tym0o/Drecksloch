@@ -46,7 +46,7 @@ const CORE=[
   '../js/holz.js',
   '../js/holzer.js',
   '../js/hud.js',
-  '../js/abholung.js','../js/kabine.js',
+  '../js/standbild.js','../js/abholung.js','../js/kabine.js',
   '../js/kacheln.js',
   '../js/karte.js',
   '../js/konto.js',

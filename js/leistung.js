@@ -4,7 +4,7 @@
 const LT={an:false,text:''};
 async function leistungTest(){if(LT.an)return;if(!playing||BAT.an||NET.an)return toast('Der Test geht nur auf der eigenen Baustelle, mitten im Spiel',3);panel(null);LT.an=true;const k=$('leistung'),aus=$('ltText');k.hidden=false;$('ltZu').hidden=$('ltKopie').hidden=true;
   const gl=R.getContext(),px=new Uint8Array(4),zeit=()=>performance.now(),rast=()=>new Promise(r=>requestAnimationFrame(r)),dichte0=bildDichte(),L={boden:[],gras:[],baum:[],maschinen:[],kanten:[],rest:[]},O2=[];
-  const masch=new Set(V.map(v=>v.root)),dichte=d=>{R.setPixelRatio(d);R.setSize(innerWidth,bild.h,false)};
+  const masch=new Set([...V.map(v=>v.root),...STB.values()]),dichte=d=>{R.setPixelRatio(d);R.setSize(innerWidth,bild.h,false)};
   (function geh(o,m){if(masch.has(o))m=true;if(o.isMesh||o.isLineSegments||o.isPoints||o.isSprite){const q=Array.isArray(o.material)?o.material[0]:o.material;L[o.isLineSegments?'kanten':m?'maschinen':q===bodenMat?'boden':q===tuftMat||q===blumeMat?'gras':/luecke/.test(q.onBeforeCompile+'')?'baum':'rest'].push(o)}for(const c of o.children)geh(c,m)})(scene,false);
   const weg=l=>{for(const o of l)if(o.visible){o.visible=false;O2.push(o)}},her=()=>{for(const o of O2)o.visible=true;O2.length=0};
   const mess=async(name,vor,nach,schatten=false)=>{aus.textContent='Misst: '+name;vor?.();const l=[],j=[];try{for(let i=0;i<11;i++){await rast();R.shadowMap.needsUpdate=schatten;const a=zeit();malen3d(cam);const b=zeit();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);if(i>2){l.push(zeit()-a);j.push(b-a)}}}finally{nach?.();her()}const m=q=>q.sort((x,y)=>x-y)[q.length>>1];return[m(l),m(j)]};
