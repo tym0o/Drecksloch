@@ -102,7 +102,7 @@ function schuttMerken(){if(schW!==W||NET.gast)return;const l=[],m=schOffen?schOf
 function schuttLeer(){for(const s of sch){s.st=0;s.be=null;s.schlaf=false;s.k=-1}schIn.length=0;schAnz=0;schRest.fill(0);if(shH)shH.fill(0);for(const m of schMesh){m.liste.length=0;m.count=0;m.visible=false}}
 let schOffen=null;/* Ladung vom Spielstand: erst drauflegen, wenn auch die abgestellten Maschinen stehen */
 function schLadung(){const l=schOffen;schOffen=null;for(let i=0;i+2<l.length;i+=3){const n=l[i],p=n>99&&PARK.find(q=>q.n===n-100),b=n>99?p&&sbKopie(p):sbVon(n),v=l[i+2]/1000;if(!b||!SCH_NAME[l[i+1]]||!(v>0&&v<9))continue;const o=b.o||V[0],s=schNeu(l[i+1],o.x,(o.y||0)+1.5,o.z,v);if(!s)break;if(!b.node())continue;s.st=FAEHRT;s.be=b;schIn.push(s);sbPlatz(b,s);s.l.copy(s.lz);s.lq.copy(s.q)}}
-function schuttDress(){schuttLeer();schOffen=null;schW=W;const t=W.tr,l=W.trL;if(map===10&&!shH)shH=new Float32Array(SH_W*SH_H);if(NET.gast)return;
+function schuttDress(){schuttLeer();schOffen=null;schW=W;const t=W.tr,l=W.trL;if((map===10||abL.length||Array.isArray(t))&&!shH)shH=new Float32Array(SH_W*SH_H);if(NET.gast)return;
   if(Array.isArray(t))for(let i=0;i+3<t.length;i+=4){const x=t[i]/10,z=t[i+1]/10,ty=t[i+2],v=t[i+3]/1000;if(!(SCH_NAME[ty]&&inMap(x,z,-2)&&v>0&&v<9))continue;const s=schNeu(ty,x,rhAt(x,z)+schuttHoch(x,z)+.2,z,v);if(!s)break;s.w.set(0,0,0);s.y=rhAt(x,z)+schuttHoch(x,z)+s.r*.55;s.schlaf=true;s.k=shK(x,z);s.gy=rhAt(x,z);if(s.k>=0)shPlus(s,1);schZeig(s)}
   if(Array.isArray(l)&&l.length)schOffen=l.slice();
   schKugelT=0}

@@ -2,15 +2,18 @@
    Schutt auf die Betonfläche kippen (REC_P), der Schubboden zieht ihn aufs Band, die Trommel sortiert, bezahlt wird je Sorte. recNimm(s) ruft schutt.js für jeden rollenden Brocken.
    W.rec=[Beton, Ziegel, Holz, Stahl] in m³, daraus wachsen die Haufen in den Boxen. W.recG: verdiente Kohle, die noch nicht angesagt ist */
 const REC_P=[-57,34,8.4,8.4],REC_PREIS=[60,70,50,160],REC_BOX=[23.5,30.5,37.5,44.5],recL=[],recF=[];let recG=0,recT=0,recAn=0,recMa=null,recW=null,recPu=0;
-const recDrauf=(x,z)=>map===10&&Math.abs(x-REC_P[0])<REC_P[2]&&Math.abs(z-REC_P[1])<REC_P[3];
-function recNimm(s){if(!recDrauf(s.x,s.z)||s.y>rhAt(s.x,s.z)+schuttHoch(s.x,s.z)+.9||s.alt<.5||recL.length>40)return false;schLoesen(s);s.st=ANLAGE;s.a=s.b=s.c=0;recL.push({s,t:0,q:0});changed=true;return true}
+/* In den anderen Welten nimmt die Abladefläche den Schutt, unsortiert für gut die Hälfte */
+const recDrauf=(x,z)=>map===10?Math.abs(x-REC_P[0])<REC_P[2]&&Math.abs(z-REC_P[1])<REC_P[3]:Math.abs(x-ZONE.x)<3.9&&Math.abs(z-ZONE.z)<3.9;
+function recNimm(s){if(!recDrauf(s.x,s.z)||s.y>rhAt(s.x,s.z)+schuttHoch(s.x,s.z)+.9||s.alt<.5||recL.length>40)return false;if(map!==10){recFrei(s);return true}schLoesen(s);s.st=ANLAGE;s.a=s.b=s.c=0;recL.push({s,t:0,q:0});changed=true;return true}
 /* Weg eines Brockens: über den Boden zum Band, hoch in die Trommel, runter in seine Box */
 const recWeg=t=>[[-66.4,1.5,34],[-76.5,6.3,34],[-80.5,5.8,34],[-86.8,5,REC_BOX[t]],[-89.5,1.6,REC_BOX[t]]];
-function recTakt(dt){if(map!==10){if(recMa)recMa.visible=false;recL.length=0;return}if(!recMa)recBauen();if(recW!==W){recW=W;recL.length=0;recG=0;if(!Array.isArray(W.rec)||W.rec.length!==4||!W.rec.every(Number.isFinite))W.rec=[0,0,0,0];recMa.visible=true}
+const recGeld=dt=>{if(recG>0&&(recT-=dt)<0){const g=Math.round(recG/10)*10;recG=0;recT=2.4;if(g>0&&!NET.gast)earn(g,map===10?'Schutt sortiert':'Schutt abgegeben')}};
+function recFrei(s){if(NET.gast)return;S.schutt=(S.schutt||0)+s.v;recG+=s.v*REC_PREIS[s.t]*.55*(hart()?.7:1);recT=Math.max(recT,.8);puff(s.x,s.y,s.z,1.6);schWeg(s);changed=true}
+function recTakt(dt){if(map!==10){if(recMa)recMa.visible=false;recL.length=0;if(schAnz&&!NET.gast)for(const s of sch)if(s.st===LIEGEN&&s.schlaf&&recDrauf(s.x,s.z)){const x=s.x,y=s.y,z=s.z;schLoesen(s);recFrei(s);schNach(x,y,z);break}recGeld(dt);return}if(!recMa)recBauen();if(recW!==W){recW=W;recL.length=0;recG=0;if(!Array.isArray(W.rec)||W.rec.length!==4||!W.rec.every(Number.isFinite))W.rec=[0,0,0,0];recMa.visible=true}
   recAn=damp(recAn,recL.length?1:0,1.5,dt);if(recAn>.02){recMa.trommel.rotation.x+=dt*recAn*2.4;for(const f of recF)f.position.x=f.x0+Math.sin(time*2.2+f.ph)*.35*recAn;const n=nah(-72,34,60)*recAn;if(n>.05){crunch=Math.max(crunch,n*.22);if(Math.random()<dt*3)klang(120+Math.random()*180,60,.08,.12*n,{typ:'square'});if(Math.random()<dt*4)wolke(-80+Math.random()*2,6.6,34,1.6,0,.6,0,2.2,0xc0b8aa,.3)}}
   if(!NET.gast)for(const s of sch)if(s.st===LIEGEN&&s.schlaf&&recDrauf(s.x,s.z)&&recL.length<26&&(recPu-=dt)<0){recPu=.13;schLoesen(s);const x=s.x,y=s.y,z=s.z;s.st=ANLAGE;recL.push({s,t:0,q:0});schNach(x,y,z)}
   for(let i=recL.length-1;i>=0;i--){const e=recL[i],s=e.s,P=recWeg(s.t),p=P[e.q];if(s.st!==ANLAGE){recL.splice(i,1);continue}const dx=p[0]-s.x,dy=(e.q?p[1]:rhAt(s.x,s.z)+s.r*.6)-s.y,dz2=p[2]-s.z,d=Math.hypot(dx,e.q?dy:0,dz2),v=(e.q===0?3.6:e.q===4?8:3.4)*dt;if(d<v+.15){if(++e.q>4){recZahl(s);recL.splice(i,1);continue}if(e.q===1)s.y=1.6}else{s.x+=dx/d*v;s.z+=dz2/d*v;s.y+=e.q?dy/d*v:clamp(dy,-v,v)}if(e.q===0||e.q===2)s.q.premultiply(schQ.setFromAxisAngle(schA.set(0,0,1),dt*(e.q?6:1.5)));schZeig(s)}
-  if(recG>0&&(recT-=dt)<0){const g=Math.round(recG/10)*10;recG=0;recT=2.4;if(g>0&&!NET.gast)earn(g,'Schutt sortiert')}
+  recGeld(dt);
   for(const [i,h2] of recMa.haufen.entries()){const v=Math.cbrt(Math.min(60,W.rec[i])/60);h2.visible=v>.12;h2.scale.set(v*2.9,v*2.3,v*2.9)}}
 const recMenge=()=>(W.rec||[]).reduce((a,b)=>a+(+b||0),0);
 function recZahl(s){if(NET.gast)return schWeg(s);W.rec[s.t]+=s.v;S.schutt=(S.schutt||0)+s.v;recG+=s.v*REC_PREIS[s.t]*(hart()?.7:1);recT=Math.max(recT,.8);if(s.t===3)klang(500+Math.random()*300,160,.12,.2*nah(-89,34,60),{typ:'square'});schWeg(s);changed=true}

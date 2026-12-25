@@ -328,7 +328,7 @@ function abLanden(){for(const k of abK.splice(0))for(const t of k.t)if(t.st===1)
 function abAufraeumen(){for(const o of abL){scene.remove(o.g);o.G.dispose();o.L.dispose();o.tex.dispose();for(const k in o.M)o.M[k].dispose?.()}abL.length=0;abK.length=0;wolkL.length=0}
 /* Läuft in dress(). Was in ALTBAU für diese Welt steht, wird hingestellt */
 const ALTBAU=[];
-function abDress(){abAufraeumen();abW=W;abAn=false;for(const d of ALTBAU){if(d.map!==map)continue;const o=abNeu(d);abL.push(o);scene.add(o.g);o.nr=ALTBAU.indexOf(d);abLesen(o,W.abr?.[d.id]);o.g.visible=true}bpDress();schuttDress()}
+function abDress(){abAufraeumen();abW=W;abAn=false;for(const d of ALTBAU){if(d.map!==map||d.ruine&&!rnStell(d))continue;const o=abNeu(d);abL.push(o);scene.add(o.g);o.nr=ALTBAU.indexOf(d);abLesen(o,W.abr?.[d.id]);o.g.visible=true}bpDress();schuttDress()}
 /* Sandbox: Altbau wieder hinstellen */
 function abHeil(o){for(const t of o.T){if(t.k)abKWeg(t.k);t.st=0;t.k=null;t.hp=t.hp0;t.knack=0;abSetz(o,t.i)}o.weg=0;o.wach=0;if(W.abr)delete W.abr[o.id];changed=true}
 

@@ -79,7 +79,7 @@ const CORE=[
   '../js/battlehud.js',
   '../js/dev.js',
   '../js/abriss.js',
-  '../js/altbau.js',
+  '../js/altbau.js','../js/ruinen.js',
   '../js/schutt.js',
   '../js/stadt.js',
   '../js/haeuser.js',

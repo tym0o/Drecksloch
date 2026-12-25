@@ -83,7 +83,7 @@ function zufuss(dt){const a=fuss.an&&NET.nr>=0;NET.gT+=dt;if(a){const ruhig=!te.
 function netzUeber(i){const v=V[i];if(NET.stand[i].length)netzZeig(i,.016,true);NET.stand[i]=[];v.gy=undefined;v.fy=v.fp=v.fr=0;v.vA=v.v;if(i===5&&hf.st){hf.st=0;hf.baum=-1}}
 
 /* ---------- Geld, Fortschritt, Fundstuecke ---------- */
-const NS=['cash','loads','dug'],NWZ=['sold','rock','zug','holz','faell','oel','grab','feg'];
+const NS=['cash','loads','dug'],NWZ=['sold','rock','zug','holz','faell','oel','grab','feg','ruin'];
 const netzInfo=()=>({t:'info',s:Object.fromEntries([...NS,'lv','kauf','lack','tun','mehr','srad','tkw','abm'].map(k=>[k,S[k]??0])),w:Object.fromEntries([...NWZ,'goals','found','gates','trassen','pumpen','best','fertig','weg','proj','haus','fuhre'].map(k=>[k,W[k]??0])),c:cheat,f:S.firma,ho:S.hof,lt:leute(),tm:team(),l:[auf3(truck.x),auf3(truck.v),+truck.stay,auf3(truck.load),truck.mx.map(auf3)]});
 const merkAlt=()=>{NET.alt={s:Object.fromEntries(NS.map(k=>[k,S[k]||0])),w:Object.fromEntries(NWZ.map(k=>[k,W[k]||0])),found:W.found.length,gates:JSON.stringify(W.gates),tr:JSON.stringify(W.trassen),pu:JSON.stringify(W.pumpen),best:W.best,lv:S.lv.join(),kauf:S.kauf.join()}};
 const ganze=l=>Array.isArray(l)?l.filter(Number.isInteger):[],tore=l=>Array.isArray(l)?l.filter(g=>Array.isArray(g)&&g.length===3&&g.every(Number.isFinite)).slice(0,12):[],kuerzel=l=>Array.isArray(l)?l.filter(q=>[...MODELLE,SRM].some(r=>r.some(m=>m.id&&m.id===q))):[];
@@ -158,7 +158,7 @@ function netzVonChef(m){if(!m||typeof m!=='object')return;
    case'welt':return netzWeltLesen(m);
    case'boden':if(!NET.bereit)return;{const a=zahl(m.a?.[NET.nr]);NET.offen=NET.offen.filter(o=>o.nr>a);if(m.d)bodenLesen(m.d,true)}return;
    case'wasser':if(NET.bereit&&m.d)wasserLesen(m.d);return;
-   case'bumm':if([m.x,m.y,m.z,m.g].every(Number.isFinite))knallBild(m.x,m.y,m.z,clamp(m.g,1,5));return;
+   case'bumm':if([m.x,m.y,m.z,m.g].every(Number.isFinite))m.s?felsKnack(m.x,m.y,m.z,2):knallBild(m.x,m.y,m.z,clamp(m.g,1,5));return;
    case'steine':if(NET.bereit)steineLesen(m);return;
    case'abr':if(NET.bereit)anLesen(m);return;
    case'leute':if(Array.isArray(m.l))NET.leute=leuteLies(m.l);return netzMalen();

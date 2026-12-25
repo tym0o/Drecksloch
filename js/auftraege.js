@@ -66,7 +66,7 @@ let aufT=0,aufM=0,aufMap=-1;
 const aufAn=()=>!frei()&&!NET.gast;
 /* Trockenen, ebenen Platz in der Nähe eines Wunschortes suchen */
 function aufOrt(id,a,von){const w=von?null:a.ort?{x:a.ort[0],z:a.ort[1]}:aufWo(a);if(w)return[w.x,w.z,w.lv!==undefined?w.lv:+hAt(w.x,w.z).toFixed(2)];const n=[...id].reduce((s,c)=>s+c.charCodeAt(0),0);let x0=(hash(n,5.1)*2-1)*45,z0=YARD+30+hash(n,9.3)*(Z1-YARD-90);if(von)[x0,z0]=von;
-  for(let r=0;r<80;r+=5)for(let q=0;q<8;q++){const x=clamp(x0+Math.cos(q*.785)*r,-H+16,H-16),z=clamp(z0+Math.sin(q*.785)*r,YARD+12,Z1-16),k=cell(x,z);if(k<0||bio[k]===1||bio[k]===5||bio[k]>5||map===10&&(platzBei(x,z,10)||bpAuf0(x,z,9)||strasseBei(x,z,10)||SB_HAUS.some(q=>Math.hypot(q[0]-x,q[1]-z)<14)))continue;const y=hAt(x,z);
+  for(let r=0;r<80;r+=5)for(let q=0;q<8;q++){const x=clamp(x0+Math.cos(q*.785)*r,-H+16,H-16),z=clamp(z0+Math.sin(q*.785)*r,YARD+12,Z1-16),k=cell(x,z);if(k<0||bio[k]===1||bio[k]===5||bio[k]>5||rnNah(x,z,14)||map===10&&(platzBei(x,z,10)||bpAuf0(x,z,9)||strasseBei(x,z,10)||SB_HAUS.some(q=>Math.hypot(q[0]-x,q[1]-z)<14)))continue;const y=hAt(x,z);
     if(y<wl0At(x,z)+.5||Math.abs(hAt(x+3,z)-hAt(x-3,z))>1.6||Math.abs(hAt(x,z+3)-hAt(x,z-3))>1.6)continue;return[+x.toFixed(1),+z.toFixed(1),+y.toFixed(2)]}
   return[0,YARD+40,hAt(0,YARD+40)]}
 /* Zähler, die ohnehin mitlaufen: Ein Auftrag merkt sich nur, wo sie beim Annehmen standen */
