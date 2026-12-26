@@ -64,7 +64,7 @@ const HART=[['Traktoren',d=>d.kat==='traktor'],['Autos und LKW',d=>d.kat==='auto
 const hl={art:0,wahl:null,dreh:-.65,zug:null,r:null,fotos:{},b:0,hh:0},hlL=i=>[...FAHRZEUGE,...GERAETE].filter(HART[i][1]),restwert=m=>Math.round(m.d.preis*.7*(1-m.dreck*.1)/50)*50;
 function hlBuehne(){if(hl.r||hl.tot)return;try{hl.r=new THREE.WebGLRenderer({canvas:$('lBild'),antialias:true,alpha:true,preserveDrawingBuffer:true})}catch(e){hl.tot=true;$('lBild').hidden=true;return}hl.r.toneMapping=THREE.ACESFilmicToneMapping;hl.r.toneMappingExposure=1.1;hl.r.shadowMap.enabled=true;hl.sc=new THREE.Scene();hl.cam=new THREE.PerspectiveCamera(32,1.6,.1,120);hl.sc.add(new THREE.HemisphereLight(0xdfeeff,0xb08a60,1.9));const l=new THREE.DirectionalLight(0xfff0d8,3);l.position.set(8,14,11);l.castShadow=true;l.shadow.mapSize.setScalar(isTouch?512:1024);l.shadow.normalBias=.05;Object.assign(l.shadow.camera,{left:-11,right:11,top:11,bottom:-11});hl.sc.add(l);hl.teller=new THREE.Mesh(new THREE.CylinderGeometry(1,1.03,.04,64),mat(0xcdbfa9,{roughness:.9}));hl.teller.receiveShadow=true;hl.teller.position.y=-.03;hl.sc.add(hl.teller)}
 /* Die Umkleide (js/figur.js) zeichnet mit derselben Bühne. Dort heißt sie lad */
-const lad={get r(){return hl.r},set b(v){hl.b=v}},buehne=()=>hlBuehne();
+const lad={get r(){return hl.r},get sc(){return hl.sc},set b(v){hl.b=v}},buehne=()=>hlBuehne();
 /* Modell nur zum Anschauen: wird gebaut wie ein echtes, steht aber in keiner Liste */
 /* Nur die letzten Modelle bleiben im Speicher, von allen anderen gibt es das Foto */
 const HLV={};function hlLeer(n){for(const k of Object.keys(HLV).slice(0,-n||undefined)){if(HLV[k]===hl.dreher)continue;HLV[k].traverse(o=>{if(o.geometry)o.geometry.dispose()});delete HLV[k]}}

@@ -1,0 +1,20 @@
+**[Drecksloch](Home)**
+
+- [Erste Schritte](Erste-Schritte)
+- [Steuerung](Steuerung)
+- [Maschinen](Maschinen)
+- [Große Maschinen](Grosse-Maschinen)
+- [Welten](Welten)
+- [Straßenbau](Strassenbau)
+- [Wasser, Steine und Dynamit](Wasser-Steine-Dynamit)
+- [Abriss und Hausbau](Abriss-und-Hausbau)
+- [Geld und Aufträge](Geld-und-Jobs)
+- [Händler und Werkstatt](Fahrzeuge)
+- [Firma und Bauhof](Firma-und-Bauhof)
+- [Modi und Mehrspieler](Modi-und-Mehrspieler)
+- [Bagger-Battle](Bagger-Battle)
+- [Landwirtschaft](Landwirtschaft)
+- [Hilfe](Hilfe)
+- [Mitbauen](Mitbauen)
+
+[Jetzt spielen](https://tym0o.github.io/Drecksloch/)

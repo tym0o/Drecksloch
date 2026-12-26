@@ -102,7 +102,7 @@ Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „B
 
 ### Erste Schritte und Hilfe
 
-**Tutorial:** Im Menü unter „Hilfe“ liegen acht kurze Kapitel, von den ersten Schritten bis zum Riesenland. Es zeigt immer einen Schritt oben links und hakt ihn von allein ab, überspringen geht jederzeit. Beim allerersten Spiel startet das erste Kapitel von selbst.
+**Tutorial:** Im Menü unter „Hilfe“ liegen elf kurze Kapitel, von den ersten Schritten bis zum eigenen Haus. Es zeigt immer einen Schritt oben links und hakt ihn von allein ab, überspringen geht jederzeit. Beim allerersten Spiel startet das erste Kapitel von selbst.
 
 ### Was ist neu?
 
@@ -369,7 +369,7 @@ Im Tiefschnee sinkst du ein. Der Kipper hat auf dem Schneepass einen Pflug und s
 
 Beim Abkippen losfahren: Der Kipper streut dann eine gleichmäßige Schicht (15 cm) statt eines Haufens. Der Belag unter der Maschine zählt: Feldweg +10 %, Schotterpiste +25 %, Teer +50 % Tempo. Ein voller Kipper fährt Feldweg und Schotter langsam kaputt, Walzen repariert das.
 
-**Trasse:** Mit „Pflock setzen“ (Taste P, hinter den drei Punkten) steckst du Pflöcke ab. Ab zwei Pflöcken liegt ein grünes Gitter auf Sollhöhe, dazu Linien am Boden: blau = auffüllen, rot = abtragen. Die Straße ist 5 m breit. Neben einem Pflock ändern „höher“ und „tiefer“ (Punkt und Komma) die Höhe um 25 cm. Die Raupe hält mit „Ebnen“ (Leertaste) auf der Trasse die Sollhöhe samt Gefälle. Ist ein Stück zu 90 % geteert, gibt es Mittel- und Randlinien. Ab 80 % Wert zahlt das Spiel: Schotter 8 €/m, Teer 20 €/m, jedes Stück nur einmal.
+**Trasse:** Mit „Pflock setzen“ (Taste P, hinter den drei Punkten) steckst du Pflöcke ab. Ab zwei Pflöcken liegt ein grünes Gitter auf Sollhöhe, dazu Linien am Boden: blau = auffüllen, rot = abtragen. Die Straße ist 5 m breit. Neben einem Pflock ändern „höher“ und „tiefer“ (Punkt und Komma) die Höhe um 25 cm. Die Raupe hält mit „Ebnen“ (Leertaste) auf der Trasse die Sollhöhe samt Gefälle. Ab 80 % Wert zahlt das Spiel: Schotter 8 €/m, Teer 20 €/m, jedes Stück nur einmal.
 
 ## Holz
 
@@ -456,7 +456,7 @@ Am Schild (oder im Menü unter „Firma“) kannst du mitten im Bau zwischen dir
 
 ## Festgefahren
 
-In Sumpf, Treibsand und Lava sinkst du ein, und Gas geben macht es schlimmer. Steckst du fest, hilft nur Ziehen:
+In Sumpf und Treibsand sinkst du ein, und Gas geben macht es schlimmer. Steckst du fest, hilft nur Ziehen:
 
 1. Eine andere Maschine auf festen Boden stellen, höchstens 32 m entfernt. Das Bike kann nicht ziehen.
 2. In der festen Maschine F drücken, in der anderen „Seilwinde“ im Aktionsrad. Das geht aus beiden Maschinen.
@@ -485,7 +485,7 @@ Gräbst du mit dem Bagger eine Wand steiler und höher als gut drei Meter, kommt
 
 ## Wasser ablassen
 
-Wasser fließt dahin, wo es tiefer ist. Auf der Lava geht das nicht.
+Wasser fließt dahin, wo es tiefer ist.
 
 1. Schütte links und rechts einen Damm durch den Bach, sonst läuft vom Kartenrand immer neues Wasser nach.
 2. Grab einen Graben zu einer tieferen Grube, oder stell dich ans Wasser und drück 8 für die Pumpe. Kostet 300 € Pfand, beim Einpacken gibt es die zurück. Bis zu vier Pumpen pro Welt.
@@ -513,7 +513,7 @@ Unter der Anzeige unten links siehst du Tank und Verbrauch. Volllast säuft: gro
 - Schnee räumen auf dem Schneepass
 - Aufgaben oben links, Sprünge, Flips und Runden
 - Welt geschafft: 1.000 € in der ersten, jede weitere 1.000 € mehr
-- 36 vergrabene Fundstücke pro Karte: 150 bis 500 €
+- 64 vergrabene Fundstücke pro Karte: 150 bis 500 €
 
 ## Händler
 
@@ -531,7 +531,7 @@ Auf dem Bauhof in den Kreis vor dem Händler oder im Pausenmenü (Esc oder oben 
 - Verkaufen bringt die Hälfte zurück. Die Drecksloch-Serie gehört dir immer.
 - Werkstatt-Upgrades gelten für alle Modelle.
 - Lackieren kostet 400 €. Farbe antippen zeigt sie erst mal nur, „Lackieren“ macht sie fest. Das Kreuz ist die Farbe ab Werk. Im Mehrspieler lackiert der Gastgeber.
-- „Matsch: super“ heißt, es sinkt langsamer ein. Gut für Sumpf, Treibsand und Lava.
+- „Matsch: super“ heißt, es sinkt langsamer ein. Gut für Sumpf und Treibsand.
 
 Die Riesen sind so dick, dass sie nicht auf den Hof passen. Sie stehen auf der Wiese vor dem Tor. Schotter laden geht mit den großen Muldenkippern auch von vor dem Silo.
 

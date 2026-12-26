@@ -64,20 +64,27 @@ const aufZahl=n=>(Math.round(n*10)/10).toLocaleString('de-DE');
 const aufStrahl=new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.3,90,16,1,true),new THREE.MeshBasicMaterial({color:0x7fd4ff,transparent:true,opacity:.22,depthWrite:false,fog:false,side:THREE.DoubleSide}));aufStrahl.visible=false;scene.add(aufStrahl);
 let aufT=0,aufM=0,aufMap=-1;
 const aufAn=()=>!frei()&&!NET.gast;
-/* Trockenen, ebenen Platz in der Nähe eines Wunschortes suchen */
-function aufOrt(id,a,von){const w=von?null:a.ort?{x:a.ort[0],z:a.ort[1]}:aufWo(a);if(w)return[w.x,w.z,w.lv!==undefined?w.lv:+hAt(w.x,w.z).toFixed(2)];const n=[...id].reduce((s,c)=>s+c.charCodeAt(0),0);let x0=(hash(n,5.1)*2-1)*45,z0=YARD+30+hash(n,9.3)*(Z1-YARD-90);if(von)[x0,z0]=von;
-  for(let r=0;r<80;r+=5)for(let q=0;q<8;q++){const x=clamp(x0+Math.cos(q*.785)*r,-H+16,H-16),z=clamp(z0+Math.sin(q*.785)*r,YARD+12,Z1-16),k=cell(x,z);if(k<0||bio[k]===1||bio[k]===5||bio[k]>5||rnNah(x,z,14)||map===10&&(platzBei(x,z,10)||bpAuf0(x,z,9)||strasseBei(x,z,10)||SB_HAUS.some(q=>Math.hypot(q[0]-x,q[1]-z)<14)))continue;const y=hAt(x,z);
-    if(y<wl0At(x,z)+.5||Math.abs(hAt(x+3,z)-hAt(x-3,z))>1.6||Math.abs(hAt(x,z+3)-hAt(x,z-3))>1.6)continue;return[+x.toFixed(1),+z.toFixed(1),+y.toFixed(2)]}
-  return[0,YARD+40,hAt(0,YARD+40)]}
+/* Wie schlecht ist ein Platz für diesen Auftrag? 0 heißt: Die ganze Fläche ist trocken, zum Graben und halbwegs eben, kein Haus und kein Fels steht drin */
+function aufMist(x,z,a){const b=a.tp==='planieren'||a.tp==='aushub'||a.tp==='wall'?a.menge/2+1:5,t=a.tp==='wall'?WALL_B/2+1:b,y=hAt(x,z);let n=0,m=0,hang=0;
+  for(let u=-b;u<=b;u+=1.2)for(let v=-t;v<=t;v+=1.2){n++;const k=cell(x+u,z+v);if(k<0||fix[k]||road[k]||wd[k]>.05||dkN&&dk[k]>-50){m++;continue}hang=Math.max(hang,Math.abs(h[k]-y))}
+  const drin=(o,l,w)=>Math.abs(o.x-x)<b+l&&Math.abs(o.z-z)<t+w;
+  return m/n*20+Math.max(0,hang-4)+(BAUTEN.some(o=>drin(o,Math.max(o.l,o.b),Math.max(o.l,o.b)))?6:0)+(felsen.some(f=>!f.weg&&drin(f,(f.r||1)+.5,(f.r||1)+.5))?3:0)}
+/* Trockenen, ebenen Platz in der Nähe eines Wunschortes suchen: den ersten guten, sonst den am wenigsten schlechten */
+function aufOrt(id,a,von){const w=von?null:a.ort?{x:a.ort[0],z:a.ort[1]}:aufWo(a);if(w)return[w.x,w.z,w.lv!==undefined?w.lv:+hAt(w.x,w.z).toFixed(2)];const n=[...id].reduce((s,c)=>s+c.charCodeAt(0),0);let x0=(hash(n,5.1)*2-1)*45,z0=YARD+30+hash(n,9.3)*(Z1-YARD-90);if(von)[x0,z0]=von;let gut=null,mist=1e9;
+  for(let r=0;r<150&&!(r>=80&&mist<4);r+=5)for(let q=0;q<8;q++){const x=clamp(x0+Math.cos(q*.785)*r,-H+16,H-16),z=clamp(z0+Math.sin(q*.785)*r,YARD+12,Z1-16),k=cell(x,z);if(k<0||bio[k]===1||bio[k]===5||bio[k]>5||rnNah(x,z,14)||map===10&&(platzBei(x,z,10)||bpAuf0(x,z,9)||strasseBei(x,z,10)||SB_HAUS.some(q=>Math.hypot(q[0]-x,q[1]-z)<14)))continue;const y=hAt(x,z);
+    if(y<wl0At(x,z)+.5||Math.abs(hAt(x+3,z)-hAt(x-3,z))>1.6||Math.abs(hAt(x,z+3)-hAt(x,z-3))>1.6)continue;const o=[+x.toFixed(1),+z.toFixed(1),+y.toFixed(2)],m=von?0:aufMist(x,z,a);if(m<=0)return o;if(m<mist){mist=m;gut=o}}
+  return gut||[0,YARD+40,hAt(0,YARD+40)]}
 /* Zähler, die ohnehin mitlaufen: Ein Auftrag merkt sich nur, wo sie beim Annehmen standen */
 const aufZaehler=a=>a.tp==='brechen'?W.brech||0:a.tp==='meisseln'?W.steineK||0:a.tp==='saegen'?(W.faell||0)+(W.gesaegt||0):a.tp==='abraum'?S.dug||0:a.tp==='schutt'?S.schutt||0:0;
 /* Zufällige Schutt-Aufträge gehen auch, wenn die Stadt längst sauber ist: Was an Schutt fehlt, hat jemand wild abgekippt. Es kommt nur dazu, was nicht schon irgendwo liegt */
 function aufSchutt(id,a,j){let da=0;for(const s of sch)if(s.st)da+=s.v;let v=a.menge*1.15+1-da;if(v<=0)return;const [x,z]=aufOrt(id,a,[REC_P[0]+34,REC_P[1]+24]);j.hx=x;j.hz=z;
   for(let i=0;v>0&&i<120;i++){const t=[0,1,0,1,2,0,3][i%7],q=Math.min(v,SCH_MAX[t]*(.6+hash(i,3.1)*.4)),w=i*2.4,r=Math.sqrt(i%24)*.75,s=schNeu(t,x+Math.cos(w)*r,rhAt(x,z)+.6+(i/24|0)*.7,z+Math.sin(w)*r,q);if(!s)break;v-=q}toast('Da hat einer seinen Schutt wild abgekippt. Der Strahl zeigt, wo',3.4)}
 function aufAnnehmen(id){const a=aufInfo(id,map);if(!aufAn())return;const [x,z,y]=aufOrt(id,a);
-  const base=a.tp==='strasse'?(W.trassen||[]).reduce((s,t)=>s+(t.bez||0),0):a.tp==='bergen'?(W.zug||0):a.tp==='holz'?(W.holz||0):a.tp==='erz'?erzListe()[a.extra]:a.tp==='sprengen'?feWeg().length:a.tp==='raeumen'?(W.feg||0):a.tp==='oel'?oelZahl():a.tp==='schutt'&&a.fest?(S.schutt||0)-recMenge():aufZaehler(a);
+  const base=a.tp==='strasse'?(W.trassen||[]).reduce((s,t)=>s+(t.bez||0),0):a.tp==='bergen'?(W.zug||0):a.tp==='holz'?(W.holz||0):a.tp==='erz'?erzListe()[a.extra]:a.tp==='sprengen'?feWeg().length:a.tp==='raeumen'?(W.feg||0):a.tp==='oel'?oelZahl():a.tp==='schutt'&&a.fest?(S.schutt||0)-recMenge():a.tp==='zuschuetten'?Math.round(seeMessen(a.extra,true)):a.tp==='wall'&&!a.fest?+(aufWall(a,x,z,0,99)/a.menge/WALL_B).toFixed(2):aufZaehler(a);
   W.jetzt={id,stand:0,t:0,x,z,solh:y,base,paid:0,gut:0};if(a.tp==='schutt'&&!a.fest)aufSchutt(id,a,W.jetzt);aufMalen();aufHud(true);toast('Auftrag angenommen: '+a.titel+(a.tp==='brechen'&&!brDa()?'. Einen Brecher gibt es beim Händler unter „Helfer“':''),a.tp==='brechen'&&!brDa()?4.5:2.2);beep([520,700,880],.06);changed=true}
 function aufAbbrechen(){W.jetzt=null;aufStrahl.visible=false;aufMalen();aufHud(true);changed=true}
+/* Aufgeschüttetes in der Dammfläche. Bei zufälligen Aufträgen zählt erst, was über der Höhe beim Annehmen liegt (ab, in Metern), sonst ist am Pass schon der Schnee der Wall */
+const aufWall=(a,x,z,ab,max)=>{let vol=0;for(let dx=-a.menge/2;dx<=a.menge/2;dx+=C)for(let dz=-WALL_B/2;dz<=WALL_B/2;dz+=C){const k=cell(x+dx,z+dz);if(k>=0)vol+=clamp(h[k]-h0[k]-ab,0,max)*C*C}return vol};
 /* Messen, einmal pro Sekunde (Liefern kommt aus den Klumpen) */
 function aufMessen(a,j){const k0=cell(j.x,j.z);
   if(a.tp==='planieren'||a.tp==='aushub'){const n=a.menge/2;let ok=0,all=0,vol=0;for(let dx=-n;dx<=n;dx+=C)for(let dz=-n;dz<=n;dz+=C){const k=cell(j.x+dx,j.z+dz);if(k<0)continue;all++;const d=h[k]-j.solh;if(Math.abs(d)<.15)ok++;vol+=clamp(-d,0,aufTiefe(a))*C*C}
@@ -96,9 +103,9 @@ function aufMessen(a,j){const k0=cell(j.x,j.z);
   else if(a.tp==='lawine')j.stand=lawineAb();
   else if(a.tp==='leeren')j.stand=clamp(100-seeMessen(a.extra)/SEEN[a.extra].v0*100,0,100);
   else if(a.tp==='fluten')j.stand=clamp(seeMessen(a.extra)/SEEN[a.extra].platz*100,0,100);
-  else if(a.tp==='zuschuetten')j.stand=seeMessen(a.extra,true);
+  else if(a.tp==='zuschuetten'){/* Was schon beim Annehmen trocken war, zählt nicht mit */const v=seeMessen(a.extra,true),b=j.base||0;j.stand=v>=a.menge||b>=a.menge?v:Math.max(0,(v-b)/(a.menge-b)*a.menge)}
   else if(a.tp==='gipfel')j.stand=Math.max(0,V[a.extra].y);
-  else if(a.tp==='wall'){let vol=0;for(let dx=-a.menge/2;dx<=a.menge/2;dx+=C)for(let dz=-WALL_B/2;dz<=WALL_B/2;dz+=C){const k=cell(j.x+dx,j.z+dz);if(k>=0)vol+=clamp(h[k]-h0[k],0,a.extra)*C*C}j.stand=vol;j.gut=vol>=aufZiel(a)*1.15?1:0}
+  else if(a.tp==='wall'){const vol=aufWall(a,j.x,j.z,a.fest?0:j.base||0,a.extra);j.stand=vol;j.gut=vol>=aufZiel(a)*1.15?1:0}
   else if(a.tp==='stunt'){j.stand=Math.max(j.stand,bi.air||0);j.gut=j.stand>=a.menge*1.3?1:0}}
 function aufFertig(a,j){const ziel=aufZiel(a),lohn=aufLohn(a);let st=1+(j.gut?1:0)+(j.t<=aufWunsch(a)?1:0);
   const rest=Math.max(0,lohn-j.paid)+st*50;earn(rest,a.titel+' geschafft! '+'★'.repeat(st)+'☆'.repeat(3-st));
