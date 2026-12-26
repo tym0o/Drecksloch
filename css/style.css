@@ -65,7 +65,6 @@ body:not(.play) .hud{visibility:hidden}
 #laden .farben button{background-clip:padding-box}
 @media(min-width:721px) and (min-height:501px){.hofseite #lArt button{flex:0 0 66px}}#lCash{white-space:nowrap}
 @media(max-width:1000px){#lRaum{grid-template-columns:104px minmax(0,1fr) 288px}#lArt{padding:10px 8px}#lArt button{font-size:12px}}
-@media(max-width:640px){#top #menuBtns{margin-left:0}}
 /* iPad hochkant: Werte unter die Reihe */
 @media(min-width:721px) and (orientation:portrait){#laden{height:min(980px,calc(100% - 28px))}#lRaum{grid-template-columns:104px minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) auto minmax(0,1fr);grid-template-areas:"art buehne" "art liste" "art info"}#lInfo{border-left:0;border-top:2px solid var(--knopf)}}
 /* Hochkant: alles untereinander */
@@ -422,7 +421,7 @@ body.pause .hud:not(#toast){visibility:hidden!important}
  #rand #bNews,#rand #bIdee{justify-content:center;text-align:center;padding:5px 8px;font-size:11px;line-height:1.2}#start #wer{font-size:10px}
 }
 
-/* Wechsel zwischen Baustelle und Hof im Hauptmenü (js/hofvorschau.js) */
+/* Wechsel zwischen Baustelle und Hof im Hauptmenü (js/menue/hofvorschau.js) */
 #blende{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;--w:0%}#blende[hidden]{display:none}
 #blende.weg{animation:wisch .95s cubic-bezier(.6,0,.2,1) forwards}#blende.rueck{animation-name:wischR}
 @keyframes wisch{from{clip-path:polygon(-30% 0,130% 0,100% 100%,-60% 100%);transform:none}to{clip-path:polygon(-30% 0,-30% 0,-60% 100%,-60% 100%);transform:scale(1.06)}}
@@ -433,7 +432,7 @@ body.zumHof #laedt,#laedt.mitBild{display:grid;background:none center/cover;plac
 @media(prefers-reduced-motion:reduce){#blende.weg{animation:sanft .5s forwards}@keyframes sanft{to{opacity:0}}}
 #mListe>p{grid-column:1/-1;margin:0}
 
-/* Drei-Punkte-Menü am Handy und iPad (js/aktionsrad.js): Blatt von rechts mit Kacheln */
+/* Drei-Punkte-Menü am Handy und iPad (js/menue/aktionsrad.js): Blatt von rechts mit Kacheln */
 #arad.blatt3{background:rgba(16,11,8,.35);display:block;overflow:hidden}#arad.blatt3[hidden]{display:none}#arad.blatt3 #aradM{display:none}
 #arad.blatt3::before{content:"";position:absolute;inset:0 0 0 auto;width:var(--bb);background:rgba(28,20,14,.96);box-shadow:-10px 0 30px rgba(0,0,0,.35)}
 #arad.blatt3{--bb:min(100vw,calc(490px + var(--sar)));padding:max(10px,var(--sat)) max(14px,var(--sar)) max(12px,var(--sab)) calc(100vw - var(--bb) + 14px);overflow-y:auto;box-sizing:border-box;animation:blattRein .18s ease-out}.tablet #arad.blatt3{--bb:470px}

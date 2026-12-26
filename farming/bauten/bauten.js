@@ -1,5 +1,5 @@
 /* ---------- Drecksloch-Farming: Baukasten für Gebäude und alles, was fest steht ----------
-   Ein Ort (Bauer) sammelt Wände, Dächer, Fenster und Kleinkram und wird EIN Mesh mit EINEM Material: Die Oberflächen kommen aus js/flaechen.js,
+   Ein Ort (Bauer) sammelt Wände, Dächer, Fenster und Kleinkram und wird EIN Mesh mit EINEM Material: Die Oberflächen kommen aus js/grafik/flaechen.js,
    Farbe, Glanz und Nachtlicht stehen je Eckpunkt. Drei Stufen: 0 sieht man immer, 1 (Rahmen, Rinnen) bis etwa 130 m, 2 (Kleinkram) nur nah.
    Koordinaten sind immer die vom Ort, mit in() schachtelt man Drehungen. Schilder aller Orte liegen auf einer gemeinsamen Leinwand (schildPlatz) */
 const HFL=Object.assign({},AF),HFT=flaechenBauen(({g,e,F,HF,fleck,korn,grau,r,Q,rund})=>{const dazu={

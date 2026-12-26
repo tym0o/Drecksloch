@@ -19,7 +19,7 @@ const abMoebel={
   fernseher(b,x,y,z){b.kasten(x-.4,y,z-.25,x+.4,y+.45,z+.25,{f:AF.holz,c:0x6a4428});b.kasten(x-.36,y+.45,z-.25,x+.36,y+1,z+.2,{f:AF.holz,c:0x7a5030});b.kasten(x-.28,y+.52,z+.19,x+.16,y+.93,z+.22,{f:0,c:0x3a4a48,r:.1,k:.3},false);b.rohr([x,y+1,z],[x-.25,y+1.4,z],.012,abM.chrom,4);b.rohr([x,y+1,z],[x+.25,y+1.4,z],.012,abM.chrom,4)}};
 /* ---- 1. Omas Häuschen: Ziegel mit Putz, Satteldach, Schornstein, Anbau, Garten drumrum ---- */
 ALTBAU.push({map:10,id:'oma',name:'Omas Häuschen',x:-19,y:1,z:55.5,schutt:.3,staub:0xbfae98,bau(b){
-  const X=5.2,Z=4.1,EG=2.9,OG=5.5,pu={f:AF.putz,c:0xe9d3a0,r:.95},so={f:AF.beton,c:0x9a958a,h:.5},inn={f:AF.tapete,c:0xffffff,r:1},in2={f:AF.streifen,c:0xa8c4a0,r:1},m='ziegel',fe=(u,b2=1.15,y=.95,o={})=>({u,b:b2,y,h:1.3,art:'fenster',rc:0xf6f2e8,vh:0xf0e6e6,laden:0x3f7a4a,...o});
+  const X=5.2,Z=4.1,EG=2.9,pu={f:AF.putz,c:0xe9d3a0,r:.95},so={f:AF.beton,c:0x9a958a,h:.5},inn={f:AF.tapete,c:0xffffff,r:1},in2={f:AF.streifen,c:0xa8c4a0,r:1},m='ziegel',fe=(u,b2=1.15,y=.95,o={})=>({u,b:b2,y,h:1.3,art:'fenster',rc:0xf6f2e8,vh:0xf0e6e6,laden:0x3f7a4a,...o});
   /* Bodenplatte */b.decke({x0:-X-.05,x1:X+.05,z0:-Z-.05,z1:Z+.05,y:-.12,d:.2,nx:4,nz:3,oben:{f:AF.fliesen,c:0xd8c8a8},glatt:true,o:{grund:true}});
   /* Erdgeschoss */
   b.wand({a:'z',f:X-.16,von:-Z,bis:Z,y:.08,h:EG-.08,d:.32,s:1,m,aus:pu,aus2:so,in:inn,grund:true,oeff:[{u:0,b:1.1,y:0,h:2.15,art:'tuer',c:0x3f7a4a,glas:true},fe(-2.45),fe(2.45)]});

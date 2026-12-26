@@ -3,7 +3,7 @@
    Der rote Brecher am Bauhof macht Kies daraus. Gespeichert wird nur [x, z, Größe in m³] in W.steine und der Platz des Brechers in W.brPos=[x, z, Richtung].
    Im Mehrspieler rechnet der Gastgeber alle Steine, Gäste bekommen Ort und Zustand */
 const STN=(isTouch?100:180),FREI=1,DRAUF=2,DRIN=3,steine=[]; // st: 0 weg, FREI liegt oder rollt, DRAUF auf einer Maschine (von), DRIN im Brecher
-const stIM=new THREE.InstancedMesh(gestein(isTouch?2:3,11),mat(0xffffff,{roughness:.95,map:null}),STN),stO=new THREE.Object3D(),stM=new THREE.Matrix4(),stQ=new THREE.Quaternion(),stA=new THREE.Vector3(),stL=new THREE.Vector3(),stF=new THREE.Color();
+const stIM=new THREE.InstancedMesh(gestein(isTouch?2:3,11),mat(0xffffff,{roughness:.95,map:null}),STN),stO=new THREE.Object3D(),stQ=new THREE.Quaternion(),stA=new THREE.Vector3(),stL=new THREE.Vector3(),stF=new THREE.Color();
 stIM.castShadow=stIM.receiveShadow=true;stIM.frustumCulled=false;scene.add(stIM);
 for(let i=0;i<STN;i++){stIM.setColorAt(i,stF.setHex(0x888888));steine.push({i,st:0,von:0,x:0,y:0,z:0,a:0,b:0,c:0,v:0,r:0,q:new THREE.Quaternion(),lq:new THREE.Quaternion(),w:new THREE.Vector3(),off:0,l:new THREE.Vector3(),ruh:0,gA:0,zu:0,v0:0,f:[.9+hash(i,4)*.35,.72+hash(i,5)*.25,.85+hash(i,6)*.3]})}
 const radVon=v=>Math.cbrt(v*.239)*1.12;

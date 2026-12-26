@@ -21,7 +21,7 @@ function passPlus(z){const vor=passLies(rd('dreckspatz-pass')),st=passStufe(vor.
   for(const n of passHeute())if(!vor.fertig.includes(n)&&(vor.z[PASS_TAG[n][0]]||0)>=PASS_TAG[n][1]){vor.fertig.push(n);vor.xp+=PASS_TAGLOHN;neu.push('Tagesaufgabe geschafft! +'+PASS_TAGLOHN+' Punkte')}
   PASSD=vor;wr('dreckspatz-pass',vor);const n=passStufe(vor.xp).n;if(n>st)neu.push(`Baggerpass Stufe ${n}: ${PASS[n][3]}! Abholen im Menü`);if(neu.length)passSag(neu.join('. '));return n>st}
 let passSag=t=>{toast(t,4);beep([523,659,784,1047],.08)};
-/* ---- Nur auf der Baustelle: zählen, zeigen, abholen (der Hof lädt diese Datei auch, siehe farming/dorf.js) ---- */
+/* ---- Nur auf der Baustelle: zählen, zeigen, abholen (der Hof lädt diese Datei auch, siehe farming/menue/dorf.js) ---- */
 let passAlt=null,passT=0,passSammel={},passFotos=0;
 const passStand=()=>({erde:S.dug||0,geld:S.cash||0,laster:S.loads||0,ruf:S.ruf||0,baum:(W.faell||0)+(W.gesaegt||0),stein:W.steineK||0,brech:W.brech||0,erz:erzSumme(),welle:BAT.an?BAT.welle||0:0,strasse:(W.trassen||[]).reduce((n,t)=>n+(+t.bez||0),0),foto:passFotos,schutt:S.schutt||0});
 function passTakt(dt){if((passT-=dt)>0)return;passT=1;const id=modus+map+NET.an,n=passStand();if(!passAlt||passAlt.id!==id){passAlt={id,n};return}

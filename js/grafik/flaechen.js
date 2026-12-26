@@ -1,10 +1,10 @@
 /* ---------- Flächen: gemalte Oberflächen für Häuser ----------
    Ziegel, Putz, Blech, Holz und Co. liegen als Lagen in EINER Textur (DataArrayTexture). So braucht ein ganzes Haus nur ein Material und einen Zeichenaufruf.
-   Genutzt vom Abriss (abriss.js) und vom Hof (farming/bauten.js). Die Nummern in AF nie ändern, Neues hinten anhängen */
+   Genutzt vom Abriss (abriss.js) und vom Hof (farming/bauten/bauten.js). Die Nummern in AF nie ändern, Neues hinten anhängen */
 const AF={glatt:0,ziegel:1,putz:2,beton:3,platte:4,blech:5,dach:6,holz:7,tapete:8,streifen:9,fliesen:10,boden:11,bruch:12,ziegelbruch:13,fenster:14,bunt:15,pappe:16,rost:17,schrift:18,schrift2:19,laub:20,stein:21,schindel:22,pflaster:23,rasen:24,schrift3:25};
 const AFS=isTouch?128:256;
 /* Eine Lage ist 2 m breit und hoch. Farbe malt der Eckpunkt dazu, Alpha ist die Höhe fürs Relief */
-/* dazu(werkzeug) liefert weitere Lagen, sie kommen hinten dran (farming/bauten.js) */
+/* dazu(werkzeug) liefert weitere Lagen, sie kommen hinten dran (farming/bauten/bauten.js) */
 function flaechenBauen(dazu){const c=document.createElement('canvas');c.width=c.height=AFS;const g=c.getContext('2d',{willReadFrequently:true}),hc=document.createElement('canvas');hc.width=hc.height=AFS;const e=hc.getContext('2d',{willReadFrequently:true}),Q=AFS/256;let sa=7;const r=()=>(sa=sa*16807%2147483647)/2147483647;
   const grau=v=>'rgb('+(v|0)+','+(v|0)+','+(v|0)+')',F=(x,y,w,h2,f)=>{g.fillStyle=f;g.fillRect(x*Q,y*Q,w*Q,h2*Q)},HF=(x,y,w,h2,v)=>{e.fillStyle=grau(v);e.fillRect(x*Q,y*Q,w*Q,h2*Q)};
   /* Flecken laufen über den Rand hinaus weiter, damit man keine Naht sieht */

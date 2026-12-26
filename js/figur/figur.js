@@ -7,7 +7,7 @@ const FHAUT=[0xf6d3b8,0xe8b48e,0xd0925f,0xa86a3d,0x7c4a2a,0x55331f],FHAAR=[0x2a1
 const FWAHL=[['kopf','Kopf',['Helm','Helm mit Ohrschutz','Kappe','Mütze','Cowboyhut','Nur Haare','Krone','Wikinger','Zylinder','Astronaut','Goldhelm']],['kopff','Farbe oben',FFARBE],['haut','Haut',FHAUT],['haar','Haare',FHAAR],['bart','Bart',['Keiner','Schnauzer','Vollbart','Stoppeln']],['brille','Brille',['Keine','Sonnenbrille','Schutzbrille','Rund']],
   ['ober','Oberteil',['Warnweste','Latzhose','Karohemd','Kapuzenpulli','Jacke','Frack']],['oberf','Farbe Oberteil',FFARBE],['hose','Farbe Hose',FFARBE],['schuh','Stiefel',FFARBE],['extra','Dabei',['Nichts','Werkzeuggürtel','Rucksack','Schaufel','Umhang','Jetpack']]];
 const figLies=a=>FWAHL.map(([,,w],i)=>{const n=Array.isArray(a)?a[i]:0;return Number.isInteger(n)&&n>=0&&n<w.length?n:FSTD[i]}),FSTD=[0,1,1,1,0,0,0,0,3,10,1];
-/* Nur aus dem Baggerpass (js/pass.js): [Feld][Wert] = Kürzel */
+/* Nur aus dem Baggerpass (js/menue/pass.js): [Feld][Wert] = Kürzel */
 const FWAHL_PASS={0:{8:'zylinder',9:'astro',10:'goldhelm'},6:{5:'frack'},10:{4:'umhang',5:'jet'}},figFrei=(i,j)=>{const k=(FWAHL_PASS[i]||{})[j];return !k||typeof passHat==='undefined'||passHat(k)};
 const figZufall=()=>FWAHL.map(([,,w],i)=>{let j;do j=Math.random()*w.length|0;while(!figFrei(i,j));return j});
 let meinAus=figLies(rd('dreckspatz-figur')||FSTD);

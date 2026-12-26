@@ -1,12 +1,12 @@
 /* ---------- Drecksloch-Farming: Karte ----------
-   Das DLC läuft als eigene Seite (farming.html). Diese Datei steht dort an der Stelle von js/karte.js und liefert dieselben Namen
+   Das DLC läuft als eigene Seite (farming.html). Diese Datei steht dort an der Stelle von js/welt/karte.js und liefert dieselben Namen
    (N, C, H, h, loose, hAt ...), nur für eine größere Welt: 730 mal 730 m. Alles danach (Boden, Gras, Bäume, Licht) kommt aus dem Hauptspiel.
    Weitere Karten: einfach einen Eintrag in KARTEN anhängen, die id steht im Spielstand und ändert sich nie */
 const GROSSW=-1,RASTER=1217;
 const N=RASTER,C=.6,H=(N-1)*C/2,HMAX=78,HFEIN=400,CH=16,CN=Math.ceil(N/CH),ROCK=-9,NN=N*N;
 const Z0=-H,Z1=H,YARD=Z0;
 const inMap=(x,z,m=0)=>Math.abs(x)<H+m&&Math.abs(z)<H+m;
-const RIESE=false,hofD=(x,z)=>z-YARD,YV=YARD; // gehört zum Riesenland im Hauptspiel, js/szene.js fragt danach
+const RIESE=false,hofD=(x,z)=>z-YARD,YV=YARD; // gehört zum Riesenland im Hauptspiel, js/grafik/szene.js fragt danach
 const F32=()=>new Float32Array(NN),U8=()=>new Uint8Array(NN);
 /* Matsch (mu), Sand (sa), Sumpf (mb) und Grabgrenze (grT) gibt es auf dem Hof nicht. Die Dateien aus js/ lesen sie trotzdem, darum zeigen sie alle auf loose, das hier immer 0 bleibt. Spart 22 MB */
 const h=F32(),h0=h,loose=F32(),wild=F32(),tint=F32(),grain=new Uint8ClampedArray(NN),gr=F32(),mu=loose,sa=loose,comp=F32(),mb=loose,wl=F32(),bio=U8(),uneb=F32(),pfad=U8(),kies=loose,grT=loose,road=U8(),fix=U8(),mob=U8();

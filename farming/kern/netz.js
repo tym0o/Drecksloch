@@ -1,5 +1,5 @@
 /* ---------- Drecksloch-Farming: Mehrspieler, bis zu fünf Leute auf einem Hof ----------
-   Gleicher Weg wie im Hauptspiel (js/netz.js): Browser reden direkt miteinander (WebRTC), der PeerJS-Server vermittelt nur den Code.
+   Gleicher Weg wie im Hauptspiel (js/netz/netz.js): Browser reden direkt miteinander (WebRTC), der PeerJS-Server vermittelt nur den Code.
    Der Gastgeber hat recht. Ihm gehören Wachstum, Tiere, Uhr, Ziele, Helfer und alles, worin keiner sitzt. Wer in einer Maschine sitzt, rechnet sie samt Gerät (meins(v)).
    Felder: merk(k) sammelt geänderte Zellen, sie gehen mit ihrem echten Wert raus. Geld, Lager, Tiere: Gäste schicken nur Unterschiede, der Gastgeber schickt den Stand zurück.
    Kaufen, Verkaufen, Abholen und Helfer macht immer der Gastgeber (netzTu). Gäste speichern nie. Ändert sich eine Nachricht, HV hochzählen */

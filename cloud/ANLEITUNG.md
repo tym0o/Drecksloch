@@ -9,7 +9,7 @@ Für echte Konten braucht das Spiel eine kleine Datenbank im Netz. GitHub Pages 
 1. Bei Supabase anmelden und ein neues Projekt anlegen. Region Frankfurt nehmen, dann bleiben die Daten in der EU.
 2. Links auf **SQL Editor**, den ganzen Inhalt von [einrichten.sql](einrichten.sql) reinkopieren und auf **Run** drücken.
 3. Oben auf **Connect** drücken und zwei Dinge kopieren: die **Project URL** und den **Publishable key** (`sb_publishable_…`, steht auch unter Settings, API Keys). Nie den Secret key oder `service_role`, die dürfen nicht ins Spiel.
-4. In `js/konto.js` ganz oben eintragen:
+4. In `js/netz/konto.js` ganz oben eintragen:
 
    ```js
    const CLOUD={url:'https://deinprojekt.supabase.co',key:'sb_publishable_…'};

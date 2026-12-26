@@ -85,7 +85,7 @@ function schSchieben(s,dt){for(const [v,j,mass] of schMasch){const dx=s.x-v.x,dz
     if(j===2){if(Math.abs(bi.v)>7&&s.r>.25&&!bi.dead&&cur===2&&netzMein(bi)){bi.dead=1;toast('Gemault!');beep([180,120,80],.12,'sawtooth')}bi.v*=.5}
     schWach(s);const q=m*Math.min(1,dt*16);if(m===ts&&!(schild&&a>1.6)){const d=Math.sign(c)||1;s.x+=-fz*d*q;s.z+=fx*d*q;s.a+=-fz*d*dt*7;s.c+=fx*d*dt*7}else{const d=tv<=th?1:-1,u=(v.v||0)*d>0?(v.v||0)*1.1:d*.4;s.x+=fx*d*q;s.z+=fz*d*q;s.a=damp(s.a,fx*u,14,dt);s.c=damp(s.c,fz*u,14,dt);if(schild)s.y+=dt*.6}
     if(sp>.2&&(j>6||!v.park&&netzMein(v)))v.v*=Math.exp(-dt*s.v*(schild?.16:1.1)*4/Math.max(1,mass));if(v===V[cur]||v===smIch)crunch=Math.max(crunch,.3);return true}return false}
-let schPruef=0,schKugelT=0,schWarn=0;
+let schPruef=0,schKugelT=0;
 function schutt(dt){if(schW!==W)return;if(schOffen&&pkMap===map)schLadung();if(!schAnz)return;schFahren(dt);schMasch.length=0;for(let i=0;i<V.length;i++)if(!V[i].air&&V[i].hoch<.6)schMasch.push([V[i],i,STOSS[i][3]*(V[i].g||1)**2]);for(const p of PARK)if(p.root.visible)schMasch.push([p,p.i,STOSS[p.i][3]*p.g**2]);if(typeof SM!=='undefined')for(const m of SM)if(m.da&&m.root&&m.root.visible&&m.stoss)schMasch.push([m,9,m.stoss[3]]);
   if(!NET.gast){for(let i=0;i<24;i++){schPruef=(schPruef+1)%SCHN;const s=sch[schPruef];if(s.st===LIEGEN&&s.schlaf&&Math.abs(rhAt(s.x,s.z)-s.gy)>.06)schWach(s)}
     const nahM=schMasch.filter(m=>Math.abs(m[0].v||0)>.05||m[1]===0||m[1]===6||m[0]===smIch);

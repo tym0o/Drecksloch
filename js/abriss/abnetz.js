@@ -4,7 +4,7 @@
    {t:'abh'} Schlag und {t:'abt'} Rammen kommen von Gästen.
    Gast in einer Abrissmaschine: {t:'sma'} will rein, wer drinsitzt steht in f [Nummer, laufende Nummer], {t:'smz'} meldet Stelle und Eingaben, {t:'smh'} Container, {t:'smb'} steigt aus.
    Der Gast rechnet Fahrt und Arm für sein Bild, der Gastgeber zieht seine Maschine hinterher und macht mit denselben Eingaben alles, was zählt */
-const ANM=[lul,bro,ber,aro],ANQ=new THREE.Quaternion(),anS=new Float32Array(sch.length*3),anSt=new Uint8Array(sch.length);let anFK='',anQ=0,anFT=0,anZT=0,anT=0,anW=0,anNr=0,anK='',anZiel=null,anOrt=[];
+const ANM=[lul,bro,ber,aro],ANQ=new THREE.Quaternion(),anS=new Float32Array(sch.length*3),anSt=new Uint8Array(sch.length);let anFK='',anQ=0,anFT=0,anZT=0,anT=0,anW=0,anNr=0,anK='',anZiel=null;
 /* Neuer Gast oder neue Welt: alles noch mal schicken */
 function anVoll(){anNr=0;anK='';anFK='';anSt.fill(255);anS.fill(1e9);for(const o of abL)o.gs=null}
 /* Häuser haben feste Nummern: Altbauten nach ALTBAU, freie Bauplätze ab 100 */

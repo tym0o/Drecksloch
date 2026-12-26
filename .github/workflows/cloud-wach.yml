@@ -11,12 +11,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: js/konto.js
+          sparse-checkout: js/netz/konto.js
       - name: Cloud anfragen
         run: |
-          url=$(grep -o "const CLOUD={url:'[^']*'" js/konto.js | cut -d"'" -f2)
-          key=$(grep -o "const CLOUD={url:'[^']*',key:'[^']*'" js/konto.js | cut -d"'" -f4)
-          [ -n "$url" ] && [ -n "$key" ] || { echo "Keine Cloud in js/konto.js eingetragen"; exit 0; }
+          url=$(grep -o "const CLOUD={url:'[^']*'" js/netz/konto.js | cut -d"'" -f2)
+          key=$(grep -o "const CLOUD={url:'[^']*',key:'[^']*'" js/netz/konto.js | cut -d"'" -f4)
+          [ -n "$url" ] && [ -n "$key" ] || { echo "Keine Cloud in js/netz/konto.js eingetragen"; exit 0; }
           code=$(curl -s -o antwort.txt -w '%{http_code}' -X POST "$url/rest/v1/rpc/chat_lesen" \
             -H "apikey: $key" -H 'content-type: application/json' -d '{"p_nach":999999999}')
           echo "Antwort $code: $(head -c 200 antwort.txt)"

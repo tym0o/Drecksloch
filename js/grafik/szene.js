@@ -71,7 +71,7 @@ function blechMat(farbe,rep,art='v',rost=1){const k=farbe+'_'+rep+art+rost;if(BL
   return BLECH[k]=mat(farbe,{map:t,roughness:.5,metalness:.55})}
 function ext(pts,d,m,p,x=0,y=0,z=0,bev=.04){const s=new THREE.Shape(pts.map(a=>new THREE.Vector2(a[0],a[1])));const g=new THREE.ExtrudeGeometry(s,{depth:d-2*bev,bevelEnabled:bev>0,bevelSize:bev,bevelThickness:bev,bevelSegments:2,curveSegments:8});g.translate(0,0,-d/2+bev);const o=new THREE.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
 const box=(w,hh,d,m,p,x,y,z)=>ext([[-w/2,-hh/2],[w/2,-hh/2],[w/2,hh/2],[-w/2,hh/2]],d,m,p,x,y,z,Math.min(.05,w/5,hh/5,d/5));
-/* Je dünner, desto gröber: Ein Zinken von 6 mm braucht drei Seiten, kein rundes Ende. Ein Schneidwerk hat Hunderte davon. Für stab() in modelle.js und farming/bau.js */
+/* Je dünner, desto gröber: Ein Zinken von 6 mm braucht drei Seiten, kein rundes Ende. Ein Schneidwerk hat Hunderte davon. Für stab() in modelle.js und farming/kern/bau.js */
 const stabForm=(r,l)=>r<.013?new THREE.CylinderGeometry(r*1.1,r*1.1,l,3,1,true):r<.026?new THREE.CapsuleGeometry(r,l,1,5):r<.05?new THREE.CapsuleGeometry(r,l,1,7):new THREE.CapsuleGeometry(r,l,3,r<.09?8:10);
 const cyl=(r,l,m,p,x,y,z,ax='z',n=18)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,n),m);if(ax==='z')o.rotation.x=Math.PI/2;if(ax==='x')o.rotation.z=Math.PI/2;o.position.set(x,y,z);p.add(o);return o};
 
@@ -304,18 +304,10 @@ function remesh(max=10){for(let z=0;z<CN*CN&&max;z++){const c=malAb;malAb=(malAb
       if(!s&&!t.alt)continue;t.alt=s;O.position.set(t.x,rhAt(t.x,t.z)+s*.25,t.z);O.rotation.set(t.r,t.r*2,0);O.scale.set(s,s*.75,s*.9);O.updateMatrix();clod.ort(t.t,O.matrix);if(bio[k]===3&&loose[k]<.06)tmp.copy(STONE);else mixCol(tmp,gr[k],mu[k],sa[k]);clod.farbe(t.t,tmp.multiplyScalar(.72+t.r*.07))}}
   bodenKacheln()}
 
-/* Tanne: Stamm und sechs ausgefranste Etagen in einem Stueck. Mit Schnee liegt auf jeder Etage eine weisse Haube */
-const tanne=schnee=>{const p=[],c=[],f=new THREE.Color(),teil=(g,fn)=>{g=g.toNonIndexed();const a=g.attributes.position;for(let i=0;i<a.count;i++){const [x,y,z]=fn(a.getX(i),a.getY(i),a.getZ(i));p.push(x,y,z);c.push(f.r,f.g,f.b)}};
-  teil(new THREE.CylinderGeometry(.1,.27,6,6,1,true),(x,y,z)=>{f.setHex(y>0?0x3a2418:0x6a3f28);return[x,y+3,z]});
-  for(let i=0;i<6;i++){const r=2-i*.29,hh=2.3-i*.14;teil(new THREE.ConeGeometry(r,hh,10,1,true),(x,y,z)=>{const u=y<0,a=(Math.round(Math.atan2(z,x)/.6283)+10)%10,q=u?.62+.6*hash(a,i+3):1;f.setHex(schnee?(u?0xe6eef6:0x587064):u?0x2b6631:0x0f3019);return[x*q,y+2.6+i*1.3-(u?hash(a,i+9)*.55:0),z*q]})}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g};
-const tanneGeoS=tanne(true);
-const tanneMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide,envMapIntensity:.45});
 /* Baeume zwischen Kamera und Maschine werden gepunktet durchsichtig. Wert: wie weit weg die Maschine ist, 0 = aus */
 const LUECKE={value:0};
 /* Am Handy und iPad ohne discard: Apple-Chips überspringen sonst nichts Verdecktes mehr und rechnen im Wald jeden Baum hinter jedem Baum aus. Darum entscheidet der Eckpunkt: Die Stufe springt um, und Bäume zwischen Kamera und Maschine schrumpfen weg */
 const baumSchr='vec4 bm=viewMatrix*modelMatrix*vec4(instanceMatrix[3].xyz,1.);if(-bm.z<luecke&&luecke>0.){float bx=1.6+2.4*max(0.,-bm.z)/luecke;transformed*=smoothstep(bx,bx+1.4,abs(bm.x));}';
-tanneMat.onBeforeCompile=s=>{s.uniforms.luecke=LUECKE;if(isTouch){s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float luecke;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n'+baumSchr+'\n#endif');return}s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float luecke;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\nif(vViewPosition.z<luecke){float w=length(vViewPosition.xy-vec2(0.,.4)*vViewPosition.z/max(luecke,1.))/(1.1+2.4*vViewPosition.z/luecke),p=fract(52.9829*fract(dot(floor(gl_FragCoord.xy),vec2(.06711,.00584))));if(w<.75+p*.4&&p>.1)discard;}')};
 
 /* Umgebung */
 /* Himmel, Nebel und Umland je Welt */

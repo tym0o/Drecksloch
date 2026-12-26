@@ -28,56 +28,56 @@ Drecksloch ist ein 3D-Baggerspiel im Browser: reines HTML, CSS und JavaScript mi
 
 | Wunsch | Dateien | Dort suchen nach |
 |---|---|---|
-| Fahrzeug: Preis, Tempo, Größe, Lack | `js/modelle.js` | `MODELLE`, `LACKE` |
-| Neues Fahrzeug bauen | `js/modelle.js`, `js/maschinen.js`, `js/details.js` | `MODELLE`, `BAU` |
-| Riesige Fahrzeuge, Spezialfahrzeuge | `js/riesen.js`, `js/spezial.js` | |
-| Schaufelradbagger, Mobilkran, Abrissmaschinen | `js/schaufelrad.js`, `js/kran.js`, `js/abmaschinen.js` | `SRM`, `SM` |
-| Fahrgefühl und Graben | `js/simulation.js`, `js/zug.js` | |
-| Wie Erde rutscht und liegt | `js/erde.js` | `settle` |
-| Werkstatt-Upgrades und Ziele | `js/hud.js` | `UPS`, `GOALS` |
-| Erzsorten und ihre Preise | `js/erztal.js`, `js/erz.js` | `ERZ` |
-| Aufträge und Lohn | `js/auftraege.js` | |
-| Bauprojekte | `js/projekte.js`, `js/projekte2.js`, `js/projekt.js`, `js/bauteile.js` | `PROJ`, `FUHREN` |
-| Mitarbeiter | `js/mitarbeiter.js` | `TL` |
-| Bauhof und Gebäude | `js/bauhof.js`, `js/hof.js`, `js/platz.js` | `HOFV`, `HOF` |
-| Stadt, Abriss, neue Häuser | `js/stadt.js`, `js/abriss.js`, `js/altbau.js`, `js/haeuser.js`, `js/bauplatz.js` | `ALTBAU`, `HAUS_ART` |
-| Namen der Welten | `js/karte.js` | `WELT` |
-| Wetter | `js/extras.js`, `js/regen.js` | `WETTER` |
-| Erdrutsche | `js/rutsch.js` | |
-| Figur und Kleidung | `js/figur.js` | `FWAHL` |
-| Baggerpass | `js/pass.js` | `PASS` |
-| Bagger-Battle | `js/battle.js`, `js/battlebau.js`, `js/battlehud.js` | `BT_WAFFE`, `BT_BAGGER`, `BT_ARENA` |
-| Händler und Umbauten | `js/haendler.js`, `js/abholung.js`, `js/tuning.js` | `SPEZ`, `TUNE` |
-| Cheats und Sandbox | `js/cheats.js` | |
-| Einführung für Neue | `js/lernen.js` | `LERN` |
+| Fahrzeug: Preis, Tempo, Größe, Lack | `js/maschinen/modelle.js` | `MODELLE`, `LACKE` |
+| Neues Fahrzeug bauen | `js/maschinen/modelle.js`, `js/maschinen/maschinen.js`, `js/maschinen/details.js` | `MODELLE`, `BAU` |
+| Riesige Fahrzeuge, Spezialfahrzeuge | `js/maschinen/riesen.js`, `js/maschinen/spezial.js` | |
+| Schaufelradbagger, Mobilkran, Abrissmaschinen | `js/maschinen/schaufelrad.js`, `js/maschinen/kran.js`, `js/abriss/abmaschinen.js` | `SRM`, `SM` |
+| Fahrgefühl und Graben | `js/maschinen/simulation.js`, `js/maschinen/zug.js` | |
+| Wie Erde rutscht und liegt | `js/welt/erde.js` | `settle` |
+| Werkstatt-Upgrades und Ziele | `js/menue/hud.js` | `UPS`, `GOALS` |
+| Erzsorten und ihre Preise | `js/welt/erztal.js`, `js/bauen/erz.js` | `ERZ` |
+| Aufträge und Lohn | `js/bauen/auftraege.js` | |
+| Bauprojekte | `js/bauen/projekte.js`, `js/bauen/projekte2.js`, `js/bauen/projekt.js`, `js/bauen/bauteile.js` | `PROJ`, `FUHREN` |
+| Mitarbeiter | `js/bauhof/mitarbeiter.js` | `TL` |
+| Bauhof und Gebäude | `js/bauhof/bauhof.js`, `js/bauhof/hof.js`, `js/bauhof/platz.js` | `HOFV`, `HOF` |
+| Stadt, Abriss, neue Häuser | `js/welt/stadt.js`, `js/abriss/abriss.js`, `js/abriss/altbau.js`, `js/bauen/haeuser.js`, `js/bauen/bauplatz.js` | `ALTBAU`, `HAUS_ART` |
+| Namen der Welten | `js/welt/karte.js` | `WELT` |
+| Wetter | `js/welt/extras.js`, `js/grafik/regen.js` | `WETTER` |
+| Erdrutsche | `js/welt/rutsch.js` | |
+| Figur und Kleidung | `js/figur/figur.js` | `FWAHL` |
+| Baggerpass | `js/menue/pass.js` | `PASS` |
+| Bagger-Battle | `js/battle/battle.js`, `js/battle/battlebau.js`, `js/battle/battlehud.js` | `BT_WAFFE`, `BT_BAGGER`, `BT_ARENA` |
+| Händler und Umbauten | `js/bauhof/haendler.js`, `js/bauhof/abholung.js`, `js/maschinen/tuning.js` | `SPEZ`, `TUNE` |
+| Cheats und Sandbox | `js/menue/cheats.js` | |
+| Einführung für Neue | `js/menue/lernen.js` | `LERN` |
 
 **Landwirtschaft (Hof)**
 
 | Wunsch | Dateien | Dort suchen nach |
 |---|---|---|
-| Traktoren und Geräte | `farming/maschinen.js`, `farming/geraete.js`, `farming/neue.js`, `farming/neue2.js` | `FAHRZEUGE`, `GERAETE` |
-| Früchte und Wachstum | `farming/feld.js` | `FRUCHT` |
-| Verkaufspreise, Feldarbeit | `farming/arbeit.js` | |
-| Tiere | `farming/tiere.js`, `farming/tiermodelle.js` | `TIERE` |
-| Hof ausbauen | `farming/ausbau.js` | `AUSBAU` |
-| Aufträge vom Dorf, Lohnarbeit, Kredit | `farming/dorf.js`, `farming/betrieb.js` | |
-| Wetter auf dem Hof | `farming/wetter.js` | `HWETTER` |
-| Verkehr, Leute, Hofhund | `farming/leben.js` | |
-| Menü, Ziele, Anzeige | `farming/menue.js`, `farming/anzeige.js` | `ZIELE` |
+| Traktoren und Geräte | `farming/maschinen/maschinen.js`, `farming/maschinen/geraete.js`, `farming/maschinen/neue.js`, `farming/maschinen/neue2.js` | `FAHRZEUGE`, `GERAETE` |
+| Früchte und Wachstum | `farming/hof/feld.js` | `FRUCHT` |
+| Verkaufspreise, Feldarbeit | `farming/hof/arbeit.js` | |
+| Tiere | `farming/hof/tiere.js`, `farming/hof/tiermodelle.js` | `TIERE` |
+| Hof ausbauen | `farming/bauten/ausbau.js` | `AUSBAU` |
+| Aufträge vom Dorf, Lohnarbeit, Kredit | `farming/menue/dorf.js`, `farming/menue/betrieb.js` | |
+| Wetter auf dem Hof | `farming/hof/wetter.js` | `HWETTER` |
+| Verkehr, Leute, Hofhund | `farming/bauten/leben.js` | |
+| Menü, Ziele, Anzeige | `farming/menue/menue.js`, `farming/menue/anzeige.js` | `ZIELE` |
 
 **Beides**
 
 | Wunsch | Dateien |
 |---|---|
 | Farben, Knöpfe, Schrift, Größe der Anzeige | `css/style.css` |
-| Hauptmenü und Pausenmenü | `index.html`, `app/index.html`, `js/hauptmenue.js`, `css/style.css` |
-| Hauptmenü vom Hof | `farming.html`, `app/farming.html`, `farming/menue.js`, `css/style.css` |
-| Steuerung: Tasten, Touch, Controller | `js/steuerung.js`, `js/aktionsrad.js`, `js/gamepad.js`, für den Hof `farming/fahren.js` |
-| Töne | `js/ton.js` |
-| Licht, Himmel, Bodenfarben | `js/szene.js` |
-| Grafikstufen und Leistung | `js/grafik.js` |
-| Mehrspieler | `js/netz.js`, `js/flotte.js`, für den Hof `farming/netz.js` |
-| Konto, Sicherung, Chat | `js/konto.js`, `farming/konto.js`, `cloud/ANLEITUNG.md` |
+| Hauptmenü und Pausenmenü | `index.html`, `app/index.html`, `js/menue/hauptmenue.js`, `css/style.css` |
+| Hauptmenü vom Hof | `farming.html`, `app/farming.html`, `farming/menue/menue.js`, `css/style.css` |
+| Steuerung: Tasten, Touch, Controller | `js/kern/steuerung.js`, `js/menue/aktionsrad.js`, `js/kern/gamepad.js`, für den Hof `farming/kern/fahren.js` |
+| Töne | `js/kern/ton.js` |
+| Licht, Himmel, Bodenfarben | `js/grafik/szene.js` |
+| Grafikstufen und Leistung | `js/grafik/grafik.js` |
+| Mehrspieler | `js/netz/netz.js`, `js/netz/flotte.js`, für den Hof `farming/kern/netz.js` |
+| Konto, Sicherung, Chat | `js/netz/konto.js`, `farming/kern/konto.js`, `cloud/ANLEITUNG.md` |
 | App und Offline | `app/service-worker.js`, `app/README.md` |
 
 Nichts Passendes dabei? In `CLAUDE.md` steht eine Liste mit allen Dateien.
@@ -88,7 +88,7 @@ Nichts Passendes dabei? In `CLAUDE.md` steht eine Liste mit allen Dateien.
 - **Gelände:** Die Formeln für die Welten nicht ändern, sonst verschiebt sich das gegrabene Gelände in alten Ständen.
 - **Aufbau:** Keine ES-Module, keine Pakete. Alle Skripte teilen sich einen Bereich, jeden Namen oben in einer Datei nur einmal vergeben. Die Reihenfolge der Skripte bleibt.
 - **Finger weg:** `js/three.min.js` und `tests/alt.json` nie ändern.
-- **Mehrspieler:** Der Gastgeber hat recht, Gäste speichern nie. Ändert sich eine Nachricht, `NV` in `js/netz.js` hochzählen.
+- **Mehrspieler:** Der Gastgeber hat recht, Gäste speichern nie. Ändert sich eine Nachricht, `NV` in `js/netz/netz.js` hochzählen.
 - **iPad:** Das Spiel muss auf einem iPad der 9. Generation flüssig laufen. Keine schweren Effekte, keine neuen Lichter.
 - **Marken:** Nur erfundene Namen, keine echten Hersteller oder Logos.
 - **Version 3.0** gibt nur `tym0o` frei. Kleine Versionen sind in Ordnung.

@@ -183,7 +183,7 @@ function abRest(k,raus){const o=k.o;k.t=k.t.filter(t=>!raus.has(t));abKWeg(k);if
 function abGrund(x,z){return Math.max(inMap(x,z)?rhAt(x,z):0,schuttOben(x,z))}
 /* Steht an dieser Stelle noch was? Liefert [Gebäude, Teil] */
 function abWo(x,y,z,r=0,ohne){for(const o of abL){const a=x-o.x,b=y-o.y,c=z-o.z;if(a<o.lo[0]-r||a>o.hi[0]+r||b<o.lo[1]-r||b>o.hi[1]+r||c<o.lo[2]-r||c>o.hi[2]+r)continue;for(const i of o.grid.get(abKey(a,b,c))||[]){const t=o.T[i];if(t.st||t===ohne)continue;if(a>t.a[0]-r&&a<t.e[0]+r&&b>t.a[1]-r&&b<t.e[1]+r&&c>t.a[2]-r&&c<t.e[2]+r)return[o,t]}}return null}
-const abR=new THREE.Vector3(),abP=new THREE.Vector3(),abVP=new THREE.Vector3(),abAch=new THREE.Vector3();
+const abR=new THREE.Vector3(),abVP=new THREE.Vector3(),abAch=new THREE.Vector3();
 function abStoss(k,rx,ry,rz,nx,ny,nz,e,mu){/* Kraftstoß am Punkt r mit Normale n */abR.set(rx,ry,rz);abVP.copy(k.w).cross(abR).add(k.v);const vn=abVP.x*nx+abVP.y*ny+abVP.z*nz;if(vn>=0)return 0;const cx=ry*nz-rz*ny,cy=rz*nx-rx*nz,cz=rx*ny-ry*nx,j=-(1+e)*vn/(1/k.m+(cx*cx+cy*cy+cz*cz)/k.I);k.v.x+=j/k.m*nx;k.v.y+=j/k.m*ny;k.v.z+=j/k.m*nz;k.w.x+=j/k.I*cx;k.w.y+=j/k.I*cy;k.w.z+=j/k.I*cz;
   let tx=abVP.x-vn*nx,ty=abVP.y-vn*ny,tz=abVP.z-vn*nz;const l=Math.hypot(tx,ty,tz);if(l>.02){tx/=l;ty/=l;tz/=l;const ax=ry*tz-rz*ty,ay=rz*tx-rx*tz,az=rx*ty-ry*tx,f=Math.min(mu*j,l/(1/k.m+(ax*ax+ay*ay+az*az)/k.I));k.v.x-=f/k.m*tx;k.v.y-=f/k.m*ty;k.v.z-=f/k.m*tz;k.w.x-=f/k.I*ax;k.w.y-=f/k.I*ay;k.w.z-=f/k.I*az}return-vn}
 function abDrehen(k,wx,wy,wz,dt){const l=Math.hypot(wx,wy,wz);if(l<1e-5)return;abQ1.setFromAxisAngle(abAch.set(wx/l,wy/l,wz/l),l*dt);k.q.premultiply(abQ1).normalize()}

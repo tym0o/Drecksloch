@@ -1,5 +1,5 @@
 /* ---------- Drecksloch-Farming: Spielstand ----------
-   Steht an der Stelle von js/spielstand.js. Der Hof hat einen eigenen Schlüssel (dreckspatz-hof, mit Profil davor).
+   Steht an der Stelle von js/kern/spielstand.js. Der Hof hat einen eigenen Schlüssel (dreckspatz-hof, mit Profil davor).
    Nur die Kasse teilt er sich mit der Karriere: FS.geld ist S.cash aus dreckspatz-s, sonst wird dort nichts angefasst. Grafik und Figur gelten für beide. FS ist der Hof, S und W sind nur Attrappen,
    damit die Dateien aus dem Hauptspiel laden */
 let profilId='';try{profilId=(localStorage.getItem('dreckspatz-profil')||'').replace(/[^a-z0-9]/g,'')}catch(e){}

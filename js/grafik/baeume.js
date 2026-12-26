@@ -2,7 +2,7 @@
    Drei Arten (Tanne, Eiche, Birke), jede in vier Detailstufen. BaumK zeichnet pro Kachel alle Stufen, die gerade nötig sind.
    Zwischen zwei Stufen blendet der Shader pro Baum nach Abstand über (Raster-Dither), deshalb gibt es kein Umspringen.
    Alles ist aus Dreiecken mit Vertexfarben gebaut, es gibt keine Dateien. Höhe der Tanne etwa 10,5, der Laubbäume etwa 9 */
-const BA_T=6.283185,BA_FENSTER=[[0,0,24,36],[24,36,60,82],[60,82,125,165],[125,165,1e9,1e9]]; // je Stufe: ein von bis, aus von bis (Meter zur Kamera)
+const BA_T=6.283185;
 const baMk=h=>new THREE.Color(h);
 /* Sammelt Dreiecke mit Farbe und Normale je Ecke */
 class BaForm{constructor(){this.p=[];this.c=[];this.n=[]}

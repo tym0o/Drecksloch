@@ -1,6 +1,6 @@
 /* ---------- Drecksloch-Farming: Cloud-Konto ----------
-   Angemeldet wird im Hauptmenü (js/konto.js). Wer dort ein Konto hat, dessen Stand sichert auch der Hof alle drei Minuten, samt allen Baustellen im selben Profil.
-   KMUSTER und CLOUD stehen hier ein zweites Mal, weil js/konto.js am Menü vom Hauptspiel hängt. Beides immer an beiden Stellen ändern */
+   Angemeldet wird im Hauptmenü (js/netz/konto.js). Wer dort ein Konto hat, dessen Stand sichert auch der Hof alle drei Minuten, samt allen Baustellen im selben Profil.
+   KMUSTER und CLOUD stehen hier ein zweites Mal, weil js/netz/konto.js am Menü vom Hauptspiel hängt. Beides immer an beiden Stellen ändern */
 const CLOUD={url:'https://qnfpslzvktbvhxxymnza.supabase.co',key:'sb_publishable_t--Fkjex0Vq_pSZ9XF7bdw_TBS9O6tM'},KMUSTER=/^dreckspatz-(s|1(-[a-z]+)?|(frei|hart)-(s|\d+)|modus|grafik|figur|hof(-(frei|hart))?|hofmodus|zuletzt|neu|battle|pass|gc|kontotipp)$/;
 const cloudKonto=()=>rd('dreckspatz-cloud');let cloudLauf=false;
 const kEigene=()=>Object.keys(localStorage).filter(k=>KMUSTER.test(k)?!profilId:!!profilId&&k.startsWith('dreckspatz@'+profilId+'-')&&KMUSTER.test(k.replace('@'+profilId,'')));

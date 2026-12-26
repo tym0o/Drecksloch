@@ -8,7 +8,7 @@ const TREIB=[[x=>84+6*Math.sin(x*.03)+3*Math.sin(x*.08),7.5],[x=>244+7*Math.sin(
 const WINDB={x:120,z:236,r:78,h:28,p:1.2,s:44},TAFEL={x:120,z:250,r:52,h:26,p:.4,s:8},ZUCKER={x:112,z:196,r:84,h:46,p:1.15,s:61},MARMOR={x:118,z:120,r:88,h:36,p:1,s:23};
 const wegWind=()=>spirale(WINDB,-2.87,1,3,25,.15),wegTafel=()=>spirale(TAFEL,-2.87,1,2.4,24.5,.16),wegZucker=()=>spirale(ZUCKER,3.14,1,19,42,.17),wegMarmor=()=>spirale(MARMOR,3.14,-1,3,33,.16);
 const aufWeg=(l,y,r)=>{const p=l.find(q=>q[2]>=y);return[p[0],p[1],r]};
-const EISSEE=[[-96,30,30,15],[100,62,22,16]],eisD=(x,z)=>Math.min(...EISSEE.map(([a,b,c,d])=>Math.hypot((x-a)/c,(z-b)/d)));
+const EISSEE=[[-96,30,30,15],[100,62,22,16]];
 let lawineVoll=0;const LAWINE={x:-41,z:186,rx:13,rz:20}; // Schneebrett über der Passstraße, hält nur, solange keiner sprengt
 const lawVol=()=>{let v=0;feld(LAWINE.x,LAWINE.z,LAWINE.rz,(k,x)=>{if(Math.abs(x-LAWINE.x)<LAWINE.rx-2)v+=loose[k]*sa[k]});return v}; // wie viel Schnee noch im Brett hängt
 /* Crossstrecke auf der Wiese: Punkte der Runde und Sprünge [Meter ab Start, Art] */

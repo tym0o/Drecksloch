@@ -14,12 +14,12 @@ function dorfTakt(){const D=FS.dorf,z=DORFZEIT(),sag=t=>{toast(t,3.5);netzSag({t
   if(neu){for(const k in FS.lief)if(!D.l.some(o=>o[0]===+k))delete FS.lief[k];hudNeu();if(offen==='menu'&&blatt==='dorf')blattMalen()}}
 /* Beim Abladen: zählt für den ersten passenden Auftrag, der noch nicht voll ist */
 function dorfLiefer(s,w,m){const o=FS.dorf.l.find(o=>o[6]&&o[1]===s.id&&o[2]===w&&dorfRest(o)>0);if(o)FS.lief[o[0]]=(FS.lief[o[0]]||0)+Math.min(m,dorfRest(o))}
-const dorfText=o=>`${zahl(FS.lief[o[0]]||0)} von ${zahl(o[3])} l ${WARE[o[2]]}, noch ${dorfMin(o)} min`,dorfHier=s=>FS.dorf.l.filter(o=>o[6]&&o[1]===s.id).map(o=>'<br>Auftrag: '+dorfText(o)).join('');
+const dorfText=o=>`${zahl(FS.lief[o[0]]||0)} von ${zahl(o[3])} l ${WARE[o[2]]}, noch ${dorfMin(o)} min`;
 const dorfZiel=()=>{const l=FS.dorf.l.filter(o=>o[6]).sort((a,b)=>a[4]-b[4]);return l.length?`<br><b>${ST(l[0][1]).name}:</b> ${dorfText(l[0])}`+(l.length>1?` (und ${l.length-1} mehr)`:''):''};
 BLATT.dorf=()=>{const l=FS.dorf.l,an=l.filter(o=>o[6]),k=o=>`${DWER[o[1]][1]}. ${ST(o[1]).name}, Prämie ${eur(o[5])} auf den normalen Preis. `;return zeile('Aufträge vom Dorf',`Bring die Ware rechtzeitig hin, dann gibt es eine Prämie obendrauf. Geschafft: ${FS.stat.auftraege||0}. Stammkunden zahlen besser${hart()?'. Wer zu spät kommt, zahlt Strafe':''}`)+(an.length?'<h3>Läuft</h3>'+an.map(o=>zeile(DWER[o[1]][0]+' wartet auf '+WARE[o[2]],k(o)+dorfText(o),knopf('dorf:'+o[0],'Absagen'))).join(''):'')+
   '<h3>Angebote</h3>'+l.filter(o=>!o[6]).map(o=>zeile(`${DWER[o[1]][0]} braucht ${zahl(o[3])} l ${WARE[o[2]]}`,k(o)+(o[2]in FS.lager&&FS.lager[o[2]]>=o[3]?'<b>Liegt schon in deinem Lager.</b> ':'')+`Du hast ${dorfFrist(o)} Minuten Zeit`,knopf('dorf:'+o[0],'Annehmen',an.length>=DORFMAX?'disabled':''))).join('')+lohnBlatt()};
 const dorfFrist=o=>Math.round(24+hash(o[0],3.3)*16);
 MTU.dorf=q=>{if(NET.gast)return netzTu('dorf',+q);const o=FS.dorf.l.find(o=>o[0]===+q);if(!o)return;if(o[6])FS.dorf.l.splice(FS.dorf.l.indexOf(o),1);else{if(FS.dorf.l.filter(o=>o[6]).length>=DORFMAX)return toast('Drei Aufträge auf einmal reichen');o[6]=1;o[4]=DORFZEIT()+dorfFrist(o)/20;toast('Abgemacht! Ab damit zu: '+ST(o[1]).name,3);beep([420,560,700],.05)}dorfTakt();hudNeu();save()};
 NTU.dorf=(nr,q)=>MTU.dorf(q);
-/* Baggerpass (js/pass.js): der Hof sammelt für dasselbe Konto, abgeholt wird im Hauptmenü */
+/* Baggerpass (js/menue/pass.js): der Hof sammelt für dasselbe Konto, abgeholt wird im Hauptmenü */
 let pHof=null,pHofT=0;function passHof(dt){if((pHofT-=dt)>0)return;pHofT=4;const t=FS.stat,n={id:modus+NET.an,geld:t.verkauft||0,ernte:t.ernte||0,dorf:t.auftraege||0},a=pHof;pHof=n;if(!a||a.id!==n.id||frei())return;const z={};for(const k of ['geld','ernte','dorf'])if(n[k]>a[k])z[k]=Math.min(n[k]-a[k],k==='geld'?24000:k==='ernte'?2400:3);if(Object.keys(z).length)passPlusSanft(z)}

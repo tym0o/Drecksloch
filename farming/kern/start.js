@@ -28,7 +28,7 @@ function sicht(){const kante=(m,d,w)=>{for(const o of m.bund.neu)if(o.isLineSegm
   orteSicht();if(SCHILF)SCHILF.sicht(G.sicht?130:75);LUECKE.value=playing&&!cab?Math.max(0,cam.position.distanceTo(look)-2.5):0;const w=GRASW[G.gras]*(playing?sparGras():1.2);tuft.sicht(w);blume.sicht(w*.8);clod.sicht(G.sicht?80:50);ENV.baum.sicht(G.sicht?260:140);ENV.busch.sicht(G.sicht?120:70);hofBaum.sicht(G.sicht?300:150);fBaum.sicht(G.sicht?300:150);hofBusch.sicht(G.sicht?140:70);sky.position.set(cam.position.x*.6,0,cam.position.z*.6)}
 function step(dt){const an=playing&&!paused;if(!paused)time+=dt;WIND.value=G.wehen?time:0;if(an)hofTakt(dt);netz(dt);partikel(dt);tiereBild(dt);ballenBild();haufenTakt();siloBild();forstTakt(dt);lebenTakt(dt);orteTakt(dt);platt();tonTakt();remesh(6);camera(dt);hud(dt);if(playing)karteBild(dt);ladenBild(dt);umkBild(dt);tageszeit(dt);hofWetter(dt);bodenStufen();feldHoch();feldSicht();sicht()}
 
-/* ---- Bildgröße wie im Hauptspiel (js/start.js) ---- */
+/* ---- Bildgröße wie im Hauptspiel (js/kern/start.js) ---- */
 let bildB=0,bildI=0;setInterval(()=>{if(bildB!==innerWidth||bildI!==bildHoehe())size()},700);
 function size(){hochRollen();bildB=innerWidth;bildI=bild.h=bildHoehe();cv.style.height=bild.h>innerHeight?bild.h+'px':'';document.documentElement.style.setProperty('--luft',bild.h-innerHeight+'px');R.setPixelRatio(bildDichte());R.setSize(innerWidth,bild.h,false);cam.aspect=innerWidth/bild.h;cam.updateProjectionMatrix()}addEventListener('resize',size);
 
@@ -39,7 +39,7 @@ feldStart();kachelnBauen();dirty.fill(1);while(dirty.some(q=>q))remesh(400);orte
 tierStart();ichNeu();Object.assign(fuss,{x:93,z:88,yaw:-.5});fuss.y=rhAt(fuss.x,fuss.z);for(const v of FL)federn(v,.016);for(const g of GL)geraetOrt(g,.016);grafikAn();
 $('keys').innerHTML=TASTEN.map(([k,t])=>`<dt>${k}</dt><dd>${t}</dd>`).join('');$('standText').textContent=HOFMODI[modus].name+', '+KARTE.name+(neuerHof?modus==='karriere'?': Deine Kohle vom Bau ist schon da, dazu gibt es '+eur(STARTGELD)+' Startgeld':', neuer Hof':`, Tag ${FS.tag}${frei()?'':', '+eur(FS.geld)}, ${FS.land.length} ${FS.land.length===1?'Feld':'Felder'}`);
 $('bStart').textContent=neuerHof?'Hof übernehmen':'Weiterspielen';$('bStart').disabled=false;
-/* ---- Hauptmenü: aufgebaut wie im Hauptspiel (js/hauptmenue.js). Anderer Modus heißt anderer Spielstand, darum lädt die Seite dafür neu ---- */
+/* ---- Hauptmenü: aufgebaut wie im Hauptspiel (js/menue/hauptmenue.js). Anderer Modus heißt anderer Spielstand, darum lädt die Seite dafür neu ---- */
 const zeigSeite=s=>{$('start').dataset.seite=s;for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='netz')netzMalen();umkAuf(s==='figur');$('start').scrollTop=0};
 $('start').addEventListener('click',e=>{const b=e.target.closest('[data-zu]');if(b)zeigSeite(b.dataset.zu)});
 let wahlH=modus;$('modi').innerHTML=Object.keys(HOFMODI).map(m=>`<button data-m="${m}" aria-pressed="${m===modus}"><b>${HOFMODI[m].name}</b><small>${HOFMODI[m].text}</small></button>`).join('');
@@ -51,7 +51,7 @@ $('bStart').onclick=losAckern;$('bLos').onclick=()=>{if(wahlH===modus)return los
 addEventListener('pagehide',()=>save());document.addEventListener('visibilitychange',()=>{if(document.hidden&&isTouch)save()});
 
 /* ---- Hauptschleife ---- */
-konListe=()=>[...FL.map(fKasten),...GL.map(gKasten)]; // weiche Schatten unter den Maschinen (js/szene.js)
+konListe=()=>[...FL.map(fKasten),...GL.map(gKasten)]; // weiche Schatten unter den Maschinen (js/grafik/szene.js)
 R.shadowMap.autoUpdate=false;let last=0,dtS=.016,bilder=0,fpsT=0;
 function frame(t){requestAnimationFrame(frame);letztesBild=performance.now();const roh=t-last;if(bildAus(roh,!playing||paused&&!NET.an))return;last=t;const dt=clamp(roh/1000,.001,.034);dtS=Math.abs(dt-dtS)>.012?dt:lerp(dtS,dt,.25);step(dtS);/* Im Menü steht der Hof, hinter dem Landhandel sieht man nur einen schmalen Rand */if(!bildRuht(t,playing&&!NET.an?offen==='menu'?500:offen==='laden'?200:0:0)){R.shadowMap.needsUpdate=schattenJetzt();malen3d(cam)}bilder++;if(t-fpsT>1000){if(G.fps)$('fps').textContent=Math.round(bilder*1000/(t-fpsT))+' FPS, '+R.info.render.calls+' Aufrufe, Dichte '+bildDichte().toFixed(2)+', Spar '+sparSt;bilder=0;fpsT=t}
   if(playing&&!paused)drosseln(t,roh)}
