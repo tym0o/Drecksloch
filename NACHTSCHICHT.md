@@ -13,19 +13,9 @@ Alles liegt auf dem Branch `claude/inspiring-hopper-2jjdil`, noch **nicht** auf 
 
 Jede Änderung ist ein eigener Commit. Sag Claude: „Mach den Commit `abc1234` rückgängig“, mit der Nummer aus der Tabelle. Oder selbst: `git revert abc1234`. Nach dem Zusammenführen hat der Pull Request auf GitHub auch einen Knopf „Revert“, der nimmt alles auf einmal zurück.
 
-## Wiki: ein Schritt für dich
+## Wiki
 
-Ins Wiki darf Claude von hier aus nicht schreiben. Die fertigen Seiten liegen im Ordner `wiki/`, das alte Wiki kannte nur acht Welten und noch den Vulkan. **Erst den Branch auf `main` bringen** (sonst fehlen drei Bilder), dann am PC:
-
-```
-git clone https://github.com/tym0o/Drecksloch.git
-git clone https://github.com/tym0o/Drecksloch.wiki.git
-cp Drecksloch/wiki/*.md Drecksloch.wiki/
-cd Drecksloch.wiki
-git add -A && git commit -m "Wiki aktualisiert" && git push
-```
-
-Oder von Hand: im [Wiki](https://github.com/tym0o/Drecksloch/wiki) auf „Edit“ und den Text reinkopieren. Danach kann der Ordner `wiki/` weg.
+Läuft von allein: Die Action `.github/workflows/wiki.yml` kopiert den Ordner `wiki/` ins Wiki, sobald sich dort auf `main` etwas ändert. Der Ordner muss darum bleiben.
 
 ## Was sich geändert hat
 

@@ -290,4 +290,6 @@ Die installierbare App liegt unter `app/`. Ihre HTML-Gerüste laden `js/`, `css/
 
 `KI-ANLEITUNG.md` ist für andere KIs und sagt, welche Datei für welchen Wunsch gebraucht wird, `AGENTS.md` verweist hierher. Kommt eine Datei dazu, dort mit eintragen.
 
+Das Wiki wird im Ordner `wiki/` gepflegt, nie direkt auf GitHub: `.github/workflows/wiki.yml` kopiert ihn bei jeder Änderung auf `main` ins Wiki und überschreibt gleichnamige Seiten.
+
 GitHub Pages veröffentlicht das Spiel unter https://tym0o.github.io/Drecksloch/.
