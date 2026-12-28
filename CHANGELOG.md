@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0 Endlos-Schicht (28.12.2026)
+
+- **Noch fünf Arenen:** Blechfriedhof, Kiesgrube, Kranhafen, Schmelzwerk und Mondschrott warten bis Welle 55
+- **Acht neue Werkstatt-Ausbauarten:** Blechschürze, Drehkranz, Turbozylinder, Bergemagnet, Bossbrecher, Schraubenprämie, Werkstattbonus und Ersatzkiste – jede mit fünf Stufen
+- **Neue Langzeit-Abzeichen:** Erreiche Welle 30 oder 50, oder bau alle Werkstatt-Modifikationen voll aus
+- Die Neuigkeiten-Karte ist auf dem Handy jetzt direkt auf der ersten Hauptmenü-Seite zu sehen
+
 ## 2.5.9 Gleiche Fahrzeuge (25.12.2026)
 
 - **Motoren der anderen:** Im Mehrspieler hörst du jetzt auch die Maschinen deiner Mitspieler, je näher, desto lauter
