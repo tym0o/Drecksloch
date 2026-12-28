@@ -532,6 +532,8 @@ button.zu{position:relative}.farben button.zu{opacity:.45}.farben button.zu::aft
  #bMenuMehr[data-n]:not([data-n=""])::after{content:attr(data-n);position:absolute;top:4px;right:6px;min-width:18px;padding:1px 5px;border-radius:9px;background:var(--hot);color:#fff;font-size:11px;font-weight:800}
  #bMenuMehr.neu:not([data-n]:not([data-n=""]))::after{content:"";position:absolute;top:8px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--hot)}
  #start #rand{display:grid;grid-template-columns:1fr 1fr;gap:8px}#start #rand>#kTipp,#start #rand>#neu{grid-column:1/-1;order:0}
+ #start:not(.menuMehr) [data-s="haupt"]>#rand{order:-1}
+ #start:not(.menuMehr) [data-s="haupt"]>#rand>#neu:not([hidden]){display:flex!important}
  /* zweite Ansicht */
  #start.menuMehr>.blatt>h1,#start.menuMehr :is(#standText,[data-s="haupt"]>nav:not(.neben),.wo,#bPass,nav.neben [data-zu="netz"],nav.neben [data-zu="figur"],#kTipp),#start.menuMehr [data-s="haupt"] #bMenuMehr{display:none!important}
  #start.menuMehr [data-s="haupt"]:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}

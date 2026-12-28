@@ -214,6 +214,8 @@ Die schwere Maschine schiebt die leichte. Steht die andere mit Handbremse, geht 
 
 Im Hauptmenü die Kachel „Bagger-Battle“, oder im Spiel im Aktionsrad (Q). Gekämpft wird auf einer eigenen Karte mit einem eigenen Bagger, deine Baustelle ruht solange und bleibt, wie sie ist.
 
+Nach jeder Welle gibt es Schrauben für die Werkstatt. Dort warten jetzt 16 dauerhafte Ausbauten mit je bis zu fünf Stufen. Die fünf zusätzlichen Arenen schalten sich nach den Bestwellen 15, 25, 35, 45 und 55 frei. Für Welle 30 und 50 gibt es neue Abzeichen; wer alle Werkstatt-Ausbaustufen kauft, bekommt auch eins.
+
 | | Tastatur und Maus | Handy und iPad | Controller |
 |---|---|---|---|
 | Fahren | W A S D, immer zur Blickrichtung | linker Stick | linker Stick |

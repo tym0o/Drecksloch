@@ -34,7 +34,7 @@ $('bLeute').onclick=()=>{panel('menu');document.querySelector('[data-tab=netz]')
 /* ---------- Neuigkeiten: einzige Quelle ist CHANGELOG.md, neueste Version oben ----------
    Fürs Menü kommen nur die ersten 16 KB (Range), gelesen bis die letzte große Version (2.5, nicht 2.5.1) ganz da ist, einmal pro Sitzung. Die ganze Liste lädt erst „Alle Änderungen“.
    Ohne Netz, über file:// oder bei Unsinn bleibt die Box einfach weg. Gesehene Version steht in dreckspatz-neu */
-const NEU_QUELLE=new URL('../CHANGELOG.md',document.currentScript.src).href;let neuKopfP=null,neuAllesP=null;
+const NEU_QUELLE=new URL('../../CHANGELOG.md',document.currentScript.src).href;let neuKopfP=null,neuAllesP=null;
 function neuHol(ganz){if(location.protocol==='file:')return Promise.reject(Error('file'));const ab=new AbortController(),t=setTimeout(()=>ab.abort(),6000);
   return fetch(NEU_QUELLE,{cache:'no-cache',signal:ab.signal,headers:ganz?{}:{Range:'bytes=0-16383'}}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);if(ganz||!r.body)return r.text();
     const les=r.body.getReader(),dec=new TextDecoder();let s='';for(;;){const {done,value}=await les.read();if(done)break;s+=dec.decode(value,{stream:true});if(/\n## \d+\.\d+ [^]*\n## /.test(s)||s.length>16000){les.cancel().catch(()=>{});break}}return s}).finally(()=>clearTimeout(t))}
