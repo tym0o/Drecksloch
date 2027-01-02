@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.6.5 Modhub-Übersicht (02.01.2027)
+
+- **Geplante Mods sichtbar:** Offen angefragte Mods stehen klar als „Demnächst“ im Modhub, ohne aktiviert oder vorgemerkt zu werden
+- Modhub in „Jetzt spielbar“ und „Demnächst“ gegliedert
+- Statusfilter um „Demnächst“ erweitert und geplante Karten mit einem eigenen Detailhinweis versehen
+
+## 2.6.4 Mondbaustelle (02.01.2027)
+
+- **Mondbaustelle spielbar:** Aktivierte Mods senken die Schwerkraft für Sprünge und lose Teile, ohne Geländeformeln oder Spielstände der normalen Baustelle zu verändern
+- Modhub-Revision angehoben; ältere Mod-Spielstände werden beim Laden gefunden und bleiben erhalten
+
+## 2.6.3 Spielbare Mods (02.01.2027)
+
+- **Zwei spielbare Mods:** Geldregen bleibt erhalten, Warp-Raupe vervierfacht das Tempo der Raupe
+- Nicht umgesetzte Ideen aus dem Modhub entfernt, damit keine Mods ohne Spielwirkung aktiviert werden können
+- Suche, Kategorien, Statusfilter und Mod-Details zeigen nur noch spielbare Einträge
+- Spielstände mit alten Geldregen-Modhub-Schlüsseln werden weitergeladen; die neue Modhub-Revision schützt den Mehrspieler vor abweichenden Mod-Versionen
+
 ## 2.6.2 Modhub (02.01.2027)
 
 - **Modhub statt Vorschau:** Suche und Filter machen alle Ideen und den spielbaren Mod „Geldregen“ direkt auffindbar
