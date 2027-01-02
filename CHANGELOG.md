@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.5 Modhub-Übersicht (02.01.2027)
+
+- **Geplante Mods sichtbar:** Offen angefragte Mods stehen klar als „Demnächst“ im Modhub, ohne aktiviert oder vorgemerkt zu werden
+- Modhub in „Jetzt spielbar“ und „Demnächst“ gegliedert
+- Statusfilter um „Demnächst“ erweitert und geplante Karten mit einem eigenen Detailhinweis versehen
+
 ## 2.6.4 Mondbaustelle (02.01.2027)
 
 - **Mondbaustelle spielbar:** Aktivierte Mods senken die Schwerkraft für Sprünge und lose Teile, ohne Geländeformeln oder Spielstände der normalen Baustelle zu verändern

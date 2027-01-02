@@ -8,15 +8,67 @@ const MODHUB_IDEEN=[
 ];
 const MODHUB_SCHL='dreckspatz-modhub';
 const MODHUB_SPIELBAR=['geldregen','turboraupe','mond'];
+const MODHUB_GEPLANT=[
+  {id:'baggerhundert',icon:'💯',art:'OP-Mod',name:'Alles-mal-hundert',kurz:'Lohn und Löffel x100, Fahr- und Armtempo x3, Kraft x100'},
+  {id:'titan-dozer',icon:'🛡️',art:'Fahrzeug-Mod',name:'Titan-Dozer',kurz:'Planierraupe mit 6-m-Schild zum Schieben ganzer Hügel'},
+  {id:'mega-kipper',icon:'🛞',art:'Fahrzeug-Mod',name:'Mega-Kipper',kurz:'Großer Knicklenker mit 1,7-facher Größe'},
+  {id:'seilbagger-gigant',icon:'🏗️',art:'Fahrzeug-Mod',name:'Seilbagger-Gigant',kurz:'Ein Hub lädt einen ganzen Kipper'},
+  {id:'kettenkoloss',icon:'🎯',art:'Kampffahrzeug',name:'Kettenkoloss',kurz:'Drehbarer Turm mit Feuer und Abrisswirkung'},
+  {id:'kampfheli',icon:'🚁',art:'Luftfahrzeug',name:'Kampfheli',kurz:'Start, Schwebe-, Lande- und Raketensteuerung'},
+  {id:'bergungs-pickup',icon:'🚙',art:'Fahrzeug-Mod',name:'Bergungs-Pickup',kurz:'Allrad mit Winde zum Herausziehen festgefahrener Maschinen'},
+  {id:'schwerlast-anhaenger',icon:'🚛',art:'Fahrzeug-Mod',name:'Schwerlast-Anhänger',kurz:'Tieflader mit Rampen für Maschinentransport'},
+  {id:'anbaugeraete-paket',icon:'🛠️',art:'Anbaugeräte',name:'Anbaugeräte-Paket',kurz:'Greifer, Hydraulikhammer und Riesenlöffel zum Wechseln'},
+  {id:'auto-abkippen',icon:'↩️',art:'Hilfs-Mod',name:'Auto-Abkippen',kurz:'Kipper fährt selbst zur Kippstelle und zurück'},
+  {id:'fahrzeug-wechsler',icon:'🔄',art:'Hilfs-Mod',name:'Fahrzeug-Wechsler',kurz:'Per Knopf in jede eigene Maschine springen'},
+  {id:'ufo',icon:'🛸',art:'Luftfahrzeug',name:'UFO-Bagger',kurz:'Schweben, Erde aufsaugen und gezielt abkippen'},
+  {id:'schwarzlochbagger',icon:'🌌',art:'OP-Mod',name:'Schwarzlochbagger',kurz:'Loses Material ansaugen und am Ziel wieder ausspucken'},
+  {id:'wetterchaos',icon:'🌪️',art:'Welt-Mod',name:'Wetterchaos',kurz:'Tornados und Matschregen auf der Baustelle'},
+  {id:'huhnzilla',icon:'🐔',art:'Riesenwesen',name:'Huhnzilla',kurz:'Riesenhuhn legt große Felsbrocken-Eier'}
+];
 const MODHUB_FILTER=[['alle','Alle'],['op','OP'],['fahrzeuge','Fahrzeuge'],['welt','Welten']];let modhubFilter='alle',modhubStatus='alle',modhubSuche='';
-function modhubGruppe(m){if(m.art==='Fahrzeug-Mod')return'fahrzeuge';if(m.art.startsWith('OP'))return'op';return'welt'}
+function modhubGruppe(m){if(['Fahrzeug-Mod','Kampffahrzeug','Luftfahrzeug','Anbaugeräte'].includes(m.art))return'fahrzeuge';if(m.art.startsWith('OP'))return'op';return'welt'}
 function modhubState(){const s=rd(MODHUB_SCHL),wahl={};for(const m of Object.keys(MODI)){const ids=s&&[1,2,3].includes(s.v)&&s.wahl&&Array.isArray(s.wahl[m])?s.wahl[m]:[];wahl[m]=[...new Set(ids.filter(id=>typeof id==='string'&&MODHUB_SPIELBAR.includes(id)))].slice(0,200)}return{v:3,wahl}}
 function modhubAktiv(m=modus){return modhubState().wahl[m]||[]}
-function modhubMalen(){const l=$('modhubListe'),f=$('modhubFilter'),sf=$('modhubStatusFilter'),aktiv=modhubAktiv(),suche=modhubSuche.toLowerCase().trim();l.replaceChildren();f.replaceChildren();sf.replaceChildren();$('modhubSuche').value=modhubSuche;$('modhubModus').textContent='Mod-Auswahl für '+MODI[modus].name+' · '+aktiv.length+' aktiv';for(const [id,name] of MODHUB_FILTER){const b=document.createElement('button'),n=id==='alle'?MODHUB_IDEEN.length:MODHUB_IDEEN.filter(m=>modhubGruppe(m)===id).length;b.type='button';b.dataset.filter=id;b.setAttribute('aria-pressed',String(modhubFilter===id));b.textContent=name+' · '+n;f.append(b)}for(const [id,name] of [['alle','Alle'],['aktiv','Aktiviert'],['spielbar','Spielbar']]){const b=document.createElement('button');b.type='button';b.dataset.status=id;b.setAttribute('aria-pressed',String(modhubStatus===id));b.textContent=name;sf.append(b)}let treffer=0;for(const m of MODHUB_IDEEN){const text=(m.name+' '+m.kurz+' '+m.idee+' '+m.art).toLowerCase();if(modhubFilter!=='alle'&&modhubGruppe(m)!==modhubFilter)continue;if(suche&&!text.includes(suche))continue;if(modhubStatus==='aktiv'&&!aktiv.includes(m.id))continue;if(modhubStatus==='spielbar'&&!MODHUB_SPIELBAR.includes(m.id))continue;treffer++;const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('b'),k=document.createElement('small'),s=document.createElement('span');b.type='button';b.className='modhubKarte';b.dataset.mod=m.id;i.textContent=m.icon;t.textContent=m.name;k.textContent=m.kurz;s.textContent=aktiv.includes(m.id)?'Aktiv · '+m.art:'Spielbar · '+m.art;b.append(i,t,k,s);l.append(b)}$('modhubTreffer').textContent=treffer===1?'1 Mod gefunden':treffer+' Mods gefunden'}
+function modhubMalen(){
+  const l=$('modhubListe'),g=$('modhubGeplant'),f=$('modhubFilter'),sf=$('modhubStatusFilter'),aktiv=modhubAktiv(),suche=modhubSuche.toLowerCase().trim();
+  l.replaceChildren();g.replaceChildren();f.replaceChildren();sf.replaceChildren();
+  $('modhubSuche').value=modhubSuche;
+  $('modhubModus').textContent='Mod-Auswahl für '+MODI[modus].name+' · '+aktiv.length+' aktiv';
+  for(const [id,name] of MODHUB_FILTER){
+    const b=document.createElement('button'),n=id==='alle'?MODHUB_IDEEN.length+MODHUB_GEPLANT.length:MODHUB_IDEEN.concat(MODHUB_GEPLANT).filter(m=>modhubGruppe(m)===id).length;
+    b.type='button';b.dataset.filter=id;b.setAttribute('aria-pressed',String(modhubFilter===id));b.textContent=name+' · '+n;f.append(b);
+  }
+  for(const [id,name] of [['alle','Alle'],['aktiv','Aktiviert'],['spielbar','Spielbar'],['geplant','Demnächst']]){
+    const b=document.createElement('button');b.type='button';b.dataset.status=id;b.setAttribute('aria-pressed',String(modhubStatus===id));b.textContent=name;sf.append(b);
+  }
+  let treffer=0;
+  const spiele=MODHUB_IDEEN.filter(m=>{
+    const text=(m.name+' '+m.kurz+' '+m.idee+' '+m.art).toLowerCase();
+    return(modhubFilter==='alle'||modhubGruppe(m)===modhubFilter)&&(!suche||text.includes(suche))&&(modhubStatus==='alle'||modhubStatus==='spielbar'||modhubStatus==='aktiv'&&aktiv.includes(m.id));
+  });
+  for(const m of spiele){
+    treffer++;
+    const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('b'),k=document.createElement('small'),s=document.createElement('span');
+    b.type='button';b.className='modhubKarte';b.dataset.mod=m.id;i.textContent=m.icon;t.textContent=m.name;k.textContent=m.kurz;s.textContent=aktiv.includes(m.id)?'Aktiv · '+m.art:'Spielbar · '+m.art;b.append(i,t,k,s);l.append(b);
+  }
+  const geplant=MODHUB_GEPLANT.filter(m=>{
+    const text=(m.name+' '+m.kurz+' '+m.art).toLowerCase();
+    return(modhubFilter==='alle'||modhubGruppe(m)===modhubFilter)&&(!suche||text.includes(suche))&&(modhubStatus==='alle'||modhubStatus==='geplant');
+  });
+  $('modhubSpielbarTitel').hidden=spiele.length===0;
+  $('modhubGeplantTitel').hidden=geplant.length===0;
+  for(const m of geplant){
+    treffer++;
+    const b=document.createElement('button'),i=document.createElement('i'),t=document.createElement('b'),k=document.createElement('small'),s=document.createElement('span');
+    b.type='button';b.className='modhubKarte modhubGeplantKarte';b.dataset.geplant=m.id;i.textContent=m.icon;t.textContent=m.name;k.textContent=m.kurz;s.textContent='Demnächst · '+m.art;b.append(i,t,k,s);g.append(b);
+  }
+  $('modhubTreffer').textContent=treffer===1?'1 Mod gefunden':treffer+' Mods gefunden';
+}
 function modhubUmschalten(id){const status=$('modhubDetailStatus'),m=MODHUB_IDEEN.find(q=>q.id===id);if(!m)return;if(playing||NET.an){status.textContent='Nur außerhalb einer laufenden Baustelle oder Mehrspieler-Runde umschalten.';return}const s=modhubState(),l=s.wahl[modus],an=!l.includes(id);s.wahl[modus]=an?[...l,id]:l.filter(q=>q!==id);if(!setz(pKey(MODHUB_SCHL),JSON.stringify(s))){status.textContent='Der Browser-Speicher ist voll. Deine Auswahl wurde nicht geändert.';return}location.reload()}
 function modhubDetail(id){const m=MODHUB_IDEEN.find(a=>a.id===id);if(!m)return;const d=$('modhubDetail'),badge=document.createElement('p'),text=document.createElement('p'),mp=document.createElement('p'),save=document.createElement('p'),status=document.createElement('p'),toggle=document.createElement('button'),aktiv=modhubAktiv().includes(id);$('modhubTitel').textContent=m.name;d.replaceChildren();d.className='karte modhubEinzel';badge.className='modhubBadge';badge.textContent=m.art+' · Spielbar';text.textContent=m.idee;mp.innerHTML='<b>Mehrspieler:</b> '+m.mp;save.innerHTML='<b>Spielstände:</b> Auswahl trennt die Speicherplätze je Profil, Modus und Welt. Beim ersten Mod-Speichern ist der Normalstand die Vorlage; Ausschalten lässt Mod- und Normalstand getrennt. Nur für Karriere, Sandbox und Knallhart, nicht für Battle oder Landwirtschaft.';status.id='modhubDetailStatus';status.className='modhubDetailStatus';status.setAttribute('role','status');status.textContent=aktiv?'Für '+MODI[modus].name+' aktiv.':'Für '+MODI[modus].name+' bereit zum Aktivieren.';toggle.type='button';toggle.className='go modhubToggle';toggle.setAttribute('aria-pressed',String(aktiv));toggle.textContent=aktiv?'Deaktivieren':'Aktivieren';toggle.onclick=()=>modhubUmschalten(id);d.append(badge,text,mp,save,status,toggle)}
 const zeigSeite=s=>{seite=s;$('start').dataset.seite=s;for(const d of document.querySelectorAll('#start [data-s]'))d.hidden=d.dataset.s!==s;if(s==='grafik')grafikMalen();if(s==='spiel')spielMalen();$('start').classList.toggle('hofbild',s==='hof');hvWechsel(s==='hof');if(s==='hof')hofMalen();if(s==='netz')netzMalen();if(s==='pass')passMalen();if(s==='haupt')hauptMalen();if(s==='modhub')modhubMalen();if(s==='chat'){gcMalen();gcHol()}if(s==='haupt'&&typeof kTipp==='function')kTipp();if(s==='konto')kontoMalen();if(s==='neu')neuAllesMalen();if(s==='steuer')hilfeStartMalen();if(s==='battle')btMalen();if(s==='figur')$('figStart').append($('figKiste'));umkAuf(s==='figur');$('start').scrollTop=0};
 $('modhubListe').onclick=e=>{const b=e.target.closest('[data-mod]');if(!b)return;modhubDetail(b.dataset.mod);zeigSeite('moddetail')};
+$('modhubGeplant').onclick=e=>{const b=e.target.closest('[data-geplant]');if(!b)return;const m=MODHUB_GEPLANT.find(q=>q.id===b.dataset.geplant);if(!m)return;$('modhubTitel').textContent=m.name;const d=$('modhubDetail');d.replaceChildren();d.className='karte modhubEinzel';const badge=document.createElement('p'),text=document.createElement('p'),status=document.createElement('p');badge.className='modhubBadge';badge.textContent=m.art+' · Demnächst';text.textContent=m.kurz+'. Dieser Mod wird noch vollständig umgesetzt und ist noch nicht aktivierbar.';status.className='modhubDetailStatus';status.textContent='Noch in Entwicklung – kein Spielstand und keine Spielwirkung.';d.append(badge,text,status);zeigSeite('moddetail')};
 $('modhubFilter').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;modhubFilter=b.dataset.filter;modhubMalen()};
 $('modhubStatusFilter').onclick=e=>{const b=e.target.closest('[data-status]');if(!b)return;modhubStatus=b.dataset.status;modhubMalen()};
 $('modhubSuche').oninput=e=>{modhubSuche=e.target.value;modhubMalen()};
