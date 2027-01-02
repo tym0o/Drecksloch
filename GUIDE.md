@@ -1,8 +1,8 @@
 # Guide
 
-## Modhub-Vorschau
+## Modhub
 
-Im Hauptmenü unter „Mehr“ findest du den Modhub mit Ideen für die Baustelle: Jede Kachel öffnet eine eigene Seite. „Geldregen“ ist spielbar und verzehnfacht Einnahmen in Karriere und Knallhart; die anderen Einträge sind Konzepte ohne Spielwirkung. Die Auswahl wird je Profil und Spielmodus gemerkt. Mods sind für Karriere, Sandbox und Knallhart vorgesehen, nicht für Bagger-Battle oder Landwirtschaft. Uploads gibt es nicht.
+Im Hauptmenü unter „Mehr“ findest du den Modhub für die Baustelle. Suche nach Namen oder Ideen, filtere nach Kategorie und Status und öffne jede Kachel für Details. „Geldregen“ ist spielbar und verzehnfacht Einnahmen in Karriere und Knallhart; die anderen Einträge sind Konzepte ohne Spielwirkung. Die Auswahl wird je Profil und Spielmodus gemerkt. Mods sind für Karriere, Sandbox und Knallhart vorgesehen, nicht für Bagger-Battle oder Landwirtschaft. Uploads gibt es nicht.
 
 Die Auswahl trennt bereits die Speicherplätze: In Karriere, Sandbox und Knallhart hat jede Kombination aus Profil, Spielmodus, Welt und vorgemerkter Mod-Liste eigene Schlüssel. Fehlt für diese Auswahl noch ein Spielstand, lädt das Spiel den normalen Stand als Vorlage; beim Speichern schreibt es ausschließlich in den Mod-Spielstand. Ausschalten lädt wieder den unveränderten Normalstand, der Mod-Spielstand bleibt erhalten. In Sicherungsdateien und im Konto sind beide enthalten. Bagger-Battle und Landwirtschaft verwenden keine Mod-Spielstände. Im Mehrspieler werden Mod-Auswahl und Modhub-Revision vor dem Welttransfer verglichen; bei Abweichung wird der Beitritt abgelehnt. Umschalten geht nur außerhalb einer Runde. Die Mod-Auswahl selbst aktiviert noch keine Spielwirkung.
 

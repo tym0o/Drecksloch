@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.6.2 Modhub (02.01.2027)
+
+- **Modhub statt Vorschau:** Suche und Filter machen alle Ideen und den spielbaren Mod „Geldregen“ direkt auffindbar
+- Statusfilter für installierte beziehungsweise vorgemerkte, spielbare und reine Konzept-Mods
+- Modhub-Titel, Hauptmenü-Karte und Anleitung auf den vollständigen Hub umgestellt
+
 ## 2.6.1 Modhub-Vorschau (02.01.2027)
 
 - **Modhub zum Durchstöbern:** 77 eigene Konzeptseiten für Hauptspiel-Mods – von Panzern und Riesenmaschinen bis zu Toiletten-Titan, Huhnzilla, Bockwurst-Bagger und Gottbagger
