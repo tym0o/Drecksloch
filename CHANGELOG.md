@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.4 Mondbaustelle (02.01.2027)
+
+- **Mondbaustelle spielbar:** Aktivierte Mods senken die Schwerkraft für Sprünge und lose Teile, ohne Geländeformeln oder Spielstände der normalen Baustelle zu verändern
+- Modhub-Revision angehoben; ältere Mod-Spielstände werden beim Laden gefunden und bleiben erhalten
+
 ## 2.6.3 Spielbare Mods (02.01.2027)
 
 - **Zwei spielbare Mods:** Geldregen bleibt erhalten, Warp-Raupe vervierfacht das Tempo der Raupe

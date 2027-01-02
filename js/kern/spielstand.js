@@ -7,13 +7,13 @@ const WKEY=['','sumpf','wueste','','schnee','wald','steinbruch','erztal','tageba
 let profilId='';try{profilId=(localStorage.getItem('dreckspatz-profil')||'').replace(/[^a-z0-9]/g,'')}catch(e){}
 const pKey=(k,p=profilId)=>p?k.replace('dreckspatz-','dreckspatz@'+p+'-'):k;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(pKey(k))||'null')}catch(e){return null}};
-const MODHUB_REV=2;
+const MODHUB_REV=3;
 const modIds=o=>{const a=rd('dreckspatz-modhub')?.wahl?.[o];return Array.isArray(a)?[...new Set(a.filter(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,40}$/.test(id)))].sort():[]};
 const modHash=(a,rev=MODHUB_REV)=>{const s=[rev,...a].join('\0');let x=2166136261,y=2246822519;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);x=Math.imul(x^c,16777619);y=Math.imul(y^c,3266489917)}return(x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
 const sKeyNormal=o=>o==='karriere'?'dreckspatz-s':'dreckspatz-'+o+'-s',wKeyNormal=(m,o)=>o==='karriere'?KEY[m]:'dreckspatz-'+o+'-'+m;
 const sKey=(o=modus)=>{const a=modIds(o);return a.length?'dreckspatz-mod-'+o+'-'+modHash(a)+'-s':sKeyNormal(o)};
 const wKey=(m,o=modus)=>{const a=modIds(o);return a.length?'dreckspatz-mod-'+o+'-'+modHash(a)+'-'+m:wKeyNormal(m,o)};
-const sKeyAlt=o=>{const a=modIds(o);return a.length?Array.from({length:MODHUB_REV-1},(_,i)=>'dreckspatz-mod-'+o+'-'+modHash(a,i+1)+'-s'):[]},wKeyAlt=(m,o=modus)=>{const a=modIds(o);return a.length?Array.from({length:MODHUB_REV-1},(_,i)=>'dreckspatz-mod-'+o+'-'+modHash(a,i+1)+'-'+m):[]};
+const sKeyAlt=o=>{const a=modIds(o);return a.length?Array.from({length:MODHUB_REV-1},(_,i)=>'dreckspatz-mod-'+o+'-'+modHash(a,MODHUB_REV-1-i)+'-s'):[]},wKeyAlt=(m,o=modus)=>{const a=modIds(o);return a.length?Array.from({length:MODHUB_REV-1},(_,i)=>'dreckspatz-mod-'+o+'-'+modHash(a,MODHUB_REV-1-i)+'-'+m):[]};
 const setz=(k,s)=>{try{localStorage.setItem(k,s);return true}catch(e){return false}};
 const wr=(k,v)=>{const s=JSON.stringify(v),q=pKey(k);return setz(q,s)||aufraeumen()&&setz(q,s)};
 /* Erst wenn der Speicher voll ist: Gelände löschen, das seit den großen Welten keiner mehr laden kann (Format v:3 außer Erztal, dazu der alte Vulkan) */
@@ -42,7 +42,7 @@ function ladeStand(m,ziel){modus=MODI[m]?m:'karriere';
   S.tank=[0,1,2,3,4,5,6].map(i=>Array.isArray(S.tank)&&Number.isFinite(S.tank[i])?clamp(S.tank[i],0,1):1); // alte Spielstaende starten vollgetankt
   for(const i of REIHE)if(weltOf(i).fertig)S.frei=Math.max(S.frei,naechsteWelt(i)||0);
   S.frei=frei()?6:clamp(S.frei|0,0,6);if(S.frei===3)S.frei=4;S.map=offen(S.map)?S.map:0; // Welt 3 war der Vulkan
-  cheat={...OHNE};if(frei()){S.lv=[3,3,3];S.cheat=cheat=Object.assign(cheat,{fest:true,sprit:true},S.cheat)}if(modIds(modus).includes('turboraupe'))cheat.turbo=true;
+  cheat={...OHNE};if(frei()){S.lv=[3,3,3];S.cheat=cheat=Object.assign(cheat,{fest:true,sprit:true},S.cheat)}const mods=modIds(modus);if(mods.includes('turboraupe'))cheat.turbo=true;if(mods.includes('mond'))cheat.mond=true;
   /* Kommt die Seite gerade mit anderer Kartengröße zurück, steht hier, wohin es gehen soll */
   const zi=holSitz('dreckspatz-ziel');if(zi!==''){merkSitz('dreckspatz-ziel',null);if(offen(+zi))S.map=+zi}else if(ziel!==undefined&&offen(ziel))S.map=ziel;
   map=S.map;W=weltOf(map);if((map===9)!==RIESE){if(!holSitz('dreckspatz-gast'))groesseWechseln(map);map=RIESE?9:0;W=weltOf(map)}}

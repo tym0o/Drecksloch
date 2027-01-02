@@ -3,10 +3,11 @@ const WTEXT=['Bach, Mühlteich, Windberg und eine echte Crossstrecke mit Bestzei
 let seite='haupt',wahlM=modus,wahlW=map;
 const MODHUB_IDEEN=[
   {id:'geldregen',icon:'💸',art:'OP-Mod',name:'Geldregen',kurz:'Jeder Verdienst in Karriere und Knallhart wird verzehnfacht.',idee:'Aufträge, Lieferungen und andere Einnahmen zahlen zehnfach. Der Bonus gilt nur im getrennten Mod-Spielstand und ändert nie die normale Kasse.',mp:'Der Gastgeber rechnet den Bonus; alle müssen dieselbe Mod-Auswahl und Modhub-Revision haben.'},
-  {id:'turboraupe',icon:'💨',art:'Fahrzeug-Mod',name:'Warp-Raupe 9000',kurz:'Die Raupe fährt viermal schneller und bleibt normal lenkbar.',idee:'Aktiviere den Mod und fahre die Raupe wie gewohnt: Tastatur, Touch und Controller nutzen dieselbe Steuerung. Nur die Raupe bekommt mehr Tempo; andere Maschinen bleiben unverändert.',mp:'Der Schub folgt der normalen Fahrzeugbewegung. Alle im Mehrspieler müssen dieselben Mods aktivieren.'}
+  {id:'turboraupe',icon:'💨',art:'Fahrzeug-Mod',name:'Warp-Raupe 9000',kurz:'Die Raupe fährt viermal schneller und bleibt normal lenkbar.',idee:'Aktiviere den Mod und fahre die Raupe wie gewohnt: Tastatur, Touch und Controller nutzen dieselbe Steuerung. Nur die Raupe bekommt mehr Tempo; andere Maschinen bleiben unverändert.',mp:'Der Schub folgt der normalen Fahrzeugbewegung. Alle im Mehrspieler müssen dieselben Mods aktivieren.'},
+  {id:'mond',icon:'🌕',art:'Welt-Mod',name:'Mondbaustelle',kurz:'Leichte Schwerkraft lässt dich höher springen und Teile länger fliegen.',idee:'Aktiviere den Mod für leichtere Schwerkraft bei Sprüngen und losen Teilen. Die Geländeformeln bleiben unverändert; die normale Steuerung funktioniert weiter.',mp:'Die Schwerkraft gilt für alle gleich und wird durch die Mod-Auswahl des Gastgebers festgelegt.'}
 ];
 const MODHUB_SCHL='dreckspatz-modhub';
-const MODHUB_SPIELBAR=['geldregen','turboraupe'];
+const MODHUB_SPIELBAR=['geldregen','turboraupe','mond'];
 const MODHUB_FILTER=[['alle','Alle'],['op','OP'],['fahrzeuge','Fahrzeuge'],['welt','Welten']];let modhubFilter='alle',modhubStatus='alle',modhubSuche='';
 function modhubGruppe(m){if(m.art==='Fahrzeug-Mod')return'fahrzeuge';if(m.art.startsWith('OP'))return'op';return'welt'}
 function modhubState(){const s=rd(MODHUB_SCHL),wahl={};for(const m of Object.keys(MODI)){const ids=s&&[1,2,3].includes(s.v)&&s.wahl&&Array.isArray(s.wahl[m])?s.wahl[m]:[];wahl[m]=[...new Set(ids.filter(id=>typeof id==='string'&&MODHUB_SPIELBAR.includes(id)))].slice(0,200)}return{v:3,wahl}}
