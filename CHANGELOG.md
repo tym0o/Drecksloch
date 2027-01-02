@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.6.2 Modhub (02.01.2027)
+
+- **Modhub statt Vorschau:** Suche und Filter machen alle Ideen und den spielbaren Mod „Geldregen“ direkt auffindbar
+- Statusfilter für installierte beziehungsweise vorgemerkte, spielbare und reine Konzept-Mods
+- Modhub-Titel, Hauptmenü-Karte und Anleitung auf den vollständigen Hub umgestellt
+
+## 2.6.1 Modhub-Vorschau (02.01.2027)
+
+- **Modhub zum Durchstöbern:** 77 eigene Konzeptseiten für Hauptspiel-Mods – von Panzern und Riesenmaschinen bis zu Toiletten-Titan, Huhnzilla, Bockwurst-Bagger und Gottbagger
+- Filter für OP-Mods, bescheuerte Ideen, Fahrzeuge sowie Welten und Aufträge
+- Vorgemerkte Mod-Auswahlen speichern je Profil, Baustellen-Modus und Welt getrennt vom unveränderten Normalstand; Abschalten lässt den Mod-Stand erhalten
+- Im Mehrspieler wird eine abweichende Mod-Auswahl vor dem Welttransfer abgelehnt; Bagger-Battle und Landwirtschaft bleiben außen vor
+- **Geldregen ist spielbar:** Verdienste werden in Karriere und Knallhart verzehnfacht, ausschließlich im getrennten Mod-Spielstand
+- Die übrigen Einträge sind Konzepte ohne Spielwirkung; Uploads gibt es nicht
+
 ## 2.6.0 Endlos-Schicht (28.12.2026)
 
 - **Noch fünf Arenen:** Blechfriedhof, Kiesgrube, Kranhafen, Schmelzwerk und Mondschrott warten bis Welle 55

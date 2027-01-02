@@ -3,7 +3,7 @@
    Wer eine Maschine faehrt, rechnet sie auch. Alles ohne Fahrer, der Laster und das Geld gehoeren dem Gastgeber.
    Boden: Gaeste schicken, was sie veraendert haben (als Unterschied, mit Nummer). Der Gastgeber verrechnet das und schickt den echten Stand zurueck,
    samt der letzten verarbeiteten Nummer. Was noch unterwegs ist, rechnet der Gast obendrauf, deshalb springt sein eigenes Loch nicht */
-const NV=23,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
+const NV=24,NPLATZ=10,NPRE='dreckspatz-'+NV+'-',NFARBE=['#ffb700','#4db4ff','#ff6ba8','#7ddc5a','#c79bff','#ff7a3c','#3fe0d0','#f3efe4','#e8e04a','#ff5252'],PEERJS='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
 const NET={an:false,duell:false,gast:false,nr:0,code:'',peer:null,leute:[],sitze:[0,null,null,null,null,null,null],mid:V.map((_,i)=>i),leih:V.map(()=>0),wer:{},sitzQ:{},weiter:new Map(),gesagt:new Map(),verb:new Map(),fuell:[],klumpen:[],seil:null,ack:{},seq:0,offen:[],stand:V.map(()=>[]),alt:{},t:0,tb:0,ti:0,trek:0,zuf:new Map(),gT:0,gAn:false};
 const netzMein=v=>{if(!NET.an)return true;if(v===truck)return !NET.gast;if(NET.duell)return v===V[0];const s=NET.sitze[V.indexOf(v)];return s===NET.nr||!NET.gast&&s==null};
 const zahl=(v,d=0)=>Number.isFinite(v)?v:d,auf3=v=>Math.round(zahl(v)*1000)/1000;
@@ -13,6 +13,8 @@ const schick=(c,m)=>{if(c&&c.open)try{c.send(m)}catch(e){}};
 const netzSag=(m,ohne)=>{if(!NET.an)return;for(const [nr,c] of NET.verb)if(nr!==ohne)schick(c,m)};
 const netzText=e=>({'peer-unavailable':'Mit dem Code läuft gerade kein Spiel','unavailable-id':'Code schon vergeben, versuch es nochmal',network:'Keine Verbindung zum Vermittlungsserver',laden:'Der Mehrspieler-Teil lädt nicht, bist du online?','browser-incompatible':'Dieser Browser kann keinen Mehrspieler'}[e.type||e.message]||'Verbindung klappt nicht');
 const nName=()=>(($('nName').value||'').trim()||'Baggerfahrer').slice(0,16);
+const netzModPaket=()=>Object.fromEntries(Object.keys(MODI).map(m=>[m,typeof modhubAktiv==='function'?modhubAktiv(m):[]]));
+const netzModGleich=(a,b)=>Array.isArray(a)&&Array.isArray(b)&&a.length<=200&&a.every(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,40}$/.test(id))&&JSON.stringify([...new Set(a)].sort())===JSON.stringify([...new Set(b)].sort());
 
 /* ---------- Bodenblock: je Feld 11 Byte. abs: echte Werte, sonst Unterschied zu dem, was schon verschickt ist ---------- */
 /* Erst da, wenn wirklich zusammen gespielt wird (netzRef), das sind 11 MB */
@@ -125,7 +127,7 @@ function netzAlle(m,von){ // was Gast und Gastgeber gleich behandeln
   return true}
 /* Gastgeber bekommt Post von Gast nr */
 function netzVonGast(nr,m,c){if(!m||typeof m!=='object')return;const ich=NET.leute.find(l=>l.nr===nr);
-  if(m.t==='hallo'){if(NET.duell)return schick(c,{t:'nein',x:'Da läuft gerade ein Duell, probier es gleich nochmal'});if(ich||m.v!==NV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);raubStand(c);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
+  if(m.t==='hallo'){if(NET.duell)return schick(c,{t:'nein',x:'Da läuft gerade ein Duell, probier es gleich nochmal'});if(ich||m.v!==NV||m.mv!==MODHUB_REV)return schick(c,{t:'nein',x:'Andere Spielversion, ladet beide neu'});const mods=netzModPaket()[modus];if(!netzModGleich(m.mods?.[modus],mods))return schick(c,{t:'nein',x:'Eure Mod-Auswahl passt nicht zusammen. Aktiviert dieselben Mods.'});NET.leute.push({nr,name:String(m.name||'Gast').slice(0,16),fig:figLies(m.fig)});schick(c,netzWeltPost(nr));netzSag({t:'leute',l:NET.leute},nr);raubStand(c);netzMalen();toast(String(m.name||'Gast').slice(0,16)+' ist dabei!',2.2);beep([440,660,880]);return}
   if(!ich)return;if(/^du/.test(m.t))return duPost(m,nr);
   switch(m.t){
    case'raub':return raubChef(m.i|0,nr,BHLEUTE[m.i|0]?.x-1);
@@ -169,9 +171,9 @@ function netzVonChef(m){if(!m||typeof m!=='object')return;
    default:if(NET.bereit)netzAlle(m)}}
 /* Ganze Welt fuer Neue */
 function netzWeltPost(nr){flushClods();const o={v:4,gel};for(const [n,a,f] of FELD)o[n]=packFeld(n,a,f);merke();NET.ack[nr]=0;wGesagt?.fill(-1);anVoll();
-  return{t:'welt',nr,map,modus,S:JSON.parse(JSON.stringify(S)),W:JSON.parse(JSON.stringify(W)),o,leute:NET.leute,mid:NET.mid,wer:NET.wer,info:netzInfo(),fl:flListe()}}
+  return{t:'welt',nr,map,modus,mv:MODHUB_REV,mods:netzModPaket(),S:JSON.parse(JSON.stringify(S)),W:JSON.parse(JSON.stringify(W)),o,leute:NET.leute,mid:NET.mid,wer:NET.wer,info:netzInfo(),fl:flListe()}}
 function netzWelt(){for(const nr of NET.verb.keys())if(PARK.includes(flVon(nr)))delete NET.wer[flSitz(nr)];const w=NET.sitze;fuhrpark(0);flNeu();w.forEach((n,i)=>{if(n!=null)NET.wer[i]=n});flSitze();netzRef();for(const [nr,c] of NET.verb)if(NET.leute.some(l=>l.nr===nr)){for(const i in NET.stand)NET.stand[i]=[];schick(c,netzWeltPost(nr))}}
-function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;if((i===9)!==RIESE){/* andere Kartengröße: einmal neu laden und gleich wieder beitreten */merkSitz('dreckspatz-gast',NET.code);merkSitz('dreckspatz-gname',nName());NET.an=false;NET.peer?.destroy();try{localStorage.setItem('dreckspatz-riese',i===9?'1':'')}catch(e){}wechselt=true;location.hash='';location.reload();return}
+function netzWeltLesen(m){const i=m.map|0;if(!WELT[i]||!MODI[m.modus])return;if(m.mv!==MODHUB_REV||!netzModGleich(m.mods?.[m.modus],netzModPaket()[m.modus]))return netzEnde('Eure Mod-Auswahl passt nicht zusammen. Aktiviert dieselben Mods.');if((i===9)!==RIESE){/* andere Kartengröße: einmal neu laden und gleich wieder beitreten */merkSitz('dreckspatz-gast',NET.code);merkSitz('dreckspatz-gname',nName());NET.an=false;NET.peer?.destroy();try{localStorage.setItem('dreckspatz-riese',i===9?'1':'')}catch(e){}wechselt=true;location.hash='';location.reload();return}
   NET.nr=m.nr|0;NET.leute=leuteLies(m.leute);modus=m.modus;const s=m.S||{};
   S.cash=zahl(s.cash);S.loads=zahl(s.loads);S.dug=zahl(s.dug);S.lv=[0,1,2].map(q=>clamp(zahl(s.lv?.[q])|0,0,3));S.kauf=kuerzel(s.kauf);S.lack={};S.tun={};S.frei=6;S.abm=[];map=i;W=i?(S[WKEY[i]]=leer()):Object.assign(S,leer());const w=m.W||{};
   W.haus=bpLies(w.haus);Object.assign(W,{goals:zahl(w.goals)|0,found:ganze(w.found),gates:tore(w.gates),trassen:trLies(w.trassen),pumpen:puLies(w.pumpen),best:zahl(w.best),fertig:!!w.fertig,proj:pjLies(w.proj),weg:ganze(w.weg),teP:tePOk(w.teP)?w.teP:null,staemme:Array.isArray(w.staemme)?w.staemme.filter(Array.isArray):[],pos:Array.isArray(w.pos)?w.pos:null});for(const k of NWZ)W[k]=zahl(w[k]);
@@ -193,7 +195,7 @@ async function netzBeitreten(code){code=String(code||'').trim().toUpperCase().re
   try{await netzLaden();const p=await peerAuf();const c=p.connect(NPRE+code,{reliable:true});
     await new Promise((ja,nein)=>{c.on('open',ja);c.on('error',nein);p.on('error',nein);setTimeout(()=>nein({type:'zeit'}),20000)});
     if(playing)save();Object.assign(NET,{an:true,gast:true,nr:-1,code,bereit:false,verb:new Map([[0,c]]),fuell:[],klumpen:[]});S=JSON.parse(JSON.stringify(S));W=weltOf(map);
-    c.on('data',m=>{try{netzVonChef(m)}catch(e){console.warn('Netz',e)}});c.on('close',()=>netzEnde('Die Verbindung ist weg'));c.on('iceStateChanged',s=>{if(s==='failed')netzEnde('Die Verbindung ist weg')});schick(c,{t:'hallo',v:NV,name:nName(),fig:meinAus});netzStatus('Welt wird geladen …');taktAn()}
+    c.on('data',m=>{try{netzVonChef(m)}catch(e){console.warn('Netz',e)}});c.on('close',()=>netzEnde('Die Verbindung ist weg'));c.on('iceStateChanged',s=>{if(s==='failed')netzEnde('Die Verbindung ist weg')});schick(c,{t:'hallo',v:NV,mv:MODHUB_REV,mods:netzModPaket(),name:nName(),fig:meinAus});netzStatus('Welt wird geladen …');taktAn()}
   catch(e){if((S.map===9)!==RIESE){merkSitz('dreckspatz-grund',netzText(e));wechselt=true;return location.reload()}NET.peer?.destroy();NET.peer=null;netzStatus(netzText(e))}}
 /* Gast: alles war nur geliehen, neu laden holt den eigenen Spielstand zurueck */
 function netzEnde(grund){if(!NET.an)return;if(NET.duell)duAus();const gast=NET.gast;if(gast){NET.an=false;try{sessionStorage.setItem('dreckspatz-grund',grund||'')}catch(e){}NET.peer?.destroy();location.hash='';location.reload();return}
