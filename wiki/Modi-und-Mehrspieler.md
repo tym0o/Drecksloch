@@ -10,6 +10,10 @@
 
 Jeder Modus hat einen eigenen Spielstand. Wechseln geht im Hauptmenü unter „Baggern“.
 
+### Modhub
+
+Im Hauptmenü unter „Mehr“ liegen ausschließlich spielbare Mods. „Geldregen“ verzehnfacht Einnahmen in Karriere und Knallhart, „Warp-Raupe 9000“ vervierfacht das Tempo der Raupe. Aktivierung und Spielstände sind je Profil und Modus getrennt. Alte, entfernte Mod-Kennungen werden ignoriert. Im Mehrspieler müssen alle dieselbe Mod-Auswahl verwenden. Mods funktionieren in Karriere, Sandbox und Knallhart, nicht im Bagger-Battle oder in der Landwirtschaft.
+
 ### Erste Schritte und Hilfe
 
 **Tutorial:** Im Menü unter „Hilfe“ liegen elf kurze Kapitel, von den ersten Schritten bis zum eigenen Haus. Es zeigt immer einen Schritt oben links und hakt ihn von allein ab, überspringen geht jederzeit. Beim allerersten Spiel startet das erste Kapitel von selbst.

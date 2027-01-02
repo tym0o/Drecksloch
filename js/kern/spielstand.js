@@ -7,12 +7,13 @@ const WKEY=['','sumpf','wueste','','schnee','wald','steinbruch','erztal','tageba
 let profilId='';try{profilId=(localStorage.getItem('dreckspatz-profil')||'').replace(/[^a-z0-9]/g,'')}catch(e){}
 const pKey=(k,p=profilId)=>p?k.replace('dreckspatz-','dreckspatz@'+p+'-'):k;
 const rd=k=>{try{return JSON.parse(localStorage.getItem(pKey(k))||'null')}catch(e){return null}};
-const MODHUB_REV=1;
+const MODHUB_REV=2;
 const modIds=o=>{const a=rd('dreckspatz-modhub')?.wahl?.[o];return Array.isArray(a)?[...new Set(a.filter(id=>typeof id==='string'&&/^[a-z0-9][a-z0-9-]{0,40}$/.test(id)))].sort():[]};
-const modHash=a=>{const s=[MODHUB_REV,...a].join('\0');let x=2166136261,y=2246822519;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);x=Math.imul(x^c,16777619);y=Math.imul(y^c,3266489917)}return(x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
+const modHash=(a,rev=MODHUB_REV)=>{const s=[rev,...a].join('\0');let x=2166136261,y=2246822519;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);x=Math.imul(x^c,16777619);y=Math.imul(y^c,3266489917)}return(x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
 const sKeyNormal=o=>o==='karriere'?'dreckspatz-s':'dreckspatz-'+o+'-s',wKeyNormal=(m,o)=>o==='karriere'?KEY[m]:'dreckspatz-'+o+'-'+m;
 const sKey=(o=modus)=>{const a=modIds(o);return a.length?'dreckspatz-mod-'+o+'-'+modHash(a)+'-s':sKeyNormal(o)};
 const wKey=(m,o=modus)=>{const a=modIds(o);return a.length?'dreckspatz-mod-'+o+'-'+modHash(a)+'-'+m:wKeyNormal(m,o)};
+const sKeyAlt=o=>{const a=modIds(o);return a.length?Array.from({length:MODHUB_REV-1},(_,i)=>'dreckspatz-mod-'+o+'-'+modHash(a,i+1)+'-s'):[]},wKeyAlt=(m,o=modus)=>{const a=modIds(o);return a.length?Array.from({length:MODHUB_REV-1},(_,i)=>'dreckspatz-mod-'+o+'-'+modHash(a,i+1)+'-'+m):[]};
 const setz=(k,s)=>{try{localStorage.setItem(k,s);return true}catch(e){return false}};
 const wr=(k,v)=>{const s=JSON.stringify(v),q=pKey(k);return setz(q,s)||aufraeumen()&&setz(q,s)};
 /* Erst wenn der Speicher voll ist: Gelände löschen, das seit den großen Welten keiner mehr laden kann (Format v:3 außer Erztal, dazu der alte Vulkan) */
@@ -20,7 +21,7 @@ function aufraeumen(){let n=0;try{for(const k of Object.keys(localStorage))if(/^
 const HOFALT=['werk','buero','haendler','umkleide','bude','wasch'],HOFIDS=[...HOFALT,'riesen']; // Gebäude auf dem Bauhof, siehe hof.js
 const leer=()=>({goals:0,found:[],gates:[],best:0,sold:0,rock:0,trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,abr:null,tr:null,trL:null,mul:null,rec:null,haus:null}); // steine null: werden neu verstreut
 /* Cheats wirken nur in der Sandbox, sonst gelten immer diese Werte */
-const OHNE={fest:false,sprit:false,tempo:1,loeffel:1,arm:1,mond:false,flug:false};
+const OHNE={fest:false,sprit:false,tempo:1,loeffel:1,arm:1,mond:false,flug:false,turbo:false};
 let cheat={...OHNE},modus='karriere',known=false,S,W,map=0;
 const frei=()=>modus==='frei',hart=()=>modus==='hart';
 const weltOf=m=>m?S[WKEY[m]]:S,offen=m=>!!WELT[m]&&(!hart()||m>=GROSSW||m<=S.frei); // nur in Knallhart muss man sich die Welten freischalten, Erztal und Tagebau sind immer offen
@@ -28,7 +29,7 @@ const weltOf=m=>m?S[WKEY[m]]:S,offen=m=>!!WELT[m]&&(!hart()||m>=GROSSW||m<=S.fre
 /* ziel: gleich auf diese Karte, statt erst die gespeicherte aufzubauen */
 function ladeStand(m,ziel){modus=MODI[m]?m:'karriere';
   S={raster:RASTER,abm:[],abk:0,schutt:0,cash:0,srad:'',tkw:0,tkwL:0,park:[],mehr:{},lv:[0,0,0],goals:0,found:[],gates:[],trassen:[],pumpen:[],steine:null,brPos:null,felsweg:[],teer:null,teP:null,auf:{},jetzt:null,autoN:0,proj:null,team:null,fuhre:null,sm:null,leute:[0,0,0],ruf:0,best:0,loads:0,dug:0,map:0,pro:false,kauf:[],lack:{},tun:{},firma:null,hof:null,wahl:['','','','','','',''],sumpf:leer(),wueste:leer(),schnee:leer(),wald:leer(),steinbruch:leer(),erztal:leer(),tagebau:leer(),riese:leer(),stadt:leer()};
-  const alt=modus==='karriere'?rd(KEY[0]):null,q=rd(sKey())||(modIds(modus).length?rd(sKeyNormal(modus)):null)||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','tun','erztal','tagebau','riese','stadt','firma','leute','hof','srad','park','mehr','abm','tkw','tkwL','schutt'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k&&!q.nurHof; // nurHof: Auf dem Hof wurde schon verdient, gebaggert noch nie. Sonst:  nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
+  const alt=modus==='karriere'?rd(KEY[0]):null,ids=modIds(modus),q=rd(sKey())||sKeyAlt(modus).map(rd).find(Boolean)||(ids.length?rd(sKeyNormal(modus)):null)||(alt&&alt.S),k=q&&q.raster!==RASTER?Object.fromEntries(['cash','lv','kauf','wahl','tank','pro','frei','cheat','ruf','loads','dug','bez','lack','tun','erztal','tagebau','riese','stadt','firma','leute','hof','srad','park','mehr','abm','tkw','tkwL','schutt'].filter(f=>q[f]!==undefined).map(f=>[f,q[f]]).concat(q.map===GROSSW?[['map',q.map]]:[])):q;known=!!k&&!q.nurHof; // nurHof: Auf dem Hof wurde schon verdient, gebaggert noch nie. Sonst:  nach einem Kartenwechsel bleiben Kohle, Upgrades, Fahrzeuge, Ruf, freie Welten und das Erztal
   if(k){const d=S;S=typHeil({...d,...k},d);for(const f of WKEY)if(f)typHeil(S[f],leer());S.lv=[0,1,2].map(i=>clamp(S.lv[i]|0,0,3));S.leute=[0,1,2].map(i=>S.leute[i]|0);if(S.firma&&typeof S.firma!=='object')S.firma=null}
   /* Kran, Teermaschine und Brecher kosten seit 2.4 Geld. Wer vorher schon gebaggert hat, behält sie */
   if(!Array.isArray(S.abm))S.abm=[];if(!S.abk){S.abk=1;if(known)for(const q of ['kran','teer','br'])if(!S.abm.includes(q))S.abm.push(q)}
@@ -41,7 +42,7 @@ function ladeStand(m,ziel){modus=MODI[m]?m:'karriere';
   S.tank=[0,1,2,3,4,5,6].map(i=>Array.isArray(S.tank)&&Number.isFinite(S.tank[i])?clamp(S.tank[i],0,1):1); // alte Spielstaende starten vollgetankt
   for(const i of REIHE)if(weltOf(i).fertig)S.frei=Math.max(S.frei,naechsteWelt(i)||0);
   S.frei=frei()?6:clamp(S.frei|0,0,6);if(S.frei===3)S.frei=4;S.map=offen(S.map)?S.map:0; // Welt 3 war der Vulkan
-  cheat={...OHNE};if(frei()){S.lv=[3,3,3];S.cheat=cheat=Object.assign(cheat,{fest:true,sprit:true},S.cheat)}
+  cheat={...OHNE};if(frei()){S.lv=[3,3,3];S.cheat=cheat=Object.assign(cheat,{fest:true,sprit:true},S.cheat)}if(modIds(modus).includes('turboraupe'))cheat.turbo=true;
   /* Kommt die Seite gerade mit anderer Kartengröße zurück, steht hier, wohin es gehen soll */
   const zi=holSitz('dreckspatz-ziel');if(zi!==''){merkSitz('dreckspatz-ziel',null);if(offen(+zi))S.map=+zi}else if(ziel!==undefined&&offen(ziel))S.map=ziel;
   map=S.map;W=weltOf(map);if((map===9)!==RIESE){if(!holSitz('dreckspatz-gast'))groesseWechseln(map);map=RIESE?9:0;W=weltOf(map)}}
@@ -67,7 +68,7 @@ function pack(d){const o=[];let k=0; // [Nullen, Werte, Werte...] als 16-Bit-Zah
   while(k<NN){const z0=k;while(k<NN&&!d[k]&&k-z0<65535)k++;const s=k,z=k-z0;let e=k;while(k<NN&&k-s<65535&&k-e<3){if(d[k])e=k+1;k++}k=e;o.push(z,e-s);for(let q=s;q<e;q++)o.push(d[q]&65535)}
   return dicht(o)}
 function unpack(s){const o=s[0]==='~'?weit(s):new Int16Array(unb(s)),d=new Int16Array(NN);let k=0,p=0;while(p<o.length){k+=o[p++]&65535;const n=o[p++]&65535;for(let q=0;q<n;q++)d[k++]=o[p++]}return d}
-function restore(d=rd(wKey(map))||(modIds(modus).length?rd(wKeyNormal(map,modus)):null)){if(!d||!d.h)return;try{
+function restore(d=rd(wKey(map))||wKeyAlt(map).map(rd).find(Boolean)||(modIds(modus).length?rd(wKeyNormal(map,modus)):null)){if(!d||!d.h)return;try{
   if(d.v!==4&&!(d.v===3&&map===GROSSW))return; // Gelände von den kleinen Karten passt nicht mehr
   for(const [n,a,f] of FELD)if(d[n]){const q=unpack(d[n]);for(let k=0;k<NN;k++)if(q[k])a[k]=(snap[n][k]+q[k])/f}if(d.a)wdDa=true;else wasserStart();erzNachLaden()}catch(e){}}
 genesis();restore();

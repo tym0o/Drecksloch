@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.3 Spielbare Mods (02.01.2027)
+
+- **Zwei spielbare Mods:** Geldregen bleibt erhalten, Warp-Raupe vervierfacht das Tempo der Raupe
+- Nicht umgesetzte Ideen aus dem Modhub entfernt, damit keine Mods ohne Spielwirkung aktiviert werden können
+- Suche, Kategorien, Statusfilter und Mod-Details zeigen nur noch spielbare Einträge
+- Spielstände mit alten Geldregen-Modhub-Schlüsseln werden weitergeladen; die neue Modhub-Revision schützt den Mehrspieler vor abweichenden Mod-Versionen
+
 ## 2.6.2 Modhub (02.01.2027)
 
 - **Modhub statt Vorschau:** Suche und Filter machen alle Ideen und den spielbaren Mod „Geldregen“ direkt auffindbar
