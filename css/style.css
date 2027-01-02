@@ -747,3 +747,26 @@ body:not(.touch) #cars button{transition:width .18s,opacity .18s,margin .18s}bod
 .touch #tasten .bogen em{margin-bottom:20px}
 /* Tuning auf kleinen Handys: Name über die Knöpfe, sonst laufen sie über den Rand */
 @media (max-width:700px){#laden#laden .tun .lw{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}#laden .tunw button{width:auto;flex:0 0 auto}}
+/* Modhub: Konzept-Kacheln und eine klare Trennung zwischen Auswahl und echter Mod-Wirkung */
+#start .modhubBadge{display:inline-block;margin-left:6px;padding:4px 8px;border-radius:var(--rund-k);background:var(--hot);color:#fff;font:700 12px/1 var(--text);vertical-align:middle}
+#start .modhubRegeln{margin:8px 0 14px;padding:10px 14px;border-radius:var(--rund-k);background:var(--glas);box-shadow:var(--kante)}
+#start .modhubRegeln summary{cursor:pointer;font-weight:700}
+#start .modhubRegeln ul{margin:8px 0 0;padding-left:22px}
+#start .modhubRegeln li{margin:5px 0}
+#start .modhubFilter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#start .modhubFilter button{min-height:36px;padding:5px 11px;background:var(--glas);color:#fff;box-shadow:var(--kante);border-radius:var(--rund-k);font-size:13px;font-weight:700}
+#start .modhubFilter button[aria-pressed=true]{background:var(--mach);color:var(--tinte);box-shadow:none}
+#start .modhubToggle:disabled{opacity:.55;cursor:not-allowed}
+#start .modhubListe{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#start .modhubKarte{display:grid;grid-template-columns:38px minmax(0,1fr);grid-template-rows:auto auto;align-items:center;gap:3px 8px;min-height:84px;padding:10px;text-align:left;background:var(--glas);color:#fff;box-shadow:var(--kante);border-radius:var(--rund-k)}
+#start .modhubKarte:hover{background:rgba(58,46,36,.86)}
+#start .modhubKarte i{grid-row:1/3;font-style:normal;font-size:26px;text-align:center}
+#start .modhubKarte b{font:700 16px/1.1 var(--titel)}
+#start .modhubKarte small{font-size:12px;line-height:1.2}
+#start .modhubKarte span{grid-column:2;color:var(--mach);font-size:11px;font-weight:700}
+#start .modhubEinzel{clear:both;padding:16px;background:var(--glas);box-shadow:var(--kante)}
+#start .modhubEinzel>p{margin:8px 0;line-height:1.4}
+#start .modhubEinzel .modhubBadge{margin:0}
+#start .modhubDetailStatus{font-weight:700}
+#start .modhubToggle{margin-top:8px}
+@media(max-width:560px){#start .modhubListe{grid-template-columns:1fr}}
